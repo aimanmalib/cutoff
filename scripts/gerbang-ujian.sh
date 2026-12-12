@@ -12,7 +12,10 @@ step() { printf '\n== %s\n' "$*"; }
 if [ ! -f node_modules/.package-lock.json ] || [ package-lock.json -nt node_modules/.package-lock.json ]; then
   step "root: npm ci"; npm ci --no-audit --no-fund
 fi
-step "root: typecheck"; npx tsc --noEmit && npx tsc --noEmit -p static
+step "root: typecheck"
+# Two commands, not `a && b`: set -e ignores a failure on the left of &&, which hid a type error until C4.
+npx tsc --noEmit
+npx tsc --noEmit -p static
 step "root: unit tests"; npx vitest run --reporter=dot
 step "root: locale files"; node scripts/semak-i18n.mjs
 if [ -f manifest.yml ]; then

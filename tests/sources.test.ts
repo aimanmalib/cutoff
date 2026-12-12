@@ -11,7 +11,7 @@ const squash = (s: string) => s.replace(/\s+/g, '');
 type Cite = { doc: string; at: string; quote: string };
 const docs = sources.documents as Record<string, { title: string; url: string; evidence: string }>;
 const checks = sources.checks as Record<string, { basis: string; cite: Cite[] }>;
-const evidence = (doc: string) => squash(readFileSync(root + docs[doc].evidence, 'utf8'));
+const evidence = (doc: string) => squash(readFileSync(root + docs[doc]!.evidence, 'utf8'));
 
 describe('config/sources.json', () => {
   it('lists every geometry check G1–G13 from PRD §5.3', () => {
