@@ -12,7 +12,9 @@
 - Pasang ke `sasateguh-dev` belum dibuat (C2 spike SQL memerlukannya melalui CLI).
 
 ## Jurang dibawa
-- Panel «hello» dalam pelayar: butir wakil `k-5e83f4be` (bukti `~/hackathon/entri/2026-codegeist-2026/bukti/cutoff-panel-c1.png`,
+- **C1 = ◐, bukan ✅** (penyemak 12 Dis): resolver + panel belum terbukti dalam Jira. C1 DITUTUP bila PNG wakil `k-5e83f4be` wujud:
+  `forge logs -e development -s 1d | grep resolver.hello` → `docs/bukti/c1/forge-logs.txt` + `docs/P0.md` §2 → tanda ✅ C1 dalam PELAN.
+- (perincian) Panel «hello» dalam pelayar: butir wakil `k-5e83f4be` (bukti `~/hackathon/entri/2026-codegeist-2026/bukti/cutoff-panel-c1.png`,
   had Isn 14 Dis 12:00 MYT). Bila tiba: `forge logs -e development -s 1d | grep resolver.hello` → tambah ke `docs/P0.md` §2.
 - `entri.py trek-projek … ~/cutoff` MENOLAK sehingga `entri.py status … masuk --repo ~/cutoff` (C10); tiga trek Cutoff didaftar pada C10.
 - Gerbang penuh `site/` (npm ci + build + e2e kit) hanya di Depot (`gerbang-depot.sh`).
