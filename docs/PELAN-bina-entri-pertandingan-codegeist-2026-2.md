@@ -46,7 +46,7 @@ App Forge di AKAR repo (`manifest.yml`, `package.json`, `src/`, `static/`), enji
   Webtrigger dev `cutoff-p0-probe` membuktikan runtime + egress JRC: 5/5 GetMap 1024² HTTP 200, fetch 1.3–1.7 s, 398 677 piksel hutan
   (38 %), sha256 sama dengan fixture `tests/fixtures/`. `scripts/forge-deploy.sh` / `forge-undur.sh` (tag tempatan, D17) diuji hidup.
   Butir wakil `k-5e83f4be` = tangkapan panel «Connected …» (had Isn 14 Dis 12:00). Wakil `k-4cae9954` entri kembar = LULUS (laluan
-  pelayar Atlassian wujud; tiada butir tetapan sendiri). Bukti: `docs/P0.md` §1–3, `docs/bukti/c1/`, D14–D17.
+  pelayar Atlassian wujud; tiada butir tetapan sendiri). Bukti: `docs/P0.md` §1–3, `docs/bukti/c1/`, D14–D17; Depot `gerbang` run `67s2lrg7jv` LULUS (akar 18 ujian + manifest luar talian; `site/` 24 e2e).
 - **Potongan seterusnya: C2** (P0 4–7: spike storan Forge SQL di kedua-dua tapak, had muatan resolver, `forge lint` dengan
   `graph:connector` + `rovo:agent`, projek `CUT` sebagai pengguna, semakan nama S2). Langkah pertama: `date -u`, `cari.py giliran
   2026-codegeist-2026 --fasa bina`, baca `NEXT.md`.
