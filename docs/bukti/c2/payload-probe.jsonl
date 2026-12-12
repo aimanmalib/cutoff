@@ -1,0 +1,7 @@
+{"sent":409600,"http":200,"client_s":3.000758660,"reply":"{\"received\":409600}"}
+{"sent":512000,"http":200,"client_s":2.607341763,"reply":"{\"received\":512000}"}
+{"sent":1048576,"http":200,"client_s":3.039426211,"reply":"{\"received\":1048576}"}
+{"sent":4194304,"http":200,"client_s":3.907004974,"reply":"{\"received\":4194304}"}
+{"sent":5000000,"http":200,"client_s":3.912211158,"reply":"{\"received\":5000000}"}
+{"sent":5242880,"http":500,"client_s":1.098926587,"reply":"{\"timestamp\":\"2026-12-12T21:48:15.511Z\",\"path\":\"<webtrigger>\",\"status\":500,\"error\":\"Internal Server Error\",\"requestId\":\"e5677f8b-465911\"}"}
+{"sent":6291456,"http":413,"client_s":1.293073614,"reply":"{\"timestamp\":\"2026-12-12T21:48:17.751Z\",\"path\":\"<webtrigger>\",\"status\":413,\"error\":\"Payload Too Large\",\"requestId\":\"e5677f8b-465914\"}"}
