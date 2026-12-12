@@ -1,17 +1,17 @@
 # NEXT — Cutoff
 
 ## MULA DI SINI
-- **Potongan seterusnya: C5** (PELAN baris C5): saringan hutan JRC di `src/screening/` (sudah ada `wms.ts`, `pixels.ts`, `probe.ts`
-  dari C1). Kotak + pad dibulat grid 0.001°, ≈ 10 m/piksel had 1024², paksi WMS 1.3.0 lat,lon; piksel berpusat dalam poligon
-  (lubang DIHORMATI walaupun G4 menyekatnya, D23); titik = bulatan `geometry.point.defaultHa` atau `Area` titik; simpan lapisan, masa,
-  kotak, saiz, bilangan piksel, sha256; had 20 s × 2 → «screening unavailable» → `Needs review`; ayat wajib dari
-  `config/sources.json` `screening.notice`. Fixture = `tests/fixtures/jrc-gfc2020v4-tai-1024.png`.
-- Langkah pertama: `date -u`; `python3 ~/kit-pemenang/alat/cari.py giliran 2026-codegeist-2026 --fasa bina`.
-- Enjin C4 untuk dipakai: `defaultEngine().check(text, context)` (`engine/bundled.ts`); `inPolygon`, `polygonAreaM2`,
-  `splitByCountry` dari `engine/index.ts`. Jadual semakan = `docs/CHECKS.md` (jana semula `node scripts/jana-checks.mjs` bila
-  config/locale berubah; ujian merah bila basi). Emas berubah sengaja → `EMAS_KEMAS=1 npx vitest run tests/emas.test.ts`.
-- Rujukan C3: `docs/SOURCES.md`, `docs/DATA-SOURCES.md`, `docs/REKA.md` (baca sebelum UI), `video/SKRIP.md`. Keputusan: D18 Forge SQL,
-  D19 kepingan, D20 penyambung, D21 `CUT`, D26–D30 enjin.
+- **Potongan seterusnya: C5h** (PELAN baris C5h, [hos]): webtrigger dev-sahaja `cutoff-p0-screen` (dibuang sebelum J2 bersama
+  `cutoff-p0-*`) memanggil `screenPlot` (`src/screening/screen.ts`) atas 20 poligon 5 ha sintetik berbeza (cap jari berbeza) dengan
+  `fetch` Forge + `sqlScreeningCache` (`src/storage/screening-cache.ts`; migrasi v007 dipakai semasa deploy), kemudian ulangan
+  geometri yang sama → p95 ≤ 8 s, cache ≤ 1 s. `forge logs` dipetik ke `docs/TEST-RESULTS.md` jadual H4. Ukur juga had masa fungsi
+  Forge berbanding `timeoutMs × attempts` = 40 s (D32) dan pilih resolver terus atau acara async untuk C6.
+- Langkah pertama: `date -u`; `python3 ~/kit-pemenang/alat/cari.py giliran 2026-codegeist-2026 --fasa bina`; `df -h /`.
+- Saringan C5: `screenPlot(plot, {rules: parseScreeningRules(rules.screening), point, metresPerDegree, notice, fetch, cache})`;
+  `plot` dari `parseGeoJson` enjin. Nilai = `config/rules.json` `screening` (D31); teks = `locales/*.json` `screening.*`.
+- Enjin C4: `defaultEngine().check(text, context)` (`engine/bundled.ts`); jadual semakan `docs/CHECKS.md` (jana semula
+  `node scripts/jana-checks.mjs`). Emas berubah sengaja → `EMAS_KEMAS=1 npx vitest run tests/emas.test.ts`.
+- Rujukan C3: `docs/SOURCES.md`, `docs/DATA-SOURCES.md`, `docs/REKA.md` (baca sebelum UI), `video/SKRIP.md`.
 - Alat: `bash scripts/forge-deploy.sh development [--approve MAJOR_VERSION_RULE]` (tree bersih), `scripts/forge-undur.sh development`.
   Webtrigger dev `cutoff-p0-*` SEMUA dibuang dari manifest sebelum J2.
 
