@@ -1,15 +1,17 @@
 # NEXT — Cutoff
 
 ## MULA DI SINI
-- **Potongan seterusnya: C4** (PELAN baris C4): enjin geometri G1–G13 dalam `engine/` (TS tulen), satu modul setiap semakan dengan ID,
-  keputusan, sebab, cadangan pembaikan; petikan dibaca dari `config/sources.json` (JANGAN salin petikan ke kod). Ikut D23: lubang =
-  G4 gagal; MultiPoint diterima; G5 dari sifat `Area` titik (> 4 ha bukan lembu / < 0.0001 = Disekat, tiada = 4 ha); gelang disemak
-  selepas potong 6 perpuluhan. G13 = Art. 9(1)(d) (D22). Sempadan Natural Earth 1:50m dipermudah di `data/` + `THIRD_PARTY.md` akar.
-  Fail emas setiap kegagalan §5.3 (`tests/emas/`); `docs/CHECKS.md` dijana dari config; ≥ 60 ujian unit.
+- **Potongan seterusnya: C5** (PELAN baris C5): saringan hutan JRC di `src/screening/` (sudah ada `wms.ts`, `pixels.ts`, `probe.ts`
+  dari C1). Kotak + pad dibulat grid 0.001°, ≈ 10 m/piksel had 1024², paksi WMS 1.3.0 lat,lon; piksel berpusat dalam poligon
+  (lubang DIHORMATI walaupun G4 menyekatnya, D23); titik = bulatan `geometry.point.defaultHa` atau `Area` titik; simpan lapisan, masa,
+  kotak, saiz, bilangan piksel, sha256; had 20 s × 2 → «screening unavailable» → `Needs review`; ayat wajib dari
+  `config/sources.json` `screening.notice`. Fixture = `tests/fixtures/jrc-gfc2020v4-tai-1024.png`.
 - Langkah pertama: `date -u`; `python3 ~/kit-pemenang/alat/cari.py giliran 2026-codegeist-2026 --fasa bina`.
-- Rujukan C3: `docs/SOURCES.md` (semakan → petikan), `docs/DATA-SOURCES.md` (lesen JRC EUPL 1.2 + atribusi), `docs/REKA.md` (rupa,
-  baca sebelum UI), `video/SKRIP.md`. Keputusan C2: Forge SQL (D18), kepingan ≤ `transport.chunkMaxBytes` (D19), penyambung tanpa
-  borang (D20), `CUT` (D21).
+- Enjin C4 untuk dipakai: `defaultEngine().check(text, context)` (`engine/bundled.ts`); `inPolygon`, `polygonAreaM2`,
+  `splitByCountry` dari `engine/index.ts`. Jadual semakan = `docs/CHECKS.md` (jana semula `node scripts/jana-checks.mjs` bila
+  config/locale berubah; ujian merah bila basi). Emas berubah sengaja → `EMAS_KEMAS=1 npx vitest run tests/emas.test.ts`.
+- Rujukan C3: `docs/SOURCES.md`, `docs/DATA-SOURCES.md`, `docs/REKA.md` (baca sebelum UI), `video/SKRIP.md`. Keputusan: D18 Forge SQL,
+  D19 kepingan, D20 penyambung, D21 `CUT`, D26–D30 enjin.
 - Alat: `bash scripts/forge-deploy.sh development [--approve MAJOR_VERSION_RULE]` (tree bersih), `scripts/forge-undur.sh development`.
   Webtrigger dev `cutoff-p0-*` SEMUA dibuang dari manifest sebelum J2.
 
