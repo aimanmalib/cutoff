@@ -1,0 +1,4 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","properties":{"ProducerName": "Grower one (fictional)"},"geometry":{"type":"Polygon","coordinates":[[[-5.300000,6.800000],[-5.290000,6.800000],[-5.290000,6.810000],[-5.300000,6.810000],[-5.300000,6.800000]]]}},
+{"type":"Feature","properties":{"ProducerName": "Grower two (fictional)"},"geometry":{"type":"Polygon","coordinates":[[[-5.295000,6.800000],[-5.285000,6.800000],[-5.285000,6.810000],[-5.295000,6.810000],[-5.295000,6.800000]]]}}
+]}

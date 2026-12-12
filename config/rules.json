@@ -20,5 +20,130 @@
     "chunkMaxBytes": 400000,
     "frontEndInvokeMaxBytes": 500000,
     "sqlRequestMaxBytes": 1048576
+  },
+  "geometry": {
+    "_note": "Geometry checks G1–G13 (PRD §5.3, docs/CHECKS.md is generated from this block). Outcomes: pass < note < warn < review < blocked. Edit here, not in code.",
+    "decimals": 6,
+    "metresPerDegree": 111320,
+    "projectedAbove": 1000,
+    "point": {
+      "maxHa": 4,
+      "minHa": 0.0001,
+      "defaultHa": 4,
+      "areaProperty": "Area",
+      "pointOnlyCommodities": [
+        "cattle"
+      ]
+    },
+    "commodities": [
+      "cattle",
+      "cocoa",
+      "coffee",
+      "oil palm",
+      "rubber",
+      "soya",
+      "wood"
+    ],
+    "properties": {
+      "country": "ProducerCountry",
+      "producer": "ProducerName",
+      "place": "ProductionPlace"
+    },
+    "geometryTypes": [
+      "Point",
+      "MultiPoint",
+      "Polygon",
+      "MultiPolygon"
+    ],
+    "ring": {
+      "minAreaM2": 1
+    },
+    "border": {
+      "nearKm": 25,
+      "file": "data/borders-ne50m.json",
+      "simplifyDeg": 0.02,
+      "roundDecimals": 2,
+      "mergeInto": {
+        "Somaliland": "SO",
+        "N. Cyprus": "CY"
+      },
+      "toleranceKm": 3,
+      "_note": "Plots outside the outline by at most toleranceKm pass (simplification error is up to about 2.2 km plus rounding); up to nearKm = review; beyond = blocked.",
+      "maxTestPoints": 16
+    },
+    "overlap": {
+      "minShare": 0.05,
+      "sampleGrid": 64
+    },
+    "limits": {
+      "fileBytes": 26214400,
+      "placesPerProduct": 1000,
+      "placesPerStatement": 10000,
+      "warnShare": 0.8
+    },
+    "dense": {
+      "minVertices": 200,
+      "maxMedianEdgeM": 2
+    },
+    "outcomes": {
+      "G1": {
+        "invalidJson": "blocked",
+        "notGeoJson": "blocked",
+        "badType": "blocked",
+        "noFeatures": "blocked",
+        "badCoordinates": "blocked"
+      },
+      "G2": {
+        "outOfRange": "blocked",
+        "projected": "blocked",
+        "swappedRange": "blocked"
+      },
+      "G3": {
+        "fewDecimals": "warn"
+      },
+      "G4": {
+        "hole": "blocked",
+        "tooFew": "blocked",
+        "open": "blocked",
+        "duplicateAfterTruncation": "blocked",
+        "selfCrossing": "blocked",
+        "zeroArea": "blocked"
+      },
+      "G5": {
+        "pointTooLarge": "blocked",
+        "pointTooSmall": "blocked",
+        "areaNotNumber": "blocked"
+      },
+      "G6": {
+        "assumedArea": "note",
+        "cattlePoint": "note"
+      },
+      "G7": {
+        "noCountry": "review",
+        "unknownCountry": "blocked",
+        "outside": "blocked",
+        "nearBorder": "review",
+        "swapped": "blocked"
+      },
+      "G8": {
+        "mixedCountries": "blocked"
+      },
+      "G9": {
+        "duplicate": "warn"
+      },
+      "G10": {
+        "overlap": "review"
+      },
+      "G11": {
+        "nearLimit": "warn",
+        "overLimit": "blocked"
+      },
+      "G12": {
+        "dense": "note"
+      },
+      "G13": {
+        "noPeriod": "review"
+      }
+    }
   }
 }

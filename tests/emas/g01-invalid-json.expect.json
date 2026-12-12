@@ -1,0 +1,7 @@
+{
+  "outcome": "blocked",
+  "file": [
+    "G1 blocked invalidJson {\"detail\":\"Expected ',' or '}' after property value in JSON at position 58 (line 2 column 1)\"}"
+  ],
+  "plots": []
+}

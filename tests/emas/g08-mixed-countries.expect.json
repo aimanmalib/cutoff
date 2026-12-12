@@ -1,0 +1,45 @@
+{
+  "outcome": "blocked",
+  "file": [
+    "G1 pass fileOk {\"features\":2}",
+    "G8 blocked mixedCountries {\"countries\":\"BR, CI\",\"count\":2}",
+    "G11 pass ok {\"places\":2,\"mb\":0}",
+    "G13 pass ok {\"start\":\"2026-03-01\",\"end\":\"2026-06-30\"}"
+  ],
+  "plots": [
+    {
+      "label": "#1",
+      "outcome": "pass",
+      "areaHa": 2,
+      "results": [
+        "G1 pass ok {\"type\":\"Point\"}",
+        "G2 pass ok {}",
+        "G3 pass ok {\"decimals\":6}",
+        "G4 pass notApplicable {}",
+        "G5 pass ok {\"ha\":2}",
+        "G6 pass ok {}",
+        "G7 pass ok {\"country\":\"CI\"}",
+        "G9 pass ok {}",
+        "G10 pass ok {}",
+        "G12 pass notApplicable {}"
+      ]
+    },
+    {
+      "label": "#2",
+      "outcome": "pass",
+      "areaHa": 2,
+      "results": [
+        "G1 pass ok {\"type\":\"Point\"}",
+        "G2 pass ok {}",
+        "G3 pass ok {\"decimals\":6}",
+        "G4 pass notApplicable {}",
+        "G5 pass ok {\"ha\":2}",
+        "G6 pass ok {}",
+        "G7 pass ok {\"country\":\"BR\"}",
+        "G9 pass ok {}",
+        "G10 pass ok {}",
+        "G12 pass notApplicable {}"
+      ]
+    }
+  ]
+}

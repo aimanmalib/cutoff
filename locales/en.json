@@ -8,5 +8,240 @@
     "checking": "Checking the connection…",
     "connected": "Connected to the Cutoff backend at {at}.",
     "unreachable": "The Cutoff backend did not answer. Reload the work item to try again."
+  },
+  "checks": {
+    "G1": {
+      "title": "GeoJSON file and geometry type",
+      "ok": {
+        "reason": "Geometry type {type} is accepted."
+      },
+      "fileOk": {
+        "reason": "The file is valid GeoJSON with {features} features."
+      },
+      "invalidJson": {
+        "reason": "The file is not valid JSON: {detail}",
+        "fix": "Export the plots again as GeoJSON from your mapping tool; a hand edit may have left a missing bracket or comma."
+      },
+      "notGeoJson": {
+        "reason": "The file is JSON but not GeoJSON (no FeatureCollection, Feature or geometry).",
+        "fix": "Export as GeoJSON (RFC 7946), not as a generic JSON or a KML/Shapefile converted by hand."
+      },
+      "noFeatures": {
+        "reason": "The file holds no plots.",
+        "fix": "Add one feature for each plot of land before uploading."
+      },
+      "badType": {
+        "reason": "Geometry type {type} is not accepted; only Point, MultiPoint, Polygon and MultiPolygon are.",
+        "fix": "Redraw this plot as a polygon (or a point for plots up to 4 ha); lines do not describe an area."
+      },
+      "badCoordinates": {
+        "reason": "The {type} coordinates are not arrays of numbers of the expected depth.",
+        "fix": "Check that every position is written as [longitude, latitude] with plain numbers, not text."
+      }
+    },
+    "G2": {
+      "title": "WGS 84 coordinates in range",
+      "ok": {
+        "reason": "Coordinates are longitude and latitude in WGS 84 range."
+      },
+      "outOfRange": {
+        "reason": "A coordinate is out of range (longitude {lon}, latitude {lat}).",
+        "fix": "Longitude must be between -180 and 180 and latitude between -90 and 90; correct the typing error at this vertex."
+      },
+      "projected": {
+        "reason": "Coordinates look like metres from a projected system (for example {lon}, {lat}), not degrees.",
+        "fix": "Re-export the layer in WGS 84 (EPSG:4326) instead of the local projection."
+      },
+      "swappedRange": {
+        "reason": "A latitude is beyond 90 ({lat}) while every longitude would fit as a latitude: the two look swapped.",
+        "fix": "Write each position as [longitude, latitude], longitude first."
+      }
+    },
+    "G3": {
+      "title": "Six decimal digits",
+      "ok": {
+        "reason": "Every coordinate has at least {decimals} decimal digits."
+      },
+      "fewDecimals": {
+        "reason": "Some coordinates have only {decimals} decimal digits; {want} are expected. The Information System pads missing digits with zeros, so your real precision is about {metres} m.",
+        "fix": "Export again with full precision from the GPS or mapping tool; do not round coordinates."
+      }
+    },
+    "G4": {
+      "title": "Closed, simple rings without holes",
+      "ok": {
+        "reason": "Every ring is closed, has four or more positions, does not cross itself and has an area."
+      },
+      "notApplicable": {
+        "reason": "Not applicable to points."
+      },
+      "hole": {
+        "reason": "Polygon {polygon} has {holes} hole(s); the Information System does not accept polygons with holes.",
+        "fix": "Split the plot into two shapes that go around the hole (two half-moons), or describe only the outer boundary."
+      },
+      "tooFew": {
+        "reason": "Polygon {polygon} has only {positions} positions; a ring needs four or more.",
+        "fix": "Add the missing corners; a closed ring repeats its first position at the end."
+      },
+      "open": {
+        "reason": "Polygon {polygon} is open: its last position differs from its first.",
+        "fix": "Repeat the first position at the end of the ring."
+      },
+      "duplicateAfterTruncation": {
+        "reason": "In polygon {polygon}, vertex {vertex} becomes the same point as the one before it ({lon}, {lat}) once cut to six decimals, as the Information System stores it.",
+        "fix": "Remove one of the two vertices, or move it so the pair differs in the first six decimals."
+      },
+      "selfCrossing": {
+        "reason": "Polygon {polygon} crosses or folds over itself (edges {edgeA} and {edgeB}).",
+        "fix": "Reorder the vertices so the outline does not cross, or split a figure-eight into two plots."
+      },
+      "zeroArea": {
+        "reason": "Polygon {polygon} encloses almost no area ({m2} m²); its points lie on a line.",
+        "fix": "Trace the plot boundary; a polygon needs corners that enclose land."
+      }
+    },
+    "G5": {
+      "title": "Points only for plots up to 4 ha",
+      "ok": {
+        "reason": "Point area {ha} ha is within the limit."
+      },
+      "polygonArea": {
+        "reason": "Geodesic area {ha} ha."
+      },
+      "pointTooLarge": {
+        "reason": "This point declares {ha} ha; above {max} ha a polygon is required for this commodity.",
+        "fix": "Survey the plot boundary and upload it as a polygon."
+      },
+      "pointTooSmall": {
+        "reason": "This point declares {ha} ha, below the smallest accepted area of {min} ha.",
+        "fix": "Enter the plot area in hectares, not square metres or a fraction of a hectare by mistake."
+      },
+      "areaNotNumber": {
+        "reason": "The Area value {value} is text, not a number; the Information System reads it as 0.",
+        "fix": "Write Area as a plain number of hectares, without quotes."
+      }
+    },
+    "G6": {
+      "title": "Points allowed with an area",
+      "ok": {
+        "reason": "A point with a stated area of 4 ha or less is accepted."
+      },
+      "notApplicable": {
+        "reason": "Not applicable to polygons."
+      },
+      "assumedArea": {
+        "reason": "No Area given: the Information System assumes {ha} ha, and the forest screening uses a circle of that size.",
+        "fix": "Add the plot area in hectares as the Area property if you know it."
+      },
+      "cattlePoint": {
+        "reason": "A single point is accepted for establishments where {commodity} are kept.",
+        "fix": "No change needed."
+      }
+    },
+    "G7": {
+      "title": "Inside the country of production",
+      "ok": {
+        "reason": "The plot lies in {country}."
+      },
+      "noCountry": {
+        "reason": "No country of production is declared for this plot.",
+        "fix": "Set the country on the plot set, or a ProducerCountry property on each plot."
+      },
+      "unknownCountry": {
+        "reason": "{country} is not an ISO 3166 two-letter country code.",
+        "fix": "Use the two-letter code, for example BR, CI or ID."
+      },
+      "outside": {
+        "reason": "The plot lies about {km} km outside {country}.",
+        "fix": "Check the declared country and the coordinates; the plot may belong to another country's file."
+      },
+      "nearBorder": {
+        "reason": "The plot lies about {km} km outside {country}, near the border; the boundary data is coarse.",
+        "fix": "Confirm the country with the supplier; if it is right, record that in the evidence."
+      },
+      "swapped": {
+        "reason": "The plot is outside {country}, but with latitude and longitude exchanged it would be inside: they look swapped.",
+        "fix": "Write each position as [longitude, latitude], longitude first."
+      }
+    },
+    "G8": {
+      "title": "One country per file",
+      "ok": {
+        "reason": "All plots share one country of production."
+      },
+      "mixedCountries": {
+        "reason": "The file mixes {count} countries ({countries}); coordinates are entered separately for each country.",
+        "fix": "Use Split by country to make one file per country."
+      }
+    },
+    "G9": {
+      "title": "No duplicate plots",
+      "ok": {
+        "reason": "No other plot in this file has the same geometry."
+      },
+      "duplicate": {
+        "reason": "Same geometry as plot #{first} in this file.",
+        "fix": "Remove the copy, or correct it if it should be a different plot."
+      }
+    },
+    "G10": {
+      "title": "No overlap with other suppliers",
+      "ok": {
+        "reason": "No overlap above the threshold with plots of other suppliers."
+      },
+      "overlap": {
+        "reason": "{share}% of this plot is also claimed by plot {other} of {supplier}.",
+        "fix": "Ask both suppliers which one farms this land, and correct the other plot."
+      }
+    },
+    "G11": {
+      "title": "Information System limits",
+      "ok": {
+        "reason": "{places} production places, {mb} MB: within the limits."
+      },
+      "nearLimit": {
+        "reason": "{value} of {max} allowed ({limit}).",
+        "fix": "Plan to split the statement before the limit is reached."
+      },
+      "overLimit": {
+        "reason": "{value} is above the limit of {max} ({limit}).",
+        "fix": "Split the plots across more statements, or simplify dense outlines to reduce file size."
+      },
+      "limit": {
+        "bytes": "file size in bytes",
+        "placesPerProduct": "production places per product",
+        "placesPerStatement": "production places per statement"
+      }
+    },
+    "G12": {
+      "title": "Reasonable vertex density",
+      "ok": {
+        "reason": "{vertices} vertices."
+      },
+      "notApplicable": {
+        "reason": "Not applicable to points."
+      },
+      "dense": {
+        "reason": "{vertices} vertices with a median spacing of {medianM} m: far more than the shape needs.",
+        "fix": "Keep the significant corner points and simplify the rest; it shrinks the file without changing the plot."
+      }
+    },
+    "G13": {
+      "title": "Production date or period",
+      "ok": {
+        "reason": "Production period recorded: {start} to {end}."
+      },
+      "noPeriod": {
+        "reason": "No date or time range of production is recorded for this plot set.",
+        "fix": "Add the harvest date or period to the plot set."
+      }
+    }
+  },
+  "outcome": {
+    "pass": "Pass",
+    "note": "Note",
+    "warn": "Warning",
+    "review": "Needs review",
+    "blocked": "Blocked"
   }
 }

@@ -1,0 +1,4 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","properties":{"ProductionPlace": "Plot Akwaba 1 (fictional)"},"geometry":{"type":"Polygon","coordinates":[[[-5.300000,6.800000],[-5.290000,6.800000],[-5.290000,6.810000],[-5.300000,6.810000],[-5.300000,6.800000]]]}},
+{"type":"Feature","properties":{"ProductionPlace": "Plot Akwaba 2 (fictional)", "Area": 2.5},"geometry":{"type":"Point","coordinates":[-5.250000,6.820000]}}
+]}

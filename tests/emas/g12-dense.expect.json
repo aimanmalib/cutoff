@@ -1,0 +1,28 @@
+{
+  "outcome": "note",
+  "file": [
+    "G1 pass fileOk {\"features\":1}",
+    "G8 pass ok {\"country\":\"CI\"}",
+    "G11 pass ok {\"places\":1,\"mb\":0.01}",
+    "G13 pass ok {\"start\":\"2026-03-01\",\"end\":\"2026-06-30\"}"
+  ],
+  "plots": [
+    {
+      "label": "#1",
+      "outcome": "note",
+      "areaHa": 0.3457,
+      "results": [
+        "G1 pass ok {\"type\":\"Polygon\"}",
+        "G2 pass ok {}",
+        "G3 pass ok {\"decimals\":6}",
+        "G4 pass ok {}",
+        "G5 pass polygonArea {\"ha\":0.3457}",
+        "G6 pass notApplicable {}",
+        "G7 pass ok {\"country\":\"CI\"}",
+        "G9 pass ok {}",
+        "G10 pass ok {}",
+        "G12 note dense {\"vertices\":400,\"medianM\":0.55}"
+      ]
+    }
+  ]
+}

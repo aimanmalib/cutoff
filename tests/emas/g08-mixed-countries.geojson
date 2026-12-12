@@ -1,0 +1,4 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","properties":{"Area": 2, "ProducerCountry": "CI"},"geometry":{"type":"Point","coordinates":[-5.300000,6.800000]}},
+{"type":"Feature","properties":{"Area": 2, "ProducerCountry": "BR"},"geometry":{"type":"Point","coordinates":[-49.000000,-22.700000]}}
+]}

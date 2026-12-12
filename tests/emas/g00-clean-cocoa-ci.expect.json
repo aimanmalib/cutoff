@@ -1,0 +1,45 @@
+{
+  "outcome": "pass",
+  "file": [
+    "G1 pass fileOk {\"features\":2}",
+    "G8 pass ok {\"country\":\"CI\"}",
+    "G11 pass ok {\"places\":2,\"mb\":0}",
+    "G13 pass ok {\"start\":\"2026-03-01\",\"end\":\"2026-06-30\"}"
+  ],
+  "plots": [
+    {
+      "label": "Plot Akwaba 1 (fictional)",
+      "outcome": "pass",
+      "areaHa": 122.2469,
+      "results": [
+        "G1 pass ok {\"type\":\"Polygon\"}",
+        "G2 pass ok {}",
+        "G3 pass ok {\"decimals\":6}",
+        "G4 pass ok {}",
+        "G5 pass polygonArea {\"ha\":122.2469}",
+        "G6 pass notApplicable {}",
+        "G7 pass ok {\"country\":\"CI\"}",
+        "G9 pass ok {}",
+        "G10 pass ok {}",
+        "G12 pass ok {\"vertices\":4}"
+      ]
+    },
+    {
+      "label": "Plot Akwaba 2 (fictional)",
+      "outcome": "pass",
+      "areaHa": 2.5,
+      "results": [
+        "G1 pass ok {\"type\":\"Point\"}",
+        "G2 pass ok {}",
+        "G3 pass ok {\"decimals\":6}",
+        "G4 pass notApplicable {}",
+        "G5 pass ok {\"ha\":2.5}",
+        "G6 pass ok {}",
+        "G7 pass ok {\"country\":\"CI\"}",
+        "G9 pass ok {}",
+        "G10 pass ok {}",
+        "G12 pass notApplicable {}"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "outcome": "review",
+  "file": [
+    "G1 pass fileOk {\"features\":1}",
+    "G8 pass ok {\"country\":\"CI\"}",
+    "G11 pass ok {\"places\":1,\"mb\":0}",
+    "G13 review noPeriod {}"
+  ],
+  "plots": [
+    {
+      "label": "#1",
+      "outcome": "pass",
+      "areaHa": 2,
+      "results": [
+        "G1 pass ok {\"type\":\"Point\"}",
+        "G2 pass ok {}",
+        "G3 pass ok {\"decimals\":6}",
+        "G4 pass notApplicable {}",
+        "G5 pass ok {\"ha\":2}",
+        "G6 pass ok {}",
+        "G7 pass ok {\"country\":\"CI\"}",
+        "G9 pass ok {}",
+        "G10 pass ok {}",
+        "G12 pass notApplicable {}"
+      ]
+    }
+  ]
+}

@@ -8,5 +8,240 @@
     "checking": "Menyemak sambungan…",
     "connected": "Bersambung ke backend Cutoff pada {at}.",
     "unreachable": "Backend Cutoff tidak menjawab. Muat semula work item untuk mencuba lagi."
+  },
+  "checks": {
+    "G1": {
+      "title": "Fail GeoJSON dan jenis geometri",
+      "ok": {
+        "reason": "Jenis geometri {type} diterima."
+      },
+      "fileOk": {
+        "reason": "Fail ini GeoJSON yang sah dengan {features} ciri."
+      },
+      "invalidJson": {
+        "reason": "Fail ini bukan JSON yang sah: {detail}",
+        "fix": "Eksport semula plot sebagai GeoJSON dari alat peta anda; suntingan tangan mungkin meninggalkan kurungan atau koma yang hilang."
+      },
+      "notGeoJson": {
+        "reason": "Fail ini JSON tetapi bukan GeoJSON (tiada FeatureCollection, Feature atau geometri).",
+        "fix": "Eksport sebagai GeoJSON (RFC 7946), bukan JSON biasa atau KML/Shapefile yang ditukar dengan tangan."
+      },
+      "noFeatures": {
+        "reason": "Fail ini tidak memuatkan sebarang plot.",
+        "fix": "Tambah satu ciri bagi setiap plot tanah sebelum memuat naik."
+      },
+      "badType": {
+        "reason": "Jenis geometri {type} tidak diterima; hanya Point, MultiPoint, Polygon dan MultiPolygon.",
+        "fix": "Lukis semula plot ini sebagai poligon (atau titik bagi plot hingga 4 ha); garisan tidak menggambarkan kawasan."
+      },
+      "badCoordinates": {
+        "reason": "Koordinat {type} bukan tatasusunan nombor pada kedalaman yang dijangka.",
+        "fix": "Pastikan setiap kedudukan ditulis sebagai [longitud, latitud] dengan nombor biasa, bukan teks."
+      }
+    },
+    "G2": {
+      "title": "Koordinat WGS 84 dalam julat",
+      "ok": {
+        "reason": "Koordinat ialah longitud dan latitud dalam julat WGS 84."
+      },
+      "outOfRange": {
+        "reason": "Satu koordinat di luar julat (longitud {lon}, latitud {lat}).",
+        "fix": "Longitud mesti antara -180 dan 180 dan latitud antara -90 dan 90; betulkan salah taip pada bucu ini."
+      },
+      "projected": {
+        "reason": "Koordinat kelihatan seperti meter dari sistem unjuran (contohnya {lon}, {lat}), bukan darjah.",
+        "fix": "Eksport semula lapisan dalam WGS 84 (EPSG:4326), bukan unjuran tempatan."
+      },
+      "swappedRange": {
+        "reason": "Satu latitud melebihi 90 ({lat}) sedangkan setiap longitud muat sebagai latitud: kedua-duanya kelihatan tertukar.",
+        "fix": "Tulis setiap kedudukan sebagai [longitud, latitud], longitud dahulu."
+      }
+    },
+    "G3": {
+      "title": "Enam digit perpuluhan",
+      "ok": {
+        "reason": "Setiap koordinat mempunyai sekurang-kurangnya {decimals} digit perpuluhan."
+      },
+      "fewDecimals": {
+        "reason": "Sesetengah koordinat hanya mempunyai {decimals} digit perpuluhan; {want} dijangka. Sistem Maklumat menambah sifar bagi digit yang hilang, jadi ketepatan sebenar anda kira-kira {metres} m.",
+        "fix": "Eksport semula dengan ketepatan penuh dari GPS atau alat peta; jangan bundarkan koordinat."
+      }
+    },
+    "G4": {
+      "title": "Gelang tertutup, ringkas, tanpa lubang",
+      "ok": {
+        "reason": "Setiap gelang tertutup, mempunyai empat kedudukan atau lebih, tidak bersilang sendiri dan mempunyai keluasan."
+      },
+      "notApplicable": {
+        "reason": "Tidak berkenaan bagi titik."
+      },
+      "hole": {
+        "reason": "Poligon {polygon} mempunyai {holes} lubang; Sistem Maklumat tidak menerima poligon berlubang.",
+        "fix": "Pecahkan plot kepada dua bentuk yang mengelilingi lubang (dua bulan sabit), atau huraikan sempadan luar sahaja."
+      },
+      "tooFew": {
+        "reason": "Poligon {polygon} hanya mempunyai {positions} kedudukan; gelang memerlukan empat atau lebih.",
+        "fix": "Tambah bucu yang hilang; gelang tertutup mengulang kedudukan pertamanya di hujung."
+      },
+      "open": {
+        "reason": "Poligon {polygon} terbuka: kedudukan terakhirnya berbeza daripada yang pertama.",
+        "fix": "Ulang kedudukan pertama di hujung gelang."
+      },
+      "duplicateAfterTruncation": {
+        "reason": "Dalam poligon {polygon}, bucu {vertex} menjadi titik yang sama dengan bucu sebelumnya ({lon}, {lat}) selepas dipotong ke enam perpuluhan, seperti yang disimpan Sistem Maklumat.",
+        "fix": "Buang salah satu daripada dua bucu itu, atau alihkannya supaya pasangan itu berbeza dalam enam perpuluhan pertama."
+      },
+      "selfCrossing": {
+        "reason": "Poligon {polygon} bersilang atau terlipat pada dirinya (sisi {edgeA} dan {edgeB}).",
+        "fix": "Susun semula bucu supaya garis luar tidak bersilang, atau pecahkan bentuk angka lapan kepada dua plot."
+      },
+      "zeroArea": {
+        "reason": "Poligon {polygon} hampir tidak meliputi kawasan ({m2} m²); titiknya terletak pada satu garisan.",
+        "fix": "Surih sempadan plot; poligon memerlukan bucu yang meliputi tanah."
+      }
+    },
+    "G5": {
+      "title": "Titik hanya bagi plot hingga 4 ha",
+      "ok": {
+        "reason": "Keluasan titik {ha} ha dalam had."
+      },
+      "polygonArea": {
+        "reason": "Keluasan geodesi {ha} ha."
+      },
+      "pointTooLarge": {
+        "reason": "Titik ini mengisytiharkan {ha} ha; melebihi {max} ha poligon diwajibkan bagi komoditi ini.",
+        "fix": "Ukur sempadan plot dan muat naik sebagai poligon."
+      },
+      "pointTooSmall": {
+        "reason": "Titik ini mengisytiharkan {ha} ha, di bawah keluasan terkecil yang diterima iaitu {min} ha.",
+        "fix": "Masukkan keluasan plot dalam hektar, bukan meter persegi atau pecahan hektar secara tersilap."
+      },
+      "areaNotNumber": {
+        "reason": "Nilai Area {value} ialah teks, bukan nombor; Sistem Maklumat membacanya sebagai 0.",
+        "fix": "Tulis Area sebagai nombor hektar biasa, tanpa tanda petik."
+      }
+    },
+    "G6": {
+      "title": "Titik dibenarkan dengan keluasan",
+      "ok": {
+        "reason": "Titik dengan keluasan dinyatakan 4 ha atau kurang diterima."
+      },
+      "notApplicable": {
+        "reason": "Tidak berkenaan bagi poligon."
+      },
+      "assumedArea": {
+        "reason": "Tiada Area diberi: Sistem Maklumat menganggap {ha} ha, dan saringan hutan memakai bulatan sebesar itu.",
+        "fix": "Tambah keluasan plot dalam hektar sebagai sifat Area jika diketahui."
+      },
+      "cattlePoint": {
+        "reason": "Satu titik diterima bagi premis tempat {commodity} dipelihara.",
+        "fix": "Tiada perubahan diperlukan."
+      }
+    },
+    "G7": {
+      "title": "Di dalam negara pengeluaran",
+      "ok": {
+        "reason": "Plot terletak di {country}."
+      },
+      "noCountry": {
+        "reason": "Tiada negara pengeluaran diisytiharkan bagi plot ini.",
+        "fix": "Tetapkan negara pada set plot, atau sifat ProducerCountry pada setiap plot."
+      },
+      "unknownCountry": {
+        "reason": "{country} bukan kod negara ISO 3166 dua huruf.",
+        "fix": "Gunakan kod dua huruf, contohnya BR, CI atau ID."
+      },
+      "outside": {
+        "reason": "Plot terletak kira-kira {km} km di luar {country}.",
+        "fix": "Semak negara yang diisytiharkan dan koordinat; plot mungkin milik fail negara lain."
+      },
+      "nearBorder": {
+        "reason": "Plot terletak kira-kira {km} km di luar {country}, dekat sempadan; data sempadan adalah kasar.",
+        "fix": "Sahkan negara dengan pembekal; jika betul, rekodkan dalam bukti."
+      },
+      "swapped": {
+        "reason": "Plot di luar {country}, tetapi jika latitud dan longitud ditukar ia berada di dalam: kedua-duanya kelihatan tertukar.",
+        "fix": "Tulis setiap kedudukan sebagai [longitud, latitud], longitud dahulu."
+      }
+    },
+    "G8": {
+      "title": "Satu negara setiap fail",
+      "ok": {
+        "reason": "Semua plot berkongsi satu negara pengeluaran."
+      },
+      "mixedCountries": {
+        "reason": "Fail ini mencampurkan {count} negara ({countries}); koordinat dimasukkan berasingan bagi setiap negara.",
+        "fix": "Guna Pecah ikut negara untuk membuat satu fail setiap negara."
+      }
+    },
+    "G9": {
+      "title": "Tiada plot pendua",
+      "ok": {
+        "reason": "Tiada plot lain dalam fail ini dengan geometri yang sama."
+      },
+      "duplicate": {
+        "reason": "Geometri sama dengan plot #{first} dalam fail ini.",
+        "fix": "Buang salinan itu, atau betulkan jika ia sepatutnya plot lain."
+      }
+    },
+    "G10": {
+      "title": "Tiada pertindihan dengan pembekal lain",
+      "ok": {
+        "reason": "Tiada pertindihan melebihi ambang dengan plot pembekal lain."
+      },
+      "overlap": {
+        "reason": "{share}% plot ini juga dituntut oleh plot {other} milik {supplier}.",
+        "fix": "Tanya kedua-dua pembekal siapa yang mengusahakan tanah ini, dan betulkan plot yang lain."
+      }
+    },
+    "G11": {
+      "title": "Had Sistem Maklumat",
+      "ok": {
+        "reason": "{places} tempat pengeluaran, {mb} MB: dalam had."
+      },
+      "nearLimit": {
+        "reason": "{value} daripada {max} dibenarkan ({limit}).",
+        "fix": "Rancang untuk memecahkan pernyataan sebelum had dicapai."
+      },
+      "overLimit": {
+        "reason": "{value} melebihi had {max} ({limit}).",
+        "fix": "Agihkan plot kepada lebih banyak pernyataan, atau ringkaskan garis luar yang padat untuk mengecilkan fail."
+      },
+      "limit": {
+        "bytes": "saiz fail dalam bait",
+        "placesPerProduct": "tempat pengeluaran setiap produk",
+        "placesPerStatement": "tempat pengeluaran setiap pernyataan"
+      }
+    },
+    "G12": {
+      "title": "Kepadatan bucu munasabah",
+      "ok": {
+        "reason": "{vertices} bucu."
+      },
+      "notApplicable": {
+        "reason": "Tidak berkenaan bagi titik."
+      },
+      "dense": {
+        "reason": "{vertices} bucu dengan jarak median {medianM} m: jauh lebih banyak daripada keperluan bentuk.",
+        "fix": "Kekalkan bucu penting dan ringkaskan selebihnya; ia mengecilkan fail tanpa mengubah plot."
+      }
+    },
+    "G13": {
+      "title": "Tarikh atau tempoh pengeluaran",
+      "ok": {
+        "reason": "Tempoh pengeluaran direkodkan: {start} hingga {end}."
+      },
+      "noPeriod": {
+        "reason": "Tiada tarikh atau tempoh pengeluaran direkodkan bagi set plot ini.",
+        "fix": "Tambah tarikh atau tempoh tuaian pada set plot."
+      }
+    }
+  },
+  "outcome": {
+    "pass": "Lulus",
+    "note": "Nota",
+    "warn": "Amaran",
+    "review": "Perlu semakan",
+    "blocked": "Disekat"
   }
 }
