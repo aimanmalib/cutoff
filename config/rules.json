@@ -1,5 +1,6 @@
 {
   "screening": {
+    "_note": "Forest screening (PRD §5.4). Box + pad rounded outward to gridDeg; image sized so one pixel ≈ targetPixelM, capped at maxImagePx per side. Signal: share ≥ evidenceSharePct → forest; > 0 → edge; 0 → none. outcomes map each signal to an engine outcome. Edit here, not in code.",
     "wmsUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py",
     "wmsVersion": "1.3.0",
     "layer": "gfc2020_v4",
@@ -13,7 +14,18 @@
     ],
     "maxImagePx": 1024,
     "timeoutMs": 20000,
-    "attempts": 2
+    "attempts": 2,
+    "gridDeg": 0.001,
+    "padM": 20,
+    "targetPixelM": 10,
+    "evidenceSharePct": 1,
+    "fingerprintDecimals": 6,
+    "outcomes": {
+      "forest": "review",
+      "edge": "note",
+      "none": "pass",
+      "unavailable": "review"
+    }
   },
   "transport": {
     "_note": "Plot chunks sent from Custom UI to the resolver (docs/P0.md §5, D19). Forge front-end invoke request limit is 500 KB (documented); one chunk must also fit one Forge SQL request (1 MiB).",

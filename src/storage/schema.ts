@@ -85,6 +85,15 @@ export const MIGRATIONS: readonly Migration[] = [
   KEY idx_audit_at (at)
 )`,
   },
+  {
+    name: 'v007_create_screening_cache',
+    ddl: `CREATE TABLE IF NOT EXISTS screening_cache (
+  fingerprint CHAR(64) PRIMARY KEY,
+  layer VARCHAR(40) NOT NULL,
+  result TEXT NOT NULL,
+  created_at TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+)`,
+  },
 ];
 
 /** Tables the schema creates, in migration order (used by the probe and tests). */

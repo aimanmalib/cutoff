@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { encode } from 'fast-png';
 import rules from '../config/rules.json' with { type: 'json' };
-import { getMapUrl, type ScreeningConfig } from '../src/screening/wms.js';
+import { getMapUrl } from '../src/screening/wms.js';
+import { parseScreeningRules } from '../src/screening/rules.js';
 import { countColour } from '../src/screening/pixels.js';
 import { probe, type FetchLike } from '../src/screening/probe.js';
 import { cjsDefault } from '../src/cjs-default.js';
 
-const cfg = rules.screening as ScreeningConfig;
+const cfg = parseScreeningRules(rules.screening);
 const box = { minLat: 5.5, minLon: -7.3, maxLat: 5.6, maxLon: -7.2 };
 const forest = cfg.forestRgba;
 

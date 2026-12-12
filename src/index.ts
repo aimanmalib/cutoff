@@ -5,13 +5,13 @@ import { cjsDefault } from './cjs-default.js';
 import rules from '../config/rules.json' with { type: 'json' };
 import probeInput from '../config/p0-probe.json' with { type: 'json' };
 import { probe, type FetchLike } from './screening/probe.js';
-import type { ScreeningConfig } from './screening/wms.js';
+import { parseScreeningRules } from './screening/rules.js';
 import { migrationRunner, sql } from '@forge/sql';
 import { migrate, type RunnerLike } from './storage/migrate.js';
 import { sqlProbe, type SqlLike } from './storage/probe.js';
 import { MIGRATIONS } from './storage/schema.js';
 
-const screening = rules.screening as ScreeningConfig;
+const screening = parseScreeningRules(rules.screening);
 
 const Resolver = cjsDefault<typeof resolverPackage.default>(resolverPackage);
 const resolverApp = new Resolver();

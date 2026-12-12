@@ -243,5 +243,19 @@
     "warn": "Amaran",
     "review": "Perlu semakan",
     "blocked": "Disekat"
+  },
+  "screening": {
+    "title": "Hutan pada 2020",
+    "signal": {
+      "forest": "Ada hutan pada 2020: bukti diperlukan ({share} % daripada plot)",
+      "edge": "Hutan hanya di tepi plot ({share} %): kemungkinan besar piksel di sepanjang sempadan",
+      "none": "Tiada hutan pada plot ini pada 2020 (GFC2020 v4)",
+      "unavailable": "Saringan tidak tersedia: peta hutan tidak menjawab dalam masa. Cuba lagi kemudian."
+    },
+    "assumedBuffer": "penimbal {ha} ha diandaikan",
+    "resolution": "Resolusi berkesan {m} m setiap piksel",
+    "centrePixel": "Plot lebih kecil daripada satu piksel peta: piksel di bawah plot digunakan",
+    "rerun": "Jalankan semula secara langsung",
+    "cached": "Daripada hasil tersimpan pada {at}"
   }
 }

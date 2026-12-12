@@ -243,5 +243,19 @@
     "warn": "Warning",
     "review": "Needs review",
     "blocked": "Blocked"
+  },
+  "screening": {
+    "title": "Forest in 2020",
+    "signal": {
+      "forest": "Forest present in 2020: evidence required ({share} % of the plot)",
+      "edge": "Forest only at the plot edge ({share} %): most likely pixels along the boundary",
+      "none": "No forest on this plot in 2020 (GFC2020 v4)",
+      "unavailable": "Screening unavailable: the forest map did not answer in time. Re-run later."
+    },
+    "assumedBuffer": "assumed {ha} ha buffer",
+    "resolution": "Effective resolution {m} m per pixel",
+    "centrePixel": "Plot smaller than one map pixel: the pixel under the plot was used",
+    "rerun": "Re-run live",
+    "cached": "From the stored result of {at}"
   }
 }
