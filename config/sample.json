@@ -1,0 +1,4 @@
+{
+  "_note": "One-click sample data (PRD §5.7, docs/P0.md §7). The Jira project «Load sample» creates or reuses.",
+  "project": { "key": "CUT", "name": "Cutoff sample" }
+}

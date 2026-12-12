@@ -91,3 +91,13 @@ describe('sqlProbe', () => {
     expect(res.error).toContain('SQL_EXECUTION_ERROR');
   });
 });
+
+describe('config/rules.json transport block (docs/P0.md §5)', () => {
+  it('keeps one plot chunk under the front-end invoke limit and one SQL request', async () => {
+    const { default: rules } = await import('../config/rules.json', { with: { type: 'json' } });
+    const t = rules.transport;
+    expect(t.chunkMaxBytes).toBeGreaterThan(0);
+    expect(t.chunkMaxBytes).toBeLessThan(t.frontEndInvokeMaxBytes);
+    expect(t.chunkMaxBytes).toBeLessThan(t.sqlRequestMaxBytes);
+  });
+});

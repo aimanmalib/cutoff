@@ -5,9 +5,20 @@
     "layer": "gfc2020_v4",
     "crs": "EPSG:4326",
     "format": "image/png",
-    "forestRgba": [77, 146, 33, 255],
+    "forestRgba": [
+      77,
+      146,
+      33,
+      255
+    ],
     "maxImagePx": 1024,
     "timeoutMs": 20000,
     "attempts": 2
+  },
+  "transport": {
+    "_note": "Plot chunks sent from Custom UI to the resolver (docs/P0.md §5, D19). Forge front-end invoke request limit is 500 KB (documented); one chunk must also fit one Forge SQL request (1 MiB).",
+    "chunkMaxBytes": 400000,
+    "frontEndInvokeMaxBytes": 500000,
+    "sqlRequestMaxBytes": 1048576
   }
 }
