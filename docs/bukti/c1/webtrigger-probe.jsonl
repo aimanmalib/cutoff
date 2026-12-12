@@ -1,0 +1,10 @@
+{"node":"v22.24.0","layer":"gfc2020_v4","bbox":{"minLat":5.5,"minLon":-7.3,"maxLat":5.6,"maxLon":-7.2},"width":1024,"height":1024,"ok":true,"status":200,"bytes":16547,"sha256":"4a7b2b6cb8f9a42d90c4f43ff367240afae7d1bd459dcf47be7550c09efec7eb","forestPixels":398677,"totalPixels":1048576,"fetchMs":1562,"decodeMs":738,"countMs":58}
+{"httpCode":200,"clientTotalS":5.509603}
+{"node":"v22.24.0","layer":"gfc2020_v4","bbox":{"minLat":5.5,"minLon":-7.3,"maxLat":5.6,"maxLon":-7.2},"width":1024,"height":1024,"ok":true,"status":200,"bytes":16547,"sha256":"4a7b2b6cb8f9a42d90c4f43ff367240afae7d1bd459dcf47be7550c09efec7eb","forestPixels":398677,"totalPixels":1048576,"fetchMs":1332,"decodeMs":897,"countMs":37}
+{"httpCode":200,"clientTotalS":3.500421}
+{"node":"v22.24.0","layer":"gfc2020_v4","bbox":{"minLat":5.5,"minLon":-7.3,"maxLat":5.6,"maxLon":-7.2},"width":1024,"height":1024,"ok":true,"status":200,"bytes":16547,"sha256":"4a7b2b6cb8f9a42d90c4f43ff367240afae7d1bd459dcf47be7550c09efec7eb","forestPixels":398677,"totalPixels":1048576,"fetchMs":1699,"decodeMs":139,"countMs":22}
+{"httpCode":200,"clientTotalS":2.903130}
+{"node":"v22.24.0","layer":"gfc2020_v4","bbox":{"minLat":5.5,"minLon":-7.3,"maxLat":5.6,"maxLon":-7.2},"width":1024,"height":1024,"ok":true,"status":200,"bytes":16547,"sha256":"4a7b2b6cb8f9a42d90c4f43ff367240afae7d1bd459dcf47be7550c09efec7eb","forestPixels":398677,"totalPixels":1048576,"fetchMs":1422,"decodeMs":181,"countMs":20}
+{"httpCode":200,"clientTotalS":2.786826}
+{"node":"v22.24.0","layer":"gfc2020_v4","bbox":{"minLat":5.5,"minLon":-7.3,"maxLat":5.6,"maxLon":-7.2},"width":1024,"height":1024,"ok":true,"status":200,"bytes":16547,"sha256":"4a7b2b6cb8f9a42d90c4f43ff367240afae7d1bd459dcf47be7550c09efec7eb","forestPixels":398677,"totalPixels":1048576,"fetchMs":1518,"decodeMs":141,"countMs":4}
+{"httpCode":200,"clientTotalS":2.873664}

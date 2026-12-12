@@ -119,3 +119,14 @@ describe('cjsDefault', () => {
     expect(cjsDefault<typeof A>(A)).toBe(A);
   });
 });
+
+describe('recorded JRC tile (tests/fixtures/jrc-gfc2020v4-tai-1024.png)', () => {
+  // The exact PNG the Forge runtime fetched in P0 §3 (same sha256, docs/P0.md): 1024² over 5.5–5.6 N, 7.3–7.2 W.
+  it('decodes to the forest count the Forge runtime reported', async () => {
+    const { readFile } = await import('node:fs/promises');
+    const body = new Uint8Array(await readFile(new URL('./fixtures/jrc-gfc2020v4-tai-1024.png', import.meta.url)));
+    const r = await probe(cfg, { bbox: box, width: 1024, height: 1024 }, fakeFetch(200, body));
+    expect(r.sha256).toBe('4a7b2b6cb8f9a42d90c4f43ff367240afae7d1bd459dcf47be7550c09efec7eb');
+    expect(r).toMatchObject({ ok: true, forestPixels: 398677, totalPixels: 1048576 });
+  });
+});
