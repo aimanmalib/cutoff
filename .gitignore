@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+.forge/
+.env
+.env.*
+*.log
+*.tsbuildinfo
+site/deploy/preview.token

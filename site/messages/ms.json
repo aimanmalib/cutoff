@@ -1,0 +1,215 @@
+{
+  "meta": {
+    "title": "{name}: tangkap layar bayaran bukan bayaran",
+    "description": "{name} memberi peniaga sembang satu pautan. Anda dan pelanggan melihat status yang sama sehingga wang benar-benar masuk."
+  },
+  "notice": {
+    "text": "Binaan demo untuk {event}. Bayaran di sini disimulasi dan tiada wang bergerak.",
+    "slides": "Slaid",
+    "video": "Video demo",
+    "source": "Kod sumber"
+  },
+  "nav": {
+    "home": "Laman utama {name}",
+    "language": "Bahasa",
+    "skip": "Terus ke kandungan"
+  },
+  "hero": {
+    "title": "Tangkap layar bayaran bukan bayaran.",
+    "lead": "{name} memberi peniaga sembang satu pautan. Anda dan pelanggan melihat status yang sama sehingga wang benar-benar masuk.",
+    "primary": "Buat permintaan bayaran",
+    "secondary": "Tonton satu bayaran",
+    "how": "Bagaimana ia tahu: setiap permintaan membawa rujukan sendiri, dan {name} hanya mengecapnya lunas apabila bank melaporkan pindahan dengan rujukan dan jumlah itu.",
+    "proofTry": "Demo: tanpa log masuk, tanpa butiran bank, tiada wang bergerak.",
+    "replay": "Main semula",
+    "frameLabel": "Telefon peniaga: tangkap layar bayaran pelanggan, ditanda belum disahkan, di sebelah apa yang bank benar-benar sahkan.",
+    "cardClaim": "Apa yang pelanggan hantar",
+    "cardTruth": "Apa yang bank sahkan"
+  },
+  "steps": {
+    "requested": {
+      "label": "Diminta",
+      "detail": "Anda hantar satu pautan dalam sembang."
+    },
+    "opened": {
+      "label": "Pautan dibuka",
+      "detail": "Pelanggan nampak jumlah dan siapa yang meminta."
+    },
+    "paid": {
+      "label": "Dihantar",
+      "detail": "Mereka menghantar wang dari aplikasi bank sendiri."
+    },
+    "confirmed": {
+      "label": "Bank sahkan",
+      "detail": "Bank melaporkan pindahan. {name} memadankan rujukan dan jumlahnya dengan permintaan anda."
+    },
+    "arrived": {
+      "label": "Masuk",
+      "detail": "Kedua-dua pihak nampak cap yang sama."
+    },
+    "progress": "Kemajuan bayaran",
+    "state": {
+      "done": "selesai",
+      "active": "sedang berjalan",
+      "pending": "belum mula",
+      "failed": "terhenti di sini"
+    }
+  },
+  "stamp": {
+    "arrived": "Lunas",
+    "short": "Kurang",
+    "expired": "Luput"
+  },
+  "status": {
+    "waiting": "Menunggu",
+    "arrived": "Masuk",
+    "short": "Kurang",
+    "expired": "Luput"
+  },
+  "chat": {
+    "message": "Dah bayar ya, ini tangkap layarnya",
+    "screenshot": "Pindahan berjaya",
+    "unverified": "Belum disahkan",
+    "from": "pelanggan anda"
+  },
+  "seller": {
+    "idle": "Belum ada permintaan",
+    "idleDetail": "Hantar pautan dan statusnya muncul di sini.",
+    "for": "Untuk",
+    "waiting": "Menunggu {amount}",
+    "arrived": "{amount} sudah masuk",
+    "arrivedDetail": "Dibanding dengan permintaan anda pada {time}.",
+    "short": "Hanya {paid} masuk",
+    "shortDetail": "{owed} masih terhutang.",
+    "expired": "Tiada wang masuk",
+    "expiredDetail": "Pautan luput selepas 15 minit.",
+    "asked": "Diminta",
+    "landed": "Masuk"
+  },
+  "customer": {
+    "notSent": "Tiada mesej baharu",
+    "linkFrom": "{seller} menghantar pautan bayaran",
+    "asking": "{seller} meminta",
+    "pay": "Bayar {amount}",
+    "sent": "Bayaran dihantar",
+    "sentShort": "Anda hantar {paid} daripada {amount}",
+    "expired": "Pautan ini sudah luput"
+  },
+  "ledger": {
+    "title": "Masuk hari ini",
+    "request": "Permintaan",
+    "customer": "Pelanggan",
+    "amount": "Jumlah",
+    "status": "Status",
+    "caption": "Permintaan bayaran hari ini"
+  },
+  "try": {
+    "title": "Buat permintaan bayaran",
+    "lead": "Inilah seluruh produk dalam satu skrin. Tiada apa-apa dicaj.",
+    "amount": "Jumlah ({symbol})",
+    "amountHelp": "Antara {min} dan {max}.",
+    "note": "Untuk apa?",
+    "notePlaceholder": "2 kotak kuih lapis",
+    "scenario": "Bagaimana pelanggan demo patut bertindak?",
+    "scenarioFull": "Bayar penuh",
+    "scenarioShort": "Bayar kurang",
+    "scenarioExpired": "Tidak bayar",
+    "submit": "Buat permintaan bayaran",
+    "errorAmountRequired": "Masukkan jumlah.",
+    "errorAmountRange": "Masukkan jumlah antara {min} dan {max}.",
+    "errorNoteRequired": "Nyatakan bayaran ini untuk apa, supaya pelanggan mengenalinya.",
+    "waitingLead": "Pelanggan sudah menerima pautan. Skrin ini dikemas kini sendiri.",
+    "link": "Pautan bayaran",
+    "copy": "Salin pautan",
+    "copied": "Pautan disalin",
+    "copyFailed": "Tidak dapat menyalin. Pilih pautan dan salin sendiri.",
+    "arrivedLead": "Dibanding dengan permintaan anda pada {time}. Barang boleh diserahkan.",
+    "shortLead": "{owed} masih terhutang. Tahan barang sehingga bakinya masuk.",
+    "expiredLead": "Tiada bayaran masuk dalam 15 minit. Tiada apa-apa dicaj.",
+    "again": "Buat permintaan lain",
+    "remind": "Hantar peringatan",
+    "reminded": "Peringatan dihantar",
+    "seeStage": "Lihat ketiga-tiga skrin serentak",
+    "customerView": "Apa yang pelanggan anda nampak"
+  },
+  "stage": {
+    "title": "Satu bayaran, tiga skrin",
+    "lead": "Peniaga, pelanggan dan lejar sebelah-menyebelah. {sim} saat masa bank dimainkan dalam kira-kira {real} saat.",
+    "play": "Main",
+    "replay": "Main semula",
+    "next": "Langkah seterusnya",
+    "reset": "Set semula",
+    "ending": "Pengakhiran",
+    "clock": "Masa bank",
+    "seller": "Telefon peniaga",
+    "customer": "Telefon pelanggan",
+    "ledger": "Lejar peniaga",
+    "captionIdle": "Tekan Main untuk menghantar permintaan bayaran.",
+    "captionRequested": "Peniaga menghantar satu pautan dalam sembang.",
+    "captionOpened": "Pelanggan membuka pautan dan nampak siapa yang meminta, serta jumlahnya.",
+    "captionPaid": "Pelanggan menghantar wang dari aplikasi bank sendiri.",
+    "captionConfirmed": "Bank melaporkan pindahan. {name} memadankan rujukan dan jumlahnya dengan permintaan.",
+    "captionArrived": "Jumlahnya dibanding dengan permintaan.",
+    "captionDone": "Wang sudah masuk. Peniaga menyerahkan barang.",
+    "captionShort": "Tangkap layar menyebut {amount}. Hanya {paid} masuk, jadi peniaga menahan barang.",
+    "captionExpired": "Pelanggan tidak pernah membuka pautan. Tiada wang masuk, apa pun kata sembang."
+  },
+  "how": {
+    "title": "Apa berlaku selepas anda hantar pautan",
+    "lead": "Lima langkah, dan anda nampak anda berada di langkah mana."
+  },
+  "endings": {
+    "title": "Dua pengakhiran yang tidak gembira",
+    "lead": "Alat bayaran teruji apabila sesuatu tidak menjadi.",
+    "shortTitle": "Mereka bayar kurang daripada yang diminta",
+    "shortBody": "{name} menunjukkan berapa yang masuk dan berapa yang masih terhutang. Anda tahan barang dan hantar satu peringatan.",
+    "expiredTitle": "Mereka langsung tidak bayar",
+    "expiredBody": "Pautan luput selepas 15 minit. Tiada wang masuk, apa pun kata tangkap layar.",
+    "cta": "Tonton pengakhiran ini dimainkan"
+  },
+  "build": {
+    "title": "Apa yang benar dalam binaan ini",
+    "lead": "Had yang jujur, supaya anda tahu apa yang dinilai.",
+    "part": "Bahagian",
+    "state": "Keadaan",
+    "note": "Nota",
+    "works": "Berfungsi",
+    "scripted": "Diskripkan",
+    "notBuilt": "Belum dibina",
+    "request": "Borang permintaan bayaran",
+    "requestNote": "Pengesahan, menunggu, masuk, kurang dan luput semuanya berjalan dalam pelayar anda.",
+    "status": "Status dikongsi peniaga dan pelanggan",
+    "statusNote": "Satu mesin keadaan memacu setiap skrin yang anda lihat.",
+    "bank": "Pengesahan bank",
+    "bankNote": "Skrip bermasa. Tiada bank dipanggil; padanan rujukan direka, belum disambung.",
+    "customer": "Bayaran pelanggan",
+    "customerNote": "Pelanggan demo mengikut pengakhiran yang anda pilih.",
+    "payout": "Pembayaran ke akaun peniaga",
+    "payoutNote": "Di luar skop hackathon ini."
+  },
+  "footer": {
+    "built": "Dibina untuk {event}.",
+    "limits": "Data demo. Tiada bayaran sebenar.",
+    "source": "Kod sumber"
+  },
+  "dev": {
+    "title": "Galeri komponen",
+    "lead": "Setiap komponen kit dalam setiap keadaan. Bina skrin baharu daripada ini.",
+    "buttons": "Butang",
+    "fields": "Medan",
+    "fieldError": "Beginilah bunyi mesej ralat.",
+    "stepper": "Stepper bermasa",
+    "stamp": "Cap dan kiraan naik",
+    "bump": "Tambah 48.00",
+    "frames": "Bingkai peranti",
+    "toasts": "Toast",
+    "toastOk": "Tunjuk toast berjaya",
+    "toastFail": "Tunjuk toast ralat",
+    "tokens": "Token"
+  },
+  "notFound": {
+    "title": "Halaman ini tidak wujud.",
+    "lead": "Pautan mungkin lama, atau tersilap taip.",
+    "home": "Pergi ke permulaan"
+  }
+}

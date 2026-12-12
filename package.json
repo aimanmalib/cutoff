@@ -1,0 +1,22 @@
+{
+  "name": "cutoff",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Cutoff: a Jira app (Atlassian Forge) that checks the plot geolocation files behind EUDR commodity shipments.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "i18n": "node scripts/semak-i18n.mjs",
+    "gerbang": "bash scripts/gerbang-ujian.sh"
+  },
+  "devDependencies": {
+    "@forge/cli": "16.1.0",
+    "@types/node": "22.20.8",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

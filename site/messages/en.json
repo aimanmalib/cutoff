@@ -1,0 +1,215 @@
+{
+  "meta": {
+    "title": "{name}: a payment screenshot is not a payment",
+    "description": "{name} gives chat sellers one link. You and your customer watch the same status until the money has actually arrived."
+  },
+  "notice": {
+    "text": "Demo build for {event}. Payments here are simulated and no money moves.",
+    "slides": "Slides",
+    "video": "Demo video",
+    "source": "Source code"
+  },
+  "nav": {
+    "home": "{name} home",
+    "language": "Language",
+    "skip": "Skip to content"
+  },
+  "hero": {
+    "title": "A payment screenshot is not a payment.",
+    "lead": "{name} gives chat sellers one link. You and your customer watch the same status until the money has actually arrived.",
+    "primary": "Create a payment request",
+    "secondary": "Watch one payment",
+    "how": "How it knows: every request carries its own reference, and {name} stamps it paid only when the bank reports a transfer with that reference and that amount.",
+    "proofTry": "Demo: no sign-in, no bank details, no money moves.",
+    "replay": "Play again",
+    "frameLabel": "The seller's phone: a customer's payment screenshot, marked unverified, next to what the bank actually confirmed.",
+    "cardClaim": "What your customer sent",
+    "cardTruth": "What the bank confirmed"
+  },
+  "steps": {
+    "requested": {
+      "label": "Requested",
+      "detail": "You send one link in the chat."
+    },
+    "opened": {
+      "label": "Link opened",
+      "detail": "Your customer sees the amount and who is asking."
+    },
+    "paid": {
+      "label": "Sent",
+      "detail": "They send the money from their own banking app."
+    },
+    "confirmed": {
+      "label": "Bank confirmed",
+      "detail": "The bank reports the transfer. {name} matches its reference and amount to your request."
+    },
+    "arrived": {
+      "label": "Arrived",
+      "detail": "Both of you see the same stamp."
+    },
+    "progress": "Payment progress",
+    "state": {
+      "done": "done",
+      "active": "in progress",
+      "pending": "not started",
+      "failed": "stopped here"
+    }
+  },
+  "stamp": {
+    "arrived": "Paid",
+    "short": "Short",
+    "expired": "Expired"
+  },
+  "status": {
+    "waiting": "Waiting",
+    "arrived": "Arrived",
+    "short": "Short",
+    "expired": "Expired"
+  },
+  "chat": {
+    "message": "Paid already, here's the screenshot",
+    "screenshot": "Transfer successful",
+    "unverified": "Unverified",
+    "from": "your customer"
+  },
+  "seller": {
+    "idle": "No request yet",
+    "idleDetail": "Send a link and the status shows up here.",
+    "for": "For",
+    "waiting": "Waiting for {amount}",
+    "arrived": "{amount} arrived",
+    "arrivedDetail": "Checked against your request at {time}.",
+    "short": "Only {paid} arrived",
+    "shortDetail": "{owed} is still owed.",
+    "expired": "Nothing arrived",
+    "expiredDetail": "The link expired after 15 minutes.",
+    "asked": "Asked",
+    "landed": "Arrived"
+  },
+  "customer": {
+    "notSent": "No new messages",
+    "linkFrom": "{seller} sent a payment link",
+    "asking": "{seller} is asking for",
+    "pay": "Pay {amount}",
+    "sent": "Payment sent",
+    "sentShort": "You sent {paid} of {amount}",
+    "expired": "This link has expired"
+  },
+  "ledger": {
+    "title": "Arrived today",
+    "request": "Request",
+    "customer": "Customer",
+    "amount": "Amount",
+    "status": "Status",
+    "caption": "Payment requests made today"
+  },
+  "try": {
+    "title": "Create a payment request",
+    "lead": "This is the whole product in one screen. Nothing is charged.",
+    "amount": "Amount ({symbol})",
+    "amountHelp": "Between {min} and {max}.",
+    "note": "What is it for?",
+    "notePlaceholder": "2 boxes of kuih lapis",
+    "scenario": "How should the demo customer behave?",
+    "scenarioFull": "Pays in full",
+    "scenarioShort": "Pays too little",
+    "scenarioExpired": "Never pays",
+    "submit": "Create payment request",
+    "errorAmountRequired": "Enter an amount.",
+    "errorAmountRange": "Enter an amount between {min} and {max}.",
+    "errorNoteRequired": "Say what the payment is for, so your customer recognises it.",
+    "waitingLead": "Your customer has the link. This screen updates on its own.",
+    "link": "Payment link",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "copyFailed": "Could not copy. Select the link and copy it by hand.",
+    "arrivedLead": "Checked against your request at {time}. You can hand over the goods.",
+    "shortLead": "{owed} is still owed. Hold the goods until the rest arrives.",
+    "expiredLead": "No payment arrived in 15 minutes. Nothing was charged.",
+    "again": "Create another request",
+    "remind": "Send a reminder",
+    "reminded": "Reminder sent",
+    "seeStage": "See all three screens at once",
+    "customerView": "What your customer sees"
+  },
+  "stage": {
+    "title": "One payment, three screens",
+    "lead": "Seller, customer and ledger side by side. {sim} seconds of bank time play in about {real} seconds.",
+    "play": "Play",
+    "replay": "Play again",
+    "next": "Next step",
+    "reset": "Reset",
+    "ending": "Ending",
+    "clock": "Bank time",
+    "seller": "Seller's phone",
+    "customer": "Customer's phone",
+    "ledger": "Seller's ledger",
+    "captionIdle": "Press Play to send a payment request.",
+    "captionRequested": "The seller sends one link in the chat.",
+    "captionOpened": "The customer opens the link and sees who is asking, and for how much.",
+    "captionPaid": "The customer sends the money from their own banking app.",
+    "captionConfirmed": "The bank reports the transfer. {name} matches its reference and amount to the request.",
+    "captionArrived": "The amount is checked against the request.",
+    "captionDone": "The money is in. The seller hands over the goods.",
+    "captionShort": "The screenshot said {amount}. Only {paid} arrived, so the seller holds the goods.",
+    "captionExpired": "The customer never opened the link. Nothing arrived, whatever the chat says."
+  },
+  "how": {
+    "title": "What happens after you send the link",
+    "lead": "Five steps, and you can see which one you are on."
+  },
+  "endings": {
+    "title": "Two endings that are not happy",
+    "lead": "A payment tool earns its place when something goes wrong.",
+    "shortTitle": "They paid less than you asked",
+    "shortBody": "{name} shows how much arrived and how much is still owed. You hold the goods and send one reminder.",
+    "expiredTitle": "They never paid at all",
+    "expiredBody": "The link expires after 15 minutes. Nothing arrived, whatever the screenshot says.",
+    "cta": "Watch these endings play out"
+  },
+  "build": {
+    "title": "What is real in this build",
+    "lead": "Honest limits, so you know what you are judging.",
+    "part": "Part",
+    "state": "State",
+    "note": "Note",
+    "works": "Works",
+    "scripted": "Scripted",
+    "notBuilt": "Not built",
+    "request": "Payment request form",
+    "requestNote": "Validation, waiting, arrived, short and expired states all run in your browser.",
+    "status": "Shared status for seller and customer",
+    "statusNote": "One state machine drives every screen you see.",
+    "bank": "Bank confirmation",
+    "bankNote": "Timed script. No bank is called; reference matching is designed, not connected.",
+    "customer": "Customer payment",
+    "customerNote": "The demo customer follows the ending you pick.",
+    "payout": "Payout to the seller's account",
+    "payoutNote": "Out of scope for this hackathon."
+  },
+  "footer": {
+    "built": "Built for {event}.",
+    "limits": "Demo data. No real payments.",
+    "source": "Source code"
+  },
+  "dev": {
+    "title": "Component gallery",
+    "lead": "Every kit component in every state. Build new screens from these.",
+    "buttons": "Buttons",
+    "fields": "Fields",
+    "fieldError": "This is how an error reads.",
+    "stepper": "Timed stepper",
+    "stamp": "Stamp and count-up",
+    "bump": "Add 48.00",
+    "frames": "Device frames",
+    "toasts": "Toasts",
+    "toastOk": "Show success toast",
+    "toastFail": "Show error toast",
+    "tokens": "Tokens"
+  },
+  "notFound": {
+    "title": "This page does not exist.",
+    "lead": "The link may be old, or mistyped.",
+    "home": "Go to the start"
+  }
+}

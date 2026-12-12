@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+test-results/
+playwright-report/
+.env*
+!.env.example
+deploy/CURRENT_TAG
+deploy/PREVIOUS_TAG
+deploy/HISTORY.log
+deploy/.deploy.lock
+shots/
+deploy/preview.token
