@@ -1,0 +1,6 @@
+{
+  "_note": "P0 measurement only (docs/P0.md §3). A fixed public map tile, not a plot: no user data. The dev-only webtrigger that reads this is removed before production.",
+  "bbox": { "minLat": 5.5, "minLon": -7.3, "maxLat": 5.6, "maxLon": -7.2 },
+  "width": 1024,
+  "height": 1024
+}

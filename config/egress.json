@@ -1,0 +1,4 @@
+{
+  "_note": "The only outside host the app may reach (PRD §4.4, docs/02-DECISIONS.md D6). scripts/semak-manifest.mjs fails on anything else.",
+  "hosts": ["https://ies-ows.jrc.ec.europa.eu"]
+}

@@ -14,9 +14,18 @@
     "gerbang": "bash scripts/gerbang-ujian.sh"
   },
   "devDependencies": {
+    "@forge/bridge": "7.5.0",
     "@forge/cli": "16.1.0",
+    "@forge/manifest": "13.10.0",
     "@types/node": "22.20.8",
+    "esbuild": "0.28.2",
     "typescript": "7.0.2",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "yaml": "2.9.1"
+  },
+  "dependencies": {
+    "@forge/api": "8.6.0",
+    "@forge/resolver": "2.0.2",
+    "fast-png": "8.0.0"
   }
 }

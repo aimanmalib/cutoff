@@ -2,5 +2,11 @@
   "app": {
     "name": "Cutoff",
     "tagline": "Semak fail plot di sebalik setiap penghantaran sebelum tarikh tutup."
+  },
+  "panel": {
+    "placeholder": "Cutoff sudah dipasang. Semakan plot akan muncul di sini tidak lama lagi.",
+    "checking": "Menyemak sambungan…",
+    "connected": "Bersambung ke backend Cutoff pada {at}.",
+    "unreachable": "Backend Cutoff tidak menjawab. Muat semula work item untuk mencuba lagi."
   }
 }

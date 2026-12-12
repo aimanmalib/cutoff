@@ -2,5 +2,11 @@
   "app": {
     "name": "Cutoff",
     "tagline": "Check the plot files behind every shipment before the cutoff."
+  },
+  "panel": {
+    "placeholder": "Cutoff is installed. Plot checks arrive here soon.",
+    "checking": "Checking the connection…",
+    "connected": "Connected to the Cutoff backend at {at}.",
+    "unreachable": "The Cutoff backend did not answer. Reload the work item to try again."
   }
 }

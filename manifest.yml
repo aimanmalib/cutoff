@@ -1,0 +1,37 @@
+# Cutoff (Jira). Code = dist/ + static/*/build/ from `npm run bina` (manual packaging, docs/02-DECISIONS.md D14).
+modules:
+  jira:issuePanel:
+    - key: cutoff-shipment-panel
+      resource: hello
+      resolver:
+        function: resolver
+      title: Cutoff
+      icon: resource:hello;icon.svg
+  # Development only (docs/P0.md §3): fixed public JRC tile, no request input. Removed before any production deploy (J2).
+  webtrigger:
+    - key: cutoff-p0-probe
+      function: p0-probe
+      response:
+        type: dynamic
+  function:
+    - key: resolver
+      handler: index.resolver
+    - key: p0-probe
+      handler: index.p0Probe
+resources:
+  - key: hello
+    path: static/hello/build
+permissions:
+  external:
+    fetch:
+      backend:
+        - address: https://ies-ows.jrc.ec.europa.eu
+    images:
+      - address: https://ies-ows.jrc.ec.europa.eu
+app:
+  runtime:
+    name: nodejs22.x
+  package:
+    bundler: manual@2026
+    path: dist
+  id: ari:cloud:ecosystem::app/53d66154-57cb-447f-8878-432a2ab10fe3

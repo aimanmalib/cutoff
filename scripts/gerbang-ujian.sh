@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Full gate for Cutoff (run by Depot CI through .depot/workflows/gerbang.yml, or by hand on a machine with spare CPU).
-#   root : npm ci · tsc --noEmit · vitest · locale check · forge lint (once manifest.yml exists)
+#   root : npm ci · tsc --noEmit (app + static) · vitest · locale check · bundle + offline manifest check · forge lint (with credentials)
 #   site/: npm ci · unit tests · next build · Playwright e2e on WebKit (iPhone 13) and Chromium (1440)
 # GERBANG_TANPA_SITE=1 skips the site half (fast local check of the engine and app only).
 set -euo pipefail
@@ -12,11 +12,14 @@ step() { printf '\n== %s\n' "$*"; }
 if [ ! -f node_modules/.package-lock.json ] || [ package-lock.json -nt node_modules/.package-lock.json ]; then
   step "root: npm ci"; npm ci --no-audit --no-fund
 fi
-step "root: typecheck"; npx tsc --noEmit
+step "root: typecheck"; npx tsc --noEmit && npx tsc --noEmit -p static
 step "root: unit tests"; npx vitest run --reporter=dot
 step "root: locale files"; node scripts/semak-i18n.mjs
 if [ -f manifest.yml ]; then
-  step "root: forge lint"; npx forge lint
+  step "root: bundle app"; node scripts/bina.mjs
+  step "root: manifest (offline)"; node scripts/semak-manifest.mjs
+  # `forge lint` needs an Atlassian login once manifest.yml has app.id; CI has none, the host runs it with credentials loaded.
+  if [ -n "${FORGE_API_TOKEN:-}" ]; then step "root: forge lint"; npx forge lint; fi
 fi
 
 if [ "${GERBANG_TANPA_SITE:-0}" = "1" ]; then
