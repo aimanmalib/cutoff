@@ -45,7 +45,7 @@ App Forge di AKAR repo (`manifest.yml`, `package.json`, `src/`, `static/`), enji
   servis compose `cutoff-web` + label `entri=2026-codegeist-2026`, `site/deploy/site.env`); akar: `package.json` (`@forge/cli` 16.1.0,
   TS 7.0.2, vitest 5.1.2), `engine/index.ts` + ujian, `locales/{en,ms}.json`, `scripts/semak-i18n.mjs`, `scripts/gerbang-ujian.sh`,
   `LICENSE` MIT, `CLAUDE.md`, `NEXT.md`, `docs/02-DECISIONS.md` D1–D13. Trek: MCP + Software Teams `--tiada` direkod; tiga trek Cutoff
-  DITOLAK alat sehingga `masuk --repo ~/cutoff` → dipindah ke C10 (NEXT).
+  DITOLAK alat sehingga `masuk --repo ~/cutoff` → dipindah ke C10 (NEXT). Bukti: Depot `gerbang` run `pz3ltqg81l` LULUS 187 s (akar + `site/` build + 24 e2e WebKit iPhone 13 / Chromium 1440).
 - **Potongan seterusnya: C1.** Langkah pertama SETIAP potongan (PRD §0): `date -u`, `python3 ~/kit-pemenang/alat/cari.py giliran
   2026-codegeist-2026 --fasa bina` (laluan `~/cutoff` belum dikenali alat sebelum `masuk`), baca `NEXT.md`.
 - **Peraturan susunan masa (bukan menunggu):** jika jam ≥ **Selasa 15 Dis 16:00 MYT** dan J1 belum ✅, buat J1 SEBELUM baki C4–C9.
