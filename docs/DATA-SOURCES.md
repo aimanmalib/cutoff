@@ -1,7 +1,7 @@
 # Data sources and licences
 
-Cutoff uses two outside datasets. Neither is copied into this repository: the forest map is read live, one small image
-per plot, and the country boundaries will be a simplified derivative. Both licences allow this use; the terms and the
+Cutoff uses two outside datasets. The forest map is not copied into this repository: it is read live, one small image
+per plot. The country boundaries ship as a simplified derivative (`data/borders-ne50m.json`). Both licences allow this use; the terms and the
 attribution we carry are below. Copies of the pages as read on 12 December 2026 are in [`bukti/c3/`](bukti/c3/).
 
 ## JRC Global map of forest cover 2020, version 4 (GFC2020 v4)
@@ -50,8 +50,20 @@ slides). The source is named in text only. The map is described as the JRC’s, 
 domain.” and “No permission is needed to use Natural Earth. Crediting the authors is unnecessary.”
 ([terms](https://www.naturalearthdata.com/about/terms-of-use/); copy `bukti/c3/natural-earth-terms.txt`).
 
-We credit it anyway (“Made with Natural Earth.”) in the README and in a root `THIRD_PARTY.md`, added with the simplified
-boundary file when that file ships with the engine; the file records its source version and simplification tolerance.
+We credit it anyway (“Made with Natural Earth.”) in [`THIRD_PARTY.md`](../THIRD_PARTY.md) and, once written, the README.
+
+**What ships.** `data/borders-ne50m.json`: Natural Earth admin-0 countries 1:50m, release v5.1.2 (GeoJSON from the
+`nvkelso/natural-earth-vector` repository, SHA-256 `3e458fc0…7fdeb`, recorded in the file), simplified by
+`scripts/jana-sempadan.mjs` with Douglas–Peucker at 0.02° and rounded to two decimals (settings in
+`config/rules.json` → `geometry.border`). 237 two-letter codes. Somaliland is merged into SO and Northern Cyprus into
+CY (ISO 3166 has no separate code); Siachen Glacier has none and is left out. Simplification moves an outline by up to
+about 2.2 km, so check G7 passes plots up to 3 km outside the outline and only asks for review up to 25 km.
+
+## Engine libraries
+
+The geometry engine (`engine/`) uses no third-party code: GeoJSON parsing, ring tests, geodesic area (WGS 84 via the
+authalic sphere) and point-in-polygon are written for Cutoff. The `konfirm/geojson` package listed in the plan was not
+taken (one maintainer, no release history worth depending on for a deterministic rule engine; D27).
 
 ## Not used
 
