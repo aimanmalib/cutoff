@@ -1,15 +1,17 @@
 # NEXT — Cutoff
 
 ## MULA DI SINI
-- **Potongan seterusnya: C3** (P0 8–9 + gerbang fasa 1, PELAN baris C3): petikan Art. 2(28), Annex II, «GeoJSON file description» dari
-  sumber rasmi melalui pintu ambil rumah (EUR-Lex HTTP 202 terus → Bright Data / Exa) → `docs/SOURCES.md`; lesen JRC GFC2020 v4 →
-  `docs/DATA-SOURCES.md`; `docs/REKA.md`; `video/SKRIP.md` + ringkasan 3 ayat; RT-P5 (`entri.json url` melalui `entri.py`, `SYARAT.md`).
+- **Potongan seterusnya: C4** (PELAN baris C4): enjin geometri G1–G13 dalam `engine/` (TS tulen), satu modul setiap semakan dengan ID,
+  keputusan, sebab, cadangan pembaikan; petikan dibaca dari `config/sources.json` (JANGAN salin petikan ke kod). Ikut D23: lubang =
+  G4 gagal; MultiPoint diterima; G5 dari sifat `Area` titik (> 4 ha bukan lembu / < 0.0001 = Disekat, tiada = 4 ha); gelang disemak
+  selepas potong 6 perpuluhan. G13 = Art. 9(1)(d) (D22). Sempadan Natural Earth 1:50m dipermudah di `data/` + `THIRD_PARTY.md` akar.
+  Fail emas setiap kegagalan §5.3 (`tests/emas/`); `docs/CHECKS.md` dijana dari config; ≥ 60 ujian unit.
 - Langkah pertama: `date -u`; `python3 ~/kit-pemenang/alat/cari.py giliran 2026-codegeist-2026 --fasa bina`.
-- Keputusan C2 untuk kod seterusnya: storan Forge SQL (D18, `src/storage/schema.ts` — tambah migrasi di hujung sahaja); kepingan
-  ≤ `transport.chunkMaxBytes` (D19); penyambung = `datasource.onConnectionChange` tanpa borang (D20); Load sample guna semula `CUT` (D21).
-- Alat: `bash scripts/forge-deploy.sh development [--approve MAJOR_VERSION_RULE]` (tree bersih), `scripts/forge-undur.sh development`,
-  `node scripts/p0-lint-rovo-graph.mjs`, `bash scripts/p0-projek-cut.sh <tapak>`. Webtrigger dev (URL di `~/.config/cutoff/`, luar repo):
-  `cutoff-p0-probe`, `cutoff-p0-sql`, `cutoff-p0-payload` — SEMUA dibuang dari manifest sebelum J2 (`forge-deploy.sh production` menolak `cutoff-p0-`).
+- Rujukan C3: `docs/SOURCES.md` (semakan → petikan), `docs/DATA-SOURCES.md` (lesen JRC EUPL 1.2 + atribusi), `docs/REKA.md` (rupa,
+  baca sebelum UI), `video/SKRIP.md`. Keputusan C2: Forge SQL (D18), kepingan ≤ `transport.chunkMaxBytes` (D19), penyambung tanpa
+  borang (D20), `CUT` (D21).
+- Alat: `bash scripts/forge-deploy.sh development [--approve MAJOR_VERSION_RULE]` (tree bersih), `scripts/forge-undur.sh development`.
+  Webtrigger dev `cutoff-p0-*` SEMUA dibuang dari manifest sebelum J2.
 
 ## Jurang dibawa
 - **C1 = ◐, bukan ✅**: resolver + panel belum terbukti dalam Jira. Ditutup bila PNG wakil `k-5e83f4be` wujud
