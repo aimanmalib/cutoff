@@ -10,7 +10,7 @@ case "$env_name" in development|staging|production) ;; *) echo "unknown environm
 
 if [ "$env_name" = production ]; then
   [ "${CUTOFF_J2:-0}" = 1 ] || { echo "production deploys only from J2 (set CUTOFF_J2=1 there)" >&2; exit 2; }
-  if grep -q 'cutoff-p0-probe' manifest.yml; then echo "manifest still carries the development-only P0 webtrigger" >&2; exit 2; fi
+  if grep -q 'cutoff-p0-' manifest.yml; then echo "manifest still carries a development-only P0 webtrigger" >&2; exit 2; fi
 fi
 : "${FORGE_EMAIL:?load ~/ops/codegeist/forge.env first}" "${FORGE_API_TOKEN:?load ~/ops/codegeist/forge.env first}"
 if [ -n "$(git status --porcelain)" ]; then echo "working tree not clean: commit first so the deploy maps to one commit" >&2; exit 2; fi
