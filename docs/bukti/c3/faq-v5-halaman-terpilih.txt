@@ -1,0 +1,277 @@
+=====PDFPAGE 13
+ 
+13 
+ 
+For plots of land of more than 4 hectares used for the production of commodities other 
+than cattle, the geolocation must be provided using polygons, meaning latitude and longitude 
+points of six decimal digits to describe the perimeter of each plot of land. For plots of land 
+under 4 hectares, operators can use a polygon or a single point of latitude and longitude of 
+six decimal digits to provide geolocation. Establishments where cattle are kept can be 
+described with a single point of geolocation coordinate. 
+Please note that the Regulation does not impose direct obligations on producers in third 
+country (unless they are directly placing products on the EU market). 
+For obligations of downstream operators and traders, see FAQ 3.4. 
+1.2. 
+Should all commodities (imported, exported, traded) be traceable? (UPDATED) 
+The traceability requirements apply to each batch of imported/exported/traded relevant 
+commodities. 
+The Regulation requires that operators trace every relevant commodity back to its plot of land 
+before making a relevant product available or placing it on the EU market, or before exporting 
+it. Consequently, the submission of a due diligence statement which includes geolocation 
+information (or, in the case of a micro or small primary operator, postal address information, 
+provided that the postal address clearly corresponds to the geographic location of the plots 
+of land or establishment concerned) is a requirement for the relevant products to be 
+imported (customs procedure ‘release for free circulation’) to be exported (customs 
+procedure ‘export’) and for transactions within the EU market. Downstream operators and 
+traders ensure traceability by collecting information about their direct business partners 
+(suppliers and commercial clients) and making such information available to Competent 
+Authorities upon demand (see Art. 5(3), (4) EUDR). 
+1.3. 
+How does it work for bulk-traded or composite products? What about composite 
+products containing different commodities? (UPDATED) 
+For products traded in bulk, such as soy or palm oil for instance, this means that the operator 
+needs to ensure that all plots of land involved in a shipment are identified and that the 
+commodities are not mixed at any step of the process with commodities of unknown origin 
+or from areas deforested or degraded after the cut-off date of 31 December 2020. 
+For relevant composite products, such as e.g. imported wooden furniture with different 
+wood components, the operator needs to geolocate all the plots of land where the relevant 
+commodity (wood, for example) used for the manufacturing process has been produced. The 
+relevant commodities’ components may be neither of unknown origin nor from areas 
+deforested or degraded after the cut-off date. 
+In the case of composite products containing multiple different relevant commodities or 
+products (for example, a chocolate bar containing cocoa powder, cocoa butter and palm oil), 
+the operator placing such a product on the EU market or exporting from it will need to 
+conduct due diligence only on the main commodity and (derived) products deemed relevant 
+under the EUDR, this being the commodity contained in the left column of Annex I. For 
+example, for chocolate bars (Code 1806), the relevant commodity linked to it is cocoa. This 
+
+=====PDFPAGE 15
+ 
+15 
+ 
+1.7. 
+What is the size of the area (hectares) that can be covered by a polygon?  
+There is not a fixed threshold on the minimum or maximum size for plots of land in the 
+Regulation, as long as the plot of land captures the precise area of production and enjoys 
+sufficiently homogeneous conditions to allow an evaluation of the aggregate level of risk of 
+deforestation and forest degradation associated with relevant products produced on that 
+land. See also FAQ 1.2. in relation to the geographic coordinates for plots of under 4 ha.  
+There is no limit in the area of polygons that can be imported into the Information System, 
+but the total file size of the declaration (either simplified or as a DDS) cannot exceed 25 Mb. 
+1.8. 
+Does geolocation need to be provided by means of polygons in all cases?  
+No. For plots of land of a size below four hectares (only), geolocation can be described with 
+one latitude and longitude point only. In case of cattle, no polygons but only single geolocation 
+points required, notably for all ‘establishments’ (as defined in Art. 2(29) EUDR), where cattle 
+have been held. 
+ 
+1.9. 
+(DELETED)  
+1.10. What if property registers or titles are unavailable? (UPDATED) 
+How can operators obtain geolocation data in countries where property registers are 
+incomplete and where farmers may lack IDs or titles over their land? (UPDATED) 
+Farmers can collect the geolocation of their plots of land regardless of whether they are 
+entered or not in a land registry or the lack of IDs or titles over their land. Unless they are 
+direct suppliers of the operators or operators themselves, no personal information is required 
+from the farmers and the geolocation of the plot used to supply commodities for placing on 
+the EU market is sufficient. 
+As regards the legality requirement in relation to land use right (Art. 2(40)(a) EUDR) the 
+Regulation requires compliance with relevant national laws. If farmers are legally allowed to 
+sell their product under national laws (which might lack a property register and where some 
+farmers might lack IDs), then that would also mean that operators would meet the legality 
+requirement when sourcing from those farmers. If possession of a land title is not required 
+under domestic law to produce and commercialise agricultural products, then it is not 
+required under the Regulation. Operators, nonetheless, would need to verify that there is no 
+risk of illegality in their supply chains, meaning that relevant laws applicable in the country of 
+production are complied with.  
+There are many different means that operators already use today to collect the legality (and 
+geolocation) information: some resort to mapping directly their suppliers, while others rely 
+on intermediaries like cooperatives, certification bodies, national traceability systems or 
+other companies. Operators are legally responsible for ensuring that the geolocation and 
+legality information is correct, regardless of the means or intermediaries they use to collect 
+that information. 
+
+=====PDFPAGE 78
+ 
+78 
+ 
+number has already been used in a customs declaration, if the corresponding product has 
+already been placed or made available on the EU market or exported, or, if the operator was 
+notified about the intention to carry out a check on the DDS, for the period of the check. 
+7.7. 
+Who can view the geolocation data stored in the Information System? (UPDATED) 
+The responsible authorities that enforce the EUDR by checking the information submitted by 
+operators under this Regulation will have access to the geolocation data submitted by the 
+operators. In addition, those supply chain members that have access to the DDS (or SD) via 
+reference number (or declaration identifier) and verification number will have access if the 
+user that submitted the statement allowed to reveal the geolocation. 
+7.8. 
+Which data format is needed for the geolocation to be uploaded in the Information 
+System?  
+Operators can provide geolocations in the Information System either by manual entry or by 
+uploading them in a file. The format of the supported files in the Information System is 
+GeoJson. The Information System supports currently WGS-84 coordinate format, with EPSG-
+4326 projection. 
+7.9. 
+Is the Information System ready? (UPDATED) 
+The Information System as set out in Art. 33 EUDR was launched on 4 December 2024. 
+Registration (for users of the system) opened in November 2024. 
+The Information System will be finetuned over time as implementation advances. A 
+temporary closure of the system during the first half of 2026 was introduced to deploy 
+necessary updates required by the 2025 EUDR amendments. 
+7.10. (DELETED) 
+7.11. Is the information system always available, or will there be recurring downtime 
+windows? (UPDATED) 
+The Information system is designed to ensure high availability and continuous accessibility. 
+To maintain optimal performance, short maintenance periods are scheduled to deploy 
+necessary updates. These updates are announced in the News section due time in advance 
+and are planned to avoid any impact on the user experience. 
+The Commission will publish contingency measures to mitigate and downscale the effects of 
+any unplanned system unavailability. 
+7.12. What are the data entry limitations of the due diligence statement? In other words, 
+what is the maximum content that a user can enter in a single due diligence statement? 
+(UPDATED) 
+A DDS is composed of various data fields. The product related data elements are organised 
+and grouped together under the relevant products which are identified by HS codes. A single 
+DDS can contain maximum 200 lines of relevant products (orange box). In each line of relevant 
+
+=====PDFPAGE 79
+ 
+79 
+ 
+product has the following maximum allowed limitations are defined 500 lines to record 
+Scientific Name(s) / Common Name(s) (blue box), and 1.000 lines to record the ‘Production 
+place’ (green box), which also contain all geolocation coordinates related to the plots of lands 
+where the relevant product was produced in the relevant country of production. The 
+‘Producer Name’ and the ‘Production Place Description’ are optional fields where the user 
+may wish to enter information for internal reference. It is equally possible for a user to declare 
+all geolocation coordinates within one country of production under one ‘production place’. A 
+single DDS can contain 10.000 ‘Production Place’ in total. 
+ 
+A registered natural or legal person in the Information System can maintain a maximum of 50 
+DDS in Draft status at any given time. 
+7.13. Is it possible to declare a production place with a GeoJSON file that consists of 
+multiple coordinates in multiple countries? 
+If a relevant product is produced in multiple countries, the user must enter the geolocation 
+coordinates separately for each country, as required by Annex II, point 3, of EUDR. 
+To illustrate this requirement, consider a product produced on two plots of land, one in 
+Belgium and one Hungary. In this case, the user must add the production places separately 
+for each country and enter a “Production Place” with the related geolocation coordinates for 
+the plots of land for Belgium and Hungary separately. 
+
+=====PDFPAGE 80
+ 
+80 
+ 
+ 
+7.14. How long will be data of the DDS be saved in the Information system? Is it necessary 
+to export and save data for purpose of archiving? (UPDATED) 
+The storage of personal data is limited in time by the Commission Implementing Regulation 
+on the functioning of the Information System. The foreseen storage period can be further 
+extended on the individual request of the Information system users or relevant authorities if 
+this is necessary to comply with their responsibilities and obligations under the EUDR. In line 
+with this, data that does not constitute personal data, as defined, is also stored and accessible 
+in the Information System for the same amount of time.  
+Users of the information system have the option to export the contents of a DDS into a PDF 
+file, as well as extract geolocation coordinates into a separate file to support their internal 
+record-keeping purposes. 
+7.15. How can geolocation coordinates be shared along the supply chain if the previous 
+suppliers have not approved to share the geolocation information via the reference 
+number in the Information System? (UPDATED) 
+The EUDR does not entail a legal obligation to share geolocation information along the supply 
+chain. 
+Data sharing among interested parties is not confined to the Information System. The 
+information contained in DDS can be shared through other means outside of the system. 
+Parties are free to arrange data sharing in a way that suits their needs, in compliance with 
+applicable EU and national legislation. 
+7.16. What if the size of the DDS exceeds the maximum file size of 25 MB?  
+The 25 MB file limitation allows for more than 1 million geolocation points, or polygon 
+vertexes in total. 
+In case the total size of the file exceeds the 25 Mb limitation there are multiple ways to 
+decrease the size of the files. It is recommended to provide points instead of polygons for 
+areas lower than 4 hectares and for products in the cattle supply chain. Furthermore, users 
+
+=====PDFPAGE 81
+ 
+81 
+ 
+can choose a resolution which decreases the details of the approximation whilst remaining a 
+legitimate and complete representation, by e.g. providing a point only at the beginning and 
+end of a straight line representing a side of the area or providing significant corner points 
+instead of points every 0.5 meters to approximate a line. 
+In practice, when describing a rectangle shape, a geolocation can for example be described 
+with 7 corner points instead of 168 corner points: 
+  
+ 
+Free-to-use or commercial solutions exist to simplify compress polygon files. Furthermore, 
+users should aim at localising the origin of their products accurately, and at limiting 
+declaration in excess to the minimum. Further information as well as workarounds for main 
+technical concerns are available in the GeoJSON file description15. 
+7.17. What if the geolocation file consists of different number of digits than required by 
+the Regulation? (UPDATED) 
+According to Art. 2(28) the geolocation coordinates shall be provided by using at least 6 
+decimal digits both for latitude and longitude coordinates. When the user uploads 
+geolocation files into the Information System, the system automatically validates the number 
+of digits. To ensure a smooth data upload the system provides flexibility by automatically 
+adjusting to six digits, and if the number of the provided digits is less than 6 then fills the 
+remaining digits with zeroes. 
+7.18.  When importing or exporting products, must the net mass be declared, even though 
+the product is usually traded in other units? (UPDATED) 
+In accordance with Annex II, point 2, and Annex III, point 2, of EUDR, for products entering 
+the Union market under customs procedure ‘release for free circulation’ or leaving the Union 
+market under customs procedure ‘export’ the quantity must be expressed in kilograms of net 
+mass and, where applicable, in the supplementary unit set out in Annex I to Regulation (EEC) 
+No. 2658/87. Supplementary units are also mandatory where they are defined consistently 
+for all possible subheadings under the Harmonised System code referred to in the due 
+diligence statement. These values are also part of the customs declaration. 
+ 
+15 
+https://green-business.ec.europa.eu/deforestation-regulation-implementation/information-system-deforestation-
+regulation_en#the-eudr-information-system. 
+
+=====PDFPAGE 90
+ 
+90 
+ 
+• 
+They are non-mandatory. There is no obligation compelling operators (or CAs) to use 
+maps of the EU Observatory to inform their risk assessment. 
+• 
+They are non-exclusive. Operators (as well as CAs) may avail themselves of other maps 
+that can be more granular or detailed than those made available by the Observatory. The 
+regulation is not prescriptive on the modalities to inform the risk assessment. The 
+Observatory is one of the many tools which are available and that the Commission offers 
+free of charge. 
+• 
+They are non-legally binding. Maps made available by the EU Observatory may be used 
+for risk assessment. However, the fact that the geolocation provided falls within an area 
+considered as forest does not automatically lead to a conclusion of non-compliance. On 
+the other hand, it cannot be assumed that a product will be compliant or that it will not 
+be checked if its geolocation falls outside an area considered as forest in a map. Reasons 
+for this could be other risk factors not covered by the map, the accuracy and spatial 
+granularity of the map, or the possible non-compliance of the product with relevant 
+legislation of the country of production. Random checks will also consider plots of land 
+that do not correspond to forest in the map. 
+9.10.1. Can the map of Global Forest Cover for the year 2020 be used as a definitive source 
+of information for compliance with the EU Deforestation Regulation (EUDR), or are 
+additional steps and data sources required to demonstrate compliance? 
+The Commission produced a Global Forest cover map for the year 2020 (GFC 2020) as one of 
+the support tools provided by the European Commission to implement the EUDR. Hosted on 
+the EU Observatory on Deforestation and Forest Degradation, GFC 2020 indicates global 
+forest cover presence/absence at 10m spatial resolution by 31 December 2020. The definition 
+of forest in the global forest cover map of 2020 follows the definition of forest in the EUDR as 
+defined in Art. 2(4) EUDR. It should be noted that all plantations of relevant commodities 
+other than wood, i.e. cocoa, coffee, oil palm, rubber, and soya, are excluded from forest. It is 
+the first ever-available global map of forest cover at such fine resolution (10 m). 
+Forest cover data for the 2020 cut-off date represents a key source of information for 
+operators. The GFC 2020 map is one of many possible sources (see FAQ 9.10). Even though 
+not legally binding, GFC 2020 could help operators comply with their obligations to assess the 
+risk of deforestation under the EUDR. 
+The GFC 2020 map can also help Competent Authorities perform initial stages of their 
+enforcement duties. Art. 18 EUDR regarding checks on operators (to be carried out by 
+Competent Authorities) mentions “Earth observation data such as from the Copernicus 
+program” as potential data to be used for such checks (among other sources for verification). 
+There is no mention of any specific map to be used, and Competent Authorities might want 
+to use global, regional or national maps or any other source they find appropriate. GFC 2020 
+is not intended as definitive source of information for compliance.  
+

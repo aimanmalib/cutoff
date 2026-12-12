@@ -1,0 +1,9 @@
+Sumber: https://www.naturalearthdata.com/about/terms-of-use/
+Diambil: 2026-12-12 ~22:13 UTC melalui Exa web_fetch (curl terus = HTTP 406 Mod_Security).
+Petikan tepat:
+
+All versions of Natural Earth raster + vector map data found on this website are in the public domain. You may use the maps in any manner, including modifying the content and design, electronic dissemination, and offset printing.
+
+No permission is needed to use Natural Earth. Crediting the authors is unnecessary.
+
+Short text: Made with Natural Earth.

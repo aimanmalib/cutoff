@@ -1,0 +1,18 @@
+Sumber: https://data.jrc.ec.europa.eu/dataset/cf7c49ea-8f00-4c5a-bd40-6f25dc341580
+Diambil: 2026-12-12 ~22:10 UTC melalui Exa web_fetch (curl terus = HTTP 200 «Request Rejected», halaman 244 bait).
+Petikan tepat (teks halaman, susun atur dibuang):
+
+# Global map of forest cover 2020 - version 4
+
+The global map of forest cover provides a spatially explicit representation of forest presence and absence for the year 2020 at 10m spatial resolution in geographical coordinates (latitude, longitude).
+
+How to cite
+
+Bourgoin, Clement; Achard, Frederic; Beuchle, Rene; Carboni, Silvia; Carreiras, Joao; Marinelli, Daniele; Rotllan-Puig, Xavier; Simonetti, Dario; Colditz, Rene (2026): Global map of forest cover 2020 - version 4. European Commission, Joint Research Centre [Dataset] doi: 10.2905/JRC.3KATEH8 PID: http://data.europa.eu/89h/cf7c49ea-8f00-4c5a-bd40-6f25dc341580
+
+Distribution: WMS — URL to access the dataset as WMS (Web Map Service)
+European Union Public Licence v. 1.2
+No limitations — Anybody can directly and anonymously access the data, without being required to register or authenticate.
+(Lesen dan syarat akses yang sama dipapar pada setiap pengedaran: Web viewer, Geotiff raster tiles, Geotiff raster map, Google Earth Engine asset, WMS.)
+
+Publications: "GFC2020 and GFT2020 can support the implementation of the EU Regulation on Deforestation-free supply chains (Regulation (EU) 2023/1115), notably in the phase of risk assessment, but their use is not mandatory, not exclusive and not legally binding."

@@ -1,0 +1,159 @@
+<?xml version='1.0' encoding="UTF-8" standalone="no" ?>
+<WMS_Capabilities version="1.3.0"  xmlns="http://www.opengis.net/wms"   xmlns:sld="http://www.opengis.net/sld"   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"   xmlns:ms="http://mapserver.gis.umn.edu/mapserver"   xsi:schemaLocation="http://www.opengis.net/wms http://schemas.opengis.net/wms/1.3.0/capabilities_1_3_0.xsd  http://www.opengis.net/sld http://schemas.opengis.net/sld/1.1.0/sld_capabilities.xsd  http://mapserver.gis.umn.edu/mapserver https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?service=WMS&amp;version=1.3.0&amp;request=GetSchemaExtension">
+
+<!-- MapServer version 7.6.2 OUTPUT=PNG OUTPUT=JPEG OUTPUT=KML SUPPORTS=PROJ SUPPORTS=AGG SUPPORTS=FREETYPE SUPPORTS=CAIRO SUPPORTS=ICONV SUPPORTS=XMP SUPPORTS=FRIBIDI SUPPORTS=WMS_SERVER SUPPORTS=WMS_CLIENT SUPPORTS=WFS_SERVER SUPPORTS=WFS_CLIENT SUPPORTS=WCS_SERVER SUPPORTS=SOS_SERVER SUPPORTS=FASTCGI SUPPORTS=GEOS SUPPORTS=PBF INPUT=JPEG INPUT=POSTGIS INPUT=ORACLESPATIAL INPUT=OGR INPUT=GDAL INPUT=SHAPEFILE -->
+
+<Service>
+  <Name>WMS</Name>
+  <Title>Public JRC API</Title>
+  <Abstract>WMS abstract</Abstract>
+  <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?"/>
+  <ContactInformation>
+  </ContactInformation>
+  <MaxWidth>2500</MaxWidth>
+  <MaxHeight>2500</MaxHeight>
+</Service>
+
+<Capability>
+  <Request>
+    <GetCapabilities>
+      <Format>text/xml</Format>
+      <DCPType>
+        <HTTP>
+          <Get><OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?"/></Get>
+          <Post><OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?"/></Post>
+        </HTTP>
+      </DCPType>
+    </GetCapabilities>
+    <GetMap>
+      <Format>image/png</Format>
+      <Format>image/jpeg</Format>
+      <Format>image/png; mode=8bit</Format>
+      <Format>image/vnd.jpeg-png</Format>
+      <Format>image/vnd.jpeg-png8</Format>
+      <Format>application/x-pdf</Format>
+      <Format>image/svg+xml</Format>
+      <Format>image/tiff</Format>
+      <Format>application/vnd.google-earth.kml+xml</Format>
+      <Format>application/vnd.google-earth.kmz</Format>
+      <Format>application/x-protobuf</Format>
+      <Format>application/json</Format>
+      <DCPType>
+        <HTTP>
+          <Get><OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?"/></Get>
+          <Post><OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?"/></Post>
+        </HTTP>
+      </DCPType>
+    </GetMap>
+  </Request>
+  <Exception>
+    <Format>XML</Format>
+    <Format>INIMAGE</Format>
+    <Format>BLANK</Format>
+  </Exception>
+  <sld:UserDefinedSymbolization SupportSLD="1" UserLayer="0" UserStyle="1" RemoteWFS="0" InlineFeature="0" RemoteWCS="0"/>
+  <Layer>
+    <Name>JRC_Imagery_20261212220724244917</Name>
+    <Title>Public JRC API</Title>
+    <Abstract>WMS abstract</Abstract>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:4326</CRS>
+    <EX_GeographicBoundingBox>
+        <westBoundLongitude>-180</westBoundLongitude>
+        <eastBoundLongitude>180</eastBoundLongitude>
+        <southBoundLatitude>-90</southBoundLatitude>
+        <northBoundLatitude>90</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox CRS="EPSG:4326"
+                minx="-90" miny="-180" maxx="90" maxy="180" />
+    <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>gfc2020_v1</Name>
+        <Title>Global forest cover 2020 (v1)</Title>
+        <Abstract>Global forest cover 2020 (v1)</Abstract>
+        <CRS>EPSG:3857</CRS>
+        <CRS>EPSG:4326</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>-170</westBoundLongitude>
+            <eastBoundLongitude>190</eastBoundLongitude>
+            <southBoundLatitude>-60.0945</southBoundLatitude>
+            <northBoundLatitude>80.0374</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:3857"
+                    minx="-1.89243e+07" miny="-8.42081e+06" maxx="2.11507e+07" maxy="1.55627e+07" />
+    <Attribution>
+        <Title>JRC</Title>
+    </Attribution>
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?request=GetMetadata&amp;layer=gfc2020_v1"/>
+        </MetadataURL>
+    </Layer>
+    <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>gfc2020_v2</Name>
+        <Title>Global forest cover 2020 (v2)</Title>
+        <Abstract>Global forest cover 2020 (v2)</Abstract>
+        <CRS>EPSG:3857</CRS>
+        <CRS>EPSG:4326</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>-180</westBoundLongitude>
+            <eastBoundLongitude>180</eastBoundLongitude>
+            <southBoundLatitude>-60</southBoundLatitude>
+            <northBoundLatitude>80</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:3857"
+                    minx="-2.00375e+07" miny="-8.39974e+06" maxx="2.00375e+07" maxy="1.55387e+07" />
+    <Attribution>
+        <Title>JRC</Title>
+    </Attribution>
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?request=GetMetadata&amp;layer=gfc2020_v2"/>
+        </MetadataURL>
+    </Layer>
+    <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>gfc2020_v3</Name>
+        <Title>Global forest cover 2020 (v3)</Title>
+        <Abstract>Global forest cover 2020 (v3)</Abstract>
+        <CRS>EPSG:3857</CRS>
+        <CRS>EPSG:4326</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>-180</westBoundLongitude>
+            <eastBoundLongitude>180</eastBoundLongitude>
+            <southBoundLatitude>-60</southBoundLatitude>
+            <northBoundLatitude>80</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:3857"
+                    minx="-2.00375e+07" miny="-8.39974e+06" maxx="2.00375e+07" maxy="1.55387e+07" />
+    <Attribution>
+        <Title>JRC</Title>
+    </Attribution>
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?request=GetMetadata&amp;layer=gfc2020_v3"/>
+        </MetadataURL>
+    </Layer>
+    <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>gfc2020_v4</Name>
+        <Title>Global forest cover 2020 (v4)</Title>
+        <Abstract>Global forest cover 2020 (v4)</Abstract>
+        <CRS>EPSG:3857</CRS>
+        <CRS>EPSG:4326</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>-180</westBoundLongitude>
+            <eastBoundLongitude>180</eastBoundLongitude>
+            <southBoundLatitude>-60</southBoundLatitude>
+            <northBoundLatitude>80</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:3857"
+                    minx="-2.00375e+07" miny="-8.39974e+06" maxx="2.00375e+07" maxy="1.55387e+07" />
+    <Attribution>
+        <Title>JRC</Title>
+    </Attribution>
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?request=GetMetadata&amp;layer=gfc2020_v4"/>
+        </MetadataURL>
+    </Layer>
+  </Layer>
+</Capability>
+</WMS_Capabilities>

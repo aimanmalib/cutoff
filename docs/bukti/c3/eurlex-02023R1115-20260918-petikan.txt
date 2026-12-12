@@ -1,0 +1,64 @@
+ on the making available on the Union market and the export from the Union of certain commodities and products associated with deforestation and forest degradation and repealing Regulation (EU) No 995/2010 
+ (Text with EEA relevance) 
+ (OJ L 150 9.6.2023, p. 206) 
+ Amended by: 
+ Official Journal 
+   No 
+ page 
+ date 
+ ►M1 
+ REGULATION (EU) 2024/3234 OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL
+  of 19 December 2024
+   L 3234 
+ 1 
+ 23.12.2024 
+ ►M2 
+ REGULATION (EU) 2025/2650 OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL
+  of 19 December 2025
+   L 2650 
+ 1 
+ 23.12.2025 
+ ►M3 
+ COMMISSION DELEGATED REGULATION (EU) 2026/2102 of 13 July 2026
+   L 2102 
+...
+ (13)  
+ ‘deforestation-free’ means: 
+ (a)  
+ that the relevant products contain, have been fed with or have been made using, relevant commodities that were produced on land that has not been subject to deforestation after 31 December, 2020; and 
+ (b)  
+ in the case of relevant products that contain or have been made using wood, that the wood has been harvested from the forest without inducing forest degradation after 31 December, 2020; 
+ (14)  
+...
+ (27)  
+ ‘plot of land’ means land within a single real-estate property, as recognised by the law of the country of production, which enjoys sufficiently homogeneous conditions to allow an evaluation of the aggregate level of risk of deforestation and forest degradation associated with relevant commodities produced on that land; 
+ (28)  
+ ‘geolocation’ means the geographical location of a plot of land described by means of latitude and longitude coordinates corresponding to at least one latitude and one longitude point and using at least six decimal digits; for plots of land of more than four hectares used for the production of the relevant commodities other than cattle, this shall be provided using polygons with sufficient latitude and longitude points to describe the perimeter of each plot of land; 
+ (29)  
+... Article 9(1)(d)
+ the geolocation of all plots of land where the relevant commodities that the relevant product contains, or has been made using, were produced, as well as the date or time range of production; where a relevant product contains or has been made with relevant commodities produced on different plots of land, the geolocation of all different plots of land shall be included; any deforestation or forest degradation on the given plots of land shall automatically disqualify all relevant commodities and relevant products from those plots of land from being placed or made available on the market or exported; for relevant products that contain or have been made using cattle, and for such relevant products that have been fed with relevant products, the geolocation shall refer to all the establishments where the cattle were kept; for all other relevant products of Annex I, the geolocation shall refer to the plots of land; 
+... Article 38
+ This Regulation shall enter into force on the twentieth day following that of its publication in the Official Journal of the European Union . 
+ 2.   
+ Subject to paragraph 3 of this Article, Articles 3 to 13, Articles 16 to 24 and Articles 26, 31 and 32 shall apply from 30 December 2026. 
+ 3.   
+ Except as regards the products covered by the Annex to Regulation (EU) No 995/2010, for operators, whether natural persons or micro- or small undertakings within the meaning of Article 3(1) or Article 3(2), first subparagraph, respectively, of Directive 2013/34/EU, irrespective of their legal form, who were established as such by 31 December 2024, the Articles referred to in paragraph 2 of this Article shall apply from 30 June 2027. 
+ ▼B 
+... ANNEX II
+ ANNEX II 
+ Due diligence statement 
+ Information to be contained in the due diligence statement in accordance with Article 4(2): 
+ 1.  
+ Operator’s name, address and, in the event of relevant commodities and relevant products entering or leaving the market, the Economic Operators Registration and Identification (EORI) number in accordance with Article 9 of Regulation (EU) No 952/2013. 
+ 2.  
+ Harmonised System code, free-text description, including the trade name as well as, where applicable, the full scientific name, and quantity of the relevant product that the operator intends to place on the market or export. For relevant products entering or leaving the market, the quantity is to be expressed in kilograms of net mass and, where applicable, in the supplementary unit set out in Annex I to Regulation (EEC) No 2658/87 against the indicated Harmonised System code or, in all other cases, expressed in net mass specifying a percentage estimate or deviation or, where applicable, volume or number of items. A supplementary unit is applicable where it is defined consistently for all possible subheadings under the Harmonised System code referred to in the due diligence statement. 
+ 3.  
+ Country of production and the geolocation of all plots of land where the relevant commodities were produced. For relevant products that contain or have been made using cattle, and for such relevant products that have been fed with relevant products, the geolocation shall refer to all the establishments where the cattle were kept. Where the relevant product contains or has been made using commodities produced in different plots of land, the geolocation of all plots of land shall be included in accordance with Article 9(1), point (d). 
+ ▼M2  ————— 
+ ▼B 
+ 5.  
+ The text: ‘By submitting this due diligence statement the operator confirms that due diligence in accordance with Regulation (EU) 2023/1115 was carried out and that no or only a negligible risk was found that the relevant products do not comply with Article 3, point (a) or (b), of that Regulation.’. 
+ 6.  
+ Signature in the following format: 
+ ‘Signed for and on behalf of: 
+ Date: 

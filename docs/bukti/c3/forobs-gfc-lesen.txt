@@ -1,0 +1,9 @@
+Sumber: https://forobs.jrc.ec.europa.eu/GFC («Global forest cover 2020 - Data Access»)
+Diambil: 2026-12-12 ~22:10 UTC melalui Exa web_search (sorotan halaman).
+Petikan tepat, bahagian «Licence»:
+
+All data here are produced under studies funded by the Directorate-General for Environment of the European Commission through the Dev-ForObs project. All data are provided free-of-charge, without restriction of use. For the full license information see the Copernicus Regulation of the European Commission.
+
+Publications, models and data products that make use of this dataset must include proper acknowledgement, including citing dataset as in the following citation:
+
+Bourgoin, Clement; Achard, Frederic; Beuchle, Rene; Carboni, Silvia; Carreiras, Joao; Marinelli, Daniele; Rotllan-Puig, Xavier; Simonetti, Dario; Colditz, Rene (2026): Global map of forest cover 2020 - version 4. European Commission, Joint Research Centre [Dataset] doi: 10.2905/JRC.3KATEH8 PID: http://data.europa.eu/89h/cf7c49ea-8f00-4c5a-bd40-6f25dc341580
