@@ -1,0 +1,17 @@
+✔ Deployed
+Deployed Cutoff to the development environment.
+ℹ The version of your app [2.1.0] that was just deployed to [development] is not eligible for the Runs on Atlassian program. Run forge eligibility to know more.
+deployed f0e82f746d5509627a7f77c69e926c5db8bbace4 to development
+forge-development-kini f0e82f7
+forge-development-sebelum ad45979
+== undur
+✔ Deployed
+Deployed Cutoff to the development environment.
+rolled development back to ad459790539351e0a7d948e18d4c90803aabfdb5
+
+real	1m49.401s
+user	0m30.018s
+sys	0m20.459s
+forge-development-kini ad45979
+forge-development-sebelum f0e82f7
+/home/claude/cutoff  f0e82f7 [main]
