@@ -1,7 +1,13 @@
 # NEXT — Cutoff
 
 ## MULA DI SINI
-- **Potongan seterusnya: C12** penyambung Teamwork Graph (MESTI bermula sebelum Kha 17 Dis 08:00 MYT), kemudian C11 Rovo.
+- **Potongan seterusnya: C11** ejen Rovo (`rovo:agent` + `action`, PRD §5.6; siap sebelum beku Kha 17 Dis 08:00 MYT), kemudian
+  **C12h** (deploy dev MAJOR + `forge install --upgrade` kedua tapak + butir wakil H6/H7).
+- **Penyambung C12 (D45):** `graph:connector` `cutoff-evidence` → `src/graph/document.ts` (bentuk dokumen) + `src/graph/sync.ts`
+  (`syncSets`/`removeSets`/`onConnectionChange`/`graphNotifier`), wiring `graphConnection` dalam `src/index.ts`; dep `graph?` dalam
+  `ShipmentDeps`/`SampleDeps`; config `rules.json` → `graph`; teks `locales/*` → `graph`; ujian `tests/graph/connector.test.ts`;
+  dokumen `docs/CONNECTOR.md`. Belum deploy: lint = 1 approval major (`docs/bukti/c12/forge-lint.txt`). C11 boleh guna semula
+  `documentsFor()` untuk jawapan berstruktur `supplier-gaps` / `list-shipments-by-verdict`.
 - **Gerbang teras C10 ✅ (13 Dis, D44):** Forge dev **versi 4** (skop major) di `one-atlas-asus` + `sasateguh-dev`, migrasi 9/9,
   bukti `docs/bukti/c10/`. Entri `masuk` + repo `~/cutoff`, tiga trek Cutoff, legasi tiga ciptaan, `hantar.json` `repo` = `~/cutoff`.
   H3 ✅ (342 ujian, 13 semakan). **H2 hidup + C9h (a)** = wakil `k-68b4edbc` (had Kha 17 Dis 12:00 MYT): bila
