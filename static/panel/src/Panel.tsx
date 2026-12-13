@@ -1,6 +1,6 @@
 // Shipment panel on a Jira work item (PELAN C7, PRD §5.5). Top to bottom (docs/REKA.md): decision lozenge + the main
 // reason in one sentence → every reason (plot, check, source, who acts) → the plot on the 2020 forest map → one primary
-// button «Create follow-up tasks» → the linked plot sets → history. All state comes from resolver `shipment.panel`.
+// button «Create follow-up tasks» → the linked plot sets → «Export» (files + evidence summary) → history. All state comes from resolver `shipment.panel`.
 import { useCallback, useEffect, useState } from 'react';
 import Lozenge from '@atlaskit/lozenge';
 import type { PanelState } from '../../../src/shipment-api.js';
@@ -13,6 +13,7 @@ import { reasonSentence, ShipmentReasons } from './ShipmentReasons.js';
 import { PanelMap } from './PanelMap.js';
 import { FollowUps } from './FollowUps.js';
 import { PlotSets } from './PlotSets.js';
+import { ExportFiles } from './ExportFiles.js';
 
 const APPEARANCE: Record<ShipmentOutcome, 'success' | 'moved' | 'removed'> = { complete: 'success', review: 'moved', blocked: 'removed' };
 
@@ -83,6 +84,7 @@ export function Panel({ s, lang, accountId }: { s: Strings; lang: string; accoun
       {plotId && <PanelMap key={plotId} s={s} lang={lang} plot={state.plots.find((p) => p.id === plotId) ?? null} />}
       <FollowUps s={s} state={state} act={act} />
       <PlotSets s={s} lang={lang} state={state} act={act} />
+      <ExportFiles s={s} lang={lang} state={state} accountId={accountId} onDone={load} />
       <details className="cutoff-history">
         <summary>{s.panel.history.heading}</summary>
         {state.audit.length === 0 ? (

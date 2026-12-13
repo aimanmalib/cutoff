@@ -41,6 +41,56 @@
       "period": "Produced {start} to {end}",
       "kg": "{kg} kg"
     },
+    "export": {
+      "heading": "Export",
+      "intro": "Clean GeoJSON, one file per country of production, for you to upload to the EU Information System yourself. Cutoff does not send anything.",
+      "button": "Export",
+      "busy": "Exporting… {done} of {total}",
+      "doneOne": "Exported 1 file.",
+      "doneMany": "Exported {count} files.",
+      "notComplete": "Shipment decision: {outcome}. Blocked plots stay out of the files; the evidence summary lists them with every open reason.",
+      "file": "{plots} plots, {suppliers}",
+      "none": "Nothing to export: no linked plot passed the checks.",
+      "noSets": "Link a plot set to export its plots.",
+      "print": "Print evidence summary",
+      "summaryDownload": "Download evidence summary",
+      "omittedHeading": "Left out of the files ({count})",
+      "omit": {
+        "fileBlocked": "Whole plot set left out. {reason}",
+        "plotBlocked": "{reason}",
+        "noGeometry": "No usable geometry was stored for this plot."
+      },
+      "failed": "Export did not finish: {error}",
+      "doc": {
+        "title": "Evidence summary for {key}",
+        "prepared": "Prepared by Cutoff on {at} from the plot sets linked to {key}.",
+        "notice": "These files are for the user to upload to the EU Information System. Cutoff does not submit anything.",
+        "decision": "Shipment decision",
+        "reasons": "Reasons",
+        "files": "Files",
+        "fileColumns": {
+          "file": "File",
+          "country": "Country",
+          "plots": "Plots",
+          "suppliers": "Suppliers"
+        },
+        "plots": "Plots in the files",
+        "plotColumns": {
+          "plot": "Plot",
+          "supplier": "Supplier",
+          "area": "Area (ha)",
+          "forest": "Forest on 31 Dec 2020",
+          "evidence": "Evidence"
+        },
+        "notScreened": "Not screened",
+        "screened": "{share} % ({layer}, {at})",
+        "noEvidence": "None",
+        "evidence": "{note} ({who}, {at})",
+        "omitted": "Left out of the files",
+        "sources": "Sources",
+        "printButton": "Print"
+      }
+    },
     "evidence": {
       "open": "Record evidence",
       "label": "What did you check?",
@@ -87,7 +137,8 @@
         "shipment.link": "Linked a plot set",
         "shipment.unlink": "Unlinked a plot set",
         "evidence.add": "Recorded evidence",
-        "tasks.create": "Created follow-up tasks"
+        "tasks.create": "Created follow-up tasks",
+        "shipment.export": "Exported plot files"
       },
       "entry": "{action} by {who} on {at}",
       "unknown": "an unknown user"

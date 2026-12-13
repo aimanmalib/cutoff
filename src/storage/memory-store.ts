@@ -1,6 +1,6 @@
 // In-memory ShipmentStore with the same behaviour as the SQL one: unit tests and the preview server (npm run pratonton).
 import type { Finding } from '../../engine/index.js';
-import type { AuditRow, EvidenceRow, LinkRow, NewPlot, NewSet, PlotRow, SetSummary, ShipmentStore } from './shipment-store.js';
+import type { AuditRow, EvidenceRow, LinkRow, NewPlot, NewSet, PlotGeometry, PlotRow, SetSummary, ShipmentStore } from './shipment-store.js';
 
 export function memoryShipmentStore(newId: () => string = counter(), now: () => Date = () => new Date()): ShipmentStore & { dump(): unknown } {
   const sets = new Map<string, SetSummary & { findings: Finding[] }>();
@@ -65,6 +65,14 @@ export function memoryShipmentStore(newId: () => string = counter(), now: () => 
     async getGeometry(plotId) {
       const p = plots.get(plotId);
       return p ? { kind: p.geometry.kind, points: p.geometry.points, polygons: p.geometry.polygons, areaHa: p.areaHa } : null;
+    },
+    async getGeometries(plotIds) {
+      const out = new Map<string, PlotGeometry>();
+      for (const id of plotIds) {
+        const p = plots.get(id);
+        if (p) out.set(id, { kind: p.geometry.kind, points: p.geometry.points, polygons: p.geometry.polygons, areaHa: p.areaHa });
+      }
+      return out;
     },
     async links(issueId) {
       return [...(links.get(issueId) ?? [])];

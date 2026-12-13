@@ -204,5 +204,11 @@
       "max": 100,
       "step": 0.5
     }
+  },
+  "export": {
+    "_note": "Export on the shipment panel (PRD §4.1.5, engine/export.ts): one clean GeoJSON file per country of production for the user to upload; Cutoff never submits. fileName and summaryName take {key} (work item key) and {country}. pagePlots = plots whose geometry one resolver call returns. Edit here, not in code.",
+    "fileName": "{key}-{country}-plots.geojson",
+    "summaryName": "{key}-evidence-summary.html",
+    "pagePlots": 400
   }
 }

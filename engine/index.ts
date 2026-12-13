@@ -29,3 +29,15 @@ export {
   type ReasonCode,
   type ShipmentOutcome,
 } from './decision.js';
+export {
+  buildExport,
+  coordinateText,
+  exportRules,
+  type ExportFile,
+  type ExportOmission,
+  type ExportPlot,
+  type ExportResult,
+  type ExportRules,
+  type ExportSet,
+  type OmitWhy,
+} from './export.js';

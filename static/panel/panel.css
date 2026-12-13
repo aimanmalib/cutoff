@@ -50,3 +50,12 @@
 .cutoff-admin-form input[type='number']:focus { outline: none; border-color: var(--ds-border-focused, #388bff); box-shadow: inset 0 0 0 1px var(--ds-border-focused, #388bff); }
 .cutoff-activity { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ds-border, #091e4224); }
 .cutoff-activity li { padding: var(--ds-space-100, 8px) 0; border-bottom: 1px solid var(--ds-border, #091e4224); overflow-wrap: anywhere; }
+
+/* Export (PELAN C8): file links are the file names themselves, in the code face; the print frame is never seen. */
+.cutoff-export { display: grid; gap: var(--ds-space-100, 8px); }
+.cutoff-export .cutoff-subhead { margin-bottom: 0; }
+.cutoff-files { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ds-border, #091e4224); }
+.cutoff-files li { display: grid; gap: var(--ds-space-025, 2px); padding: var(--ds-space-100, 8px) 0; border-bottom: 1px solid var(--ds-border, #091e4224); min-width: 0; }
+.cutoff-file-name { font-family: var(--ds-font-family-code, ui-monospace, monospace); overflow-wrap: anywhere; text-underline-offset: 2px; }
+.cutoff-export-summary { align-items: center; }
+.cutoff-print-frame { position: absolute; width: 0; height: 0; border: 0; visibility: hidden; }

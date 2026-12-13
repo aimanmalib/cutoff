@@ -41,6 +41,56 @@
       "period": "Dihasilkan {start} hingga {end}",
       "kg": "{kg} kg"
     },
+    "export": {
+      "heading": "Eksport",
+      "intro": "GeoJSON bersih, satu fail bagi setiap negara pengeluaran, untuk anda muat naik sendiri ke Sistem Maklumat EU. Cutoff tidak menghantar apa-apa.",
+      "button": "Eksport",
+      "busy": "Mengeksport… {done} daripada {total}",
+      "doneOne": "1 fail dieksport.",
+      "doneMany": "{count} fail dieksport.",
+      "notComplete": "Keputusan penghantaran: {outcome}. Plot yang disekat tidak dimasukkan ke dalam fail; ringkasan bukti menyenaraikannya bersama setiap sebab terbuka.",
+      "file": "{plots} plot, {suppliers}",
+      "none": "Tiada apa untuk dieksport: tiada plot dipaut yang lulus semakan.",
+      "noSets": "Paut satu set plot untuk mengeksport plotnya.",
+      "print": "Cetak ringkasan bukti",
+      "summaryDownload": "Muat turun ringkasan bukti",
+      "omittedHeading": "Tidak dimasukkan ke dalam fail ({count})",
+      "omit": {
+        "fileBlocked": "Seluruh set plot tidak dimasukkan. {reason}",
+        "plotBlocked": "{reason}",
+        "noGeometry": "Tiada geometri yang boleh dipakai disimpan bagi plot ini."
+      },
+      "failed": "Eksport tidak selesai: {error}",
+      "doc": {
+        "title": "Ringkasan bukti bagi {key}",
+        "prepared": "Disediakan oleh Cutoff pada {at} daripada set plot yang dipaut kepada {key}.",
+        "notice": "Fail ini untuk pengguna muat naik ke Sistem Maklumat EU. Cutoff tidak menghantar apa-apa.",
+        "decision": "Keputusan penghantaran",
+        "reasons": "Sebab",
+        "files": "Fail",
+        "fileColumns": {
+          "file": "Fail",
+          "country": "Negara",
+          "plots": "Plot",
+          "suppliers": "Pembekal"
+        },
+        "plots": "Plot dalam fail",
+        "plotColumns": {
+          "plot": "Plot",
+          "supplier": "Pembekal",
+          "area": "Keluasan (ha)",
+          "forest": "Hutan pada 31 Dis 2020",
+          "evidence": "Bukti"
+        },
+        "notScreened": "Belum disaring",
+        "screened": "{share} % ({layer}, {at})",
+        "noEvidence": "Tiada",
+        "evidence": "{note} ({who}, {at})",
+        "omitted": "Tidak dimasukkan ke dalam fail",
+        "sources": "Sumber",
+        "printButton": "Cetak"
+      }
+    },
     "evidence": {
       "open": "Rekod bukti",
       "label": "Apa yang anda semak?",
@@ -87,7 +137,8 @@
         "shipment.link": "Memaut set plot",
         "shipment.unlink": "Menyahpaut set plot",
         "evidence.add": "Merekod bukti",
-        "tasks.create": "Mencipta tugasan susulan"
+        "tasks.create": "Mencipta tugasan susulan",
+        "shipment.export": "Mengeksport fail plot"
       },
       "entry": "{action} oleh {who} pada {at}",
       "unknown": "pengguna tidak dikenali"

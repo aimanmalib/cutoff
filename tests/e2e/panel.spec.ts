@@ -105,6 +105,38 @@ test('save a set, link it to a shipment, create follow-ups, record evidence → 
   await shot(page, 'panel-evidenced', info.project.name);
 });
 
+test('export: one clean GeoJSON per country + evidence summary; label «Export», no «Submit»', async ({ page }, info) => {
+  test.setTimeout(150_000);
+  const tag = `${info.project.name}-${Date.now()}`;
+  const supplier = `Koperasi Eksport ${tag}`;
+  const issue = String(20000 + Math.floor(Math.random() * 70000));
+  await saveExampleSet(page, supplier);
+  await page.goto(`/panel/?issue=${issue}`);
+  const exporter = page.getByTestId('export');
+  await expect(exporter.getByRole('button', { name: en.panel.export.button, exact: true })).toBeDisabled();
+  await page.locator('#cutoff-link-set').selectOption(await page.locator('#cutoff-link-set option', { hasText: supplier }).getAttribute('value'));
+  await page.getByRole('button', { name: en.panel.sets.link }).click();
+  await expect(page.getByTestId('linked-sets')).toContainText(supplier, { timeout: 30_000 });
+  await expect(page.getByRole('button', { name: /submit/i })).toHaveCount(0);
+  await exporter.getByRole('button', { name: en.panel.export.button, exact: true }).click();
+  await expect(page.getByTestId('export-status')).toHaveText(en.panel.export.doneOne, { timeout: 30_000 });
+  const key = `CUT-${Number(issue) - 10000}`;
+  const file = page.getByTestId('export-files').getByRole('link', { name: `${key}-CI-plots.geojson` });
+  await expect(file).toHaveAttribute('download', `${key}-CI-plots.geojson`);
+  const geojson = await file.evaluate(async (a: HTMLAnchorElement) => (await fetch(a.href)).text());
+  const fc = JSON.parse(geojson) as { type: string; features: { properties: Record<string, unknown> }[] };
+  expect(fc.type).toBe('FeatureCollection');
+  expect(fc.features.length).toBeGreaterThan(0);
+  for (const f of fc.features) expect(f.properties).toMatchObject({ ProducerName: supplier, ProducerCountry: 'CI' });
+  const summary = exporter.getByRole('link', { name: en.panel.export.summaryDownload });
+  const html = await summary.evaluate(async (a: HTMLAnchorElement) => (await fetch(a.href)).text());
+  expect(html).toContain(fillT(en.panel.export.doc.title, { key }));
+  expect(html).toContain(en.panel.export.doc.notice);
+  await expect(page.locator('details.cutoff-history')).toContainText(en.panel.history.action['shipment.export']);
+  await noSideScroll(page);
+  await shot(page, 'panel-export', info.project.name);
+});
+
 test('panel in Malay, dark, 320 px: blocked with no set, link form and history open without side scroll', async ({ page }, info) => {
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto(`/panel/?lang=ms&theme=dark&issue=${90000 + Math.floor(Math.random() * 9000)}`);

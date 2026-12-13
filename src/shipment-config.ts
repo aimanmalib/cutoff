@@ -14,6 +14,7 @@ export function shipmentConfig(imagePrefix: string = rules.screening.wmsUrl): Sh
     maxPlots: rules.geometry.limits.placesPerStatement,
     maxRequestBytes: rules.transport.frontEndInvokeMaxBytes,
     adminModuleKey: ADMIN_MODULE_KEY,
+    export: { pagePlots: rules.export.pagePlots },
     imagePrefix,
   };
 }

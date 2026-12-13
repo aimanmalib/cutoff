@@ -55,6 +55,23 @@ describe('sqlShipmentStore', () => {
     expect(rows[0]!.screening).toMatchObject({ forestShare: 0.2 });
   });
 
+  it('reads geometry of many plots in one bound statement (export pages)', async () => {
+    const { calls, store } = fake({
+      'SELECT id, kind, geometry': [
+        { id: 'p1', kind: 'point', geometry: '{"points":[[-5.5,6.5]],"polygons":[]}', area_ha: '2.5' },
+        { id: 'p2', kind: 'odd', geometry: 'not json', area_ha: null },
+      ],
+    });
+    const got = await store.getGeometries(['p1', 'p2']);
+    expect(calls).toHaveLength(1);
+    expect(calls[0]!.q).toContain('WHERE id IN (?, ?)');
+    expect(calls[0]!.args).toEqual(['p1', 'p2']);
+    expect(got.get('p1')).toEqual({ kind: 'point', points: [[-5.5, 6.5]], polygons: [], areaHa: 2.5 });
+    expect(got.get('p2')).toEqual({ kind: 'other', points: [], polygons: [], areaHa: null });
+    expect((await store.getGeometries([])).size).toBe(0);
+    expect(calls).toHaveLength(1);
+  });
+
   it('marks a set ready only when every plot arrived', async () => {
     const { calls, store } = fake({ 'SELECT COUNT(*)': [{ n: 2 }], 'SELECT plot_count': [{ plot_count: 2 }] });
     expect(await store.finishSet('s1')).toEqual({ saved: 2, expected: 2, ready: true });

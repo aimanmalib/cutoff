@@ -16,6 +16,7 @@ const config: api.ShipmentConfig = {
   maxRequestBytes: rules.transport.frontEndInvokeMaxBytes,
   adminModuleKey: 'cutoff-admin',
   imagePrefix: WMS,
+  export: { pagePlots: 2 },
 };
 
 function setup() {
@@ -183,6 +184,32 @@ describe('shipment panel', () => {
     expect((await api.panel(null, panelCaller, deps)).decision.outcome).toBe('complete');
     await api.unlinkSet({ setId }, panelCaller, deps);
     expect((await api.panel(null, panelCaller, deps)).decision.outcome).toBe('blocked');
+  });
+});
+
+describe('export (PELAN C8)', () => {
+  it('pages through the linked plots with geometry, then audits the export; pages come from the context only', async () => {
+    const { deps, store } = setup();
+    const blocked = { check: 'G4', outcome: 'blocked', reason: 'selfCrossing', params: {} };
+    const { setId } = await saveSet(deps, [plot(0, 0), plot(1, 0), plot(2, 0, [blocked])]);
+    await api.linkSet({ setId }, panelCaller, deps);
+    const first = await api.exportPage({ page: 0 }, panelCaller, deps);
+    expect(first).toMatchObject({ page: 0, pages: 2 });
+    expect(first.sets).toEqual([{ id: setId, supplier: 'Koperasi Contoh', commodity: 'cocoa', country: 'CI', findings: [] }]);
+    expect(first.plots.map((p) => [p.index, p.kind, p.polygons.length])).toEqual([[0, 'polygon', 1], [1, 'polygon', 1]]);
+    expect((await store.auditFor(`issue:${panelCaller.issueId}`, 10)).map((a) => a.action)).not.toContain('shipment.export');
+    const last = await api.exportPage({ page: 1 }, panelCaller, deps);
+    expect(last.plots.map((p) => [p.index, p.findings[0]?.check])).toEqual([[2, 'G4']]);
+    expect((await store.auditFor(`issue:${panelCaller.issueId}`, 10)).map((a) => a.action)[0]).toBe('shipment.export');
+    const ask = api.answer(api.exportPage);
+    expect(await ask({ page: 2 }, panelCaller, deps)).toHaveProperty('error');
+    expect(await ask({ page: -1 }, panelCaller, deps)).toHaveProperty('error');
+    expect(await ask({ page: 0 }, pageCaller, deps)).toEqual({ error: 'no work item in the context' });
+  });
+
+  it('with nothing linked returns one empty page', async () => {
+    const { deps } = setup();
+    expect(await api.exportPage({}, panelCaller, deps)).toEqual({ sets: [], plots: [], page: 0, pages: 1 });
   });
 });
 

@@ -106,6 +106,8 @@ export interface ShipmentStore {
   setFindings(ids: readonly string[]): Promise<Map<string, Finding[]>>;
   getPlots(setIds: readonly string[]): Promise<PlotRow[]>;
   getGeometry(plotId: string): Promise<PlotGeometry | null>;
+  /** Geometry of several plots at once (the export pages through the linked plots). */
+  getGeometries(plotIds: readonly string[]): Promise<Map<string, PlotGeometry>>;
   links(issueId: string): Promise<LinkRow[]>;
   link(issueId: string, setId: string, commodity: string, quantityKg: number | null): Promise<void>;
   unlink(issueId: string, setId: string): Promise<void>;
@@ -127,6 +129,10 @@ const parse = <T>(text: unknown, fallback: T): T => {
     return fallback;
   }
 };
+function geometryOf(r: { kind: string; geometry: string; area_ha: number | null }): PlotGeometry {
+  const g = parse<{ points: Position[]; polygons: PolygonRings[] }>(r.geometry, { points: [], polygons: [] });
+  return { kind: r.kind === 'point' || r.kind === 'polygon' ? r.kind : 'other', points: g.points, polygons: g.polygons, areaHa: r.area_ha === null ? null : Number(r.area_ha) };
+}
 const marks = (n: number) => Array.from({ length: n }, () => '?').join(', ');
 
 interface SetRowSql {
@@ -248,10 +254,15 @@ export function sqlShipmentStore(sql: SqlLike, newId: () => string = () => crypt
     },
     async getGeometry(plotId) {
       const { rows } = await run<{ kind: string; geometry: string; area_ha: number | null }>('SELECT kind, geometry, area_ha FROM plot WHERE id = ?', plotId);
-      const r = rows[0];
-      if (!r) return null;
-      const g = parse<{ points: Position[]; polygons: PolygonRings[] }>(r.geometry, { points: [], polygons: [] });
-      return { kind: r.kind === 'point' || r.kind === 'polygon' ? r.kind : 'other', points: g.points, polygons: g.polygons, areaHa: r.area_ha === null ? null : Number(r.area_ha) };
+      return rows[0] ? geometryOf(rows[0]) : null;
+    },
+    async getGeometries(plotIds) {
+      if (plotIds.length === 0) return new Map();
+      const { rows } = await run<{ id: string; kind: string; geometry: string; area_ha: number | null }>(
+        `SELECT id, kind, geometry, area_ha FROM plot WHERE id IN (${marks(plotIds.length)})`,
+        ...plotIds,
+      );
+      return new Map(rows.map((r) => [r.id, geometryOf(r)]));
     },
     async links(issueId) {
       const { rows } = await run<{ plot_set_id: string; commodity: string; quantity_kg: unknown }>(

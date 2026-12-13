@@ -1,7 +1,7 @@
 // Resolver functions behind the shipment panel (jira:issuePanel), the admin page (jira:adminPage) and «Save plot set» on
 // the Cutoff page. Pure: Forge wiring lives in src/index.ts, the preview server wires the same functions to memory storage.
 // The work item always comes from the Forge context (Caller), never from the payload.
-import { decide, decisionRules, followUps, OUTCOMES, type Decision, type Finding, type FollowUp, type Outcome } from '../engine/index.js';
+import { decide, decisionRules, followUps, OUTCOMES, type Decision, type ExportPlot, type ExportSet, type Finding, type FollowUp, type Outcome } from '../engine/index.js';
 import { isLonLat, isPolygon } from './geometry-guard.js';
 import type { NewPlot, NewSet, PlotRow, SetSummary, ShipmentStore, StoredScreening } from './storage/shipment-store.js';
 
@@ -26,6 +26,8 @@ export interface ShipmentConfig {
   maxPlots: number;
   maxRequestBytes: number;
   adminModuleKey: string;
+  /** config/rules.json → export (pagePlots = plots with geometry per `shipment.export` call). */
+  export: { pagePlots: number };
   /** Stored map images must start with the WMS URL (config/rules.json screening.wmsUrl; the preview uses its own). */
   imagePrefix: string;
 }
@@ -246,6 +248,38 @@ export async function plotGeometry(payload: unknown, caller: Caller, deps: Shipm
   return deps.store.getGeometry(text(obj(payload).plotId, 'plotId', 36));
 }
 
+/** One page of the export: the linked sets (with their file findings) and the next slice of plots with geometry. */
+export interface ExportPage {
+  sets: ExportSet[];
+  plots: ExportPlot[];
+  page: number;
+  pages: number;
+}
+
+export async function exportPage(payload: unknown, caller: Caller, deps: ShipmentDeps): Promise<ExportPage> {
+  const issueId = issueOf(caller);
+  const page = Number(obj(payload).page ?? 0);
+  if (!Number.isInteger(page) || page < 0) fail('page must be a whole number');
+  await deps.ready?.();
+  const ids = (await deps.store.links(issueId)).map((l) => l.setId);
+  const [sets, fileFindings, rows] = await Promise.all([deps.store.getSets(ids), deps.store.setFindings(ids), deps.store.getPlots(ids)]);
+  const size = Math.max(1, deps.config.export.pagePlots);
+  const pages = Math.max(1, Math.ceil(rows.length / size));
+  if (page >= pages) fail('no such export page');
+  const slice = rows.slice(page * size, (page + 1) * size);
+  const geometry = await deps.store.getGeometries(slice.map((r) => r.id));
+  if (page === pages - 1) await deps.store.audit(caller.accountId, 'shipment.export', `issue:${issueId}`, { sets: sets.length, plots: rows.length });
+  return {
+    sets: sets.map((x) => ({ id: x.id, supplier: x.supplier, commodity: x.commodity, country: x.country, findings: fileFindings.get(x.id) ?? [] })),
+    plots: slice.map((r) => {
+      const g = geometry.get(r.id);
+      return { id: r.id, setId: r.setId, index: r.index, label: r.label, kind: g?.kind ?? 'other', points: g?.points ?? [], polygons: g?.polygons ?? [], areaHa: g?.areaHa ?? r.areaHa, findings: r.findings };
+    }),
+    page,
+    pages,
+  };
+}
+
 export async function linkSet(payload: unknown, caller: Caller, deps: ShipmentDeps): Promise<{ ok: true }> {
   const issueId = issueOf(caller);
   const p = obj(payload);
@@ -346,6 +380,7 @@ export const SHIPMENT_FUNCTIONS: Readonly<Record<string, (payload: unknown, call
   'set.finish': saveFinish,
   'shipment.panel': panel,
   'shipment.geometry': plotGeometry,
+  'shipment.export': exportPage,
   'shipment.link': linkSet,
   'shipment.unlink': unlinkSet,
   'shipment.evidence': addEvidence,
