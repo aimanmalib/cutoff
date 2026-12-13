@@ -1,8 +1,18 @@
 # NEXT — Cutoff
 
 ## MULA DI SINI
-- **Potongan seterusnya: C13** — laman demo penuh (`site/`, di belakang pratonton W1; baca `docs/REKA.md`, skil
-  `impeccable` + `frontend-design` sebelum UI). R1 hanya bila muat sebelum beku Kha 17 Dis 08:00 MYT.
+- **Potongan seterusnya: C13h** — deploy laman `v0.2.0` (pratonton; `df -h /` dahulu; `cd site && bash deploy/deploy.sh v0.2.0`),
+  WebKit iPhone 13 pratonton tanpa limpahan, `~/bin/meta-awam https://cutoff.sasateguh.com/` rc 0. R1 hanya bila muat sebelum
+  beku Kha 17 Dis 08:00 MYT.
+- **Laman C13 ✅ (D49):** `/` (`app/(site)/page.tsx`), `/try` (`components/check/{checker,results,plot-map,texts,verdict-mark}`,
+  `lib/engine.ts`), `/judges` (`components/judges/guide.tsx` atas `site/content/judges.md`), `/deck` (`app/deck/route.ts`, 404
+  semasa menunggu). Enjin laman = `src/site/bundle.ts` → `node scripts/jana-laman.mjs` (bundle, `forest-tile.bin`, borders,
+  `content/`, `site/data/try.json`; `--semak` = basi?). **Ubah `docs/JUDGES.md` / `docs/deck.pdf` / `locales/` / `config/` =
+  jalankan semula `node scripts/jana-laman.mjs` dan komit** (`tests/site-try.test.ts` merah jika lupa). Contoh = `site/data/try-input.json`.
+  Pautan pasang = `site/kit.config.json` `install` (J2 mengisi; kosong = «published with the production build»). Tangkapan
+  produk `site/public/product/` = pratonton C9; ganti dengan tangkapan Jira sebenar bila wakil `k-68b4edbc` tiba.
+  E2e laman: `berat --resepi node --rangkaian --hanya sandbox --dari <salinan site/ tanpa deploy/site.env> -- '<npm ci; build; e2e>'`
+  (kolam tiada pustaka pelayar).
 - **C12h ✅ (D48):** Forge dev **versi 5** di `one-atlas-asus` + `sasateguh-dev` (`docs/bukti/c12h/`). Wakil **k-535f8f89** (H6 Rovo
   Chat → `~/hackathon/entri/2026-codegeist-2026/bukti/cutoff-h6/transkrip.txt`) + **k-ceebd3f4** (H7 Connect + Rovo Search →
   `bukti/cutoff-h7/catatan.txt`), had Jum 18 Dis 12:00 MYT. Bila wujud: salin ke `docs/bukti/h6|h7/`, banding dengan JUDGES,
