@@ -1,0 +1,48 @@
+# C10 — forge lint / deploy / install --upgrade (2026-12-13T14:39:00Z siap; HEAD 5949418)
+## npx forge lint (sebelum deploy)
+Press Ctrl+C to cancel.
+
+/home/claude/cutoff/manifest.yml
+0:0     approval This deployment triggers a major version upgrade in the default environment because: Change due to scope modification
+For more information, see: https://go.atlassian.com/forge-major-app-version-upgrades  MAJOR_VERSION_RULE
+
+⚠ 1 issue (0 errors, 0 warnings, 1 approval)
+  Issue found is not automatically fixable with forge lint.
+## bash scripts/forge-deploy.sh development --approve MAJOR_VERSION_RULE
+bina ok
+Deploying your app to the development environment.
+Press Ctrl+C to cancel.
+
+Running forge lint...
+No issues found.
+
+Deploying Cutoff to development...
+
+ℹ Packaging app files
+ℹ Uploading app
+ℹ Validating manifest
+ℹ Deploying to environment
+
+✔ Deployed
+
+Deployed Cutoff to the development environment with 1 approval acknowledged.
+
+We've detected new scopes or egress URLs in your app.
+Run forge install --upgrade and restart your tunnel to put them into effect.
+
+ℹ The version of your app [4.0.0] that was just deployed to [development] is not eligible for the Runs on Atlassian program. Run forge eligibility to know more.
+
+To know more about Runs on Atlassian, go to https://go.atlassian.com/runs-on-atlassian.
+deployed 594941843e09069120d429943af4bd80e78b40bc to development
+## npx forge install --upgrade -e development -s <tapak> -p Jira --confirm-scopes --non-interactive
+Upgrading your app in development...
+✔ Upgrade complete!
+
+Your app in the development environment is now the latest in Jira on one-atlas-asus.atlassian.net.
+Upgrading your app in development...
+✔ Upgrade complete!
+
+Your app in the development environment is now the latest in Jira on sasateguh-dev.atlassian.net.
+## npx forge install list
+│ 4e55e25f-4759-4343-9c37-06b0db1e96a3 │ development │ Site         │ sasateguh-dev.atlassian.net: Jira  │ 4       │ Up-to-date │
+│ 99e62971-6d9f-4c64-9f98-ae9d3edf3faf │ development │ Site         │ one-atlas-asus.atlassian.net: Jira │ 4       │ Up-to-date │

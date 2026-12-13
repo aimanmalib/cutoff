@@ -1,0 +1,6 @@
+# webtrigger dev cutoff-p0-sql selepas naik taraf (migrasi; 9 = v001…v009) + forge logs 30 min
+one-atlas-asus ok=True applied=[] known=9 v001_create_supplier v002_create_plot_set v003_create_plot v004_create_shipment_link v005_create_evidence v006_create_audit_log v007_create_screening_cache v008_create_plot_set_file v009_create_setting
+sasateguh-dev ok=True applied=[] known=9 v001_create_supplier v002_create_plot_set v003_create_plot v004_create_shipment_link v005_create_evidence v006_create_audit_log v007_create_screening_cache v008_create_plot_set_file v009_create_setting
+## forge logs -e development -s 30m: 7 baris, 'error' = 0
+"event":"sql.migrate","applied":["v008_create_plot_set_file","v009_create_setting"]
+"event":"sql.migrate","applied":["v007_create_screening_cache","v008_create_plot_set_file","v009_create_setting"]

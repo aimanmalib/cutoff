@@ -1,0 +1,17 @@
+# python3 ~/hackathon/semak_hantar.py 2026-codegeist-2026 --repo ~/cutoff (selepas masuk + hantar.json repo; hackathon d75470c1)
+GAGAL    video:youtube                              hantar.json — V12: youtube[] kosong — muat naik Unlisted (aliran sedia ada, akaun `fakta youtube`) dan rekod pautan, atau youtube_sebab bila platform melarang pautan luar
+GAGAL    repo:readme                                /home/claude/cutoff — tiada README (README.md, readme.md, README.MD, README)
+GAGAL    repo:gilap readme                          /home/claude/cutoff — rc 1: README cutoff: GAGAL ✗1 (ada) ⚠1 · entri 2026-codegeist-2026 | ✗ ada — tiada README.md di /home/claude/cutoff | ⚠ deskripsi — tiada deskripsi repo GitHub (repo priva
+AMARAN   youtube                                    hantar.json — senarai kosong — isi dari peraturan rasmi acara atau sahkan memang tiada
+AMARAN   teks                                       hantar.json — senarai kosong — isi dari peraturan rasmi acara atau sahkan memang tiada
+AMARAN   pelajaran:P-README                         /home/claude/cutoff — README.md wujud
+AMARAN   pelajaran:P6-had-jujur-di-bawah            /home/claude/cutoff — seksyen 'Honest limits' wujud dan bermula selepas baris 60
+AMARAN   pelajaran:P7-juri-2-minit                  /home/claude/cutoff — seksyen 'Judging quick start'/'Judges in 2 minutes' dalam 60 baris pertama
+AMARAN   pelajaran:P10-baris-pautan-rumah           /home/claude/cutoff — 25 baris pertama README: pautan «▶︎ video, N s» (YouTube/Vimeo/Loom atau fail video) + pautan PDF (dek/pek juri) — tiada: video ▶︎ bertempoh, PDF
+AMARAN   pelajaran:P13-luput-hingga-penjurian       /home/claude/cutoff — tarikh luput/autorun dalam config dijejak ≥ akhir penjurian (PL-143): lantai 2027-01-05 20:00 UTC (tutup + 14 hari penjurian), 6 tarikh — LUPUT SEBELUM penjurian tamat (lanjutkan +
+AMARAN   pelajaran:P15-anggaran-selepas-naik-taraf  /home/claude/cutoff — anggaran peluang entri lebih baharu daripada komit kod terakhir dan ≤ T−6 j (PL-42, PL-145): anggaran 2026-12-11 00:31 UTC — anggaran 2026-12-11 00:31 UTC lebih lama daripada kom
+AMARAN   pelajaran:P40-pesaing-sampel               /home/claude/cutoff — jadual pesaing pra-hantar ialah sampel: sumber terhad / dilangkau mesti direkod di sebelah anggaran (PL-157, PL-136): imbasan 2026-12-11 00:40 UTC — SAMPEL, bukan medan: github: terh
+AMARAN   pelajaran:P29-perlu-manusia-tanpa-bukti    /home/claude/cutoff — ayat «needs a person / left out / perlu manusia» disertai bukti laluan mesin dicuba (PL-34): 18 sumber teks — SAHKAN LALUAN MESIN (akaun ujian, pandu, API) sebelum membuang trek/ci
+AMARAN   angka                                      entri.json — tiada angka kanonik — isi entri.json angka[] dari fail ukuran repo
+GAGAL 3 · AMARAN 11 · LANGKAU 4 · LULUS 89
+GAGAL 3 · AMARAN 11 · LANGKAU 4 · LULUS 89
