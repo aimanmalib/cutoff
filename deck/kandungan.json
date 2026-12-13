@@ -1,0 +1,156 @@
+{
+  "tajuk": "Cutoff",
+  "bahasa": "en",
+  "label": "Codegeist 2026 · Apps for Specialized Industries",
+  "sumber": [
+    "docs/JUDGES.md",
+    "docs/CHECKS.md",
+    "docs/TEST-RESULTS.md",
+    "docs/SOURCES.md"
+  ],
+  "tema": [
+    "deck/tema.css"
+  ],
+  "slaid": [
+    {
+      "jenis": "kulit",
+      "tajuk": "Cutoff",
+      "lead": "Checks the plot files behind an EU-bound commodity shipment and puts one decision on its Jira work item.",
+      "kaki": [
+        "https://cutoff.sasateguh.com",
+        "Built on Atlassian Forge for Jira. Aiman Malib (Malaysia), solo."
+      ]
+    },
+    {
+      "jenis": "biasa",
+      "tajuk": "Every plot, from 30 December 2026",
+      "kriteria": "Potential Impact",
+      "poin": [
+        "Cocoa, coffee, palm oil, rubber, soya, wood and cattle entering the EU need the location of every plot they came from.",
+        "Those files come from many suppliers, and many are wrong: a point for a large plot, latitude and longitude swapped, outlines that cross, rounded digits.",
+        "Today someone finds out at declaration time. Cutoff finds out on the shipment's work item."
+      ],
+      "gambar": "../video/assets/panel-disekat.png",
+      "kapsyen": "A blocked palm oil shipment in the Cutoff panel"
+    },
+    {
+      "jenis": "biasa",
+      "tajuk": "One decision, every reason, who acts",
+      "kriteria": "Innovation/Idea",
+      "poin": [
+        "Evidence complete, Needs review or Blocked, on the work item where the shipment is already tracked.",
+        "Each reason names the plot, the check, the quoted rule and who must act: supplier or compliance.",
+        "Create follow-up tasks turns the reasons into sub-tasks with the fix written in."
+      ],
+      "gambar": "../video/assets/panel-semakan.png",
+      "kapsyen": "The cocoa shipment that needs review"
+    },
+    {
+      "jenis": "biasa",
+      "tajuk": "The 2020 forest map, plot by plot",
+      "kriteria": "Innovation/Idea",
+      "poin": [
+        "Cutoff reads the JRC Global Forest Cover 2020 map for the exact outline, at about 10 m per pixel, and counts the forest pixels inside it.",
+        "Forest on 31 December 2020 means Needs review with a named reviewer, never an automatic Blocked.",
+        "Every result says it is a screening signal, not a compliance decision."
+      ],
+      "gambar": "../video/assets/semakan-terang.png",
+      "kapsyen": "Check a plot file: share of the plot that was forest in 2020"
+    },
+    {
+      "jenis": "angka",
+      "tajuk": "Checks before the map",
+      "kriteria": "Technological Implementation",
+      "angka": [
+        {
+          "nilai": "13",
+          "label": "geometry checks, G1 to G13, each with its rule"
+        },
+        {
+          "nilai": "1.2 s",
+          "label": "forest screening from the Forge runtime, cold p95"
+        },
+        {
+          "nilai": "40 ms",
+          "label": "same plot again, from the cache"
+        }
+      ],
+      "kaki": [
+        "Measured from the Forge runtime; the full tables are in the repository's test results."
+      ]
+    },
+    {
+      "jenis": "biasa",
+      "tajuk": "How it is built",
+      "kriteria": "Technological Implementation",
+      "poin": [
+        "Forge Custom UI in React with the Atlassian Design System: a project page, a work item panel and an admin page.",
+        "One engine in plain TypeScript runs in the app and on the demo site. Every threshold lives in config, not in code.",
+        "Plot sets in Forge SQL. The only outside call is the JRC map service; nothing else leaves Atlassian."
+      ]
+    },
+    {
+      "jenis": "biasa",
+      "tajuk": "At home in Jira, light and dark",
+      "kriteria": "Design",
+      "poin": [
+        "Atlassian Design System tokens and lozenges, so Cutoff follows the Jira theme.",
+        "Each decision has a word and a shape, never colour alone.",
+        "Every screen in English and Malay."
+      ],
+      "gambar": "../video/assets/semakan-gelap.png",
+      "kapsyen": "The same check in the dark theme"
+    },
+    {
+      "jenis": "biasa",
+      "tajuk": "Export what the EU system accepts",
+      "kriteria": "Potential Impact",
+      "poin": [
+        "One clean GeoJSON file per country of production, at six decimal digits.",
+        "Blocked plots stay out of the files and are named in a printable evidence summary.",
+        "Cutoff never submits anything: the user uploads the files to the EU Information System."
+      ],
+      "gambar": "../video/assets/panel-eksport.png",
+      "kapsyen": "Export on the soya shipment"
+    },
+    {
+      "jenis": "angka",
+      "tajuk": "Try it with sample data",
+      "kriteria": "Presentation",
+      "angka": [
+        {
+          "nilai": "6",
+          "label": "steps in the judge guide"
+        },
+        {
+          "nilai": "5",
+          "label": "shipment work items from one Load sample"
+        },
+        {
+          "nilai": "40",
+          "label": "synthetic plots from 6 fictional suppliers"
+        },
+        {
+          "nilai": "2 / 1 / 2",
+          "label": "Evidence complete / Needs review / Blocked"
+        }
+      ],
+      "kaki": [
+        "https://cutoff.sasateguh.com",
+        "Numbers generated from the sample data in the repository."
+      ]
+    },
+    {
+      "jenis": "biasa",
+      "tajuk": "What Cutoff does not do",
+      "kriteria": "Presentation",
+      "poin": [
+        "It does not file anything with the EU Information System.",
+        "It does not decide compliance: the forest result is one official map, used as a signal.",
+        "Sample plots are synthetic shapes. They do not represent real farms or companies."
+      ],
+      "gambar": "../video/assets/contoh-dimuat.png",
+      "kapsyen": "The sample loaded in project CUT"
+    }
+  ]
+}
