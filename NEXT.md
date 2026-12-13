@@ -1,9 +1,21 @@
 # NEXT — Cutoff
 
 ## MULA DI SINI
-- **Potongan seterusnya: J1** (PELAN baris J1: rangka pakej juri `entri.py hantar` → `hantar.json`, kunci Cutoff sahaja), kemudian
-  **C10** gerbang teras — sertakan **C9h (a)**: deploy major (skop D39 + `manage:jira-configuration`), «Load sample» hidup di
-  `one-atlas-asus`, lima panel = jadual `docs/JUDGES.md`, «Remove sample», bukti `docs/bukti/c9h/`.
+- **Potongan seterusnya: C10** gerbang teras (≤ Rabu 16 Dis 04:00 MYT) — sertakan **C9h (a)**: deploy major (skop D39 +
+  `manage:jira-configuration`), «Load sample» hidup di `one-atlas-asus`, lima panel = jadual `docs/JUDGES.md`, «Remove sample»,
+  bukti `docs/bukti/c9h/`; kemudian `entri.py status … masuk --repo ~/cutoff` + tiga trek + RT-P6.
+- **Pakej juri J1 (D43):** dek `deck/kandungan.json` + `deck/tema.css` → `python3 -P -E ~/hackathon/pakej dek ~/cutoff` →
+  `docs/deck.pdf` + `deck/JANA.json` (semak: `python3 -P -E ~/hackathon/pakej/dek/semak.py ~/cutoff deck/kandungan.json`).
+  Video: `video/skrip.json` (suara) + `video/filem.json` (masa) + `video/index.tmpl` (babak) → `pakej video suara|bina --semak-sahaja`
+  → `bash video/render.sh` (kolam + akhir/ukur) → `python3 video/sari-kata.py` (`demo.srt`). `demo.mp4` tidak dikomit.
+  Gambar = `PAKEJ_KELUAR=<folder> ~/ops/autopilot/bin/ujian-pelayar.sh npx playwright test -c tests/pakej/playwright.config.ts`
+  → salin ke `video/assets/` (pratonton; diganti tangkapan Jira sebenar pada J3/J4). Ubah dek/video = jana semula + komit
+  `JANA.json` (ujian `tests/pakej/pakej.test.ts` menolak PDF basi).
+- **`semak_hantar.py 2026-codegeist-2026 --repo ~/cutoff` (13 Dis 14:17 UTC):** GAGAL 2 — (1) `video:youtube` menunggu wakil
+  `k-8e11323f` (muat naik Unlisted, had Sel 15 Dis 20:00 MYT; bukti `docs/bukti/youtube.txt`; Linkproof `k-bd6f96f7` sama);
+  (2) `repo` = Cutoff belum repo entri sehingga C10 `masuk --repo ~/cutoff`. Semua baris video/dek/demo Cutoff LULUS. AMARAN:
+  `teks` kosong, `angka` kanonik entri kosong (J-potongan kemudian). Sunclaim belum ada item `video[]`/`dek[]`/`url[]` (projek itu
+  menulis kuncinya sendiri). RT-P3 semakan rc 0 ≤ Rab 16 Dis 03:00 MYT = selepas wakil YouTube + C10.
 - **Contoh C9 (D42):** spesifikasi + benih `config/sample.json` → `data`; penjana `src/sample/{build,generate,numbers,types}.ts`
   melalui `node scripts/jana-contoh.mjs` (`--saring` = ambil peta JRC untuk bentuk baharu; `--semak` = basi?) → `data/sample.json`,
   `data/sample-screening.json`, jadual `docs/JUDGES.md`. Resolver `src/sample-api.ts` (`sample.state/load/remove/rescreen`), Jira
