@@ -1,0 +1,64 @@
+# C12h — forge lint / deploy / install --upgrade (2026-12-13T18:09:03Z; HEAD 6ce24cf)
+## npx forge lint
+/home/claude/cutoff/manifest.yml
+0:0     approval This deployment triggers a major version upgrade in the default environment because: Change due to scope modification
+For more information, see: https://go.atlassian.com/forge-major-app-version-upgrades  MAJOR_VERSION_RULE
+
+⚠ 1 issue (0 errors, 0 warnings, 1 approval)
+  Issue found is not automatically fixable with forge lint.
+## bash scripts/forge-deploy.sh development --approve MAJOR_VERSION_RULE
+bina ok
+Deploying your app to the development environment.
+Press Ctrl+C to cancel.
+
+Running forge lint...
+No issues found.
+
+Deploying Cutoff to development...
+
+ℹ Packaging app files
+ℹ Uploading app
+ℹ Validating manifest
+ℹ Deploying to environment
+
+✔ Deployed
+
+Deployed Cutoff to the development environment with 1 approval acknowledged.
+
+We've detected new scopes or egress URLs in your app.
+Run forge install --upgrade and restart your tunnel to put them into effect.
+
+ℹ The version of your app [5.0.0] that was just deployed to [development] is not eligible for the Runs on Atlassian program. Run forge eligibility to know more.
+
+To know more about Runs on Atlassian, go to https://go.atlassian.com/runs-on-atlassian.
+deployed 6ce24cf90819286f124c3b711b90024336a911b6 to development
+rc=0
+## npx forge install --upgrade -e development -s <tapak> -p Jira --confirm-scopes --non-interactive
+Upgrading your app on the Atlassian site.
+Your app will be upgraded with the following additional scopes:
+- write:object:jira
+- read:object:jira
+- delete:object:jira
+WARNING: You are about to install a development app to a production site. If you do not intend to test your app, we strongly recommend that you deploy your app to production and install the production version instead.
+Upgrading your app in development...
+✔ Upgrade complete!
+Your app in the development environment is now the latest in Jira on one-atlas-asus.atlassian.net.
+rc=0 (one-atlas-asus.atlassian.net)
+Upgrading your app on the Atlassian site.
+Your app will be upgraded with the following additional scopes:
+- write:object:jira
+- read:object:jira
+- delete:object:jira
+WARNING: You are about to install a development app to a production site. If you do not intend to test your app, we strongly recommend that you deploy your app to production and install the production version instead.
+Upgrading your app in development...
+✔ Upgrade complete!
+Your app in the development environment is now the latest in Jira on sasateguh-dev.atlassian.net.
+rc=0 (sasateguh-dev.atlassian.net)
+## npx forge install list
+│ 4e55e25f-4759-4343-9c37-06b0db1e96a3 │ development │ Site         │ sasateguh-dev.atlassian.net: Jira  │ 5       │ Up-to-date │
+│ 99e62971-6d9f-4c64-9f98-ae9d3edf3faf │ development │ Site         │ one-atlas-asus.atlassian.net: Jira │ 5       │ Up-to-date │
+## npx forge logs -e development --since 15m (selepas upgrade)
+sql.migrate applied [] (pencetus upgraded, kedua tapak 18:15:00Z / 18:15:33Z) — 9 migrasi sedia ada, tiada ralat
+## butir wakil (entri.py pemilik, had Jum 18 Dis 12:00 MYT)
+H6 Rovo Chat tiga soalan + follow-up = k-535f8f89 (syarat bukti/cutoff-h6/transkrip.txt)
+H7 Connect penyambung + Rovo Search = k-ceebd3f4 (syarat bukti/cutoff-h7/catatan.txt)

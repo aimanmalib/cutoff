@@ -1,19 +1,21 @@
 # NEXT — Cutoff
 
 ## MULA DI SINI
-- **Potongan seterusnya: C12h** — deploy dev MAJOR (C11 + C12 bersama; `df -h /`, tree bersih, `bash scripts/forge-deploy.sh
-  development`) + `forge install --upgrade` di `one-atlas-asus` + `sasateguh-dev`, kemudian butir wakil H6 (Rovo Chat → ejen
-  *Cutoff* → tiga soalan `docs/JUDGES.md` «Optional: Rovo» + «Create the follow-up tasks for CUT-3»; transkrip) dan H7 (Connect +
-  Rovo Search). Semak `forge logs` `rovo.action` tanpa `error` selepas wakil.
+- **Potongan seterusnya: C13** — laman demo penuh (`site/`, di belakang pratonton W1; baca `docs/REKA.md`, skil
+  `impeccable` + `frontend-design` sebelum UI). R1 hanya bila muat sebelum beku Kha 17 Dis 08:00 MYT.
+- **C12h ✅ (D48):** Forge dev **versi 5** di `one-atlas-asus` + `sasateguh-dev` (`docs/bukti/c12h/`). Wakil **k-535f8f89** (H6 Rovo
+  Chat → `~/hackathon/entri/2026-codegeist-2026/bukti/cutoff-h6/transkrip.txt`) + **k-ceebd3f4** (H7 Connect + Rovo Search →
+  `bukti/cutoff-h7/catatan.txt`), had Jum 18 Dis 12:00 MYT. Bila wujud: salin ke `docs/bukti/h6|h7/`, banding dengan JUDGES,
+  `forge logs -e development --since 1d | grep -E 'rovo.action|graph'` tanpa `error`; ralat (cth `asUser()`/`principal`) = pembaikan.
 - **Ejen Rovo C11 (D46):** manifest `rovo:agent` `cutoff-agent` + 5 `action` (fungsi `rovo-*` → `index.rovo*`); jawapan
   `src/rovo/answers.ts` (`runAction`, `ROVO_ACTIONS`), seruan `src/rovo/call.ts`, Jira sebagai pengguna `src/rovo/jira.ts`, teks
   `src/rovo/text.ts`; arahan ejen `static/agent/prompt.txt` (sumber `agent`); config `rules.json` → `rovo`; teks `locales/*` →
   `rovo`; stor `allLinks(limit)`; ujian `tests/rovo/actions.test.ts`. Belum diukur hidup: `asUser()` dalam fungsi tindakan dan
-  medan `principal.accountId` — ralat di situ = baiki dalam C12h (log `rovo.action`).
+  medan `principal.accountId` — dibaca bila bukti wakil H6 tiba.
 - **Penyambung C12 (D45):** `graph:connector` `cutoff-evidence` → `src/graph/document.ts` (bentuk dokumen) + `src/graph/sync.ts`
   (`syncSets`/`removeSets`/`onConnectionChange`/`graphNotifier`), wiring `graphConnection` dalam `src/index.ts`; dep `graph?` dalam
   `ShipmentDeps`/`SampleDeps`; config `rules.json` → `graph`; teks `locales/*` → `graph`; ujian `tests/graph/connector.test.ts`;
-  dokumen `docs/CONNECTOR.md`. Belum deploy: lint = 1 approval major (`docs/bukti/c12/forge-lint.txt`).
+  dokumen `docs/CONNECTOR.md`. Deploy = C12h (versi 5).
 - **Gerbang teras C10 ✅ (13 Dis, D44):** Forge dev **versi 4** (skop major) di `one-atlas-asus` + `sasateguh-dev`, migrasi 9/9,
   bukti `docs/bukti/c10/`. Entri `masuk` + repo `~/cutoff`, tiga trek Cutoff, legasi tiga ciptaan, `hantar.json` `repo` = `~/cutoff`.
   H3 ✅ (342 ujian, 13 semakan). **H2 hidup + C9h (a)** = wakil `k-68b4edbc` (had Kha 17 Dis 12:00 MYT): bila
