@@ -210,5 +210,15 @@
     "fileName": "{key}-{country}-plots.geojson",
     "summaryName": "{key}-evidence-summary.html",
     "pagePlots": 400
+  },
+  "graph": {
+    "_note": "Teamwork Graph connector (PRD §5.6, docs/CONNECTOR.md, src/graph/). One atlassian:document per ready plot set: no coordinates, no plot labels, no people. idPrefix + set id = external id. batch = objects per setObjects call (platform maximum 100). fullSyncSets = most recent sets sent when an admin connects. locale = language of the document text (locales/<locale>.json → graph). connectionSetting = settings row holding the connection id. Edit here, not in code.",
+    "connectorKey": "cutoff-evidence",
+    "objectType": "atlassian:document",
+    "idPrefix": "cutoff-set-",
+    "batch": 100,
+    "fullSyncSets": 200,
+    "locale": "en",
+    "connectionSetting": "graph.connection"
   }
 }

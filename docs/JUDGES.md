@@ -61,10 +61,19 @@ the 2020 forest answers were read from the JRC map once, dated, and **Re-run liv
 On a site with Rovo, open the *Cutoff* agent and ask «Which shipments are blocked and why?». The agent reads the same
 decisions as the panel and asks before it creates anything.
 
-## Optional: Teamwork Graph (org admin)
+## Optional: Teamwork Graph (3 minutes, org admin)
 
-An org admin connects Cutoff in Atlassian Administration so shipments, suppliers and plot sets appear in Teamwork
-Graph and Rovo search.
+Cutoff ships a Teamwork Graph connector, *Cutoff*, that sends one searchable document per plot set: supplier,
+commodity, country, plot count, area and the set's verdict. It never sends coordinates, plot names or people.
+
+1. As an org admin open **Atlassian Administration → Apps → Sites →** your site **→ Connected apps → Cutoff → View app
+   details → Connections**, and select **Connect** on *Cutoff*. There is nothing to fill in.
+2. Cutoff sends the plot sets it already holds right away; later sets are sent when they are saved.
+3. In Rovo Search, search for `Goldleaf Farmers Group`. Expected: the document *Plot set Goldleaf Farmers Group
+   (sample): cocoa, GH (Blocked)*; it opens the Cutoff page. With the sample loaded there are six such documents.
+
+**Remove sample** also removes the sample documents from the graph. Disconnecting removes every Cutoff document.
+Details: [CONNECTOR.md](CONNECTOR.md).
 
 ## Remove the sample
 
@@ -78,3 +87,5 @@ removed. Plot sets you saved yourself stay.
 - Five sample work items in that project, and any follow-up sub-tasks you ask for.
 - Plot sets, plots, evidence notes and an activity log in the app's own storage on your site (Forge SQL). Nothing leaves
   your site except requests for map images to the JRC forest map service.
+- Only if an org admin connects the Teamwork Graph connector: one summary document per plot set in your Atlassian
+  Teamwork Graph (no coordinates, no people), removed with the sample or when the connector is disconnected.

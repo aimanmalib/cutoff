@@ -1,5 +1,6 @@
 // Forge entry points. Bundled by scripts/bina.mjs into dist/index.cjs (manifest: app.package.bundler manual@2026).
-import { asUser, assumeTrustedRoute, fetch } from '@forge/api';
+import { asApp, asUser, assumeTrustedRoute, fetch, getAppContext, route } from '@forge/api';
+import { graph as teamworkGraph } from '@forge/teamwork-graph';
 import resolverPackage from '@forge/resolver';
 import { cjsDefault } from './cjs-default.js';
 import rules from '../config/rules.json' with { type: 'json' };
@@ -26,6 +27,9 @@ import { SAMPLE_FUNCTIONS, type SampleDeps } from './sample-api.js';
 import type { SampleData } from './sample/types.js';
 import { sampleJira } from './jira-sample.js';
 import { liveScreen, sampleIssueText } from './sample-text.js';
+import { appPageUrl, type GraphConfig, type GraphStrings } from './graph/document.js';
+import { graphNotifier, onConnectionChange, type GraphClient, type GraphDeps } from './graph/sync.js';
+import { stringsFor } from './follow-up-text.js';
 
 const screening = parseScreeningRules(rules.screening);
 const ensureSchema = schemaGuard(migrationRunner as unknown as RunnerLike, MIGRATIONS);
@@ -40,7 +44,34 @@ resolverApp.define('hello', ({ context }) => {
 // Shipment panel, admin page and «Save plot set» (PELAN C7): pure functions in src/shipment-api.ts over Forge SQL.
 const store = sqlShipmentStore(sql as unknown as SqlLike);
 const asUserRequest: RequestJira = async (path, init) => asUser().requestJira(assumeTrustedRoute(path), init);
+// Teamwork Graph connector cutoff-evidence (PELAN C12, docs/CONNECTOR.md): one document per plot set, sent after a set changes.
+const graphConfig = rules.graph as GraphConfig;
+const pageUrl = async (): Promise<string | null> => {
+  const res = await asApp().requestJira(route`/rest/api/3/serverInfo`);
+  if (!res.ok) return null;
+  const { baseUrl } = (await res.json()) as { baseUrl?: string };
+  const app = getAppContext();
+  return baseUrl ? appPageUrl(baseUrl, app.appAri.appId, app.environmentAri.environmentId) : null;
+};
+const graphDeps = (): GraphDeps => ({
+  store,
+  shipment: shipmentConfig(),
+  config: graphConfig,
+  strings: stringsFor(graphConfig.locale).graph as GraphStrings,
+  client: teamworkGraph as unknown as GraphClient,
+  pageUrl,
+});
+const graph = graphNotifier(graphDeps, (event, detail) => console.log(JSON.stringify({ event, detail })));
+export async function graphConnection(event: unknown): Promise<{ success: boolean }> {
+  await ensureSchema();
+  const e = event && typeof event === 'object' && 'payload' in event ? (event as { payload: unknown }).payload : event;
+  const r = await onConnectionChange(e, graphDeps());
+  console.log(JSON.stringify({ event: 'graph.connection', ...r }));
+  return { success: true };
+}
+
 const shipmentDeps = (): shipment.ShipmentDeps => ({
+  graph,
   store,
   config: shipmentConfig(),
   taskText,
@@ -88,6 +119,7 @@ const sampleDeps = (caller: shipment.Caller): SampleDeps => ({
   jira: sampleJira(asUserRequest, () => caller.accountId),
   screen: liveScreen(() => pageDeps()),
   ready: ensureSchema,
+  graph,
 });
 for (const [key, fn] of Object.entries(SAMPLE_FUNCTIONS)) {
   const handler = shipment.answer(fn);

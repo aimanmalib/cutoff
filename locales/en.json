@@ -534,5 +534,24 @@
       "set": "- {supplier}: {plots} plots of {commodity} from {country}",
       "next": "Open the Cutoff panel on this work item to see the decision and the reasons."
     }
+  },
+  "graph": {
+    "title": "Plot set {supplier}: {commodity}, {country} ({outcome})",
+    "description": "Cutoff plot set from {supplier}: {plots} plots of {commodity} from {country}, {outcome}.",
+    "lines": {
+      "heading": "Cutoff plot set from {supplier}",
+      "facts": "Commodity: {commodity}. Country of production: {country}. Plots: {plots}. Declared or measured area: {area} ha.",
+      "period": "Production period: {start} to {end}.",
+      "periodNone": "Production period: not given.",
+      "verdict": "Verdict for this plot set on its own: {outcome}. Blocking reasons: {blocked}. Reasons to review: {review}.",
+      "forest": "2020 forest map: {screened} of {plots} plots screened; {evidenced} forest plots carry reviewed evidence; {open} still need it.",
+      "saved": "Saved in Cutoff on {date}. Open Cutoff in Jira for the plots, the map and the reasons.",
+      "sample": "Sample data: the plots are synthetic shapes and do not represent real farms or companies."
+    },
+    "outcome": {
+      "complete": "Evidence complete",
+      "review": "Needs review",
+      "blocked": "Blocked"
+    }
   }
 }

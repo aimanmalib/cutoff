@@ -1,0 +1,10 @@
+# forge lint, CLI 16.1.0, 13 Dec 2026 (PELAN C12): manifest with graph:connector cutoff-evidence + write/read/delete:object:jira.
+# 0 errors, 0 warnings; the one «approval» is the major version upgrade the new scopes cause (exit 1 for that alone, as docs/P0.md §6).
+The linter checks the app code for known errors. Warnings are issues you should fix, but they won't stop the app code from building.
+Press Ctrl+C to cancel.
+/home/claude/cutoff/manifest.yml
+0:0     approval This deployment triggers a major version upgrade in the default environment because: Change due to scope modification
+For more information, see: https://go.atlassian.com/forge-major-app-version-upgrades  MAJOR_VERSION_RULE
+⚠ 1 issue (0 errors, 0 warnings, 1 approval)
+  Issue found is not automatically fixable with forge lint.
+rc=1

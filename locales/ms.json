@@ -534,5 +534,24 @@
       "set": "- {supplier}: {plots} plot {commodity} dari {country}",
       "next": "Buka panel Cutoff pada work item ini untuk melihat keputusan dan sebabnya."
     }
+  },
+  "graph": {
+    "title": "Set plot {supplier}: {commodity}, {country} ({outcome})",
+    "description": "Set plot Cutoff daripada {supplier}: {plots} plot {commodity} dari {country}, {outcome}.",
+    "lines": {
+      "heading": "Set plot Cutoff daripada {supplier}",
+      "facts": "Komoditi: {commodity}. Negara pengeluaran: {country}. Plot: {plots}. Luas diisytihar atau diukur: {area} ha.",
+      "period": "Tempoh pengeluaran: {start} hingga {end}.",
+      "periodNone": "Tempoh pengeluaran: tidak diberi.",
+      "verdict": "Keputusan set plot ini secara sendiri: {outcome}. Sebab menyekat: {blocked}. Sebab untuk disemak: {review}.",
+      "forest": "Peta hutan 2020: {screened} daripada {plots} plot disaring; {evidenced} plot hutan ada bukti yang disemak; {open} masih memerlukannya.",
+      "saved": "Disimpan dalam Cutoff pada {date}. Buka Cutoff dalam Jira untuk plot, peta dan sebabnya.",
+      "sample": "Data contoh: plot ialah bentuk sintetik dan tidak mewakili ladang atau syarikat sebenar."
+    },
+    "outcome": {
+      "complete": "Bukti lengkap",
+      "review": "Perlu semakan",
+      "blocked": "Disekat"
+    }
   }
 }

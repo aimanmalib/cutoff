@@ -5,6 +5,7 @@ import type { SampleData } from './sample/types.js';
 import type { Caller, TaskText } from './shipment-api.js';
 import { RequestError } from './shipment-api.js';
 import type { PlotGeometry, SampleRemoved, ShipmentStore, StoredScreening } from './storage/shipment-store.js';
+import type { GraphNotifier } from './graph/sync.js';
 
 export interface SampleJira {
   findProject(key: string): Promise<{ id: string; key: string } | null>;
@@ -31,6 +32,8 @@ export interface SampleDeps {
   /** Screens one stored plot against the live 2020 map («Re-run live»). */
   screen?: (plot: PlotGeometry) => Promise<StoredScreening | null>;
   ready?: () => Promise<unknown>;
+  /** Teamwork Graph connector: sample sets get documents on load and lose them on removal (syncFidelity mirror). */
+  graph?: GraphNotifier;
 }
 
 export interface SampleState {
@@ -135,6 +138,7 @@ export async function sampleLoad(payload: unknown, caller: Caller, deps: SampleD
   };
   await deps.store.putSetting(SETTING, JSON.stringify(state));
   await deps.store.audit(caller.accountId, 'sample.load', 'sample', { project: project.key, created, issues: issues.map((i) => i.key) });
+  await deps.graph?.changed(state.setIds);
   return sampleState(null, caller, deps);
 }
 
@@ -161,6 +165,7 @@ export async function sampleRemove(_payload: unknown, caller: Caller, deps: Samp
     for (const i of state.issues) ((await jira.deleteIssue(i.id).catch(() => false)) ? removedIssues.push(i.key) : failed.push(i));
   }
   const project = state?.createdProject && failed.length === 0 && (await deps.jira!.deleteProject(state.projectKey).catch(() => false)) ? state.projectKey : null;
+  if (state?.setIds.length) await deps.graph?.removed(state.setIds);
   const rows = await deps.store.removeSample();
   if (failed.length && state) await deps.store.putSetting(SETTING, JSON.stringify({ ...state, issues: failed, setIds: [] }));
   else await deps.store.putSetting(SETTING, '');
@@ -181,7 +186,11 @@ export async function sampleRescreen(payload: unknown, _caller: Caller, deps: Sa
   const geometry = (await deps.store.getGeometry(plot.id)) ?? fail('sample plot has no geometry');
   const result = await screen(geometry);
   // Only a map that answered replaces the dated answer; a failed live call leaves the stored one (and says so).
-  if (result?.status === 'done') await deps.store.setScreening(plot.id, result);
+  if (result?.status === 'done') {
+    await deps.store.setScreening(plot.id, result);
+    // The verdict of the set may change; send its document once, after the last plot of the walk.
+    if (n === labels.length - 1) await deps.graph?.changed(state.setIds);
+  }
   return { n, of: labels.length, label: plot.label, status: result?.status ?? null, forestShare: result?.forestShare ?? null, at: result?.at ?? null };
 }
 

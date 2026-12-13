@@ -4,6 +4,7 @@
 import { decide, decisionRules, followUps, OUTCOMES, type Decision, type ExportPlot, type ExportSet, type Finding, type FollowUp, type Outcome } from '../engine/index.js';
 import { isLonLat, isPolygon } from './geometry-guard.js';
 import type { NewPlot, NewSet, PlotRow, SetSummary, ShipmentStore, StoredScreening } from './storage/shipment-store.js';
+import type { GraphNotifier } from './graph/sync.js';
 
 export interface Caller {
   accountId: string | null;
@@ -42,6 +43,8 @@ export interface ShipmentDeps {
   /** Display names for account ids, as the caller may see them; missing ids are shown as the id. */
   people?: (accountIds: string[]) => Promise<Record<string, string>>;
   ready?: () => Promise<unknown>;
+  /** Teamwork Graph connector (src/graph/sync.ts): told when a set's document changes; never throws. */
+  graph?: GraphNotifier;
 }
 
 export class RequestError extends Error {}
@@ -162,6 +165,7 @@ export async function saveFinish(payload: unknown, caller: Caller, deps: Shipmen
   await deps.ready?.();
   const r = await deps.store.finishSet(setId);
   await deps.store.audit(caller.accountId, r.ready ? 'set.ready' : 'set.incomplete', `set:${setId}`, r);
+  if (r.ready) await deps.graph?.changed([setId]);
   return { setId, ...r };
 }
 
@@ -311,9 +315,10 @@ export async function addEvidence(payload: unknown, caller: Caller, deps: Shipme
   const note = text(p.note, 'note', 2000);
   await deps.ready?.();
   const ids = (await deps.store.links(issueId)).map((l) => l.setId);
-  if (!(await deps.store.getPlots(ids)).some((x) => x.id === plotId)) fail('plot is not in a plot set linked to this work item');
+  const plot = (await deps.store.getPlots(ids)).find((x) => x.id === plotId) ?? fail('plot is not in a plot set linked to this work item');
   const row = await deps.store.addEvidence(plotId, note, reviewer);
   await deps.store.audit(reviewer, 'evidence.add', `issue:${issueId}`, { plotId });
+  await deps.graph?.changed([plot.setId]);
   return row;
 }
 
@@ -358,6 +363,8 @@ export async function adminSave(payload: unknown, caller: Caller, deps: Shipment
   await deps.store.putSetting('layer', layer);
   await deps.store.putSetting('evidenceSharePct', String(pct));
   await deps.store.audit(caller.accountId, 'admin.save', 'admin', { layer, evidenceSharePct: pct });
+  // The forest threshold changes every set's own verdict, so the recent documents are sent again.
+  await deps.graph?.all();
   return adminState(null, caller, deps);
 }
 

@@ -23,6 +23,23 @@ modules:
       resolver:
         function: resolver
       title: Cutoff
+  # Teamwork Graph connector (PELAN C12, PRD §5.6, docs/CONNECTOR.md): one atlassian:document per plot set, no coordinates,
+  # no people. No outside configuration (D20): an org admin connects it; onConnectionChange stores the connection id.
+  graph:connector:
+    - key: cutoff-evidence
+      name: Cutoff
+      icons:
+        light: resource:page;icon.svg
+        dark: resource:page;icon.svg
+      objectTypes:
+        - atlassian:document
+      capabilities:
+        replicatesPermissions: false
+        syncFidelity: mirror
+        supportsIncrementalSync: true
+      datasource:
+        onConnectionChange:
+          function: graph-connection
   # Development only (docs/P0.md §3–5, PELAN C5h): JRC tile probe, SQL spike, payload-size probe, H4 screening timer. Removed before any production deploy (J2).
   webtrigger:
     - key: cutoff-p0-probe
@@ -64,6 +81,8 @@ modules:
       handler: index.p0Screen
     - key: sql-migrate
       handler: index.migrateOnLifecycle
+    - key: graph-connection
+      handler: index.graphConnection
 resources:
   - key: panel
     path: static/panel/build
@@ -79,6 +98,10 @@ permissions:
     - write:jira-work
     - read:jira-user
     - manage:jira-configuration
+    # Teamwork Graph connector objects (src/graph/sync.ts).
+    - write:object:jira
+    - read:object:jira
+    - delete:object:jira
   external:
     fetch:
       backend:
