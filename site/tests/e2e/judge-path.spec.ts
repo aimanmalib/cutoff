@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { config, en, fill, ms, tryData, watch } from "./helpers";
+import { embedUrl, youtubeId } from "../../lib/video";
 
 // The path a judge takes in their first minutes: the first screen, the checker with every example, the guide.
 // Expected answers come from data/try.json, which scripts/jana-laman.mjs computes by running the same engine bundle.
@@ -24,6 +25,19 @@ test("first screen: one sentence names the problem, one primary action, the fore
     await expect(notice.getByRole("link", { name: label })).toHaveCount(config[key] ? 1 : 0);
   }
   await expect(page.getByRole("link", { name: en.home.install })).toHaveCount(config.install ? 1 : 0);
+  // the demo video plays in the page (full screen allowed); before it is published, the poster and a note stand in
+  const video = page.locator("section[aria-labelledby=video]");
+  if (config.video && youtubeId(config.video)) {
+    const player = video.locator("iframe[data-video-player]");
+    await expect(player).toHaveAttribute("src", embedUrl(youtubeId(config.video)!));
+    await expect(player).toHaveAttribute("allowfullscreen", "");
+    await expect(player).toHaveAttribute("allow", /fullscreen/);
+  } else {
+    const poster = video.locator("[data-video-poster] img");
+    await poster.scrollIntoViewIfNeeded();
+    await expect.poll(() => poster.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    await expect(video).toContainText(config.video ? en.home.video : en.home.videoPending);
+  }
   log.expectClean();
 });
 
@@ -71,11 +85,16 @@ test("checker: an empty file is refused with a sentence that says what to do; a 
 test("checker in Malay: app texts in Malay, answer stamped", async ({ page }) => {
   const log = watch(page);
   await page.goto("/try");
+  // A check in English first: its toast must not stay on screen in English after the switch.
+  await page.getByRole("button", { name: en.check.run }).click();
+  await expect(page.locator("[data-sonner-toast]")).toHaveText(en.check.toast);
   await page.getByRole("button", { name: "BM" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(ms.check.title);
+  await expect(page.locator("[data-sonner-toast]")).toHaveCount(0);
   await page.getByText(ms.check.example.swapped, { exact: true }).click();
   await page.getByRole("button", { name: ms.check.run }).click();
   await expect(page.locator("[data-decision=blocked] [data-stamp]")).toHaveText(tryData.texts.ms.decision.blocked);
+  await expect(page.locator("[data-sonner-toast]")).toHaveText(ms.check.toast);
   log.expectClean();
 });
 

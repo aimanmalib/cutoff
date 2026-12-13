@@ -42,6 +42,11 @@
     "guide": "Open the judges' guide",
     "deck": "Download the slides (PDF)",
     "video": "Watch the demo video",
+    "videoTitle": "Watch the run in Jira",
+    "videoLead": "Load the sample and five shipments arrive in Jira, each with one decision; then one plot is read on the 2020 forest map.",
+    "videoPlayer": "Cutoff demo video",
+    "videoPoster": "Frame from the demo video: a plot outline on the 2020 forest map, 29 % forest, needs review.",
+    "videoPending": "The demo video plays here once it is published with the entry.",
     "limitsTitle": "What it does not do",
     "limits": "{name} flags what needs a closer look. The forest result is a screening signal, not a compliance decision. It does not file anything with the EU Information System. Sample plots are synthetic shapes."
   },

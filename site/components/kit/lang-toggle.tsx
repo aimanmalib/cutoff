@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { cn } from "cn";
 import { config } from "@/lib/config";
 import { LOCALE_COOKIE } from "@/lib/i18n";
@@ -14,6 +15,8 @@ export function LangToggle() {
   const router = useRouter();
   const choose = (next: string) => {
     document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=${YEAR_SECONDS}; samesite=lax`;
+    // A toast keeps the words it was shown with; it would stay in the old language after the switch, so close it.
+    if (next !== locale) toast.dismiss();
     router.refresh();
   };
   return (

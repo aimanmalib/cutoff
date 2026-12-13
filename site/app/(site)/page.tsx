@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { BrowserFrame } from "@/components/kit/device";
 import { WorldFigure } from "@/components/launch/world-figure";
 import { VerdictMark } from "@/components/check/verdict-mark";
+import { DemoVideo } from "@/components/kit/video";
 
 const section = "mx-auto max-w-content px-5 sm:px-8";
 const row = "grid gap-3 border-t py-8 lg:grid-cols-12 lg:gap-x-14";
@@ -96,6 +97,22 @@ export default async function Home() {
           </div>
         </section>
 
+        <section aria-labelledby="video" className={row}>
+          <div className="lg:col-span-4">
+            <h2 id="video" className="text-3xl font-bold tracking-display">{t("home.videoTitle")}</h2>
+            <p className="mt-3 text-muted-foreground">{t("home.videoLead")}</p>
+          </div>
+          <div className="min-w-0 lg:col-span-8">
+            <DemoVideo
+              link={config.video}
+              title={t("home.videoPlayer")}
+              posterAlt={t("home.videoPoster")}
+              pending={t("home.videoPending")}
+              open={t("home.video")}
+            />
+          </div>
+        </section>
+
         <section aria-labelledby="judge" className={row}>
           <div className="lg:col-span-4">
             <h2 id="judge" className="text-3xl font-bold tracking-display">{t("home.judgeTitle")}</h2>
@@ -114,11 +131,6 @@ export default async function Home() {
               <Button asChild size="lg" variant="outline" className={cta}>
                 <a href="/deck">{t("home.deck")}</a>
               </Button>
-              {config.video && (
-                <Button asChild size="lg" variant="outline" className={cta}>
-                  <a href={config.video}>{t("home.video")}</a>
-                </Button>
-              )}
             </div>
             {!config.install && <p className="text-muted-foreground">{t("home.installPending")}</p>}
           </div>
