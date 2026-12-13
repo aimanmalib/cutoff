@@ -1,9 +1,13 @@
 # NEXT — Cutoff
 
 ## MULA DI SINI
-- **Potongan seterusnya: C8** (PELAN baris C8): Eksport GeoJSON bersih satu fail setiap negara pengeluaran (`splitByCountry` dalam
-  `engine/split.ts` sedia ada) + ringkasan bukti halaman cetak; butang «Export» → toast «Exported», tiada «Submit». Ujian bentuk fail:
-  G1/G2/G8 lulus atas keluaran sendiri. Tempat semula jadi: panel C7 (set dipaut) dan/atau halaman C6.
+- **Potongan seterusnya: C9** (PELAN baris C9): `scripts/jana-contoh.*` berbenih (1 pengeksport, 6 pembekal, ±40 plot, ≥ 3 negara +
+  3 komoditi, 5 penghantaran meliputi tiga keputusan, kecacatan WAJIB dalam baris PELAN) + «Load sample» / «Remove sample» (satu dialog +
+  ringkasan apa dibuang; `NewSet.isSample` sudah wujud) + `docs/JUDGES.md` dengan jadual angka DIJANA dari data contoh. Ujian H2 unit + e2e
+  pratonton Load → keputusan → Remove.
+- **Eksport C8 (D41):** `engine/export.ts` (`buildExport`, `exportRules`) · resolver `shipment.export {page}` · UI
+  `static/panel/src/ExportFiles.tsx` + `summary.ts` · config `export` dalam `config/rules.json`. E2e `tests/e2e/panel.spec.ts` «export».
+  Belum diuji hidup dalam Jira: muat turun + cetak dari iframe Custom UI (dokumen: `allow-downloads`, `allow-modals`) → semak pada C10.
 - **Panel + admin C7 (D39, D40):** sumber sebab bukan-semakan = `config/sources.json` → `reasons`; pelaku = `static/shared/src/who.ts` + resolver `people` (skop `read:jira-user`).
    `static/panel/` (Panel, ShipmentReasons, PanelMap, FollowUps, PlotSets) · `static/admin/` · resolver
   `src/shipment-api.ts` (`SHIPMENT_FUNCTIONS`, kunci `set.*`, `shipment.*`, `admin.*`) · storan `src/storage/shipment-store.ts` (SQL) +
