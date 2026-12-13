@@ -1,11 +1,17 @@
 # NEXT — Cutoff
 
 ## MULA DI SINI
-- **Potongan seterusnya: W1** (PELAN baris W1): halaman menunggu + pratonton bertoken dalam `site/`; `site.publicAt`
-  `2026-12-21T20:00:00Z` dalam `kit.config.json`; lantai rupa RT-P4. Baca `docs/REKA.md` + panggil skil `impeccable` dan
-  `frontend-design` sebelum menyentuh UI. Jangan bina Next di hos — gerbang penuh di Depot. Kemudian W1h, C6.
+- **Potongan seterusnya: W1h** (PELAN baris W1h): deploy halaman menunggu. `df -h /` mesti ≥ 20 GB bebas (13 Dis 04:02 UTC: 19 GB —
+  tunggu/jangan prune projek lain); `dig +short @1.1.1.1 cutoff.sasateguh.com` berisi; `cd site && bash deploy/deploy.sh v0.1.0`
+  (mencipta `deploy/preview.token` 0600 bila tiada; pautan pratonton = `https://cutoff.sasateguh.com/?preview=$(cat site/deploy/preview.token)`
+  — jangan cetak/salin token ke repo atau log); `~/bin/meta-awam https://cutoff.sasateguh.com/` rc 0; `rupa banding`; WebKit:
+  `~/ops/autopilot/bin/ujian-pelayar.sh node site/scripts/shots-launch.mjs https://cutoff.sasateguh.com docs/bukti/w1h` (overflow 0).
 - Langkah pertama: `date -u`; `python3 ~/kit-pemenang/alat/cari.py giliran 2026-codegeist-2026 --fasa bina`; `df -h /`.
-- **C6 (selepas W1/W1h) ikut D34:** saringan dari UI = resolver terus, SATU plot setiap invoke; tambah `screening.invokeBudgetMs`
+- **Laman = dedah lewat (D35):** `site.publicAt` dalam `site/kit.config.json`; proksi menanda `x-cutoff-gate`, susun atur memaparkan
+  `components/launch/launch-view.tsx`. JANGAN guna `NextResponse.rewrite` ke laluan dalaman (Next 16 memproksi ke dirinya sendiri) dan
+  ubah hala proksi mesti URL mutlak dari `request.nextUrl`. Dunia: ubah `site/data/world-input.json` → `node scripts/jana-dunia.mjs`.
+  Bina/e2e laman = Depot (berat sandbox atau `gerbang-depot.sh`); salinan bahan mesti tanpa `site/deploy/site.env` (kolam menolaknya).
+- **C6 (selepas W1h) ikut D34:** saringan dari UI = resolver terus, SATU plot setiap invoke; tambah `screening.invokeBudgetMs`
   (23 000) ke `config/rules.json` + pemendekan cubaan kedua dalam `screenPlot` (had resolver 25 s, dokumen). Setiap fungsi yang
   memakai SQL memanggil `ensureSchema()` (`schemaGuard`, D33) — deploy minor TIDAK mencetus `upgraded`.
 - H4 ✅: `docs/TEST-RESULTS.md` (ukur semula: `node scripts/p0-h4.mjs <out.jsonl> [holdMs,…]`, URL `~/.config/cutoff/p0-screen.url`).

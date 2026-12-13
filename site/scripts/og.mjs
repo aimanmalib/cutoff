@@ -3,7 +3,7 @@
 //   npm run og [-- http://127.0.0.1:3000]
 // Share cards over ~300 KB are dropped by some chat apps: the script fails if og.png is larger.
 import { chromium } from "@playwright/test";
-import { statSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -15,6 +15,9 @@ const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1400, height: 1000 }, deviceScaleFactor: 1 });
 await page.goto(`${base}/share-card`, { waitUntil: "networkidle" });
 await page.evaluate(() => document.fonts.ready);
+// The card holds the world image, whose pixels light up once on load: wait for the end state.
+const world = JSON.parse(readFileSync(join(root, "data", "world.json"), "utf8"));
+await page.waitForTimeout(world.motion.totalMs + 500);
 const card = join(root, "public", "og.png");
 await page.locator("[data-og=card]").screenshot({ path: card });
 await page.locator("[data-og=icon]").screenshot({ path: join(root, "app", "apple-icon.png") });
