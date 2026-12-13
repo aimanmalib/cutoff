@@ -1,10 +1,15 @@
 # NEXT — Cutoff
 
 ## MULA DI SINI
-- **Potongan seterusnya: C9** (PELAN baris C9): `scripts/jana-contoh.*` berbenih (1 pengeksport, 6 pembekal, ±40 plot, ≥ 3 negara +
-  3 komoditi, 5 penghantaran meliputi tiga keputusan, kecacatan WAJIB dalam baris PELAN) + «Load sample» / «Remove sample» (satu dialog +
-  ringkasan apa dibuang; `NewSet.isSample` sudah wujud) + `docs/JUDGES.md` dengan jadual angka DIJANA dari data contoh. Ujian H2 unit + e2e
-  pratonton Load → keputusan → Remove.
+- **Potongan seterusnya: J1** (PELAN baris J1: rangka pakej juri `entri.py hantar` → `hantar.json`, kunci Cutoff sahaja), kemudian
+  **C10** gerbang teras — sertakan **C9h (a)**: deploy major (skop D39 + `manage:jira-configuration`), «Load sample» hidup di
+  `one-atlas-asus`, lima panel = jadual `docs/JUDGES.md`, «Remove sample», bukti `docs/bukti/c9h/`.
+- **Contoh C9 (D42):** spesifikasi + benih `config/sample.json` → `data`; penjana `src/sample/{build,generate,numbers,types}.ts`
+  melalui `node scripts/jana-contoh.mjs` (`--saring` = ambil peta JRC untuk bentuk baharu; `--semak` = basi?) → `data/sample.json`,
+  `data/sample-screening.json`, jadual `docs/JUDGES.md`. Resolver `src/sample-api.ts` (`sample.state/load/remove/rescreen`), Jira
+  sebagai pengguna `src/jira-sample.ts`, teks work item `src/sample-text.ts`, UI `static/page/src/SampleData.tsx`. Pratonton:
+  `?site=<nama>` = tapak sendiri, `?cut=forbidden` = tiada hak cipta projek. E2e `tests/e2e/sample.spec.ts` (`C9_BUKTI_DIR`).
+  Penanda `install-link` dalam JUDGES diisi J2. Port pratonton e2e: pilih port bebas (`ss -ltn`); 4391 dipakai projek lain.
 - **Eksport C8 (D41):** `engine/export.ts` (`buildExport`, `exportRules`) · resolver `shipment.export {page}` · UI
   `static/panel/src/ExportFiles.tsx` + `summary.ts` · config `export` dalam `config/rules.json`. E2e `tests/e2e/panel.spec.ts` «export».
   Belum diuji hidup dalam Jira: muat turun + cetak dari iframe Custom UI (dokumen: `allow-downloads`, `allow-modals`) → semak pada C10.
