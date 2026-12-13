@@ -11,11 +11,12 @@ import { parseScreeningRules } from './screening/rules.js';
 import { p0Screen as runP0Screen, readQuery, type P0ScreenConfig } from './screening/p0-screen.js';
 import { sqlScreeningCache } from './storage/screening-cache.js';
 import { migrationRunner, sql } from '@forge/sql';
-import { migrate, type RunnerLike } from './storage/migrate.js';
+import { migrate, schemaGuard, type RunnerLike } from './storage/migrate.js';
 import { sqlProbe, type SqlLike } from './storage/probe.js';
 import { MIGRATIONS } from './storage/schema.js';
 
 const screening = parseScreeningRules(rules.screening);
+const ensureSchema = schemaGuard(migrationRunner as unknown as RunnerLike, MIGRATIONS);
 
 const Resolver = cjsDefault<typeof resolverPackage.default>(resolverPackage);
 const resolverApp = new Resolver();
@@ -66,6 +67,7 @@ export async function p0Screen(request: { queryParameters?: Record<string, strin
   const cfg = p0ScreenConfig as unknown as P0ScreenConfig;
   const q = readQuery(request?.queryParameters, cfg);
   if (!q) return json(400, { error: 'query must be i (plot index), seed, hold: bounded integers' });
+  if (q.holdMs === 0) await ensureSchema();
   const reply = await runP0Screen(
     cfg,
     q,

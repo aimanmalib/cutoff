@@ -1,19 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import { MIGRATIONS, tableNames } from '../src/storage/schema.js';
-import { migrate, type RunnerLike } from '../src/storage/migrate.js';
+import { migrate, schemaGuard, type RunnerLike } from '../src/storage/migrate.js';
 import { sqlProbe, type SqlLike } from '../src/storage/probe.js';
 
 class FakeRunner implements RunnerLike {
   queued: string[] = [];
   done: string[] = [];
-  enqueue(name: string): RunnerLike {
-    this.queued.push(name);
+  // Same as @forge/sql MigrationRunner: enqueue skips a name already queued; the queue is never cleared.
+  enqueue(name: string, _statement?: string): RunnerLike {
+    if (!this.queued.includes(name)) this.queued.push(name);
     return this;
   }
   async run(): Promise<string[]> {
     const fresh = this.queued.filter((n) => !this.done.includes(n));
     this.done.push(...fresh);
-    this.queued = [];
     return fresh;
   }
   async list() {
@@ -72,6 +72,34 @@ describe('migrate', () => {
     const second = await migrate(runner, MIGRATIONS);
     expect(second.applied).toEqual([]);
     expect(second.known.map((k) => k.name)).toEqual(MIGRATIONS.map((m) => m.name));
+  });
+});
+
+describe('schemaGuard', () => {
+  it('applies a migration added after install (no upgrade event) before the first SQL use, once per instance', async () => {
+    const runner = new FakeRunner();
+    await migrate(runner, MIGRATIONS.slice(0, -1));
+    let runs = 0;
+    const counting: RunnerLike = { enqueue: (n, d) => (runner.enqueue(n, d), counting), run: () => (runs++, runner.run()), list: () => runner.list() };
+    const ensure = schemaGuard(counting, MIGRATIONS);
+    const first = await ensure();
+    await ensure();
+    expect(first.applied).toEqual([MIGRATIONS.at(-1)!.name]);
+    expect(runs).toBe(1);
+  });
+
+  it('retries after a failed run instead of remembering the failure', async () => {
+    const runner = new FakeRunner();
+    let fail = true;
+    const flaky: RunnerLike = {
+      enqueue: (n, d) => (runner.enqueue(n, d), flaky),
+      run: () => (fail ? Promise.reject(new Error('sql down')) : runner.run()),
+      list: () => runner.list(),
+    };
+    const ensure = schemaGuard(flaky, MIGRATIONS);
+    await expect(ensure()).rejects.toThrow('sql down');
+    fail = false;
+    expect((await ensure()).applied).toEqual(MIGRATIONS.map((m) => m.name));
   });
 });
 
