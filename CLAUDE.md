@@ -9,7 +9,7 @@ App Jira (Atlassian Forge) yang menyemak fail koordinat plot di sebalik penghant
 - `NEXT.md` (satu langkah) · `docs/02-DECISIONS.md` (keputusan) · `docs/P0.md` (ukuran; menindih andaian PRD bila PRD menyuruh ukur).
 
 ## Susun atur (D1)
-- Akar = app Forge (`manifest.yml`, `src/` resolver, `static/` Custom UI), pakej npm akar.
+- Akar = app Forge (`manifest.yml`, `src/` resolver, `static/{page,panel,admin}` Custom UI, `static/shared` panggilan resolver), pakej npm akar.
 - `engine/` = TypeScript tulen, TIADA import Forge/DOM — dipakai app dan laman. Nilai dari `config/rules.json`, bukan kod.
 - `locales/{en,ms}.json` = teks app (kunci sama; `node scripts/semak-i18n.mjs`).
 - `site/` = laman demo `cutoff.sasateguh.com` (rangka kit-pemenang, Next) — pakej npm sendiri, README + DESIGN sendiri.

@@ -73,6 +73,11 @@ describe('decision §5.5', () => {
     expect(d.reasons[0]).toMatchObject({ code: 'forestNoEvidence', params: { share: R.evidenceSharePct } });
   });
 
+  it('the share in the reason is rounded like the page headline', () => {
+    const d = decide([set([plot({ screening: done(0.288) })])], R);
+    expect(d.reasons[0]!.params).toEqual({ share: 29 });
+  });
+
   it('forest below the threshold needs no evidence', () => {
     expect(decide([set([plot({ screening: done(R.evidenceSharePct / 100 / 2) })])], R).outcome).toBe('complete');
   });

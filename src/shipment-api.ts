@@ -2,7 +2,7 @@
 // the Cutoff page. Pure: Forge wiring lives in src/index.ts, the preview server wires the same functions to memory storage.
 // The work item always comes from the Forge context (Caller), never from the payload.
 import { decide, decisionRules, followUps, OUTCOMES, type Decision, type Finding, type FollowUp, type Outcome } from '../engine/index.js';
-import { isLonLat, isPolygon } from './page-api.js';
+import { isLonLat, isPolygon } from './geometry-guard.js';
 import type { NewPlot, NewSet, PlotRow, SetSummary, ShipmentStore, StoredScreening } from './storage/shipment-store.js';
 
 export interface Caller {
@@ -320,3 +320,18 @@ export function answer<T>(fn: (payload: unknown, caller: Caller, deps: ShipmentD
     }
   };
 }
+
+/** Resolver keys → functions (src/index.ts defines each in Forge; the preview server answers the same keys). */
+export const SHIPMENT_FUNCTIONS: Readonly<Record<string, (payload: unknown, caller: Caller, deps: ShipmentDeps) => Promise<unknown>>> = {
+  'set.start': saveStart,
+  'set.chunk': saveChunk,
+  'set.finish': saveFinish,
+  'shipment.panel': panel,
+  'shipment.geometry': plotGeometry,
+  'shipment.link': linkSet,
+  'shipment.unlink': unlinkSet,
+  'shipment.evidence': addEvidence,
+  'shipment.tasks': createFollowUps,
+  'admin.state': adminState,
+  'admin.save': adminSave,
+};

@@ -149,3 +149,80 @@ export function pathOf(plot: Plot, project: (lon: number, lat: number) => [numbe
 /** «Use an example plot»: synthetic shapes from config/sample.json (not real farms), so the page can be tried without a file. */
 const { _note: _exampleNote, ...example } = sample.pageExample;
 export const EXAMPLE = JSON.stringify(example, null, 2);
+
+// ---- «Save plot set» (PELAN C7): the checked set goes to the resolver in chunks of at most transport.chunkMaxBytes ----
+
+export const CHUNK_MAX_BYTES: number = rules.transport.chunkMaxBytes;
+
+/** The screening part of a plot's state the page keeps (structural, so model.ts does not import the components). */
+export interface SavedScreen {
+  result?: object | null;
+  imageUrl?: string | null;
+}
+
+export interface SavePlot {
+  index: number;
+  label: string;
+  kind: Plot['kind'];
+  points: Plot['points'];
+  polygons: Plot['polygons'];
+  areaHa: number | null;
+  findings: { check: string; outcome: Outcome; reason: string; params: Readonly<Record<string, string | number>> }[];
+  screening: object | null;
+}
+
+export interface SavePlan {
+  start: { supplier: string; commodity: string; country: string; periodStart: string | null; periodEnd: string | null; fileSha256: string; plotCount: number; findings: SavePlot['findings'] };
+  chunks: SavePlot[][];
+}
+
+const bare = (results: Report['file']): SavePlot['findings'] =>
+  results.filter((r) => r.outcome !== 'pass').map(({ check, outcome, reason, params }) => ({ check, outcome, reason, params }));
+
+/** Builds the start request and the chunks; an error key when the set cannot be saved as it is. */
+export function savePlan(checked: Checked, screens: ReadonlyMap<number, SavedScreen>, meta: SetMeta, sha256: string, maxBytes: number = CHUNK_MAX_BYTES): SavePlan | { error: 'needsMeta' | 'tooLarge' | 'empty' } {
+  const ctx = contextOf(meta);
+  if (!ctx.supplier || !ctx.commodity || !ctx.country) return { error: 'needsMeta' };
+  if (checked.report.plots.length === 0) return { error: 'empty' };
+  const chunks: SavePlot[][] = [];
+  let current: SavePlot[] = [];
+  let size = 0;
+  const overhead = byteLength(JSON.stringify({ setId: '00000000-0000-0000-0000-000000000000', plots: [] }));
+  for (const p of checked.report.plots) {
+    const plot = checked.plots.get(p.index);
+    const sc = screens.get(p.index);
+    const item: SavePlot = {
+      index: p.index,
+      label: p.label,
+      kind: plot?.kind ?? 'other',
+      points: plot?.points ?? [],
+      polygons: plot?.polygons ?? [],
+      areaHa: p.areaHa,
+      findings: bare(p.results),
+      screening: sc?.result ? { ...sc.result, imageUrl: sc.imageUrl ?? null } : null,
+    };
+    const bytes = byteLength(JSON.stringify(item)) + 1;
+    if (overhead + bytes > maxBytes) return { error: 'tooLarge' };
+    if (current.length > 0 && overhead + size + bytes > maxBytes) {
+      chunks.push(current);
+      current = [];
+      size = 0;
+    }
+    current.push(item);
+    size += bytes;
+  }
+  if (current.length > 0) chunks.push(current);
+  return {
+    start: {
+      supplier: ctx.supplier,
+      commodity: ctx.commodity,
+      country: ctx.country,
+      periodStart: ctx.productionPeriod?.start ?? null,
+      periodEnd: ctx.productionPeriod?.end ?? null,
+      fileSha256: sha256,
+      plotCount: checked.report.plots.length,
+      findings: bare(checked.report.file),
+    },
+    chunks,
+  };
+}

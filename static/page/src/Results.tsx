@@ -1,5 +1,6 @@
 // Right column: the selected plot (map + forest headline + what to fix), then one row per plot. Lozenges follow the ADS
 // appearances docs/REKA.md assigns: Blocked = removed, Needs review = moved, pass = success.
+import type { ReactNode } from 'react';
 import Button from '@atlaskit/button/new';
 import Lozenge from '@atlaskit/lozenge';
 import SectionMessage from '@atlaskit/section-message';
@@ -208,7 +209,8 @@ function PlotFocus({ s, lang, checked, plot, screen, outcome, onRerun }: FocusPr
 
 const documents = sources.documents as Record<string, { title: string; short: string; url: string }>;
 
-function Reason({ s, r }: { s: Strings; r: CheckResult }) {
+/** One check result with its fix and citation. The shipment panel adds who acts (aside), the plot (context) and actions. */
+export function Reason({ s, r, aside, context, children }: { s: Strings; r: CheckResult; aside?: ReactNode; context?: ReactNode; children?: ReactNode }) {
   const reason = checkText(s, r.check, r.reason, 'reason', r.params) ?? `${r.check} ${r.reason}`;
   const fix = r.outcome === 'pass' ? null : checkText(s, r.check, r.reason, 'fix', r.params);
   return (
@@ -218,7 +220,9 @@ function Reason({ s, r }: { s: Strings; r: CheckResult }) {
         <span className="cutoff-reason-check">
           <span className="cutoff-mono">{r.check}</span> {checkTitle(s, r.check)}
         </span>
+        {aside}
       </div>
+      {context}
       <p>{reason}</p>
       {fix && <p className="cutoff-fix">{fix}</p>}
       {r.basis === 'good-practice' ? (
@@ -246,6 +250,7 @@ function Reason({ s, r }: { s: Strings; r: CheckResult }) {
           </details>
         )
       )}
+      {children}
     </li>
   );
 }

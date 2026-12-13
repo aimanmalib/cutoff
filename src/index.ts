@@ -19,6 +19,7 @@ import { sqlShipmentStore } from './storage/shipment-store.js';
 import { taskText } from './follow-up-text.js';
 import { createSubtasks, type RequestJira } from './jira.js';
 import * as shipment from './shipment-api.js';
+import { shipmentConfig } from './shipment-config.js';
 
 const screening = parseScreeningRules(rules.screening);
 const ensureSchema = schemaGuard(migrationRunner as unknown as RunnerLike, MIGRATIONS);
@@ -34,16 +35,7 @@ resolverApp.define('hello', ({ context }) => {
 const store = sqlShipmentStore(sql as unknown as SqlLike);
 const shipmentDeps = (): shipment.ShipmentDeps => ({
   store,
-  config: {
-    decision: rules.decision,
-    admin: rules.admin,
-    screening: { layer: rules.screening.layer, evidenceSharePct: rules.screening.evidenceSharePct },
-    commodities: rules.geometry.commodities,
-    maxPlots: rules.geometry.limits.placesPerStatement,
-    maxRequestBytes: rules.transport.frontEndInvokeMaxBytes,
-    adminModuleKey: 'cutoff-admin',
-    imagePrefix: rules.screening.wmsUrl,
-  },
+  config: shipmentConfig(),
   taskText,
   createSubtasks: (issueKey, tasks) => {
     const request: RequestJira = async (path, init) => asUser().requestJira(assumeTrustedRoute(path), init);
@@ -70,21 +62,8 @@ const callerOf = (context: unknown): shipment.Caller => {
   };
 };
 
-const SHIPMENT_FUNCTIONS = {
-  'set.start': shipment.saveStart,
-  'set.chunk': shipment.saveChunk,
-  'set.finish': shipment.saveFinish,
-  'shipment.panel': shipment.panel,
-  'shipment.geometry': shipment.plotGeometry,
-  'shipment.link': shipment.linkSet,
-  'shipment.unlink': shipment.unlinkSet,
-  'shipment.evidence': shipment.addEvidence,
-  'shipment.tasks': shipment.createFollowUps,
-  'admin.state': shipment.adminState,
-  'admin.save': shipment.adminSave,
-} as const;
-for (const [key, fn] of Object.entries(SHIPMENT_FUNCTIONS)) {
-  const handler = shipment.answer(fn as (p: unknown, c: shipment.Caller, d: shipment.ShipmentDeps) => Promise<unknown>);
+for (const [key, fn] of Object.entries(shipment.SHIPMENT_FUNCTIONS)) {
+  const handler = shipment.answer(fn);
   resolverApp.define(key, async ({ payload, context }) => {
     const reply = await handler(payload, callerOf(context), shipmentDeps());
     const error = reply && typeof reply === 'object' && 'error' in reply ? (reply as { error: string }).error : null;

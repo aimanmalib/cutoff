@@ -1,0 +1,113 @@
+/// <reference lib="dom" />
+// Shipment panel and admin page end to end (PELAN C7) in the preview: real resolver code over memory storage.
+// Page: check the example set → Save plot set. Panel (its own work item per test): Blocked → link → Needs review →
+// follow-up sub-tasks (with confirmation) → evidence for every forest plot. Each test uses its own supplier and work item.
+import { expect, test, type Page } from '@playwright/test';
+import path from 'node:path';
+import en from '../../locales/en.json' with { type: 'json' };
+import ms from '../../locales/ms.json' with { type: 'json' };
+
+const bukti = process.env.C7_BUKTI_DIR;
+const shot = async (page: Page, name: string, project: string) => {
+  if (bukti) await page.screenshot({ path: path.join(bukti, `${name}-${project}.png`), fullPage: true });
+};
+const noSideScroll = async (page: Page) => {
+  const o = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
+  expect(o.sw, `scrollWidth ${o.sw} > clientWidth ${o.cw}`).toBeLessThanOrEqual(o.cw);
+};
+const fillT = (t: string, p: Record<string, string | number>) => t.replace(/\{(\w+)\}/g, (_, k: string) => String(p[k]));
+
+async function saveExampleSet(page: Page, supplier: string): Promise<void> {
+  await page.goto('/');
+  await page.getByRole('button', { name: en.page.file.example }).click();
+  await page.getByLabel(en.page.set.supplier).fill(supplier);
+  await page.getByLabel(en.page.set.commodity).selectOption('cocoa');
+  await page.getByLabel(en.page.set.country, { exact: true }).fill('CI');
+  await page.getByLabel(en.page.set.periodStart).fill('2026-01-01');
+  await page.getByLabel(en.page.set.periodEnd).fill('2026-06-30');
+  await page.getByRole('button', { name: en.page.run }).click();
+  await expect(page.getByTestId('forest-headline')).toHaveText(/forest on 31 Dec 2020/, { timeout: 30_000 });
+  const save = page.getByRole('button', { name: en.page.save.button });
+  await expect(save).toBeEnabled({ timeout: 30_000 });
+  await save.click();
+  await expect(page.getByTestId('save-status')).toHaveText(en.page.save.saved, { timeout: 30_000 });
+}
+
+test('save a set, link it to a shipment, create follow-ups, record evidence → only the supplier\'s fix is left', async ({ page }, info) => {
+  test.setTimeout(150_000); // page check + save + panel round trips in one test; the host is shared
+  const tag = `${info.project.name}-${Date.now()}`;
+  const supplier = `Koperasi Contoh ${tag}`;
+  const issue = String(20000 + Math.floor(Math.random() * 70000));
+  await saveExampleSet(page, supplier);
+
+  await page.goto(`/panel/?issue=${issue}`);
+  const verdict = page.getByTestId('verdict');
+  await expect(verdict).toContainText(en.panel.outcome.blocked);
+  await expect(verdict).toContainText(en.panel.reason.noLink);
+
+  const option = page.locator('#cutoff-link-set option', { hasText: supplier });
+  await page.locator('#cutoff-link-set').selectOption(await option.getAttribute('value'));
+  await page.getByLabel(en.panel.sets.quantity).fill('1200');
+  await page.getByRole('button', { name: en.panel.sets.link }).click();
+  await expect(page.getByTestId('panel-status')).toHaveText(en.panel.sets.linked);
+  await expect(page.getByTestId('linked-sets')).toContainText(supplier);
+  await expect(page.getByTestId('linked-sets')).toContainText('1,200 kg');
+
+  // The example plot is 29 % forest in 2020: evidence is needed, so Needs review (never Blocked), compliance acts.
+  await expect(verdict).toContainText(en.panel.outcome.review);
+  await expect(page.getByText(en.panel.actor.compliance).first()).toBeVisible();
+  await expect(page.getByTestId('panel-forest')).toHaveText('29 % forest on 31 Dec 2020');
+  await expect(page.locator('svg.cutoff-map image')).toHaveCount(1);
+  await expect(page.getByText('Not a compliance decision.').first()).toBeVisible();
+  await noSideScroll(page);
+  await shot(page, 'panel-review', info.project.name);
+
+  // Follow-up tasks ask first, then create sub-tasks.
+  await page.getByRole('button', { name: en.panel.tasks.create }).click();
+  const confirm = page.getByTestId('tasks-confirm');
+  await expect(confirm).toBeVisible();
+  await noSideScroll(page);
+  await confirm.getByRole('button', { name: /^Create \d+ sub-tasks$/ }).click();
+  await expect(page.getByTestId('panel-status')).toContainText(/^Created CUT-\d+/);
+
+  // Evidence for every forest plot clears the review.
+  while ((await page.getByRole('button', { name: en.panel.evidence.open }).count()) > 0) {
+    await page.getByRole('button', { name: en.panel.evidence.open }).first().click();
+    await page.getByLabel(en.panel.evidence.label).fill('Land title from 2018 and a 2026 field visit report, both in the supplier folder.');
+    await page.getByRole('button', { name: en.panel.evidence.save }).click();
+    await expect(page.getByTestId('panel-status')).toHaveText(en.panel.evidence.saved);
+  }
+  // Forest evidence is in; the example file keeps one 5-decimal plot on purpose (G3), so the supplier still acts and
+  // the shipment stays Needs review: Evidence complete needs a clean file (covered by tests/shipment/decision.test.ts).
+  await expect(page.getByRole('button', { name: en.panel.evidence.open })).toHaveCount(0);
+  await expect(page.getByText(fillT(en.panel.counts, { plots: 2, evidenced: 2 }))).toBeVisible();
+  await expect(verdict).toContainText(en.panel.outcome.review);
+  await expect(verdict).toContainText('DEMO-PLOT-08');
+  await expect(page.getByText(en.panel.actor.supplier).first()).toBeVisible();
+  await expect(page.getByTestId('evidence-list')).toContainText(fillT(en.panel.evidence.by, { who: en.panel.evidence.you, at: '' }).trim().split(' on')[0]!);
+  await page.locator('details.cutoff-history > summary').click();
+  await expect(page.locator('details.cutoff-history')).toContainText(en.panel.history.action['evidence.add']);
+  await shot(page, 'panel-evidenced', info.project.name);
+});
+
+test('panel in Malay, dark, 320 px: blocked with no set, link form and history open without side scroll', async ({ page }, info) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto(`/panel/?lang=ms&theme=dark&issue=${90000 + Math.floor(Math.random() * 9000)}`);
+  await expect(page.getByTestId('verdict')).toContainText(ms.panel.outcome.blocked);
+  await expect(page.locator('html')).toHaveAttribute('data-color-mode', 'dark');
+  await page.locator('details.cutoff-history > summary').click();
+  await noSideScroll(page);
+  await shot(page, 'panel-ms-dark-320', info.project.name);
+});
+
+test('admin page: settings save and appear in the activity list', async ({ page }, info) => {
+  await page.goto('/admin/');
+  const pct = page.getByLabel(en.admin.threshold);
+  await expect(pct).toHaveValue(/\d/);
+  // Save the value as it is: other tests run against the same preview and the default threshold.
+  await page.getByRole('button', { name: en.admin.save }).click();
+  await expect(page.getByTestId('admin-status')).toHaveText(en.admin.saved);
+  await expect(page.locator('.cutoff-activity')).toContainText(en.admin.action['admin.save']);
+  await noSideScroll(page);
+  await shot(page, 'admin', info.project.name);
+});

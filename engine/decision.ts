@@ -96,6 +96,12 @@ export function needsEvidence(screening: DecisionScreening | null, rules: Decisi
   return screening?.status === 'done' && screening.forestShare !== null && screening.forestShare * 100 >= rules.evidenceSharePct;
 }
 
+/** Per cent as the page writes it (formatShare): whole numbers, one decimal under 1 %. */
+const sharePct = (share: number): number => {
+  const pct = share * 100;
+  return pct < 1 ? Math.round(pct * 10) / 10 : Math.round(pct);
+};
+
 const hasReviewedEvidence = (e: readonly DecisionEvidence[]): boolean => e.some((x) => x.reviewer.trim() !== '' && x.at.trim() !== '');
 
 export function decide(sets: readonly DecisionSet[], rules: DecisionRules): Decision {
@@ -137,7 +143,7 @@ export function decide(sets: readonly DecisionSet[], rules: DecisionRules): Deci
             code: 'forestNoEvidence',
             outcome: 'review',
             actor: actor('forestNoEvidence'),
-            params: { share: Math.round(plot.screening.forestShare * 1000) / 10 },
+            params: { share: sharePct(plot.screening.forestShare) },
           });
       }
     }

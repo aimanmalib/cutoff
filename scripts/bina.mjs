@@ -23,10 +23,13 @@ await build({
 });
 
 // Custom UI resources. `page` is React (jsx automatic); esbuild writes main.css beside main.js for the ADS component styles.
+// files are relative to static/<name>/; the panel and admin page share page.css and the icon with the page.
 const UIS = [
-  { name: 'hello', entry: 'src/main.ts', files: ['index.html', 'hello.css', 'icon.svg'] },
   { name: 'page', entry: 'src/main.tsx', files: ['index.html', 'page.css', 'icon.svg'] },
+  { name: 'panel', entry: 'src/main.tsx', files: ['index.html', '../page/page.css', 'panel.css', '../page/icon.svg'] },
+  { name: 'admin', entry: 'src/main.tsx', files: ['index.html', '../page/page.css', '../panel/panel.css', '../page/icon.svg'] },
 ];
+
 for (const { name: ui, entry, files } of UIS) {
   const out = at('static', ui, 'build');
   await rm(out, { recursive: true, force: true });
@@ -45,6 +48,6 @@ for (const { name: ui, entry, files } of UIS) {
     legalComments: 'none',
     logLevel: 'warning',
   });
-  for (const f of files) await cp(at('static', ui, f), path.join(out, f));
+  for (const f of files) await cp(at('static', ui, f), path.join(out, path.basename(f)));
 }
 console.log('bina ok');

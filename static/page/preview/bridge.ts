@@ -8,6 +8,8 @@ import spacing from '@atlaskit/tokens/dist/esm/artifacts/themes/atlassian-spacin
 import shape from '@atlaskit/tokens/dist/esm/artifacts/themes/atlassian-shape.js';
 
 const param = (name: string): string | null => new URLSearchParams(location.search).get(name);
+/** Module of this preview page, as manifest.yml names it (the server builds the resolver context from it). */
+const moduleKey = (): string => (location.pathname.startsWith('/panel/') ? 'cutoff-shipment-panel' : location.pathname.startsWith('/admin/') ? 'cutoff-admin' : 'cutoff-page');
 
 export const view = {
   theme: {
@@ -23,15 +25,15 @@ export const view = {
       }
     },
   },
-  async getContext(): Promise<{ locale: string; moduleKey: string }> {
-    return { locale: param('lang') === 'ms' ? 'ms-MY' : 'en-US', moduleKey: 'cutoff-page' };
+  async getContext(): Promise<{ locale: string; moduleKey: string; accountId: string }> {
+    return { locale: param('lang') === 'ms' ? 'ms-MY' : 'en-US', moduleKey: moduleKey(), accountId: 'preview-user' };
   },
 };
 
 export async function invoke<T>(functionKey: string, payload?: Record<string, unknown>): Promise<T> {
   const res = await fetch('/__invoke', {
     method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-pratonton-wms': param('wms') ?? 'up' },
+    headers: { 'content-type': 'application/json', 'x-pratonton-wms': param('wms') ?? 'up', 'x-pratonton-module': moduleKey(), 'x-pratonton-issue': param('issue') ?? '10001' },
     body: JSON.stringify({ functionKey, payload }),
   });
   if (!res.ok) throw new Error(`invoke ${functionKey}: HTTP ${res.status}`);

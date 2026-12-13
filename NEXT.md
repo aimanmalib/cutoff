@@ -1,11 +1,14 @@
 # NEXT — Cutoff
 
 ## MULA DI SINI
-- **Potongan seterusnya: C7** (PELAN baris C7): panel penghantaran `jira:issuePanel` + `jira:adminPage`; logik §5.5 fungsi tulen +
-  jadual kebenaran; paut set ↔ work item (`ShipmentLink`); simpan set plot dari halaman C6 BERKEPING ke resolver (≤
-  `transport.chunkMaxBytes`, jadual `plot_set`/`plot`, `ensureSchema()` dahulu — D33, D38). Guna semula `OutcomeLozenge` +
-  `Reason` (`static/page/src/Results.tsx`) dan corak pratonton (`scripts/pratonton.mjs`, `tests/e2e/`).
-- **Halaman C6 (D38):** `static/page/` (React + ADS) · resolver `screen` = `src/page-api.ts` · `npm run pratonton` →
+- **Potongan seterusnya: C8** (PELAN baris C8): Eksport GeoJSON bersih satu fail setiap negara pengeluaran (`splitByCountry` dalam
+  `engine/split.ts` sedia ada) + ringkasan bukti halaman cetak; butang «Export» → toast «Exported», tiada «Submit». Ujian bentuk fail:
+  G1/G2/G8 lulus atas keluaran sendiri. Tempat semula jadi: panel C7 (set dipaut) dan/atau halaman C6.
+- **Panel + admin C7 (D39):** `static/panel/` (Panel, ShipmentReasons, PanelMap, FollowUps, PlotSets) · `static/admin/` · resolver
+  `src/shipment-api.ts` (`SHIPMENT_FUNCTIONS`, kunci `set.*`, `shipment.*`, `admin.*`) · storan `src/storage/shipment-store.ts` (SQL) +
+  `memory-store.ts` · keputusan `engine/decision.ts` · config `decision`/`admin` dalam `config/rules.json`. Pratonton `/panel/?issue=N`,
+  `/admin/`; e2e `tests/e2e/panel.spec.ts` (`C7_BUKTI_DIR=<folder>` simpan tangkapan).
+- **Halaman C6 (D38):** `static/page/` (React + ADS, + «Save plot set» C7) · resolver `screen` = `src/page-api.ts` · `npm run pratonton` →
   `http://127.0.0.1:4320/?lang=ms&theme=dark&wms=down` · e2e `npm run e2e` (melalui `~/ops/autopilot/bin/ujian-pelayar.sh`;
   `C6_BUKTI_DIR=<folder>` menyimpan tangkapan). Belum di-deploy ke Forge: `bash scripts/forge-deploy.sh development` bila perlu.
 - **Laman HIDUP (W1h, D37):** `https://cutoff.sasateguh.com` v0.1.0, mod menunggu sehingga `site.publicAt`. Deploy seterusnya
@@ -27,7 +30,8 @@
 - **C1 = ◐, bukan ✅**: resolver + panel belum terbukti dalam Jira. Ditutup bila PNG wakil `k-5e83f4be` wujud
   (`~/hackathon/entri/2026-codegeist-2026/bukti/cutoff-panel-c1.png`, had Isn 14 Dis 12:00 MYT):
   `forge logs -e development -s 1d | grep resolver.hello` → `docs/bukti/c1/forge-logs.txt` + `docs/P0.md` §2 → tanda ✅ C1 dalam PELAN.
-- Had invoke front-end 500 KB = dokumen, belum diukur dalam pelayar; kepingan 400 000 bait diuji hidup pada C7/C10.
+- Had invoke front-end 500 KB = dokumen, belum diukur dalam pelayar; kepingan 400 000 bait (C7 `set.chunk`) diuji hidup pada C10.
+- Deploy Forge seterusnya = naik taraf MAJOR (skop `read:jira-work` + `write:jira-work` baharu, D39): tapak pasang semula/terima skop.
 - Laluan `asUser` cipta projek dari dalam app (skop `manage:jira-configuration`) diuji hidup pada C9/C10.
 - `entri.py trek-projek … ~/cutoff` MENOLAK sehingga `entri.py status … masuk --repo ~/cutoff` (C10); tiga trek Cutoff didaftar pada C10.
 - Gerbang penuh `site/` (npm ci + build + e2e kit) hanya di Depot (`gerbang-depot.sh`).

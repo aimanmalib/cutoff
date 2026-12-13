@@ -12,14 +12,33 @@ import { parseScreeningRules } from '../screening/rules.js';
 import { memoryScreeningCache } from '../storage/screening-cache.js';
 import type { FetchLike } from '../screening/tile.js';
 import { readGetMap, recordedTile, renderGetMap } from './fake-wms.js';
+import * as shipment from '../shipment-api.js';
+import { shipmentConfig } from '../shipment-config.js';
+import { taskText } from '../follow-up-text.js';
+import { memoryShipmentStore } from '../storage/memory-store.js';
+
 
 const TYPES: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' };
 
-export async function startPreview(opts: { root: string; pageDir: string; port: number; host?: string }): Promise<void> {
+export async function startPreview(opts: { root: string; uiDir: string; port: number; host?: string }): Promise<void> {
   const tile = recordedTile(new Uint8Array(await readFile(path.join(opts.root, 'tests/fixtures/jrc-gfc2020v4-tai-1024.png'))), probe.bbox);
   const base = `http://${opts.host ?? '127.0.0.1'}:${opts.port}`;
   const screening = { ...parseScreeningRules(rules.screening), wmsUrl: `${base}/wms` };
   const cache = memoryScreeningCache();
+  let taskNo = 100;
+  const shipDeps: shipment.ShipmentDeps = {
+    store: memoryShipmentStore(),
+    config: shipmentConfig(`${base}/wms`),
+    taskText,
+    createSubtasks: async (_key, tasks) => tasks.map(() => `CUT-${++taskNo}`),
+  };
+  // The preview user is signed in; the panel sits on work item CUT-<issue> (?issue=, default 10001 → CUT-1). Forge
+  // passes these in the resolver context; e2e tests give each test its own work item.
+  const callerOf = (moduleKey: string, issue: string): shipment.Caller => {
+    const id = /^\d{1,12}$/.test(issue) ? issue : '10001';
+    const onPanel = moduleKey === 'cutoff-shipment-panel';
+    return { accountId: 'preview-user', moduleKey, issueId: onPanel ? id : null, issueKey: onPanel ? `CUT-${Number(id) - 10000}` : null, locale: 'en_US' };
+  };
   const png = (url: string) => {
     const req = readGetMap(url);
     return req ? renderGetMap(tile, req) : null;
@@ -47,17 +66,23 @@ export async function startPreview(opts: { root: string; pageDir: string; port: 
     const url = new URL(req.url ?? '/', base);
     if (req.method === 'POST' && url.pathname === '/__invoke') {
       const body = JSON.parse(await text(req)) as { functionKey?: string; payload?: unknown };
-      if (body.functionKey !== 'screen') return send(res, 404, 'application/json', JSON.stringify({ error: 'unknown function' }));
-      const reply = await screenOne(body.payload, deps(req.headers['x-pratonton-wms'] === 'down'));
-      return send(res, 200, 'application/json', JSON.stringify(reply));
+      const key = body.functionKey ?? '';
+      if (key === 'screen') return send(res, 200, 'application/json', JSON.stringify(await screenOne(body.payload, deps(req.headers['x-pratonton-wms'] === 'down'))));
+      if (key === 'hello') return send(res, 200, 'application/json', JSON.stringify({ app: 'cutoff', preview: true }));
+      const fn = shipment.SHIPMENT_FUNCTIONS[key]; // real shipment code over memory storage
+      if (!fn) return send(res, 404, 'application/json', JSON.stringify({ error: 'unknown function' }));
+      const module = String(req.headers['x-pratonton-module'] ?? 'cutoff-page');
+      return send(res, 200, 'application/json', JSON.stringify(await shipment.answer(fn)(body.payload, callerOf(module, String(req.headers['x-pratonton-issue'] ?? '10001')), shipDeps)));
     }
     if (url.pathname === '/wms') {
       const body = png(url.toString());
       return body ? send(res, 200, 'image/png', body) : send(res, 400, 'text/plain', 'bad GetMap');
     }
-    const file = path.normalize(url.pathname === '/' ? '/index.html' : url.pathname);
-    const full = path.join(opts.pageDir, file);
-    if (!full.startsWith(opts.pageDir)) return send(res, 403, 'text/plain', 'forbidden');
+    const ui = /^\/(panel|admin)\//.exec(url.pathname)?.[1] ?? 'page';
+    const rest = ui === 'page' ? url.pathname : url.pathname.slice(ui.length + 1);
+    const dir = path.join(opts.uiDir, ui);
+    const full = path.join(dir, path.normalize(rest === '/' ? '/index.html' : rest));
+    if (!full.startsWith(dir)) return send(res, 403, 'text/plain', 'forbidden');
     try {
       send(res, 200, TYPES[path.extname(full)] ?? 'application/octet-stream', await readFile(full));
     } catch {
@@ -65,7 +90,7 @@ export async function startPreview(opts: { root: string; pageDir: string; port: 
     }
   }
   await new Promise<void>((resolve) => server.listen(opts.port, opts.host ?? '127.0.0.1', resolve));
-  console.log(`pratonton: ${base}/  (?lang=ms · ?theme=dark · ?wms=down)`);
+  console.log(`pratonton: ${base}/  ${base}/panel/  ${base}/admin/  (?lang=ms · ?theme=dark · ?wms=down)`);
 }
 
 function send(res: ServerResponse, status: number, type: string, body: string | Uint8Array): void {

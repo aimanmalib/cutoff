@@ -5,6 +5,7 @@ import type { PointRules } from './screening/area.js';
 import { screenPlot, type ScreeningCache, type ScreeningResult, type ScreeningRules } from './screening/screen.js';
 import type { FetchLike } from './screening/tile.js';
 import { getMapUrl } from './screening/wms.js';
+import { isLonLat, isPolygon } from './geometry-guard.js';
 
 /** What the page sends: the normalised geometry of one plot, never the whole file. */
 export interface ScreenRequest {
@@ -38,18 +39,6 @@ export interface PageDeps {
   ready?: () => Promise<unknown>;
 }
 
-export const isLonLat = (p: unknown): p is Position =>
-  Array.isArray(p) &&
-  p.length >= 2 &&
-  typeof p[0] === 'number' &&
-  typeof p[1] === 'number' &&
-  Number.isFinite(p[0]) &&
-  Number.isFinite(p[1]) &&
-  Math.abs(p[0]) <= 180 &&
-  Math.abs(p[1]) <= 90;
-
-const isRing = (r: unknown): r is Position[] => Array.isArray(r) && r.length >= 4 && r.every(isLonLat);
-export const isPolygon = (p: unknown): p is PolygonRings => Array.isArray(p) && p.length >= 1 && p.every(isRing);
 
 /** Checks the request shape and turns it into the engine's Plot. Returns an error string for anything else. */
 export function readScreenRequest(payload: unknown, maxBytes: number): Plot | string {

@@ -1,0 +1,52 @@
+/* Cutoff shipment panel and admin page: page.css (tokens, reasons, map, form fields) + what only these surfaces need.
+   The panel lives in a narrow column of the work item view, so everything stacks; the map sits beside its text only
+   when the panel is wide enough (container query on the panel itself). */
+.cutoff-panel { display: grid; gap: var(--ds-space-300, 24px); padding: var(--ds-space-050, 4px) var(--ds-space-025, 2px) var(--ds-space-300, 24px); container-type: inline-size; min-width: 0; }
+.cutoff-verdict { display: grid; gap: var(--ds-space-100, 8px); justify-items: start; }
+.cutoff-verdict-line { font: var(--ds-font-heading-small, normal 653 1rem/1.25rem system-ui, sans-serif); text-wrap: pretty; overflow-wrap: anywhere; max-width: 60ch; }
+.cutoff-panel .cutoff-subhead { margin-top: 0; }
+
+.cutoff-reasons-ruled { gap: 0; border-top: 1px solid var(--ds-border, #091e4224); }
+.cutoff-reasons-ruled > .cutoff-reason { padding: var(--ds-space-150, 12px) 0; border-bottom: 1px solid var(--ds-border, #091e4224); max-width: none; }
+.cutoff-actor { margin-left: auto; color: var(--ds-text-subtle, #44546f); font: var(--ds-font-body-small, normal 400 0.75rem/1rem system-ui, sans-serif); font-weight: var(--ds-font-weight-semibold, 600); }
+.cutoff-reason-where { overflow-wrap: anywhere; }
+.cutoff-reason-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--ds-space-100, 8px); margin-top: var(--ds-space-050, 4px); }
+.cutoff-reason-actions:empty { display: none; }
+.cutoff-evidence { flex: 1 1 100%; gap: var(--ds-space-150, 12px); }
+.cutoff-evidence textarea { min-height: 5rem; font-family: inherit; }
+.cutoff-buttons { display: flex; flex-wrap: wrap; gap: var(--ds-space-100, 8px); }
+.cutoff-evidence-list { list-style: none; margin: var(--ds-space-150, 12px) 0 0; padding: 0; display: grid; gap: var(--ds-space-100, 8px); overflow-wrap: anywhere; }
+
+.cutoff-panel-map-body { display: grid; gap: var(--ds-space-200, 16px); grid-template-columns: minmax(0, 1fr); }
+.cutoff-panel-map .cutoff-map { max-width: 20rem; }
+.cutoff-panel-map .cutoff-headline { font: var(--ds-font-heading-large, normal 653 1.5rem/1.75rem system-ui, sans-serif); margin-top: 0; }
+.cutoff-panel-map .cutoff-attribution { margin-top: var(--ds-space-100, 8px); }
+@container (min-width: 560px) {
+  .cutoff-panel-map-body { grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); }
+}
+
+.cutoff-confirm { display: grid; gap: var(--ds-space-150, 12px); padding: var(--ds-space-200, 16px); border: 1px solid var(--ds-border, #091e4224); border-radius: var(--ds-radius-medium, 6px); }
+.cutoff-confirm ul, .cutoff-history ul { margin: 0; padding-left: var(--ds-space-250, 20px); display: grid; gap: var(--ds-space-075, 6px); overflow-wrap: anywhere; }
+
+.cutoff-set { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ds-space-100, 8px); padding: var(--ds-space-100, 8px) 0; }
+.cutoff-set-text { min-width: 0; flex: 1 1 12rem; overflow-wrap: anywhere; }
+.cutoff-link-form { margin-top: var(--ds-space-200, 16px); gap: var(--ds-space-150, 12px); }
+.cutoff-link-form label { margin-top: 0; }
+.cutoff-link-form input[type='text'] { min-height: 2.5rem; }
+
+.cutoff-history summary { cursor: pointer; color: var(--ds-text-subtle, #44546f); font: var(--ds-font-body-small, normal 400 0.75rem/1rem system-ui, sans-serif); width: fit-content; }
+.cutoff-history ul { margin-top: var(--ds-space-100, 8px); color: var(--ds-text-subtle, #44546f); }
+
+/* Admin page */
+.cutoff-admin { max-width: 48rem; margin: 0 auto; padding: var(--ds-space-300, 24px) var(--ds-space-200, 16px) var(--ds-space-600, 48px); display: grid; gap: var(--ds-space-400, 32px); }
+.cutoff-admin .cutoff-head { margin-bottom: 0; }
+.cutoff-admin-form { max-width: 32rem; }
+.cutoff-admin-form input[type='number'] {
+  width: 100%; min-height: 2.5rem; padding: var(--ds-space-075, 6px) var(--ds-space-100, 8px);
+  border: 1px solid var(--ds-border-input, #8590a2); border-radius: var(--ds-radius-small, 4px);
+  background: var(--ds-background-input, #fff); color: var(--ds-text, #172b4d);
+  font: var(--ds-font-body, normal 400 0.875rem/1.25rem system-ui, sans-serif); font-size: max(16px, 0.875rem);
+}
+.cutoff-admin-form input[type='number']:focus { outline: none; border-color: var(--ds-border-focused, #388bff); box-shadow: inset 0 0 0 1px var(--ds-border-focused, #388bff); }
+.cutoff-activity { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ds-border, #091e4224); }
+.cutoff-activity li { padding: var(--ds-space-100, 8px) 0; border-bottom: 1px solid var(--ds-border, #091e4224); overflow-wrap: anywhere; }

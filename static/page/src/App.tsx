@@ -3,7 +3,9 @@
 import { invoke } from '@forge/bridge';
 import { useCallback, useRef, useState } from 'react';
 import { worst, type Outcome } from '../../../engine/index.js';
-import { checkText, EMPTY_META, fill, screenRequestOf, type Checked, type SetMeta } from './model.js';
+import Button from '@atlaskit/button/new';
+import { call, messageOf, sha256Hex } from '../../shared/src/call.js';
+import { checkText, EMPTY_META, fill, savePlan, screenRequestOf, type Checked, type SetMeta } from './model.js';
 import { SetForm } from './SetForm.js';
 import { Results, type ScreenState } from './Results.js';
 import type { Strings } from './i18n.js';
@@ -26,6 +28,7 @@ export function App({ s, lang }: { s: Strings; lang: string }) {
   const [selected, setSelected] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
+  const [save, setSave] = useState<{ state: 'idle' | 'saving' | 'saved' | 'error'; text?: string }>({ state: 'idle' });
   const run = useRef(0);
   const resultsRef = useRef<HTMLElement>(null);
 
@@ -53,6 +56,7 @@ export function App({ s, lang }: { s: Strings; lang: string }) {
     const next = checkText(text, meta);
     setChecked(next);
     setScreens(new Map());
+    setSave({ state: 'idle' });
     setSelected(next.report.plots[0]?.index ?? null);
     // One column (phone): the results sit under the form, so bring them into view.
     if (window.matchMedia(STACKED).matches) requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ block: 'start' }));
@@ -82,6 +86,29 @@ export function App({ s, lang }: { s: Strings; lang: string }) {
     [checked, screenOne],
   );
 
+  // «Save plot set» (PELAN C7): start → chunks of at most transport.chunkMaxBytes → finish; the panel links the set.
+  const saveSet = useCallback(async () => {
+    if (!checked) return;
+    const plan = savePlan(checked, screens, meta, await sha256Hex(text));
+    if ('error' in plan) {
+      setSave({ state: 'error', text: plan.error === 'needsMeta' ? s.page.save.needsMeta : fill(s.page.save.failed, { error: plan.error }) });
+      return;
+    }
+    try {
+      setSave({ state: 'saving', text: fill(s.page.save.saving, { done: 0, total: plan.chunks.length }) });
+      const { setId } = await call<{ setId: string }>('set.start', plan.start);
+      for (const [i, plots] of plan.chunks.entries()) {
+        await call('set.chunk', { setId, plots });
+        setSave({ state: 'saving', text: fill(s.page.save.saving, { done: i + 1, total: plan.chunks.length }) });
+      }
+      const done = await call<{ ready: boolean; saved: number; expected: number }>('set.finish', { setId });
+      if (!done.ready) throw new Error(`${done.saved}/${done.expected}`);
+      setSave({ state: 'saved', text: s.page.save.saved });
+    } catch (err) {
+      setSave({ state: 'error', text: fill(s.page.save.failed, { error: messageOf(err) }) });
+    }
+  }, [checked, screens, meta, text, s]);
+
   const outcomeOf = (index: number, engine: Outcome): Outcome => {
     const sc = screens.get(index);
     return sc?.result ? worst([engine, sc.result.outcome]) : engine;
@@ -102,6 +129,18 @@ export function App({ s, lang }: { s: Strings; lang: string }) {
                 ? fill(s.page.screeningProgress, { done: progress.done + 1, total: progress.total })
                 : s.page.running}
             </p>
+          )}
+          {checked && checked.report.plots.length > 0 && (
+            <div className="cutoff-save">
+              <Button onClick={() => void saveSet()} isDisabled={busy || save.state === 'saving'}>
+                {s.page.save.button}
+              </Button>
+              {(busy || save.text) && (
+                <p className={save.state === 'error' ? 'cutoff-error' : 'cutoff-hint'} role="status" data-testid="save-status">
+                  {busy && save.state === 'idle' ? s.page.save.waitScreening : save.text}
+                </p>
+              )}
+            </div>
           )}
           {checked ? (
             <Results
