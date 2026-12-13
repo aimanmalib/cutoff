@@ -56,10 +56,23 @@ the 2020 forest answers were read from the JRC map once, dated, and **Re-run liv
 | 5 | Cocoa beans, 22 t (NW-26-105) | Goldleaf Farmers Group (sample), GH | 6 | **Blocked** | G7 Inside the country of production |
 <!-- numbers:end -->
 
-## Optional: Rovo
+## Optional: Rovo (2 minutes)
 
-On a site with Rovo, open the *Cutoff* agent and ask «Which shipments are blocked and why?». The agent reads the same
-decisions as the panel and asks before it creates anything.
+On a site with Rovo, open Rovo Chat, choose the *Cutoff* agent, and ask the three starter questions. The agent answers
+only from Cutoff's actions (the same decisions as the panel, and only work items you can see); it runs no model of its
+own. Keys below are those of a new `CUT` project from step 2.
+
+1. «Which shipments are blocked and why?» Expected: CUT-4 (palm oil: a point given for a 6 ha plot, a polygon whose
+   outline crosses itself) and CUT-5 (cocoa, 22 t: latitude and longitude written the wrong way round).
+2. «What is missing from Riverbend Palm Smallholders?» Expected: the same two problems, the plots they concern, and that
+   the supplier acts, with the fix for each.
+3. «Is CUT-3 ready to declare?» Expected: no, `Needs review`: five-decimal coordinates, two suppliers claiming the same
+   land, and a plot that was forest in 2020 without reviewed evidence, with the note that the forest result is a
+   screening signal, not a compliance decision.
+
+Then ask «Create the follow-up tasks for CUT-3». The agent lists the sub-tasks and creates them only after you agree.
+You can also paste a GeoJSON polygon into the chat with its country: the agent runs the same geometry checks as the page
+(forest screening stays on the Cutoff page).
 
 ## Optional: Teamwork Graph (3 minutes, org admin)
 

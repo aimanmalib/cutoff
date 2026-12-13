@@ -553,5 +553,26 @@
       "review": "Perlu semakan",
       "blocked": "Disekat"
     }
+  },
+  "rovo": {
+    "verdictUnknown": "Keputusan mesti salah satu daripada: {allowed}.",
+    "noIssue": "Namakan kunci work item, contohnya CUT-3, atau tanya dari dalam work item.",
+    "issueNotFound": "{key} tidak ditemui, atau anda tiada kebenaran untuk melihatnya.",
+    "noSupplier": "Tiada set plot tersimpan dengan pembekal yang sepadan dengan «{supplier}». Pembekal yang mempunyai set plot tersimpan disenaraikan.",
+    "noShipments": "Belum ada work item yang anda boleh lihat dipautkan kepada set plot. Muatkan contoh di halaman Cutoff, atau pautkan set plot dari panel Cutoff pada penghantaran.",
+    "chatScreening": "Saringan hutan tidak dijalankan dari sembang. Simpan fail di halaman Cutoff untuk menyaring setiap plot dengan peta hutan 2020.",
+    "emptyFile": "Tampal teks GeoJSON itu sendiri (FeatureCollection, Feature atau geometri).",
+    "tooLarge": "Fail yang ditampal berjumlah {bytes} bait; had dalam sembang ialah {max}. Guna halaman Cutoff untuk fail yang lebih besar.",
+    "confirmFirst": "Belum ada apa-apa dicipta. Tunjukkan tugasan ini kepada pengguna dan panggil tindakan ini semula dengan confirm = true hanya selepas mereka bersetuju.",
+    "created": "{count} sub-tugasan dicipta di bawah {key}.",
+    "nothingToCreate": "Tiada susulan: penghantaran ini tiada sebab terbuka.",
+    "more": "{count} lagi tidak dipapar; buka panel Cutoff pada work item untuk melihat semuanya.",
+    "engineOutcome": {
+      "pass": "Lulus",
+      "note": "Nota",
+      "warn": "Amaran",
+      "review": "Perlu semakan",
+      "blocked": "Disekat"
+    }
   }
 }

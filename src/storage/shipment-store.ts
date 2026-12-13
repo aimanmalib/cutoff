@@ -109,6 +109,8 @@ export interface ShipmentStore {
   /** Geometry of several plots at once (the export pages through the linked plots). */
   getGeometries(plotIds: readonly string[]): Promise<Map<string, PlotGeometry>>;
   links(issueId: string): Promise<LinkRow[]>;
+  /** Every work item ↔ set link, newest first, at most `limit` rows (Rovo actions list shipments across the site). */
+  allLinks(limit: number): Promise<{ issueId: string; setId: string }[]>;
   link(issueId: string, setId: string, commodity: string, quantityKg: number | null): Promise<void>;
   unlink(issueId: string, setId: string): Promise<void>;
   addEvidence(plotId: string, note: string, reviewer: string): Promise<EvidenceRow>;
@@ -282,6 +284,12 @@ export function sqlShipmentStore(sql: SqlLike, newId: () => string = () => crypt
         issueId,
       );
       return rows.map((r) => ({ setId: r.plot_set_id, commodity: r.commodity, quantityKg: r.quantity_kg === null ? null : Number(r.quantity_kg) }));
+    },
+    async allLinks(limit) {
+      const { rows } = await run<{ issue_id: string; plot_set_id: string }>(
+        `SELECT issue_id, plot_set_id FROM shipment_link ORDER BY created_at DESC LIMIT ${Math.max(1, Math.floor(limit))}`,
+      );
+      return rows.map((r) => ({ issueId: String(r.issue_id), setId: r.plot_set_id }));
     },
     async link(issueId, setId, commodity, quantityKg) {
       await run(

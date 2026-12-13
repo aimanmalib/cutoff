@@ -72,6 +72,12 @@ describe('sqlShipmentStore', () => {
     expect(calls).toHaveLength(1);
   });
 
+  it('lists every shipment link newest first, bounded, issue ids as strings (Rovo actions)', async () => {
+    const { calls, store } = fake({ 'SELECT issue_id, plot_set_id': [{ issue_id: 10101, plot_set_id: 's1' }] });
+    expect(await store.allLinks(7.9)).toEqual([{ issueId: '10101', setId: 's1' }]);
+    expect(calls[0]!.q).toBe('SELECT issue_id, plot_set_id FROM shipment_link ORDER BY created_at DESC LIMIT 7');
+  });
+
   it('marks a set ready only when every plot arrived', async () => {
     const { calls, store } = fake({ 'SELECT COUNT(*)': [{ n: 2 }], 'SELECT plot_count': [{ plot_count: 2 }] });
     expect(await store.finishSet('s1')).toEqual({ saved: 2, expected: 2, ready: true });

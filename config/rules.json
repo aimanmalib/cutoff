@@ -220,5 +220,18 @@
     "fullSyncSets": 200,
     "locale": "en",
     "connectionSetting": "graph.connection"
+  },
+  "rovo": {
+    "_note": "Rovo agent «Cutoff» and its actions (PRD §5.6, src/rovo/, manifest rovo:agent + action). maxLinks = shipment links read per question (newest first). maxShipments / maxReasons / maxGaps / maxPlots / maxSuppliers bound each answer; the rest is counted as «more». plotsPerGap = plot labels named per gap. geojsonMaxBytes = largest file pasted into chat for check-geojson (the Cutoff page takes larger files). locale = language of the reason texts (locales/<locale>.json); the agent answers in the user's language. Edit here, not in code.",
+    "agentKey": "cutoff-agent",
+    "maxLinks": 500,
+    "maxShipments": 25,
+    "maxReasons": 12,
+    "maxGaps": 12,
+    "maxPlots": 20,
+    "maxSuppliers": 20,
+    "plotsPerGap": 5,
+    "geojsonMaxBytes": 200000,
+    "locale": "en"
   }
 }

@@ -553,5 +553,26 @@
       "review": "Needs review",
       "blocked": "Blocked"
     }
+  },
+  "rovo": {
+    "verdictUnknown": "Verdict must be one of: {allowed}.",
+    "noIssue": "Name a work item key, for example CUT-3, or ask from inside a work item.",
+    "issueNotFound": "{key} was not found, or you do not have permission to see it.",
+    "noSupplier": "No saved plot set has a supplier matching «{supplier}». Suppliers with saved plot sets are listed.",
+    "noShipments": "No work item you can see is linked to a plot set yet. Load the sample on the Cutoff page, or link a plot set from the Cutoff panel on a shipment.",
+    "chatScreening": "Forest screening does not run from chat. Save the file on the Cutoff page to screen each plot against the 2020 forest map.",
+    "emptyFile": "Paste the GeoJSON text itself (a FeatureCollection, Feature or geometry).",
+    "tooLarge": "The pasted file is {bytes} bytes; the limit in chat is {max}. Use the Cutoff page for larger files.",
+    "confirmFirst": "Nothing was created yet. Show these tasks to the user and call this action again with confirm set to true only after they agree.",
+    "created": "Created {count} sub-tasks under {key}.",
+    "nothingToCreate": "Nothing to follow up: this shipment has no open reasons.",
+    "more": "{count} more not shown; open the Cutoff panel on the work item to see all of them.",
+    "engineOutcome": {
+      "pass": "Pass",
+      "note": "Note",
+      "warn": "Warning",
+      "review": "Needs review",
+      "blocked": "Blocked"
+    }
   }
 }

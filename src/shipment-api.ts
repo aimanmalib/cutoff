@@ -1,9 +1,9 @@
 // Resolver functions behind the shipment panel (jira:issuePanel), the admin page (jira:adminPage) and «Save plot set» on
 // the Cutoff page. Pure: Forge wiring lives in src/index.ts, the preview server wires the same functions to memory storage.
 // The work item always comes from the Forge context (Caller), never from the payload.
-import { decide, decisionRules, followUps, OUTCOMES, type Decision, type ExportPlot, type ExportSet, type Finding, type FollowUp, type Outcome } from '../engine/index.js';
+import { decide, decisionRules, followUps, OUTCOMES, type Decision, type DecisionSet, type ExportPlot, type ExportSet, type Finding, type FollowUp, type Outcome } from '../engine/index.js';
 import { isLonLat, isPolygon } from './geometry-guard.js';
-import type { NewPlot, NewSet, PlotRow, SetSummary, ShipmentStore, StoredScreening } from './storage/shipment-store.js';
+import type { EvidenceRow, NewPlot, NewSet, PlotRow, SetSummary, ShipmentStore, StoredScreening } from './storage/shipment-store.js';
 import type { GraphNotifier } from './graph/sync.js';
 
 export interface Caller {
@@ -202,24 +202,27 @@ async function namesOf(ids: (string | null)[], deps: ShipmentDeps): Promise<Reco
 const issueOf = (caller: Caller): string => caller.issueId ?? fail('no work item in the context');
 const setLabel = (s: SetSummary) => `${s.supplier}, ${s.commodity}, ${s.country}`;
 
-async function evaluate(issueId: string, locale: string | null, deps: ShipmentDeps) {
+/** Engine input for stored sets (one entry per set, its plots and their evidence). The Rovo actions reuse it. */
+export function toDecisionSets(sets: readonly SetSummary[], fileFindings: Map<string, Finding[]>, plots: readonly PlotRow[], ev: readonly EvidenceRow[]): DecisionSet[] {
+  return sets.map((s) => ({
+    id: s.id,
+    label: setLabel(s),
+    findings: fileFindings.get(s.id) ?? [],
+    plots: plots
+      .filter((p) => p.setId === s.id)
+      .map((p) => ({ id: p.id, index: p.index, label: p.label, findings: p.findings, screening: p.screening, evidence: ev.filter((e) => e.plotId === p.id) })),
+  }));
+}
+
+/** Decision, linked sets and follow-up task texts of one work item (the panel, follow-ups and the Rovo actions). */
+export async function evaluate(issueId: string, locale: string | null, deps: ShipmentDeps) {
   const links = await deps.store.links(issueId);
   const ids = links.map((l) => l.setId);
   const [sets, fileFindings, plots, stored] = await Promise.all([deps.store.getSets(ids), deps.store.setFindings(ids), deps.store.getPlots(ids), deps.store.getSettings()]);
   const settings = settingsOf(stored, deps.config);
   const ev = await deps.store.evidence(plots.map((p) => p.id));
   const rules = decisionRules(deps.config.decision, settings.evidenceSharePct);
-  const decision = decide(
-    sets.map((s) => ({
-      id: s.id,
-      label: setLabel(s),
-      findings: fileFindings.get(s.id) ?? [],
-      plots: plots
-        .filter((p) => p.setId === s.id)
-        .map((p) => ({ id: p.id, index: p.index, label: p.label, findings: p.findings, screening: p.screening, evidence: ev.filter((e) => e.plotId === p.id) })),
-    })),
-    rules,
-  );
+  const decision = decide(toDecisionSets(sets, fileFindings, plots, ev), rules);
   const { maxTasks, maxPlotsListed } = deps.config.decision.followUp;
   const tasks = followUps(decision, maxTasks, maxPlotsListed).map((t) => deps.taskText(t, locale));
   return { links, sets, plots, ev, settings, decision, tasks };

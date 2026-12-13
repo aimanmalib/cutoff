@@ -30,6 +30,10 @@ import { liveScreen, sampleIssueText } from './sample-text.js';
 import { appPageUrl, type GraphConfig, type GraphStrings } from './graph/document.js';
 import { graphNotifier, onConnectionChange, type GraphClient, type GraphDeps } from './graph/sync.js';
 import { stringsFor } from './follow-up-text.js';
+import { defaultEngine } from '../engine/bundled.js';
+import { runAction, type RovoConfig, type RovoDeps } from './rovo/answers.js';
+import { rovoCall } from './rovo/call.js';
+import { rovoJira } from './rovo/jira.js';
 
 const screening = parseScreeningRules(rules.screening);
 const ensureSchema = schemaGuard(migrationRunner as unknown as RunnerLike, MIGRATIONS);
@@ -157,6 +161,28 @@ resolverApp.define('screen', async ({ payload }) => {
   return reply;
 });
 export const resolver = resolverApp.getDefinitions();
+
+// Rovo agent «Cutoff» (PELAN C11, PRD §5.6): one Forge function per action (manifest `action`), answers in src/rovo/answers.ts.
+const rovoConfig = rules.rovo as RovoConfig;
+const rovoDeps = (): RovoDeps => ({
+  shipment: shipmentDeps(),
+  jira: rovoJira(asUserRequest),
+  config: rovoConfig,
+  strings: stringsFor(rovoConfig.locale),
+  engine: defaultEngine,
+  notice: sources.screening.notice,
+});
+const rovoAction = (key: string) => async (payload: unknown, context: unknown) => {
+  const reply = await runAction(key, rovoCall(payload, context), rovoDeps(), [stringsFor('en'), stringsFor('ms')]);
+  const error = reply && typeof reply === 'object' && 'error' in reply ? (reply as { error: string }).error : null;
+  console.log(JSON.stringify({ event: 'rovo.action', key, error }));
+  return reply;
+};
+export const rovoListShipments = rovoAction('list-shipments-by-verdict');
+export const rovoExplainShipment = rovoAction('explain-shipment');
+export const rovoSupplierGaps = rovoAction('supplier-gaps');
+export const rovoCheckGeojson = rovoAction('check-geojson');
+export const rovoFollowUpTasks = rovoAction('create-follow-up-tasks');
 
 // Development-only webtrigger (docs/P0.md §3): one fixed public map tile, no input read from the request.
 // Removed from manifest.yml before any production deploy (J2).

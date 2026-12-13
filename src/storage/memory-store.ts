@@ -78,6 +78,10 @@ export function memoryShipmentStore(newId: () => string = counter(), now: () => 
     async links(issueId) {
       return [...(links.get(issueId) ?? [])];
     },
+    async allLinks(limit) {
+      const all = [...links].flatMap(([issueId, list]) => list.map((l) => ({ issueId, setId: l.setId })));
+      return all.reverse().slice(0, Math.max(1, Math.floor(limit)));
+    },
     async link(issueId, setId, commodity, quantityKg) {
       const list = links.get(issueId) ?? [];
       const at = list.findIndex((l) => l.setId === setId);
