@@ -1,0 +1,47 @@
+// Jira REST calls made AS THE USER (their permissions decide; the app never acts as itself on work items).
+// Creates follow-up sub-tasks under the shipment work item with one bulk request (REST v3, ADF descriptions).
+import type { TaskText } from './shipment-api.js';
+
+export interface JiraResponse {
+  ok: boolean;
+  status: number;
+  json(): Promise<unknown>;
+}
+/** `asUser().requestJira` bound to a path builder (src/index.ts passes @forge/api route). */
+export type RequestJira = (path: string, init?: { method?: string; body?: string; headers?: Record<string, string> }) => Promise<JiraResponse>;
+
+/** ADF document: one paragraph per line, «- x» lines grouped into a bullet list. */
+export function adf(lines: readonly string[]): unknown {
+  const content: unknown[] = [];
+  let list: unknown[] | null = null;
+  for (const line of lines) {
+    const para = (text: string) => ({ type: 'paragraph', content: [{ type: 'text', text }] });
+    if (line.startsWith('- ')) {
+      if (!list) content.push({ type: 'bulletList', content: (list = []) });
+      list.push({ type: 'listItem', content: [para(line.slice(2))] });
+    } else {
+      list = null;
+      content.push(para(line));
+    }
+  }
+  return { type: 'doc', version: 1, content };
+}
+
+export async function createSubtasks(request: RequestJira, issueKey: string, tasks: readonly TaskText[]): Promise<string[]> {
+  const issue = await request(`/rest/api/3/issue/${encodeURIComponent(issueKey)}?fields=project`);
+  if (!issue.ok) throw new Error(`work item ${issueKey}: HTTP ${issue.status}`);
+  const projectId = String(((await issue.json()) as { fields?: { project?: { id?: string } } }).fields?.project?.id ?? '');
+  const types = await request(`/rest/api/3/issuetype/project?projectId=${encodeURIComponent(projectId)}`);
+  if (!types.ok) throw new Error(`work types: HTTP ${types.status}`);
+  const subtask = ((await types.json()) as { id: string; subtask?: boolean }[]).find((t) => t.subtask);
+  if (!subtask) throw new Error('this project has no sub-task work type');
+  const body = {
+    issueUpdates: tasks.map((t) => ({
+      fields: { project: { id: projectId }, parent: { key: issueKey }, issuetype: { id: subtask.id }, summary: t.summary, description: adf(t.lines) },
+    })),
+  };
+  const res = await request('/rest/api/3/issue/bulk', { method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json', Accept: 'application/json' } });
+  const out = (await res.json()) as { issues?: { key: string }[]; errors?: unknown[] };
+  if (!res.ok && !(out.issues?.length ?? 0)) throw new Error(`sub-tasks: HTTP ${res.status}`);
+  return (out.issues ?? []).map((i) => i.key);
+}

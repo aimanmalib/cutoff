@@ -3,7 +3,7 @@
 import rules from '../config/rules.json' with { type: 'json' };
 import sources from '../config/sources.json' with { type: 'json' };
 import borders from '../data/borders-ne50m.json' with { type: 'json' };
-import { createEngine, type Engine } from './run.js';
+import { citer, createEngine, type Engine } from './run.js';
 import type { BorderData } from './borders.js';
 
 let cached: Engine | undefined;
@@ -12,3 +12,6 @@ export function defaultEngine(): Engine {
   cached ??= createEngine({ rules: rules.geometry, sources, borders: borders as unknown as BorderData });
   return cached;
 }
+
+/** Citation for a finding read back from storage (the shipment panel). */
+export const citeFinding = citer(sources);

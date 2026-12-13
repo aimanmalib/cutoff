@@ -2,7 +2,7 @@
 // Checks G1–G13 (docs/CHECKS.md, generated from config) each live in engine/checks/; thresholds and outcomes come from
 // config/rules.json → geometry, citations from config/sources.json, country outlines from data/borders-ne50m.json.
 export * from './types.js';
-export { createEngine, type Engine, type EngineConfig, type SourcesConfig } from './run.js';
+export { citer, createEngine, type Engine, type EngineConfig, type SourcesConfig } from './run.js';
 export { geometryRules, outcomeOf, type GeometryRules } from './rules.js';
 export { parseGeoJson, decimalsOf, type Parsed } from './parse.js';
 export { splitByCountry } from './split.js';
@@ -11,3 +11,21 @@ export { ringIsClosed, truncate, selfCrossing, canonicalRing } from './geo/ring.
 export { ringAreaM2, polygonAreaM2, distanceM } from './geo/sphere.js';
 export { inPolygon, overlapShare } from './geo/plane.js';
 export { CHECKS } from './checks/index.js';
+export {
+  decide,
+  decisionRules,
+  followUps,
+  needsEvidence,
+  SHIPMENT_OUTCOMES,
+  type Actor,
+  type Decision,
+  type DecisionEvidence,
+  type DecisionPlot,
+  type DecisionReason,
+  type DecisionRules,
+  type DecisionScreening,
+  type DecisionSet,
+  type FollowUp,
+  type ReasonCode,
+  type ShipmentOutcome,
+} from './decision.js';

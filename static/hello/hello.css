@@ -1,4 +1,0 @@
-/* P0 placeholder panel; replaced by the React panel in C7. Colours come from the Atlassian Design System tokens Jira injects. */
-body { margin: 0; font: var(--ds-font-body, 14px/20px system-ui, sans-serif); color: var(--ds-text, #172b4d); }
-main { padding: var(--ds-space-100, 8px) 0; }
-.cutoff-muted { color: var(--ds-text-subtlest, #626f86); font: var(--ds-font-body-small, 12px/16px system-ui, sans-serif); }

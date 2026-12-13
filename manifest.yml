@@ -8,13 +8,21 @@ modules:
         function: resolver
       title: Cutoff
       icon: resource:page;icon.svg
+  # Shipment panel (PELAN C7): decision §5.5 for the plot sets linked to this work item, evidence, follow-up sub-tasks.
   jira:issuePanel:
     - key: cutoff-shipment-panel
-      resource: hello
+      resource: panel
       resolver:
         function: resolver
       title: Cutoff
-      icon: resource:hello;icon.svg
+      icon: resource:panel;icon.svg
+  # Site-wide settings (layer, forest threshold) and the activity list. Saving checks moduleKey cutoff-admin.
+  jira:adminPage:
+    - key: cutoff-admin
+      resource: admin
+      resolver:
+        function: resolver
+      title: Cutoff
   # Development only (docs/P0.md §3–5, PELAN C5h): JRC tile probe, SQL spike, payload-size probe, H4 screening timer. Removed before any production deploy (J2).
   webtrigger:
     - key: cutoff-p0-probe
@@ -57,11 +65,17 @@ modules:
     - key: sql-migrate
       handler: index.migrateOnLifecycle
 resources:
-  - key: hello
-    path: static/hello/build
+  - key: panel
+    path: static/panel/build
+  - key: admin
+    path: static/admin/build
   - key: page
     path: static/page/build
 permissions:
+  # Follow-up sub-tasks are created as the user (src/jira.ts): read the work item's project, create sub-tasks.
+  scopes:
+    - read:jira-work
+    - write:jira-work
   external:
     fetch:
       backend:

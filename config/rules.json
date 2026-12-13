@@ -158,5 +158,50 @@
         "noPeriod": "review"
       }
     }
+  },
+  "decision": {
+    "_note": "Shipment decision on a work item (PRD §5.5, engine/decision.ts). A plot finding whose outcome is in blockedOutcomes blocks the shipment; one in reviewOutcomes needs review. Forest at or above screening.evidenceSharePct (admin may override) needs evidence with a named reviewer. actors = who acts on each reason (supplier fixes the file, compliance reviews). followUp caps the sub-tasks one click creates and the plots listed in each. Edit here, not in code.",
+    "blockedOutcomes": [
+      "blocked"
+    ],
+    "reviewOutcomes": [
+      "warn",
+      "review"
+    ],
+    "actors": {
+      "G1": "supplier",
+      "G2": "supplier",
+      "G3": "supplier",
+      "G4": "supplier",
+      "G5": "supplier",
+      "G6": "supplier",
+      "G7": "supplier",
+      "G8": "supplier",
+      "G9": "supplier",
+      "G10": "compliance",
+      "G11": "compliance",
+      "G12": "supplier",
+      "G13": "supplier",
+      "noLink": "compliance",
+      "screeningMissing": "compliance",
+      "screeningUnavailable": "compliance",
+      "forestNoEvidence": "compliance"
+    },
+    "followUp": {
+      "maxTasks": 10,
+      "maxPlotsListed": 25
+    },
+    "auditShown": 20
+  },
+  "admin": {
+    "_note": "What the Cutoff admin page may override (PRD §5.1 «tetapan admin menindih yang munasabah»). layers = the JRC WMS layers offered; evidenceSharePct bounds the forest threshold. Stored per site in Forge SQL table setting.",
+    "layers": [
+      "gfc2020_v4"
+    ],
+    "evidenceSharePct": {
+      "min": 0,
+      "max": 100,
+      "step": 0.5
+    }
   }
 }

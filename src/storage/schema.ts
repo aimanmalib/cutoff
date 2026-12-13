@@ -94,6 +94,21 @@ export const MIGRATIONS: readonly Migration[] = [
   created_at TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
 )`,
   },
+  {
+    name: 'v008_create_plot_set_file',
+    ddl: `CREATE TABLE IF NOT EXISTS plot_set_file (
+  plot_set_id VARCHAR(36) PRIMARY KEY,
+  findings TEXT NULL
+)`,
+  },
+  {
+    name: 'v009_create_setting',
+    ddl: `CREATE TABLE IF NOT EXISTS setting (
+  name VARCHAR(60) PRIMARY KEY,
+  value TEXT NOT NULL,
+  updated_at TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+)`,
+  },
 ];
 
 /** Tables the schema creates, in migration order (used by the probe and tests). */

@@ -1,0 +1,216 @@
+// Resolver functions of the shipment panel, admin page and «Save plot set» over the memory store (same interface as SQL).
+import { describe, expect, it } from 'vitest';
+import rules from '../../config/rules.json' with { type: 'json' };
+import * as api from '../../src/shipment-api.js';
+import { taskText } from '../../src/follow-up-text.js';
+import { memoryShipmentStore } from '../../src/storage/memory-store.js';
+import type { TaskText } from '../../src/shipment-api.js';
+
+const WMS = rules.screening.wmsUrl;
+const config: api.ShipmentConfig = {
+  decision: rules.decision,
+  admin: rules.admin,
+  screening: { layer: rules.screening.layer, evidenceSharePct: rules.screening.evidenceSharePct },
+  commodities: rules.geometry.commodities,
+  maxPlots: 3,
+  maxRequestBytes: rules.transport.frontEndInvokeMaxBytes,
+  adminModuleKey: 'cutoff-admin',
+  imagePrefix: WMS,
+};
+
+function setup() {
+  const store = memoryShipmentStore();
+  const created: { key: string; tasks: TaskText[] }[] = [];
+  const deps: api.ShipmentDeps = {
+    store,
+    config,
+    taskText,
+    createSubtasks: async (key, tasks) => {
+      created.push({ key, tasks });
+      return tasks.map((_, i) => `CUT-${10 + i}`);
+    },
+  };
+  return { store, deps, created };
+}
+
+const panelCaller: api.Caller = { accountId: 'acc-1', moduleKey: 'cutoff-shipment-panel', issueId: '10001', issueKey: 'CUT-1', locale: 'en_US' };
+const pageCaller: api.Caller = { ...panelCaller, moduleKey: 'cutoff-page', issueId: null, issueKey: null };
+const adminCaller: api.Caller = { ...pageCaller, moduleKey: 'cutoff-admin' };
+const ring = [
+  [-5.5, 6.5],
+  [-5.49, 6.5],
+  [-5.49, 6.51],
+  [-5.5, 6.5],
+];
+const screening = (share: number) => ({
+  status: 'done',
+  signal: share > 0 ? 'forest' : 'none',
+  forestShare: share,
+  layer: 'gfc2020_v4',
+  at: '2026-12-13T08:00:00.000Z',
+  bbox: { minLat: 6.5, minLon: -5.5, maxLat: 6.51, maxLon: -5.49 },
+  width: 111,
+  height: 111,
+  metresPerPixel: 10,
+  assumedHa: null,
+  centrePixel: false,
+  notice: 'Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.',
+  imageUrl: `${WMS}?SERVICE=WMS&REQUEST=GetMap`,
+});
+const plot = (index: number, share: number | null, findings: unknown[] = []) => ({
+  index,
+  label: `DEMO-${index}`,
+  kind: 'polygon',
+  polygons: [[ring]],
+  points: [],
+  areaHa: 1.2,
+  findings,
+  screening: share === null ? null : screening(share),
+});
+
+async function saveSet(deps: api.ShipmentDeps, plots: unknown[]) {
+  const { setId } = await api.saveStart(
+    { supplier: 'Koperasi Contoh', commodity: 'cocoa', country: 'ci', periodStart: '2026-01-01', periodEnd: '2026-06-30', fileSha256: 'a'.repeat(64), plotCount: plots.length, findings: [] },
+    pageCaller,
+    deps,
+  );
+  await api.saveChunk({ setId, plots }, pageCaller, deps);
+  return { setId, finish: await api.saveFinish({ setId }, pageCaller, deps) };
+}
+
+describe('save a plot set in chunks', () => {
+  it('start → chunk → finish marks the set ready and audits it', async () => {
+    const { deps, store } = setup();
+    const { setId, finish } = await saveSet(deps, [plot(0, 0), plot(1, 0.29)]);
+    expect(finish).toMatchObject({ setId, saved: 2, expected: 2, ready: true });
+    const [s] = await store.getSets([setId]);
+    expect(s).toMatchObject({ supplier: 'Koperasi Contoh', country: 'CI', status: 'ready', plotCount: 2 });
+    expect((await store.auditFor(`set:${setId}`, 10)).map((a) => a.action)).toEqual(['set.ready', 'set.save']);
+  });
+
+  it('a missing chunk leaves the set unready and out of the list', async () => {
+    const { deps, store } = setup();
+    const { setId } = await api.saveStart({ supplier: 'S', commodity: 'cocoa', country: 'CI', fileSha256: 'b'.repeat(64), plotCount: 2 }, pageCaller, deps);
+    await api.saveChunk({ setId, plots: [plot(0, 0)] }, pageCaller, deps);
+    expect(await api.saveFinish({ setId }, pageCaller, deps)).toMatchObject({ ready: false, saved: 1, expected: 2 });
+    expect(await store.listSets(10)).toEqual([]);
+  });
+
+  it('rejects bad metadata, oversize chunks, bad geometry and foreign map URLs', async () => {
+    const { deps, store } = setup();
+    const start = api.answer(api.saveStart);
+    expect(await start({ supplier: 'S', commodity: 'tea', country: 'CI', fileSha256: 'a'.repeat(64), plotCount: 1 }, pageCaller, deps)).toHaveProperty('error');
+    expect(await start({ supplier: 'S', commodity: 'cocoa', country: 'CIV', fileSha256: 'a'.repeat(64), plotCount: 1 }, pageCaller, deps)).toHaveProperty('error');
+    expect(await start({ supplier: 'S', commodity: 'cocoa', country: 'CI', fileSha256: 'a'.repeat(64), plotCount: 4 }, pageCaller, deps)).toHaveProperty('error');
+    const { setId } = await api.saveStart({ supplier: 'S', commodity: 'cocoa', country: 'CI', fileSha256: 'a'.repeat(64), plotCount: 1 }, pageCaller, deps);
+    const chunk = api.answer(api.saveChunk);
+    const big = { setId, plots: [{ ...plot(0, 0), label: 'x', pad: 'y'.repeat(config.maxRequestBytes) }] };
+    expect(await chunk(big, pageCaller, deps)).toMatchObject({ error: expect.stringContaining('byte limit') });
+    expect(await chunk({ setId, plots: [{ ...plot(0, 0), polygons: [[[[200, 0]]]] }] }, pageCaller, deps)).toHaveProperty('error');
+    await api.saveChunk({ setId, plots: [{ ...plot(0, 0.5), screening: { ...screening(0.5), imageUrl: 'https://example.com/x.png' } }] }, pageCaller, deps);
+    const [row] = await store.getPlots([setId]);
+    expect(row!.screening!.imageUrl).toBeNull();
+  });
+});
+
+describe('shipment panel', () => {
+  it('no link = Blocked; the work item comes from the context only', async () => {
+    const { deps } = setup();
+    const state = await api.panel({ issueId: '999' }, panelCaller, deps);
+    expect(state.decision.outcome).toBe('blocked');
+    expect(state.decision.reasons[0]!.code).toBe('noLink');
+    expect(await api.answer(api.panel)({}, pageCaller, deps)).toEqual({ error: 'no work item in the context' });
+  });
+
+  it('link → Needs review (forest without evidence) → evidence → Evidence complete', async () => {
+    const { deps, store } = setup();
+    const { setId } = await saveSet(deps, [plot(0, 0), plot(1, 0.29)]);
+    let state = await api.panel(null, panelCaller, deps);
+    expect(state.available.map((s) => s.id)).toEqual([setId]);
+    await api.linkSet({ setId, quantityKg: '1200' }, panelCaller, deps);
+    state = await api.panel(null, panelCaller, deps);
+    expect(state.linked).toMatchObject([{ id: setId, quantityKg: 1200 }]);
+    expect(state.available).toEqual([]);
+    expect(state.decision.outcome).toBe('review');
+    expect(state.decision.reasons).toMatchObject([{ code: 'forestNoEvidence', plotLabel: 'DEMO-1', actor: 'compliance' }]);
+    expect(state.tasks).toHaveLength(1);
+
+    const forest = state.plots.find((p) => p.label === 'DEMO-1')!;
+    await api.addEvidence({ plotId: forest.id, note: 'Land title 2019 and 2023 field visit report on file.' }, panelCaller, deps);
+    state = await api.panel(null, panelCaller, deps);
+    expect(state.decision.outcome).toBe('complete');
+    expect(state.decision.evidenced).toBe(1);
+    expect(state.plots.find((p) => p.id === forest.id)!.evidence).toMatchObject([{ reviewer: 'acc-1' }]);
+    expect(state.audit.map((a) => a.action)).toEqual(['evidence.add', 'shipment.link']);
+    expect(await store.getGeometry(forest.id)).toMatchObject({ kind: 'polygon', polygons: [[ring]] });
+  });
+
+  it('evidence needs a signed-in reviewer and a plot of a linked set', async () => {
+    const { deps } = setup();
+    const { setId } = await saveSet(deps, [plot(0, 0.5)]);
+    const add = api.answer(api.addEvidence);
+    const [p] = await deps.store.getPlots([setId]);
+    expect(await add({ plotId: p!.id, note: 'x' }, panelCaller, deps)).toMatchObject({ error: expect.stringContaining('not in a plot set linked') });
+    await api.linkSet({ setId }, panelCaller, deps);
+    expect(await add({ plotId: p!.id, note: 'x' }, { ...panelCaller, accountId: null }, deps)).toHaveProperty('error');
+    expect(await add({ plotId: p!.id, note: '  ' }, panelCaller, deps)).toHaveProperty('error');
+  });
+
+  it('a blocked plot gives a supplier task; follow-ups are created as sub-tasks and audited', async () => {
+    const { deps, created } = setup();
+    const { setId } = await saveSet(deps, [plot(0, null, [{ check: 'G4', outcome: 'blocked', reason: 'open', params: {} }]), plot(1, null)]);
+    await api.linkSet({ setId }, panelCaller, deps);
+    const state = await api.panel(null, panelCaller, deps);
+    expect(state.decision.outcome).toBe('blocked');
+    expect(state.tasks.map((t) => t.summary)).toEqual([expect.stringContaining('G4'), expect.any(String)]);
+    expect(state.tasks[0]!.lines).toContain('- DEMO-0');
+    const out = await api.createFollowUps(null, panelCaller, deps);
+    expect(out.keys).toEqual(['CUT-10', 'CUT-11']);
+    expect(created[0]!.key).toBe('CUT-1');
+    expect((await api.panel(null, panelCaller, deps)).audit[0]!.action).toBe('tasks.create');
+  });
+
+  it('task text follows the caller language', async () => {
+    const t = taskText({ actor: 'supplier', code: 'check', check: 'G4', reason: 'open', plots: ['P1'], more: 2 }, 'ms-MY');
+    expect(t.summary).toMatch(/^Baiki G4 /);
+    expect(t.lines).toContain('dan 2 lagi');
+  });
+
+  it('unlink removes the set and blocks again', async () => {
+    const { deps } = setup();
+    const { setId } = await saveSet(deps, [plot(0, 0)]);
+    await api.linkSet({ setId }, panelCaller, deps);
+    expect((await api.panel(null, panelCaller, deps)).decision.outcome).toBe('complete');
+    await api.unlinkSet({ setId }, panelCaller, deps);
+    expect((await api.panel(null, panelCaller, deps)).decision.outcome).toBe('blocked');
+  });
+});
+
+describe('admin page', () => {
+  it('only the admin module reads or saves settings', async () => {
+    const { deps } = setup();
+    expect(await api.answer(api.adminState)(null, panelCaller, deps)).toHaveProperty('error');
+    expect(await api.answer(api.adminSave)({ layer: 'gfc2020_v4', evidenceSharePct: 50 }, panelCaller, deps)).toHaveProperty('error');
+    const state = await api.adminState(null, adminCaller, deps);
+    expect(state.settings).toEqual(state.defaults);
+    expect(state.layers).toEqual(rules.admin.layers);
+  });
+
+  it('a saved threshold changes the shipment decision; out-of-range values are refused', async () => {
+    const { deps } = setup();
+    const { setId } = await saveSet(deps, [plot(0, 0.29)]);
+    await api.linkSet({ setId }, panelCaller, deps);
+    expect((await api.panel(null, panelCaller, deps)).decision.outcome).toBe('review');
+    const saved = await api.adminSave({ layer: 'gfc2020_v4', evidenceSharePct: 50 }, adminCaller, deps);
+    expect(saved.settings.evidenceSharePct).toBe(50);
+    expect(saved.audit[0]!.action).toBe('admin.save');
+    expect((await api.panel(null, panelCaller, deps)).decision.outcome).toBe('complete');
+    const save = api.answer(api.adminSave);
+    expect(await save({ layer: 'gfc2020_v4', evidenceSharePct: 101 }, adminCaller, deps)).toHaveProperty('error');
+    expect(await save({ layer: 'other', evidenceSharePct: 5 }, adminCaller, deps)).toHaveProperty('error');
+  });
+
+  it('a stored value outside the bounds falls back to config', () => {
+    expect(api.settingsOf({ evidenceSharePct: '900', layer: 'nope' }, config)).toEqual({ layer: config.screening.layer, evidenceSharePct: config.screening.evidenceSharePct });
+  });
+});

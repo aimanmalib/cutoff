@@ -39,13 +39,18 @@ export interface Engine {
   check(text: string, context?: CheckContext): Report;
 }
 
+/** Adds the citation config/sources.json gives a check (also used for findings read back from storage). */
+export function citer(sources: SourcesConfig): (f: Finding) => CheckResult {
+  return (f) => {
+    const src = sources.checks[f.check];
+    return { ...f, basis: src?.basis === 'official' ? 'official' : 'good-practice', cite: src?.cite ?? [] };
+  };
+}
+
 export function createEngine(config: EngineConfig): Engine {
   const rules = geometryRules(config.rules);
   const borders = new Borders(config.borders, rules.metresPerDegree);
-  const cite = (f: Finding): CheckResult => {
-    const src = config.sources.checks[f.check];
-    return { ...f, basis: src?.basis === 'official' ? 'official' : 'good-practice', cite: src?.cite ?? [] };
-  };
+  const cite = citer(config.sources);
   return {
     rules,
     check(text, context = {}) {

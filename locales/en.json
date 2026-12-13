@@ -4,10 +4,94 @@
     "tagline": "Check the plot files behind every shipment before the cutoff."
   },
   "panel": {
-    "placeholder": "Cutoff is installed. Plot checks arrive here soon.",
-    "checking": "Checking the connection…",
-    "connected": "Connected to the Cutoff backend at {at}.",
-    "unreachable": "The Cutoff backend did not answer. Reload the work item to try again."
+    "title": "Shipment evidence",
+    "loading": "Loading the shipment decision…",
+    "loadError": "Cutoff could not load this shipment: {error}. Reload the work item to try again.",
+    "outcome": {
+      "complete": "Evidence complete",
+      "review": "Needs review",
+      "blocked": "Blocked"
+    },
+    "allClear": "Every plot passed its checks, was screened against the 2020 forest map, and every forest plot has reviewed evidence.",
+    "counts": "{plots} plots checked, {evidenced} with reviewed forest evidence",
+    "reasonsHeading": "Reasons",
+    "reason": {
+      "noLink": "No plot set is linked to this shipment.",
+      "screeningMissing": "Forest screening has not run for this plot.",
+      "screeningUnavailable": "The forest map did not answer, so this plot has no screening yet.",
+      "forestNoEvidence": "{share} % of this plot was forest on 31 Dec 2020 and nobody has reviewed evidence for it yet."
+    },
+    "fileLevel": "Whole file",
+    "actor": {
+      "supplier": "Supplier acts",
+      "compliance": "Compliance acts"
+    },
+    "sets": {
+      "heading": "Plot sets",
+      "none": "No plot set is linked yet.",
+      "noneSaved": "No saved plot sets yet. Check a file on the Cutoff page and choose Save plot set, then link it here.",
+      "choose": "Saved plot set",
+      "quantity": "Quantity in kg (optional)",
+      "link": "Link plot set",
+      "linked": "Plot set linked",
+      "unlink": "Unlink",
+      "unlinked": "Plot set unlinked",
+      "summary": "{supplier}, {commodity}, {country}",
+      "plots": "{count} plots",
+      "period": "Produced {start} to {end}",
+      "kg": "{kg} kg"
+    },
+    "evidence": {
+      "open": "Record evidence",
+      "label": "What did you check?",
+      "hint": "Name the proof and where it is kept, for example a land title, a later satellite image or a field visit report.",
+      "save": "Save evidence",
+      "saved": "Evidence saved",
+      "cancel": "Cancel",
+      "by": "Reviewed by {who} on {at}",
+      "you": "you"
+    },
+    "map": {
+      "heading": "Plot on the 2020 forest map",
+      "label": "{plot} drawn over the JRC Global Forest Cover 2020 layer",
+      "pick": "Show on map",
+      "loading": "Loading the plot shape…"
+    },
+    "tasks": {
+      "create": "Create follow-up tasks",
+      "confirm": "Create these {count} sub-tasks under {key}?",
+      "confirmYes": "Create {count} sub-tasks",
+      "cancel": "Cancel",
+      "creating": "Creating sub-tasks…",
+      "created": "Created {keys}",
+      "none": "Nothing to follow up: the evidence is complete.",
+      "failed": "The sub-tasks were not created: {error}"
+    },
+    "task": {
+      "summary": {
+        "check": "Fix {check} {title} in the plot file",
+        "noLink": "Link a plot set to this shipment",
+        "screeningMissing": "Run the forest screening for the plot set",
+        "screeningUnavailable": "Re-run the forest screening for the plot set",
+        "forestNoEvidence": "Review forest evidence for plots that were forest in 2020"
+      },
+      "who": "Who acts: {actor}",
+      "plots": "Plots:",
+      "more": "and {count} more",
+      "footer": "Created by Cutoff from the shipment decision on the parent work item. Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision."
+    },
+    "history": {
+      "heading": "History",
+      "empty": "No changes recorded yet.",
+      "action": {
+        "shipment.link": "Linked a plot set",
+        "shipment.unlink": "Unlinked a plot set",
+        "evidence.add": "Recorded evidence",
+        "tasks.create": "Created follow-up tasks"
+      },
+      "entry": "{action} on {at}"
+    },
+    "errorAction": "That did not work: {error}"
   },
   "checks": {
     "G1": {
@@ -324,6 +408,41 @@
       "invoke": "The Cutoff backend did not answer for plot {label}. Re-run live to try again.",
       "read": "The file could not be read: {detail}"
     },
-    "ha": "{ha} ha"
+    "ha": "{ha} ha",
+    "save": {
+      "button": "Save plot set",
+      "saving": "Saving plot set: {done} of {total} parts",
+      "saved": "Plot set saved. Link it from the Cutoff panel on a shipment work item.",
+      "needsMeta": "Fill in supplier, commodity and country to save this set.",
+      "waitScreening": "Wait for the forest screening to finish before saving.",
+      "failed": "The plot set was not saved: {error}"
+    }
+  },
+  "admin": {
+    "title": "Cutoff settings",
+    "lead": "These settings apply to every project on this site. Changes are recorded in the activity list below.",
+    "loading": "Loading settings…",
+    "loadError": "Settings could not be loaded: {error}",
+    "layer": "Forest map layer",
+    "layerHint": "The JRC Global Forest Cover layer the screening reads. Default {layer}.",
+    "threshold": "Forest share that needs evidence (%)",
+    "thresholdHint": "A plot at or above this share of 2020 forest needs reviewed evidence before the shipment is complete. Default {pct} %, allowed {min} to {max}.",
+    "save": "Save settings",
+    "saving": "Saving…",
+    "saved": "Settings saved",
+    "failed": "Settings were not saved: {error}",
+    "activity": "Recent activity",
+    "empty": "No activity recorded yet.",
+    "action": {
+      "set.save": "Started saving a plot set",
+      "set.ready": "Saved a plot set",
+      "set.incomplete": "A plot set arrived incomplete",
+      "shipment.link": "Linked a plot set",
+      "shipment.unlink": "Unlinked a plot set",
+      "evidence.add": "Recorded evidence",
+      "tasks.create": "Created follow-up tasks",
+      "admin.save": "Changed settings"
+    },
+    "entry": "{action} on {at}"
   }
 }

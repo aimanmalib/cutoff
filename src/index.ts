@@ -1,5 +1,5 @@
 // Forge entry points. Bundled by scripts/bina.mjs into dist/index.cjs (manifest: app.package.bundler manual@2026).
-import { fetch } from '@forge/api';
+import { asUser, assumeTrustedRoute, fetch } from '@forge/api';
 import resolverPackage from '@forge/resolver';
 import { cjsDefault } from './cjs-default.js';
 import rules from '../config/rules.json' with { type: 'json' };
@@ -15,6 +15,10 @@ import { migrationRunner, sql } from '@forge/sql';
 import { migrate, schemaGuard, type RunnerLike } from './storage/migrate.js';
 import { sqlProbe, type SqlLike } from './storage/probe.js';
 import { MIGRATIONS } from './storage/schema.js';
+import { sqlShipmentStore } from './storage/shipment-store.js';
+import { taskText } from './follow-up-text.js';
+import { createSubtasks, type RequestJira } from './jira.js';
+import * as shipment from './shipment-api.js';
 
 const screening = parseScreeningRules(rules.screening);
 const ensureSchema = schemaGuard(migrationRunner as unknown as RunnerLike, MIGRATIONS);
@@ -26,19 +30,87 @@ resolverApp.define('hello', ({ context }) => {
   console.log(JSON.stringify({ event: 'resolver.hello', moduleKey: context?.moduleKey ?? null, ...reply }));
   return reply;
 });
-// Cutoff page: one plot per invoke, inside screening.invokeBudgetMs (D34); results cached in Forge SQL by fingerprint.
-const pageDeps = (): PageDeps => ({
-  rules: screening,
-  point: { defaultHa: rules.geometry.point.defaultHa, areaProperty: rules.geometry.point.areaProperty },
-  metresPerDegree: rules.geometry.metresPerDegree,
-  notice: sources.screening.notice,
-  maxRequestBytes: rules.transport.frontEndInvokeMaxBytes,
-  fetch: fetch as unknown as FetchLike,
-  cache: sqlScreeningCache(sql as unknown as SqlLike),
+// Shipment panel, admin page and «Save plot set» (PELAN C7): pure functions in src/shipment-api.ts over Forge SQL.
+const store = sqlShipmentStore(sql as unknown as SqlLike);
+const shipmentDeps = (): shipment.ShipmentDeps => ({
+  store,
+  config: {
+    decision: rules.decision,
+    admin: rules.admin,
+    screening: { layer: rules.screening.layer, evidenceSharePct: rules.screening.evidenceSharePct },
+    commodities: rules.geometry.commodities,
+    maxPlots: rules.geometry.limits.placesPerStatement,
+    maxRequestBytes: rules.transport.frontEndInvokeMaxBytes,
+    adminModuleKey: 'cutoff-admin',
+    imagePrefix: rules.screening.wmsUrl,
+  },
+  taskText,
+  createSubtasks: (issueKey, tasks) => {
+    const request: RequestJira = async (path, init) => asUser().requestJira(assumeTrustedRoute(path), init);
+    return createSubtasks(request, issueKey, tasks);
+  },
   ready: ensureSchema,
 });
+
+interface ForgeContext {
+  accountId?: string;
+  moduleKey?: string;
+  locale?: string;
+  extension?: { issue?: { id?: string | number; key?: string } };
+}
+const callerOf = (context: unknown): shipment.Caller => {
+  const c = (context ?? {}) as ForgeContext;
+  const issue = c.extension?.issue;
+  return {
+    accountId: c.accountId ?? null,
+    moduleKey: c.moduleKey ?? null,
+    issueId: issue?.id === undefined ? null : String(issue.id),
+    issueKey: issue?.key ?? null,
+    locale: c.locale ?? null,
+  };
+};
+
+const SHIPMENT_FUNCTIONS = {
+  'set.start': shipment.saveStart,
+  'set.chunk': shipment.saveChunk,
+  'set.finish': shipment.saveFinish,
+  'shipment.panel': shipment.panel,
+  'shipment.geometry': shipment.plotGeometry,
+  'shipment.link': shipment.linkSet,
+  'shipment.unlink': shipment.unlinkSet,
+  'shipment.evidence': shipment.addEvidence,
+  'shipment.tasks': shipment.createFollowUps,
+  'admin.state': shipment.adminState,
+  'admin.save': shipment.adminSave,
+} as const;
+for (const [key, fn] of Object.entries(SHIPMENT_FUNCTIONS)) {
+  const handler = shipment.answer(fn as (p: unknown, c: shipment.Caller, d: shipment.ShipmentDeps) => Promise<unknown>);
+  resolverApp.define(key, async ({ payload, context }) => {
+    const reply = await handler(payload, callerOf(context), shipmentDeps());
+    const error = reply && typeof reply === 'object' && 'error' in reply ? (reply as { error: string }).error : null;
+    console.log(JSON.stringify({ event: 'shipment.call', key, error }));
+    return reply;
+  });
+}
+
+// Cutoff page: one plot per invoke, inside screening.invokeBudgetMs (D34); results cached in Forge SQL by fingerprint.
+// The admin page may override the layer and the forest threshold (rules.admin); the cache key includes the layer.
+const pageDeps = async (): Promise<PageDeps> => {
+  await ensureSchema();
+  const settings = shipment.settingsOf(await store.getSettings(), shipmentDeps().config);
+  return {
+    rules: { ...screening, layer: settings.layer, evidenceSharePct: settings.evidenceSharePct },
+    point: { defaultHa: rules.geometry.point.defaultHa, areaProperty: rules.geometry.point.areaProperty },
+    metresPerDegree: rules.geometry.metresPerDegree,
+    notice: sources.screening.notice,
+    maxRequestBytes: rules.transport.frontEndInvokeMaxBytes,
+    fetch: fetch as unknown as FetchLike,
+    cache: sqlScreeningCache(sql as unknown as SqlLike),
+    ready: ensureSchema,
+  };
+};
 resolverApp.define('screen', async ({ payload }) => {
-  const reply = await screenOne(payload, pageDeps());
+  const reply = await screenOne(payload, await pageDeps());
   const r = reply.result;
   console.log(
     JSON.stringify({ event: 'page.screen', index: reply.index, status: r?.status ?? null, cached: r?.cached ?? null, ms: r?.elapsedMs ?? null, error: reply.error ?? r?.error ?? null }),

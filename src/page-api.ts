@@ -38,7 +38,7 @@ export interface PageDeps {
   ready?: () => Promise<unknown>;
 }
 
-const isLonLat = (p: unknown): p is Position =>
+export const isLonLat = (p: unknown): p is Position =>
   Array.isArray(p) &&
   p.length >= 2 &&
   typeof p[0] === 'number' &&
@@ -49,7 +49,7 @@ const isLonLat = (p: unknown): p is Position =>
   Math.abs(p[1]) <= 90;
 
 const isRing = (r: unknown): r is Position[] => Array.isArray(r) && r.length >= 4 && r.every(isLonLat);
-const isPolygon = (p: unknown): p is PolygonRings => Array.isArray(p) && p.length >= 1 && p.every(isRing);
+export const isPolygon = (p: unknown): p is PolygonRings => Array.isArray(p) && p.length >= 1 && p.every(isRing);
 
 /** Checks the request shape and turns it into the engine's Plot. Returns an error string for anything else. */
 export function readScreenRequest(payload: unknown, maxBytes: number): Plot | string {

@@ -4,10 +4,94 @@
     "tagline": "Semak fail plot di sebalik setiap penghantaran sebelum tarikh tutup."
   },
   "panel": {
-    "placeholder": "Cutoff sudah dipasang. Semakan plot akan muncul di sini tidak lama lagi.",
-    "checking": "Menyemak sambungan…",
-    "connected": "Bersambung ke backend Cutoff pada {at}.",
-    "unreachable": "Backend Cutoff tidak menjawab. Muat semula work item untuk mencuba lagi."
+    "title": "Bukti penghantaran",
+    "loading": "Memuatkan keputusan penghantaran…",
+    "loadError": "Cutoff tidak dapat memuatkan penghantaran ini: {error}. Muat semula work item untuk mencuba lagi.",
+    "outcome": {
+      "complete": "Bukti lengkap",
+      "review": "Perlu semakan",
+      "blocked": "Disekat"
+    },
+    "allClear": "Setiap plot lulus semakan, sudah disaring dengan peta hutan 2020, dan setiap plot berhutan ada bukti yang disemak.",
+    "counts": "{plots} plot disemak, {evidenced} dengan bukti hutan yang disemak",
+    "reasonsHeading": "Sebab",
+    "reason": {
+      "noLink": "Tiada set plot dipaut kepada penghantaran ini.",
+      "screeningMissing": "Saringan hutan belum dijalankan untuk plot ini.",
+      "screeningUnavailable": "Peta hutan tidak menjawab, jadi plot ini belum ada saringan.",
+      "forestNoEvidence": "{share} % plot ini hutan pada 31 Dis 2020 dan belum ada sesiapa menyemak bukti untuknya."
+    },
+    "fileLevel": "Seluruh fail",
+    "actor": {
+      "supplier": "Pembekal bertindak",
+      "compliance": "Pematuhan bertindak"
+    },
+    "sets": {
+      "heading": "Set plot",
+      "none": "Belum ada set plot dipaut.",
+      "noneSaved": "Belum ada set plot disimpan. Semak fail di halaman Cutoff dan pilih Simpan set plot, kemudian pautkannya di sini.",
+      "choose": "Set plot tersimpan",
+      "quantity": "Kuantiti dalam kg (pilihan)",
+      "link": "Paut set plot",
+      "linked": "Set plot dipaut",
+      "unlink": "Nyahpaut",
+      "unlinked": "Set plot dinyahpaut",
+      "summary": "{supplier}, {commodity}, {country}",
+      "plots": "{count} plot",
+      "period": "Dihasilkan {start} hingga {end}",
+      "kg": "{kg} kg"
+    },
+    "evidence": {
+      "open": "Rekod bukti",
+      "label": "Apa yang anda semak?",
+      "hint": "Namakan bukti dan tempat ia disimpan, contohnya geran tanah, imej satelit kemudian atau laporan lawatan lapangan.",
+      "save": "Simpan bukti",
+      "saved": "Bukti disimpan",
+      "cancel": "Batal",
+      "by": "Disemak oleh {who} pada {at}",
+      "you": "anda"
+    },
+    "map": {
+      "heading": "Plot di atas peta hutan 2020",
+      "label": "{plot} dilukis di atas lapisan JRC Global Forest Cover 2020",
+      "pick": "Tunjuk di peta",
+      "loading": "Memuatkan bentuk plot…"
+    },
+    "tasks": {
+      "create": "Cipta tugasan susulan",
+      "confirm": "Cipta {count} sub-tugas ini di bawah {key}?",
+      "confirmYes": "Cipta {count} sub-tugas",
+      "cancel": "Batal",
+      "creating": "Mencipta sub-tugas…",
+      "created": "Dicipta {keys}",
+      "none": "Tiada susulan: bukti sudah lengkap.",
+      "failed": "Sub-tugas tidak dicipta: {error}"
+    },
+    "task": {
+      "summary": {
+        "check": "Baiki {check} {title} dalam fail plot",
+        "noLink": "Pautkan set plot kepada penghantaran ini",
+        "screeningMissing": "Jalankan saringan hutan untuk set plot",
+        "screeningUnavailable": "Jalankan semula saringan hutan untuk set plot",
+        "forestNoEvidence": "Semak bukti hutan bagi plot yang berhutan pada 2020"
+      },
+      "who": "Siapa bertindak: {actor}",
+      "plots": "Plot:",
+      "more": "dan {count} lagi",
+      "footer": "Dicipta oleh Cutoff daripada keputusan penghantaran pada work item induk. Isyarat saringan daripada peta JRC Global Forest Cover 2020. Bukan keputusan pematuhan."
+    },
+    "history": {
+      "heading": "Sejarah",
+      "empty": "Belum ada perubahan direkod.",
+      "action": {
+        "shipment.link": "Memaut set plot",
+        "shipment.unlink": "Menyahpaut set plot",
+        "evidence.add": "Merekod bukti",
+        "tasks.create": "Mencipta tugasan susulan"
+      },
+      "entry": "{action} pada {at}"
+    },
+    "errorAction": "Tidak berjaya: {error}"
   },
   "checks": {
     "G1": {
@@ -324,6 +408,41 @@
       "invoke": "Backend Cutoff tidak menjawab bagi plot {label}. Jalankan semula secara langsung untuk mencuba lagi.",
       "read": "Fail tidak dapat dibaca: {detail}"
     },
-    "ha": "{ha} ha"
+    "ha": "{ha} ha",
+    "save": {
+      "button": "Simpan set plot",
+      "saving": "Menyimpan set plot: bahagian {done} daripada {total}",
+      "saved": "Set plot disimpan. Pautkannya dari panel Cutoff pada work item penghantaran.",
+      "needsMeta": "Isi pembekal, komoditi dan negara untuk menyimpan set ini.",
+      "waitScreening": "Tunggu saringan hutan selesai sebelum menyimpan.",
+      "failed": "Set plot tidak disimpan: {error}"
+    }
+  },
+  "admin": {
+    "title": "Tetapan Cutoff",
+    "lead": "Tetapan ini terpakai pada setiap projek di tapak ini. Perubahan direkod dalam senarai aktiviti di bawah.",
+    "loading": "Memuatkan tetapan…",
+    "loadError": "Tetapan tidak dapat dimuatkan: {error}",
+    "layer": "Lapisan peta hutan",
+    "layerHint": "Lapisan JRC Global Forest Cover yang dibaca oleh saringan. Lalai {layer}.",
+    "threshold": "Bahagian hutan yang memerlukan bukti (%)",
+    "thresholdHint": "Plot yang hutan 2020 pada bahagian ini atau lebih memerlukan bukti yang disemak sebelum penghantaran lengkap. Lalai {pct} %, dibenarkan {min} hingga {max}.",
+    "save": "Simpan tetapan",
+    "saving": "Menyimpan…",
+    "saved": "Tetapan disimpan",
+    "failed": "Tetapan tidak disimpan: {error}",
+    "activity": "Aktiviti terkini",
+    "empty": "Belum ada aktiviti direkod.",
+    "action": {
+      "set.save": "Mula menyimpan set plot",
+      "set.ready": "Menyimpan set plot",
+      "set.incomplete": "Set plot tiba tidak lengkap",
+      "shipment.link": "Memaut set plot",
+      "shipment.unlink": "Menyahpaut set plot",
+      "evidence.add": "Merekod bukti",
+      "tasks.create": "Mencipta tugasan susulan",
+      "admin.save": "Mengubah tetapan"
+    },
+    "entry": "{action} pada {at}"
   }
 }

@@ -60,7 +60,7 @@ describe('Forge SQL schema (PRD §5.2)', () => {
   });
 
   it('creates one table per PRD §5.2 entity', () => {
-    expect(tableNames()).toEqual(['supplier', 'plot_set', 'plot', 'shipment_link', 'evidence', 'audit_log', 'screening_cache']);
+    expect(tableNames()).toEqual(['supplier', 'plot_set', 'plot', 'shipment_link', 'evidence', 'audit_log', 'screening_cache', 'plot_set_file', 'setting']);
   });
 });
 
