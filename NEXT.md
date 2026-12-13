@@ -1,11 +1,12 @@
 # NEXT — Cutoff
 
 ## MULA DI SINI
-- **Potongan seterusnya: W1h** (PELAN baris W1h): deploy halaman menunggu. `df -h /` mesti ≥ 20 GB bebas (13 Dis 04:02 UTC: 19 GB —
-  tunggu/jangan prune projek lain); `dig +short @1.1.1.1 cutoff.sasateguh.com` berisi; `cd site && bash deploy/deploy.sh v0.1.0`
-  (mencipta `deploy/preview.token` 0600 bila tiada; pautan pratonton = `https://cutoff.sasateguh.com/?preview=$(cat site/deploy/preview.token)`
-  — jangan cetak/salin token ke repo atau log); `~/bin/meta-awam https://cutoff.sasateguh.com/` rc 0; `rupa banding`; WebKit:
-  `~/ops/autopilot/bin/ujian-pelayar.sh node site/scripts/shots-launch.mjs https://cutoff.sasateguh.com docs/bukti/w1h` (overflow 0).
+- **Potongan seterusnya: C6** (PELAN baris C6): halaman Cutoff `jira:globalPage` (Custom UI, EN/BM, cerah/gelap); saringan dari UI =
+  resolver terus SATU plot setiap invoke; tambah `screening.invokeBudgetMs` (23 000) ke `config/rules.json` + cubaan kedua dipendekkan
+  ke baki bajet dalam `screenPlot` (D34). `npm run pratonton` (tiruan `@forge/bridge`) untuk ujian pelayar.
+- **Laman HIDUP (W1h, D37):** `https://cutoff.sasateguh.com` v0.1.0, mod menunggu sehingga `site.publicAt`. Deploy seterusnya
+  `cd site && bash deploy/deploy.sh v0.1.1` (`df -h /` dahulu; tree bersih). Pautan pratonton = `?preview=$(cat site/deploy/preview.token)`
+  — jangan cetak/salin token. Semakan selepas suis = kerja barisan **#7553** (`scripts/semak-selepas-suis.sh`); J8 membaca hasilnya.
 - Langkah pertama: `date -u`; `python3 ~/kit-pemenang/alat/cari.py giliran 2026-codegeist-2026 --fasa bina`; `df -h /`.
 - **Laman = dedah lewat (D35):** `site.publicAt` dalam `site/kit.config.json`; proksi menanda `x-cutoff-gate`, susun atur memaparkan
   `components/launch/launch-view.tsx`. JANGAN guna `NextResponse.rewrite` ke laluan dalaman (Next 16 memproksi ke dirinya sendiri) dan
