@@ -1,0 +1,88 @@
+{
+ "enjin": "pakej-juri",
+ "versi": "3cb5045e2ae4",
+ "masa": "2026-12-13T14:13:20Z",
+ "mp4": "video/demo.mp4",
+ "sha256_mp4": "e082a5336d4c4ca558560a043a09ab3a337faafebe3b39b774194ed2f8fa2631",
+ "bait_mp4": 11727704,
+ "ukur": {
+  "fail": "video/demo.mp4",
+  "tempoh_video": 76.0,
+  "tempoh_audio": 75.989,
+  "lufs": -16.5,
+  "puncak_dbtp": -3.2,
+  "lebar": 1920,
+  "tinggi": 1080,
+  "semak": {
+   "V3": true,
+   "V4": true,
+   "V5": true
+  },
+  "lulus": true
+ },
+ "sebelum": {
+  "lufs": -14.2,
+  "puncak_dbtp": -1.0
+ },
+ "suara": {
+  "penjana": "vp",
+  "id": "Ote1SdIQw1HEueVQdGnX",
+  "model": "eleven_v3",
+  "bahasa": "en",
+  "baris": [
+   {
+    "id": "buka",
+    "sha256": "bc0c7140f226aac77a2158b377f9c642cb9b1593330c41fa27791f354f5a4415"
+   },
+   {
+    "id": "contoh",
+    "sha256": "750e640429ac5bb0d6b9438a0750e7b78ed73f1357076c4b404120c788265144"
+   },
+   {
+    "id": "sekat",
+    "sha256": "0396c271788fb7a609978ae58eed0e81c988c58ac9075e8e685a32e77f3ddab3"
+   },
+   {
+    "id": "semak",
+    "sha256": "304cc8478931dd77aac93e18a54a9f7170dc094c9ab1d7021e98ba780a3809a9"
+   },
+   {
+    "id": "hutan",
+    "sha256": "690e0b5e5e54bc6e9736a83ae5b251b8f074dff9b8366400bb0e733478a17610"
+   },
+   {
+    "id": "eksport",
+    "sha256": "5cab583a6a8f7a6911cd116472e41962bd868ac61a78c58bf894460a58652fb8"
+   },
+   {
+    "id": "had",
+    "sha256": "bd6914d86509d9be12c62d6eb4e379b7f12ab01aeef3506ac68da18660d215bd"
+   },
+   {
+    "id": "tutup",
+    "sha256": "a81e15cd96e64e023db066c00e474b81c7580dc6d411a0ec79d85ef4624e615b"
+   }
+  ]
+ },
+ "hyperframes": "0.9.52",
+ "filem": {
+  "fail": "video/filem.json",
+  "sha256": "65280c21b552598f2aadd268f8d8a827fb6a848a4c9b556ffae606f79956006c"
+ },
+ "tema": {
+  "fail": [
+   "deck/tema.css"
+  ],
+  "token": {
+   "latar": "--paper",
+   "dakwat": "--ink",
+   "aksen": "--accent",
+   "lembut": "--muted",
+   "garis": "--line",
+   "fon_teks": "--font-body",
+   "fon_paparan": "--font-display",
+   "fon_mono": "--font-mono"
+  },
+  "fon_dibuang": []
+ }
+}

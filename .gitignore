@@ -12,3 +12,9 @@ static/*/build/
 .pratonton/
 test-results/
 playwright-report/
+
+# judge package: rendered video + voice cache stay on the host (sha256 in video/JANA.json)
+video/demo.mp4
+video/work/
+video/out/
+video/.hyperframes/

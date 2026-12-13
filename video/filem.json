@@ -1,0 +1,21 @@
+{
+ "_nota": "Filem rangka J1 (kaedah v2). Masa mula suara (s) ikut tempoh mp3 vp; babak dalam index.tmpl memakai masa yang sama. Lepas ubah: python3 -P -E ~/hackathon/pakej video bina ~/cutoff",
+ "tempoh": 76,
+ "sari": {"maks_perkataan": 7, "tanpa": ["tutup"]},
+ "suara": [
+  {"id": "buka", "mula": 0.6},
+  {"id": "contoh", "mula": 12.0},
+  {"id": "sekat", "mula": 21.0},
+  {"id": "semak", "mula": 32.2},
+  {"id": "hutan", "mula": 40.0},
+  {"id": "eksport", "mula": 53.4},
+  {"id": "had", "mula": 61.6},
+  {"id": "tutup", "mula": 69.0}
+ ],
+ "teks": {
+  "tajuk": "Cutoff",
+  "slogan": "Every plot behind the shipment, checked before it ships.",
+  "url": "cutoff.sasateguh.com",
+  "atribusi": "Forest layer: European Commission, Joint Research Centre, GFC2020 v4 (EUPL 1.2). Borders: Natural Earth. Sample plots are synthetic."
+ }
+}

@@ -1,0 +1,136 @@
+1
+00:00:00,550 --> 00:00:01,380
+From 30 December 2026,
+
+2
+00:00:01,390 --> 00:00:03,480
+every shipment of cocoa,
+
+3
+00:00:03,490 --> 00:00:05,770
+coffee, palm oil or rubber into the
+
+4
+00:00:05,780 --> 00:00:08,090
+EU needs the location of every plot
+
+5
+00:00:08,100 --> 00:00:08,700
+it came from.
+
+6
+00:00:08,440 --> 00:00:10,610
+Many of those files are wrong.
+
+7
+00:00:11,950 --> 00:00:12,550
+This is Cutoff,
+
+8
+00:00:12,310 --> 00:00:12,980
+a Jira app.
+
+9
+00:00:12,990 --> 00:00:13,940
+Load the sample,
+
+10
+00:00:13,950 --> 00:00:16,510
+and five shipments arrive as work items,
+
+11
+00:00:16,520 --> 00:00:18,890
+each with one decision.
+
+12
+00:00:20,950 --> 00:00:22,540
+The palm oil shipment is blocked.
+
+13
+00:00:22,550 --> 00:00:24,190
+A 6 hectare plot was sent as
+
+14
+00:00:24,200 --> 00:00:24,800
+a single point,
+
+15
+00:00:24,780 --> 00:00:27,650
+and another outline crosses itself.
+
+16
+00:00:27,660 --> 00:00:29,560
+Each reason names the rule and who
+
+17
+00:00:29,570 --> 00:00:30,690
+has to act.
+
+18
+00:00:32,150 --> 00:00:34,020
+The cocoa shipment needs review.
+
+19
+00:00:34,030 --> 00:00:35,320
+Two suppliers claim the same land,
+
+20
+00:00:35,330 --> 00:00:37,810
+and some coordinates were rounded.
+
+21
+00:00:39,950 --> 00:00:40,920
+Paste any plot,
+
+22
+00:00:40,930 --> 00:00:43,200
+and Cutoff reads the JRC 2020 forest
+
+23
+00:00:43,210 --> 00:00:45,030
+map for that exact outline,
+
+24
+00:00:45,040 --> 00:00:46,580
+at 10 metres per pixel.
+
+25
+00:00:46,590 --> 00:00:48,170
+This one was 29 % forest.
+
+26
+00:00:48,180 --> 00:00:49,440
+A signal to review,
+
+27
+00:00:49,450 --> 00:00:51,210
+not a verdict.
+
+28
+00:00:53,350 --> 00:00:54,180
+When the evidence is complete,
+
+29
+00:00:54,190 --> 00:00:56,030
+export one clean file per country,
+
+30
+00:00:56,040 --> 00:00:57,300
+for you to upload yourself.
+
+31
+00:00:57,310 --> 00:00:59,650
+Cutoff never submits anything.
+
+32
+00:01:01,550 --> 00:01:03,660
+Cutoff does not decide compliance and does
+
+33
+00:01:03,670 --> 00:01:04,930
+not file anything with the EU.
+
+34
+00:01:04,940 --> 00:01:07,210
+The sample plots are synthetic.
+
