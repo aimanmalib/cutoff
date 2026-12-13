@@ -257,5 +257,73 @@
     "centrePixel": "Plot lebih kecil daripada satu piksel peta: piksel di bawah plot digunakan",
     "rerun": "Jalankan semula secara langsung",
     "cached": "Daripada hasil tersimpan pada {at}"
+  },
+  "page": {
+    "title": "Semak fail plot",
+    "lead": "Tampal atau muat naik GeoJSON di sebalik satu penghantaran. Cutoff menyemak format, negara dan peta hutan 2020 bagi setiap plot.",
+    "set": {
+      "legend": "Tentang set plot ini",
+      "supplier": "Pembekal",
+      "commodity": "Komoditi",
+      "commodityNone": "Pilih komoditi",
+      "country": "Negara pengeluaran",
+      "countryHint": "Kod dua huruf, contohnya CI",
+      "periodStart": "Pengeluaran dari",
+      "periodEnd": "Pengeluaran hingga"
+    },
+    "file": {
+      "legend": "Fail plot",
+      "paste": "Teks GeoJSON",
+      "pastePlaceholder": "Tampal FeatureCollection, Feature atau geometri",
+      "upload": "Muat naik fail",
+      "loaded": "{name} dimuatkan ({size})",
+      "tooLarge": "{name} bersaiz {size}. Hadnya {limit}; pecahkan fail ikut pembekal atau negara.",
+      "example": "Guna plot contoh",
+      "empty": "Tampal GeoJSON atau muat naik fail dahulu."
+    },
+    "run": "Semak plot",
+    "running": "Menyemak…",
+    "screeningProgress": "Menyaring plot {done} daripada {total} dengan peta hutan 2020",
+    "emptyState": "Hasil dipaparkan di sini: satu baris setiap plot, dengan sebab, sumber dan cara membaikinya.",
+    "summary": {
+      "title": "Hasil bagi {plots} plot",
+      "file": "Semakan fail",
+      "plots": "Plot"
+    },
+    "headline": "{share} % hutan pada 31 Dis 2020",
+    "headlineNone": "Tiada hutan pada 31 Dis 2020",
+    "headlineWaiting": "Membaca peta hutan 2020…",
+    "headlineUnavailable": "Peta hutan tidak menjawab",
+    "headlineNotScreened": "Tidak disaring: baiki geometri dahulu",
+    "source": "JRC Global Forest Cover 2020 v4, piksel {m} m",
+    "attribution": "Lapisan hutan: Suruhanjaya Eropah, Pusat Penyelidikan Bersama, GFC2020 v4 (EUPL 1.2).",
+    "table": {
+      "plot": "Plot",
+      "area": "Luas",
+      "forest": "Hutan 2020",
+      "result": "Hasil",
+      "notScreened": "tidak disaring",
+      "waiting": "menunggu"
+    },
+    "detail": {
+      "title": "Plot {label}",
+      "reasons": "Apa perlu dibaiki",
+      "nothing": "Semua semakan lulus bagi plot ini.",
+      "passed": "Semakan yang lulus ({count})",
+      "source": "Sumber",
+      "goodPractice": "Amalan baik, bukan keperluan undang-undang",
+      "officialQuote": "Teks rasmi, dalam bahasa Inggeris",
+      "open": "Buka sumber"
+    },
+    "map": {
+      "label": "Plot {label} dilukis di atas peta hutan 2020",
+      "legendForest": "Hutan pada 2020",
+      "legendPlot": "Sempadan plot"
+    },
+    "errors": {
+      "invoke": "Backend Cutoff tidak menjawab bagi plot {label}. Jalankan semula secara langsung untuk mencuba lagi.",
+      "read": "Fail tidak dapat dibaca: {detail}"
+    },
+    "ha": "{ha} ha"
   }
 }

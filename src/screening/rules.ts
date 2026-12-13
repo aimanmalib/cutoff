@@ -40,6 +40,7 @@ export function parseScreeningRules(raw: unknown): ScreeningRules {
     targetPixelM: num(o.targetPixelM, 'targetPixelM', 1e-3),
     evidenceSharePct: num(o.evidenceSharePct, 'evidenceSharePct', 0),
     fingerprintDecimals: num(o.fingerprintDecimals, 'fingerprintDecimals', 0),
+    invokeBudgetMs: num(o.invokeBudgetMs, 'invokeBudgetMs', 1),
     outcomes,
   };
 }

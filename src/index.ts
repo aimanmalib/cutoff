@@ -10,6 +10,7 @@ import { probe, type FetchLike } from './screening/probe.js';
 import { parseScreeningRules } from './screening/rules.js';
 import { p0Screen as runP0Screen, readQuery, type P0ScreenConfig } from './screening/p0-screen.js';
 import { sqlScreeningCache } from './storage/screening-cache.js';
+import { screenOne, type PageDeps } from './page-api.js';
 import { migrationRunner, sql } from '@forge/sql';
 import { migrate, schemaGuard, type RunnerLike } from './storage/migrate.js';
 import { sqlProbe, type SqlLike } from './storage/probe.js';
@@ -23,6 +24,25 @@ const resolverApp = new Resolver();
 resolverApp.define('hello', ({ context }) => {
   const reply = { app: 'cutoff', node: process.version, at: new Date().toISOString() };
   console.log(JSON.stringify({ event: 'resolver.hello', moduleKey: context?.moduleKey ?? null, ...reply }));
+  return reply;
+});
+// Cutoff page: one plot per invoke, inside screening.invokeBudgetMs (D34); results cached in Forge SQL by fingerprint.
+const pageDeps = (): PageDeps => ({
+  rules: screening,
+  point: { defaultHa: rules.geometry.point.defaultHa, areaProperty: rules.geometry.point.areaProperty },
+  metresPerDegree: rules.geometry.metresPerDegree,
+  notice: sources.screening.notice,
+  maxRequestBytes: rules.transport.frontEndInvokeMaxBytes,
+  fetch: fetch as unknown as FetchLike,
+  cache: sqlScreeningCache(sql as unknown as SqlLike),
+  ready: ensureSchema,
+});
+resolverApp.define('screen', async ({ payload }) => {
+  const reply = await screenOne(payload, pageDeps());
+  const r = reply.result;
+  console.log(
+    JSON.stringify({ event: 'page.screen', index: reply.index, status: r?.status ?? null, cached: r?.cached ?? null, ms: r?.elapsedMs ?? null, error: reply.error ?? r?.error ?? null }),
+  );
   return reply;
 });
 export const resolver = resolverApp.getDefinitions();

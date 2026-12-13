@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Full gate for Cutoff (run by Depot CI through .depot/workflows/gerbang.yml, or by hand on a machine with spare CPU).
 #   root : npm ci · tsc --noEmit (app + static) · vitest · locale check · bundle + offline manifest check · forge lint (with credentials)
+#          · Playwright e2e of the Cutoff page preview (WebKit iPhone 13, Chromium 1440)
 #   site/: npm ci · unit tests · next build · Playwright e2e on WebKit (iPhone 13) and Chromium (1440)
 # GERBANG_TANPA_SITE=1 skips the site half (fast local check of the engine and app only).
 set -euo pipefail
@@ -26,8 +27,12 @@ if [ -f manifest.yml ]; then
 fi
 
 if [ "${GERBANG_TANPA_SITE:-0}" = "1" ]; then
-  step "site: skipped (GERBANG_TANPA_SITE=1)"; exit 0
+  step "page e2e + site: skipped (GERBANG_TANPA_SITE=1)"; exit 0
 fi
+# Cutoff page in the preview (scripts/pratonton.mjs): WebKit iPhone 13 + Chromium 1440, same browsers as the site.
+step "root: browsers"; npx playwright install --with-deps webkit chromium
+step "root: page e2e"; npm run e2e
+
 cd site
 step "site: npm ci"; npm ci --no-audit --no-fund
 step "site: unit tests"; npm test

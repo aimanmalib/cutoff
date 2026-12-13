@@ -1,5 +1,13 @@
 # Cutoff (Jira). Code = dist/ + static/*/build/ from `npm run bina` (manual packaging, docs/02-DECISIONS.md D14).
 modules:
+  # Cutoff page (PELAN C6): paste or upload a plot file, checks run in the browser, the resolver screens one plot per invoke (D34).
+  jira:globalPage:
+    - key: cutoff-page
+      resource: page
+      resolver:
+        function: resolver
+      title: Cutoff
+      icon: resource:page;icon.svg
   jira:issuePanel:
     - key: cutoff-shipment-panel
       resource: hello
@@ -51,6 +59,8 @@ modules:
 resources:
   - key: hello
     path: static/hello/build
+  - key: page
+    path: static/page/build
 permissions:
   external:
     fetch:

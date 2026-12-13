@@ -9,3 +9,6 @@ coverage/
 site/deploy/preview.token
 
 static/*/build/
+.pratonton/
+test-results/
+playwright-report/

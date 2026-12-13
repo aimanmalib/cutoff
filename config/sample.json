@@ -1,4 +1,69 @@
 {
   "_note": "One-click sample data (PRD §5.7, docs/P0.md §7). The Jira project «Load sample» creates or reuses.",
-  "project": { "key": "CUT", "name": "Cutoff sample" }
+  "project": {
+    "key": "CUT",
+    "name": "Cutoff sample"
+  },
+  "pageExample": {
+    "_note": "«Use an example plot» on the Cutoff page. SYNTHETIC shapes over the recorded JRC tile area (the same DEMO-PLOT-07 as site/data/world-input.json), not real farms.",
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "ProductionPlace": "DEMO-PLOT-07",
+          "ProducerCountry": "CI"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -7.276758,
+                5.599219
+              ],
+              [
+                -7.274414,
+                5.599121
+              ],
+              [
+                -7.273633,
+                5.597949
+              ],
+              [
+                -7.274805,
+                5.596875
+              ],
+              [
+                -7.276562,
+                5.597168
+              ],
+              [
+                -7.277246,
+                5.598341
+              ],
+              [
+                -7.276758,
+                5.599219
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "ProductionPlace": "DEMO-PLOT-08",
+          "ProducerCountry": "CI"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -7.268125,
+            5.59231
+          ]
+        }
+      }
+    ]
+  }
 }

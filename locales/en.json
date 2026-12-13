@@ -257,5 +257,73 @@
     "centrePixel": "Plot smaller than one map pixel: the pixel under the plot was used",
     "rerun": "Re-run live",
     "cached": "From the stored result of {at}"
+  },
+  "page": {
+    "title": "Check a plot file",
+    "lead": "Paste or upload the GeoJSON behind a shipment. Cutoff checks the format, the country and the 2020 forest map for every plot.",
+    "set": {
+      "legend": "About this plot set",
+      "supplier": "Supplier",
+      "commodity": "Commodity",
+      "commodityNone": "Choose a commodity",
+      "country": "Country of production",
+      "countryHint": "Two-letter code, for example CI",
+      "periodStart": "Production from",
+      "periodEnd": "Production to"
+    },
+    "file": {
+      "legend": "Plot file",
+      "paste": "GeoJSON text",
+      "pastePlaceholder": "Paste a FeatureCollection, a Feature or a geometry",
+      "upload": "Upload a file",
+      "loaded": "Loaded {name} ({size})",
+      "tooLarge": "{name} is {size}. The limit is {limit}; split the file by supplier or country.",
+      "example": "Use an example plot",
+      "empty": "Paste GeoJSON or upload a file first."
+    },
+    "run": "Check plots",
+    "running": "Checking…",
+    "screeningProgress": "Screening plot {done} of {total} against the 2020 forest map",
+    "emptyState": "Results appear here: one line per plot, with the reason, the source and how to fix it.",
+    "summary": {
+      "title": "Result for {plots} plots",
+      "file": "File checks",
+      "plots": "Plots"
+    },
+    "headline": "{share} % forest on 31 Dec 2020",
+    "headlineNone": "No forest on 31 Dec 2020",
+    "headlineWaiting": "Reading the 2020 forest map…",
+    "headlineUnavailable": "Forest map did not answer",
+    "headlineNotScreened": "Not screened: fix the geometry first",
+    "source": "JRC Global Forest Cover 2020 v4, {m} m pixels",
+    "attribution": "Forest layer: European Commission, Joint Research Centre, GFC2020 v4 (EUPL 1.2).",
+    "table": {
+      "plot": "Plot",
+      "area": "Area",
+      "forest": "Forest 2020",
+      "result": "Result",
+      "notScreened": "not screened",
+      "waiting": "waiting"
+    },
+    "detail": {
+      "title": "Plot {label}",
+      "reasons": "What to fix",
+      "nothing": "Every check passed for this plot.",
+      "passed": "Passed checks ({count})",
+      "source": "Source",
+      "goodPractice": "Good practice, not a legal requirement",
+      "officialQuote": "Official text, in English",
+      "open": "Open source"
+    },
+    "map": {
+      "label": "Plot {label} drawn over the 2020 forest map",
+      "legendForest": "Forest in 2020",
+      "legendPlot": "Plot boundary"
+    },
+    "errors": {
+      "invoke": "The Cutoff backend did not answer for plot {label}. Re-run live to try again.",
+      "read": "The file could not be read: {detail}"
+    },
+    "ha": "{ha} ha"
   }
 }

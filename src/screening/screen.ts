@@ -15,6 +15,8 @@ export type Signal = (typeof SIGNALS)[number];
 export interface ScreeningRules extends ScreeningConfig, GridRules {
   evidenceSharePct: number;
   fingerprintDecimals: number;
+  /** Wall-clock budget for one screening inside a resolver invoke (Forge limit 25 s, D34). */
+  invokeBudgetMs: number;
   outcomes: Record<Signal, Outcome>;
 }
 
@@ -59,6 +61,11 @@ export interface ScreenDeps {
   fetch: FetchLike;
   cache?: ScreeningCache;
   now?: () => number;
+  /**
+   * Total time allowed for every map attempt together. Set for a resolver invoke (rules.invokeBudgetMs): each attempt
+   * waits at most min(timeoutMs, budget left), and no attempt starts once the budget is spent (D34). Unset = timeoutMs × attempts.
+   */
+  budgetMs?: number;
 }
 
 export function signalFor(forestPixels: number, pixelsInside: number, evidenceSharePct: number): Signal {
@@ -92,8 +99,13 @@ export async function screenPlot(plot: Plot, deps: ScreenDeps): Promise<Screenin
   let tile;
   let attempts = 0;
   while (attempts < rules.attempts) {
+    const left = deps.budgetMs === undefined ? rules.timeoutMs : deps.budgetMs - (now() - t0);
+    if (left <= 0) {
+      lastError ||= 'time budget spent';
+      break;
+    }
     attempts++;
-    tile = await fetchTile(rules, plan, deps.fetch, now);
+    tile = await fetchTile({ ...rules, timeoutMs: Math.min(rules.timeoutMs, left) }, plan, deps.fetch, now);
     if (tile.image) break;
     lastError = tile.error ?? 'no image';
   }

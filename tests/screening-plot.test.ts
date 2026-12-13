@@ -263,6 +263,30 @@ describe('screenPlot', () => {
     expect(Date.now() - t0).toBeLessThan(5_000);
   });
 
+  it('inside a resolver budget, shortens the second attempt to the time left and stops when it is spent (D34)', async () => {
+    let clock = 0;
+    const waits: number[] = [];
+    // Each failed attempt «takes» 15 s of the fake clock; the signal timeout tells us how long fetchTile allowed.
+    const failing: FetchLike = async () => {
+      clock += 15_000;
+      return { status: 500, arrayBuffer: async () => new ArrayBuffer(0) };
+    };
+    const spy: FetchLike = (url, init) => {
+      waits.push(clock);
+      return failing(url, init);
+    };
+    const r = (await screenPlot(plot, deps(spy, { now: () => clock, budgetMs: 23_000, rules: { ...cfg, attempts: 3 } })))!;
+    // 0 s → attempt 1 (15 s used), 15 s → attempt 2 with 8 s left (ends at 30 s), then the budget is spent: no attempt 3.
+    expect(waits).toEqual([0, 15_000]);
+    expect(r).toMatchObject({ status: 'unavailable', attempts: 2, outcome: cfg.outcomes.unavailable });
+  });
+
+  it('reads invokeBudgetMs from config and keeps it under the 25 s resolver limit', () => {
+    expect(cfg.invokeBudgetMs).toBe(rules.screening.invokeBudgetMs);
+    expect(cfg.invokeBudgetMs).toBeLessThan(25_000);
+    expect(() => parseScreeningRules({ ...rules.screening, invokeBudgetMs: 0 })).toThrow(/invokeBudgetMs/);
+  });
+
   it('treats a tile of the wrong size as a failure', async () => {
     const tiny = encode({ ...image(2, 2, () => true), depth: 8 });
     const r = (await screenPlot(plot, deps(async () => ({ status: 200, arrayBuffer: async () => tiny.slice().buffer }))))!;

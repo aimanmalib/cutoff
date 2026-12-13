@@ -22,22 +22,29 @@ await build({
   logLevel: 'warning',
 });
 
-for (const ui of ['hello']) {
+// Custom UI resources. `page` is React (jsx automatic); esbuild writes main.css beside main.js for the ADS component styles.
+const UIS = [
+  { name: 'hello', entry: 'src/main.ts', files: ['index.html', 'hello.css', 'icon.svg'] },
+  { name: 'page', entry: 'src/main.tsx', files: ['index.html', 'page.css', 'icon.svg'] },
+];
+for (const { name: ui, entry, files } of UIS) {
   const out = at('static', ui, 'build');
   await rm(out, { recursive: true, force: true });
   await mkdir(out, { recursive: true });
   await build({
-    entryPoints: [at('static', ui, 'src/main.ts')],
+    entryPoints: [at('static', ui, entry)],
     outfile: path.join(out, 'main.js'),
     bundle: true,
     platform: 'browser',
     target: ['es2020', 'safari15'],
     format: 'iife',
     minify: true,
+    jsx: 'automatic',
+    loader: { '.svg': 'file' },
+    define: { 'process.env.NODE_ENV': '"production"' },
+    legalComments: 'none',
     logLevel: 'warning',
   });
-  await cp(at('static', ui, 'index.html'), path.join(out, 'index.html'));
-  await cp(at('static', ui, `${ui}.css`), path.join(out, `${ui}.css`));
-  await cp(at('static', ui, 'icon.svg'), path.join(out, 'icon.svg'));
+  for (const f of files) await cp(at('static', ui, f), path.join(out, f));
 }
 console.log('bina ok');

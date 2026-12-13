@@ -3,36 +3,43 @@
   "documents": {
     "eudr": {
       "title": "Regulation (EU) 2023/1115 (EUDR), consolidated text 18 Sep 2026",
+      "short": "EUDR",
       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02023R1115-20260918",
       "evidence": "docs/bukti/c3/eurlex-02023R1115-20260918-petikan.txt"
     },
     "faq": {
       "title": "European Commission, EUDR Frequently Asked Questions, version 5 (April 2026)",
+      "short": "EUDR",
       "url": "https://environment.ec.europa.eu/document/download/744919a7-8650-4850-89ad-a597268cd69e_en?filename=FAQ-UPDATE-5th-Iteration+FINAL.pdf",
       "evidence": "docs/bukti/c3/faq-v5-halaman-terpilih.txt"
     },
     "geojson": {
       "title": "EUDR Information System, GeoJSON File Description (updated 17 Aug 2026)",
+      "short": "GeoJSON file description",
       "url": "https://eudr.webcloud.ec.europa.eu/tracesnt/help/eudr-documentation/operator/geojson-description.html",
       "evidence": "docs/bukti/c3/geojson-file-description.txt"
     },
     "validation": {
       "title": "EUDR Information System, Validation Rules",
+      "short": "Validation rules",
       "url": "https://eudr.webcloud.ec.europa.eu/tracesnt/help/eudr-documentation/operator/validation-rules.html",
       "evidence": "docs/bukti/c3/validation-rules.txt"
     },
     "rfc7946": {
       "title": "RFC 7946, The GeoJSON Format",
+      "short": "RFC 7946",
       "url": "https://www.rfc-editor.org/rfc/rfc7946",
       "evidence": "docs/bukti/c3/rfc7946-3.1.1-3.1.6.txt"
     },
     "gfc2020": {
       "title": "JRC, Global map of forest cover 2020, version 4",
+      "short": "JRC GFC2020",
       "url": "https://data.jrc.ec.europa.eu/dataset/cf7c49ea-8f00-4c5a-bd40-6f25dc341580",
       "evidence": "docs/bukti/c3/jrc-gfc2020-v4-katalog.txt"
     },
     "naturalEarth": {
       "title": "Natural Earth, Terms of Use",
+      "short": "Natural Earth",
       "url": "https://www.naturalearthdata.com/about/terms-of-use/",
       "evidence": "docs/bukti/c3/natural-earth-terms.txt"
     }

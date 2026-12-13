@@ -1,6 +1,6 @@
 {
   "screening": {
-    "_note": "Forest screening (PRD §5.4). Box + pad rounded outward to gridDeg; image sized so one pixel ≈ targetPixelM, capped at maxImagePx per side. Signal: share ≥ evidenceSharePct → forest; > 0 → edge; 0 → none. outcomes map each signal to an engine outcome. Edit here, not in code.",
+    "_note": "Forest screening (PRD §5.4). Box + pad rounded outward to gridDeg; image sized so one pixel ≈ targetPixelM, capped at maxImagePx per side. Signal: share ≥ evidenceSharePct → forest; > 0 → edge; 0 → none. outcomes map each signal to an engine outcome. invokeBudgetMs caps all attempts together inside one resolver invoke (Forge 25 s limit, D34); the second attempt gets only what is left. Edit here, not in code.",
     "wmsUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py",
     "wmsVersion": "1.3.0",
     "layer": "gfc2020_v4",
@@ -14,6 +14,7 @@
     ],
     "maxImagePx": 1024,
     "timeoutMs": 20000,
+    "invokeBudgetMs": 23000,
     "attempts": 2,
     "gridDeg": 0.001,
     "padM": 20,
