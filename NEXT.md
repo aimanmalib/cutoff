@@ -1,13 +1,19 @@
 # NEXT — Cutoff
 
 ## MULA DI SINI
-- **Potongan seterusnya: C11** ejen Rovo (`rovo:agent` + `action`, PRD §5.6; siap sebelum beku Kha 17 Dis 08:00 MYT), kemudian
-  **C12h** (deploy dev MAJOR + `forge install --upgrade` kedua tapak + butir wakil H6/H7).
+- **Potongan seterusnya: C12h** — deploy dev MAJOR (C11 + C12 bersama; `df -h /`, tree bersih, `bash scripts/forge-deploy.sh
+  development`) + `forge install --upgrade` di `one-atlas-asus` + `sasateguh-dev`, kemudian butir wakil H6 (Rovo Chat → ejen
+  *Cutoff* → tiga soalan `docs/JUDGES.md` «Optional: Rovo» + «Create the follow-up tasks for CUT-3»; transkrip) dan H7 (Connect +
+  Rovo Search). Semak `forge logs` `rovo.action` tanpa `error` selepas wakil.
+- **Ejen Rovo C11 (D46):** manifest `rovo:agent` `cutoff-agent` + 5 `action` (fungsi `rovo-*` → `index.rovo*`); jawapan
+  `src/rovo/answers.ts` (`runAction`, `ROVO_ACTIONS`), seruan `src/rovo/call.ts`, Jira sebagai pengguna `src/rovo/jira.ts`, teks
+  `src/rovo/text.ts`; arahan ejen `static/agent/prompt.txt` (sumber `agent`); config `rules.json` → `rovo`; teks `locales/*` →
+  `rovo`; stor `allLinks(limit)`; ujian `tests/rovo/actions.test.ts`. Belum diukur hidup: `asUser()` dalam fungsi tindakan dan
+  medan `principal.accountId` — ralat di situ = baiki dalam C12h (log `rovo.action`).
 - **Penyambung C12 (D45):** `graph:connector` `cutoff-evidence` → `src/graph/document.ts` (bentuk dokumen) + `src/graph/sync.ts`
   (`syncSets`/`removeSets`/`onConnectionChange`/`graphNotifier`), wiring `graphConnection` dalam `src/index.ts`; dep `graph?` dalam
   `ShipmentDeps`/`SampleDeps`; config `rules.json` → `graph`; teks `locales/*` → `graph`; ujian `tests/graph/connector.test.ts`;
-  dokumen `docs/CONNECTOR.md`. Belum deploy: lint = 1 approval major (`docs/bukti/c12/forge-lint.txt`). C11 boleh guna semula
-  `documentsFor()` untuk jawapan berstruktur `supplier-gaps` / `list-shipments-by-verdict`.
+  dokumen `docs/CONNECTOR.md`. Belum deploy: lint = 1 approval major (`docs/bukti/c12/forge-lint.txt`).
 - **Gerbang teras C10 ✅ (13 Dis, D44):** Forge dev **versi 4** (skop major) di `one-atlas-asus` + `sasateguh-dev`, migrasi 9/9,
   bukti `docs/bukti/c10/`. Entri `masuk` + repo `~/cutoff`, tiga trek Cutoff, legasi tiga ciptaan, `hantar.json` `repo` = `~/cutoff`.
   H3 ✅ (342 ujian, 13 semakan). **H2 hidup + C9h (a)** = wakil `k-68b4edbc` (had Kha 17 Dis 12:00 MYT): bila
