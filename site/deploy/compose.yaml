@@ -8,6 +8,9 @@ services:
     image: ${SITE_ID}-web:${IMAGE_TAG:?set IMAGE_TAG}
     container_name: ${SITE_ID}-web
     restart: unless-stopped
+    environment:
+      # Late reveal: deploy.sh reads deploy/preview.token (0600, gitignored). Empty = no previews, waiting page only.
+      PREVIEW_TOKEN: ${PREVIEW_TOKEN:-}
     labels:
       entri: "2026-codegeist-2026"
     networks: [coolify]

@@ -30,7 +30,17 @@ main() {
   say()    { printf '\033[1m> %s\033[0m\n' "$*"; }
   warn()   { printf '\033[31mx %s\033[0m\n' "$*" >&2; }
   notify() { [ -x "$NOTIFY_BIN" ] && "$NOTIFY_BIN" "$SITE_ID ($HOST): $1" "${2:-info}" >/dev/null 2>&1 || true; }
-  up()     { IMAGE_TAG="$1" docker compose -f "$COMPOSE" up -d --force-recreate >/dev/null 2>&1; }
+  up()     { IMAGE_TAG="$1" PREVIEW_TOKEN="$(preview_token)" docker compose -f "$COMPOSE" up -d --force-recreate >/dev/null 2>&1; }
+  # Late reveal (lib/launch.ts): the preview token lives in the 0600 file deploy/preview.token, never in git or the image,
+  # and reaches the container as an environment value. Created once when missing; delete the file to rotate it.
+  preview_token() {
+    local f="$ROOT/deploy/preview.token"
+    if [ ! -s "$f" ]; then
+      (umask 077; head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n' > "$f")
+      say "created deploy/preview.token (0600)" >&2
+    fi
+    chmod 600 "$f"; tr -d '\n' < "$f"
+  }
   code()   { curl -s -o /dev/null -w '%{http_code}' -m 20 -A "$UA" "$1" || true; }
 
   # Image cleaners delete images that no container uses, which silently breaks --rollback.

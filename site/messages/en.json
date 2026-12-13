@@ -211,5 +211,39 @@
     "title": "This page does not exist.",
     "lead": "The link may be old, or mistyped.",
     "home": "Go to the start"
+  },
+  "launch": {
+    "meta": {
+      "title": "{name}: plot files checked before the EUDR cutoff",
+      "description": "{name} is a Jira app that checks the farm plot files behind EUDR shipments against the 2020 forest map. The full demo opens on 22 December 2026."
+    },
+    "title": "One wrong plot file can hold a whole shipment.",
+    "lead": "{name} is a Jira app that checks the farm plot files behind a shipment against EU deforestation rules and the EU's 2020 forest map, before you file the due diligence statement.",
+    "cutoffLabel": "EU deforestation rules apply to large and medium companies from",
+    "cutoffDate": "30 Dec 2026",
+    "figure": {
+      "alt": "The 2020 forest map in 10 metre squares, with a farm plot drawn over a forest edge. The squares inside the plot light up as they are counted.",
+      "share": "of plot {plot}, {ha} ha, was forest on 31 Dec 2020",
+      "stamp": "Needs review",
+      "note": "A made-up plot on the real JRC forest map of 2020. One square is one {m} m pixel."
+    },
+    "when": {
+      "title": "Launching 22 December",
+      "body": "The full demo opens on 22 December 2026. Paste a plot file, watch each check run, then install the Jira app from the same page."
+    },
+    "forge": {
+      "title": "Built on Atlassian Forge",
+      "body": "{name} runs inside your own Jira site on Atlassian Forge. Plot files and results stay in your site's storage. The one outside call fetches the forest map from the JRC map service."
+    },
+    "who": {
+      "title": "Who it is for",
+      "body": "Compliance teams who decide whether a shipment can be declared, suppliers who send the plot files, and logistics desks who need to know who has to fix what, and by when."
+    },
+    "source": {
+      "title": "Source and licence",
+      "body": "Source code under the MIT licence, published at launch. Forest data is free to use with this citation:",
+      "limits": "{name} flags what needs a closer look. It does not decide compliance and does not file anything with the EU Information System."
+    },
+    "footer": "{name}, built for {event}."
   }
 }

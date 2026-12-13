@@ -5,8 +5,11 @@ import { config, siteUrl } from "@/lib/config";
 import { getT } from "@/lib/i18n-server";
 import { Providers } from "@/components/kit/providers";
 import { Toaster } from "@/components/ui/sonner";
+import { isWaiting } from "@/lib/gate";
+import { launchMetadata } from "@/components/launch/launch-view";
 
 export async function generateMetadata(): Promise<Metadata> {
+  if (await isWaiting()) return { metadataBase: new URL(siteUrl), applicationName: config.name, ...(await launchMetadata()) };
   const { t } = await getT();
   return {
     metadataBase: new URL(siteUrl),

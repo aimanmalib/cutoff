@@ -10,3 +10,4 @@ deploy/PREVIOUS_TAG
 deploy/HISTORY.log
 *.md
 !DESIGN.md
+deploy/preview.token

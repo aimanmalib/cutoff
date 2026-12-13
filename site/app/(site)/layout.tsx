@@ -1,8 +1,12 @@
 import type { ReactNode } from "react";
 import { getT } from "@/lib/i18n-server";
 import { NoticeBar, SiteFooter, SiteHeader } from "@/components/kit/site-chrome";
+import { LaunchView } from "@/components/launch/launch-view";
+import { isWaiting } from "@/lib/gate";
 
 export default async function SiteLayout({ children }: { children: ReactNode }) {
+  // Late reveal: before site.publicAt every page of the site is the waiting page (proxy.ts decides, lib/gate.ts reads).
+  if (await isWaiting()) return <LaunchView />;
   const { t } = await getT();
   return (
     <>

@@ -211,5 +211,39 @@
     "title": "Halaman ini tidak wujud.",
     "lead": "Pautan mungkin lama, atau tersilap taip.",
     "home": "Pergi ke permulaan"
+  },
+  "launch": {
+    "meta": {
+      "title": "{name}: fail plot disemak sebelum tarikh kuat kuasa EUDR",
+      "description": "{name} ialah app Jira yang menyemak fail plot ladang di sebalik penghantaran EUDR berdasarkan peta hutan 2020. Demo penuh dibuka pada 22 Disember 2026."
+    },
+    "title": "Satu fail plot yang salah boleh menahan seluruh kiriman.",
+    "lead": "{name} ialah app Jira yang menyemak fail plot ladang di sebalik sesuatu penghantaran berdasarkan peraturan penebangan hutan EU dan peta hutan 2020 EU, sebelum anda memfailkan pernyataan due diligence.",
+    "cutoffLabel": "Peraturan penebangan hutan EU terpakai kepada syarikat besar dan sederhana mulai",
+    "cutoffDate": "30 Dis 2026",
+    "figure": {
+      "alt": "Peta hutan 2020 dalam petak 10 meter, dengan satu plot ladang dilukis di pinggir hutan. Petak di dalam plot menyala semasa dikira.",
+      "share": "daripada plot {plot}, {ha} ha, ialah hutan pada 31 Dis 2020",
+      "stamp": "Perlu semakan",
+      "note": "Plot rekaan di atas peta hutan JRC 2020 yang sebenar. Satu petak ialah satu piksel {m} m."
+    },
+    "when": {
+      "title": "Dilancarkan 22 Disember",
+      "body": "Demo penuh dibuka pada 22 Disember 2026. Tampal fail plot, lihat setiap semakan berjalan, kemudian pasang app Jira dari halaman yang sama."
+    },
+    "forge": {
+      "title": "Dibina di atas Atlassian Forge",
+      "body": "{name} berjalan di dalam tapak Jira anda sendiri di atas Atlassian Forge. Fail plot dan keputusan kekal dalam storan tapak anda. Satu-satunya panggilan keluar mengambil peta hutan daripada servis peta JRC."
+    },
+    "who": {
+      "title": "Untuk siapa",
+      "body": "Pasukan pematuhan yang memutuskan sama ada penghantaran boleh diisytiharkan, pembekal yang menghantar fail plot, dan meja logistik yang perlu tahu siapa mesti membaiki apa, dan bila."
+    },
+    "source": {
+      "title": "Kod sumber dan lesen",
+      "body": "Kod sumber di bawah lesen MIT, diterbitkan semasa pelancaran. Data hutan bebas digunakan dengan petikan ini:",
+      "limits": "{name} menanda apa yang perlu dilihat semula. Ia tidak memutuskan pematuhan dan tidak menghantar apa-apa ke Sistem Maklumat EU."
+    },
+    "footer": "{name}, dibina untuk {event}."
   }
 }
