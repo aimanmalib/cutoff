@@ -7,7 +7,7 @@ modules:
         function: resolver
       title: Cutoff
       icon: resource:hello;icon.svg
-  # Development only (docs/P0.md §3–4): JRC tile probe, SQL spike, payload-size probe. Removed before any production deploy (J2).
+  # Development only (docs/P0.md §3–5, PELAN C5h): JRC tile probe, SQL spike, payload-size probe, H4 screening timer. Removed before any production deploy (J2).
   webtrigger:
     - key: cutoff-p0-probe
       function: p0-probe
@@ -19,6 +19,10 @@ modules:
         type: dynamic
     - key: cutoff-p0-payload
       function: p0-payload
+      response:
+        type: dynamic
+    - key: cutoff-p0-screen
+      function: p0-screen
       response:
         type: dynamic
   # Forge SQL schema (src/storage/schema.ts) on install and upgrade (docs/02-DECISIONS.md D18).
@@ -40,6 +44,8 @@ modules:
       handler: index.p0Sql
     - key: p0-payload
       handler: index.p0Payload
+    - key: p0-screen
+      handler: index.p0Screen
     - key: sql-migrate
       handler: index.migrateOnLifecycle
 resources:
