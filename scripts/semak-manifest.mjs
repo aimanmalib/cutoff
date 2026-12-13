@@ -10,6 +10,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
+import { resourceFiles } from './fail-sumber.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const fail = [];
@@ -29,11 +30,14 @@ for (const fn of manifest.modules?.function ?? []) {
     fail.push(`function ${fn.key}: cannot load ${file}.cjs (${err.message})`);
   }
 }
+const manifestText = await readFile(path.join(root, 'manifest.yml'), 'utf8');
 for (const res of manifest.resources ?? []) {
-  try {
-    await stat(path.join(root, res.path, 'index.html'));
-  } catch {
-    fail.push(`resource ${res.key}: ${res.path}/index.html not built`);
+  for (const file of resourceFiles(manifestText, res.key)) {
+    try {
+      await stat(path.join(root, res.path, file));
+    } catch {
+      fail.push(`resource ${res.key}: ${res.path}/${file} ${file === 'index.html' ? 'not built' : 'missing'}`);
+    }
   }
 }
 const allowed = new Set(JSON.parse(await readFile(path.join(root, 'config/egress.json'), 'utf8')).hosts);

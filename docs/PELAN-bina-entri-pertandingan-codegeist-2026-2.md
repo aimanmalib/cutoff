@@ -46,6 +46,9 @@ App Forge di AKAR repo (`manifest.yml`, `package.json`, `src/`, `static/`), enji
   tanpanya hanya pratonton). Jawapan = `src/rovo/answers.ts` atas stor yang sama dengan panel; Jira dibaca SEBAGAI
   pengguna. Arahan ejen `static/agent/prompt.txt`; had `config/rules.json` → `rovo`; teks `locales/*` → `rovo`.
   `forge lint` 0 ralat (1 approval major skop). JUDGES «Optional: Rovo» = tiga soalan H6 + jawapan dijangka.
+  **Pembaikan gerbang C11 (13 Dis 17:44 UTC, D47):** semakan manifest luar talian menuntut `index.html` dalam sumber
+  `agent` (prompt sahaja) → gerbang Depot merah. Kini fail `resource:<key>;<fail>` mesti wujud + `index.html` hanya untuk
+  sumber Custom UI (`scripts/fail-sumber.mjs`, ujian `tests/manifest-resources.test.ts`).
   **Belum di-deploy** (bersama C12) = **C12h**.
 - **C12 ✅ (rujukan, D45).** Penyambung Teamwork Graph `cutoff-evidence` (`docs/CONNECTOR.md`); belum deploy = C12h.
 - **C10 ✅ (rujukan, D44).** Dev versi 4 di kedua tapak; H2 hidup = wakil **k-68b4edbc** (had Kha 17 Dis 12:00).
