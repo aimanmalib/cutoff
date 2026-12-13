@@ -30,10 +30,17 @@ export const view = {
   },
 };
 
+/** Jira's router: the preview records where the app asked to go (e2e reads window.__cutoffNavigated). */
+export const router = {
+  async navigate(url: string): Promise<void> {
+    (window as unknown as { __cutoffNavigated?: string }).__cutoffNavigated = url;
+  },
+};
+
 export async function invoke<T>(functionKey: string, payload?: Record<string, unknown>): Promise<T> {
   const res = await fetch('/__invoke', {
     method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-pratonton-wms': param('wms') ?? 'up', 'x-pratonton-module': moduleKey(), 'x-pratonton-issue': param('issue') ?? '10001' },
+    headers: { 'content-type': 'application/json', 'x-pratonton-wms': param('wms') ?? 'up', 'x-pratonton-module': moduleKey(), 'x-pratonton-issue': param('issue') ?? '10001', 'x-pratonton-site': param('site') ?? '', 'x-pratonton-cut': param('cut') ?? '' },
     body: JSON.stringify({ functionKey, payload }),
   });
   if (!res.ok) throw new Error(`invoke ${functionKey}: HTTP ${res.status}`);

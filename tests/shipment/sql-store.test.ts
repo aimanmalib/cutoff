@@ -77,4 +77,25 @@ describe('sqlShipmentStore', () => {
     expect(await store.finishSet('s1')).toEqual({ saved: 2, expected: 2, ready: true });
     expect(calls.at(-1)!.q).toMatch(/^UPDATE plot_set SET status/);
   });
+
+  it('removes the sample children first (no cascades in Forge SQL), counting each, and only orphaned sample suppliers', async () => {
+    const { calls, store } = fake({ 'SELECT id FROM plot_set WHERE is_sample': [{ id: 's1' }, { id: 's2' }], 'SELECT COUNT(*)': [{ n: 3 }] });
+    expect(await store.removeSample()).toEqual({ suppliers: 3, sets: 2, plots: 3, links: 3, evidence: 3 });
+    const deletes = calls.filter((c) => c.q.startsWith('DELETE')).map((c) => c.q.split(' ')[2]);
+    expect(deletes).toEqual(['evidence', 'shipment_link', 'plot', 'plot_set_file', 'plot_set', 'supplier']);
+    for (const c of calls.filter((x) => x.q.includes('IN (?, ?)'))) expect(c.args).toEqual(['s1', 's2']);
+    expect(calls.at(-1)!.q).toMatch(/is_sample = 1 AND id NOT IN \(SELECT supplier_id FROM plot_set\)/);
+  });
+
+  it('with no sample sets only clears orphaned sample suppliers', async () => {
+    const { calls, store } = fake();
+    expect(await store.removeSample()).toEqual({ suppliers: 0, sets: 0, plots: 0, links: 0, evidence: 0 });
+    expect(calls.filter((c) => c.q.startsWith('DELETE')).map((c) => c.q.split(' ')[2])).toEqual(['supplier']);
+  });
+
+  it('stores a live screening as JSON on one plot', async () => {
+    const { calls, store } = fake();
+    await store.setScreening('p1', { status: 'done', forestShare: 0 } as never);
+    expect(calls[0]).toEqual({ q: 'UPDATE plot SET screening = ? WHERE id = ?', args: ['{"status":"done","forestShare":0}', 'p1'] });
+  });
 });

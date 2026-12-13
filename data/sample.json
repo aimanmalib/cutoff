@@ -1,0 +1,2954 @@
+{
+ "exporter": "Northwind Trading (sample)",
+ "sets": [
+  {
+   "key": "A",
+   "supplier": "Tamarind Plateau Growers (sample)",
+   "commodity": "soya",
+   "country": "BR",
+   "periodStart": "2025-10-01",
+   "periodEnd": "2026-03-31",
+   "fileSha256": "13dd1628a984f26b375fd7a8af621d5c0617d0ad5d8556ec5b2db71cf5a09797",
+   "findings": [],
+   "plots": [
+    {
+     "index": 0,
+     "label": "TPG-001",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         -55.853129,
+         -12.45372
+        ],
+        [
+         -55.853258,
+         -12.453145
+        ],
+        [
+         -55.853923,
+         -12.45301
+        ],
+        [
+         -55.854569,
+         -12.453515
+        ],
+        [
+         -55.854579,
+         -12.454209
+        ],
+        [
+         -55.85398,
+         -12.45449
+        ],
+        [
+         -55.85327,
+         -12.454462
+        ],
+        [
+         -55.853129,
+         -12.45372
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 2.0742,
+     "findings": [],
+     "screening": {
+      "status": "done",
+      "signal": "none",
+      "forestShare": 0,
+      "layer": "gfc2020_v4",
+      "at": "2026-12-13T11:30:11.051Z",
+      "bbox": {
+       "minLat": -12.455,
+       "maxLat": -12.452,
+       "minLon": -55.855,
+       "maxLon": -55.852
+      },
+      "width": 33,
+      "height": 34,
+      "metresPerPixel": 9.881880471083884,
+      "assumedHa": null,
+      "centrePixel": false,
+      "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+      "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=-12.455%2C-55.855%2C-12.452%2C-55.852&WIDTH=33&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+     }
+    },
+    {
+     "index": 1,
+     "label": "TPG-002",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         -55.848914,
+         -12.454005
+        ],
+        [
+         -55.849566,
+         -12.453071
+        ],
+        [
+         -55.85033,
+         -12.452781
+        ],
+        [
+         -55.850931,
+         -12.453326
+        ],
+        [
+         -55.850816,
+         -12.454234
+        ],
+        [
+         -55.850197,
+         -12.454657
+        ],
+        [
+         -55.849595,
+         -12.454562
+        ],
+        [
+         -55.848914,
+         -12.454005
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 3.008,
+     "findings": [],
+     "screening": {
+      "status": "done",
+      "signal": "none",
+      "forestShare": 0,
+      "layer": "gfc2020_v4",
+      "at": "2026-12-13T11:30:12.378Z",
+      "bbox": {
+       "minLat": -12.455,
+       "maxLat": -12.452,
+       "minLon": -55.852,
+       "maxLon": -55.848
+      },
+      "width": 44,
+      "height": 34,
+      "metresPerPixel": 9.881881651864727,
+      "assumedHa": null,
+      "centrePixel": false,
+      "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+      "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=-12.455%2C-55.852%2C-12.452%2C-55.848&WIDTH=44&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+     }
+    },
+    {
+     "index": 2,
+     "label": "TPG-003",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         -55.845301,
+         -12.453877
+        ],
+        [
+         -55.845471,
+         -12.453342
+        ],
+        [
+         -55.845923,
+         -12.452782
+        ],
+        [
+         -55.846501,
+         -12.452964
+        ],
+        [
+         -55.84712,
+         -12.453544
+        ],
+        [
+         -55.846895,
+         -12.454014
+        ],
+        [
+         -55.846508,
+         -12.454653
+        ],
+        [
+         -55.84592,
+         -12.454733
+        ],
+        [
+         -55.845484,
+         -12.4545
+        ],
+        [
+         -55.845301,
+         -12.453877
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 2.8788,
+     "findings": [],
+     "screening": {
+      "status": "done",
+      "signal": "none",
+      "forestShare": 0,
+      "layer": "gfc2020_v4",
+      "at": "2026-12-13T11:30:13.299Z",
+      "bbox": {
+       "minLat": -12.455,
+       "maxLat": -12.452,
+       "minLon": -55.848,
+       "maxLon": -55.845
+      },
+      "width": 33,
+      "height": 34,
+      "metresPerPixel": 9.881880185409248,
+      "assumedHa": null,
+      "centrePixel": false,
+      "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+      "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=-12.455%2C-55.848%2C-12.452%2C-55.845&WIDTH=33&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+     }
+    },
+    {
+     "index": 3,
+     "label": "TPG-004",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         -55.853097,
+         -12.449919
+        ],
+        [
+         -55.853451,
+         -12.449591
+        ],
+        [
+         -55.853653,
+         -12.449377
+        ],
+        [
+         -55.854221,
+         -12.449399
+        ],
+        [
+         -55.854477,
+         -12.449862
+        ],
+        [
+         -55.854485,
+         -12.450153
+        ],
+        [
+         -55.854207,
+         -12.450491
+        ],
+        [
+         -55.853653,
+         -12.450595
+        ],
+        [
+         -55.853226,
+         -12.450362
+        ],
+        [
+         -55.853097,
+         -12.449919
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 1.4984,
+     "findings": [],
+     "screening": {
+      "status": "done",
+      "signal": "none",
+      "forestShare": 0,
+      "layer": "gfc2020_v4",
+      "at": "2026-12-13T11:30:13.731Z",
+      "bbox": {
+       "minLat": -12.451,
+       "maxLat": -12.449,
+       "minLon": -55.855,
+       "maxLon": -55.852
+      },
+      "width": 33,
+      "height": 23,
+      "metresPerPixel": 9.882023820294263,
+      "assumedHa": null,
+      "centrePixel": false,
+      "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+      "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=-12.451%2C-55.855%2C-12.449%2C-55.852&WIDTH=33&HEIGHT=23&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+     }
+    },
+    {
+     "index": 4,
+     "label": "TPG-005",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         -55.849162,
+         -12.450005
+        ],
+        [
+         -55.849376,
+         -12.449394
+        ],
+        [
+         -55.849758,
+         -12.44906
+        ],
+        [
+         -55.85035,
+         -12.449068
+        ],
+        [
+         -55.850961,
+         -12.449729
+        ],
+        [
+         -55.850899,
+         -12.450257
+        ],
+        [
+         -55.85032,
+         -12.450749
+        ],
+        [
+         -55.84996,
+         -12.450825
+        ],
+        [
+         -55.849256,
+         -12.45054
+        ],
+        [
+         -55.849162,
+         -12.450005
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 2.8401,
+     "findings": [],
+     "screening": {
+      "status": "done",
+      "signal": "none",
+      "forestShare": 0,
+      "layer": "gfc2020_v4",
+      "at": "2026-12-13T11:30:14.194Z",
+      "bbox": {
+       "minLat": -12.452,
+       "maxLat": -12.448,
+       "minLon": -55.852,
+       "maxLon": -55.848
+      },
+      "width": 44,
+      "height": 45,
+      "metresPerPixel": 9.895111111110023,
+      "assumedHa": null,
+      "centrePixel": false,
+      "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+      "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=-12.452%2C-55.852%2C-12.448%2C-55.848&WIDTH=44&HEIGHT=45&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+     }
+    },
+    {
+     "index": 5,
+     "label": "TPG-006",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         -55.845455,
+         -12.450035
+        ],
+        [
+         -55.845735,
+         -12.449695
+        ],
+        [
+         -55.846031,
+         -12.44943
+        ],
+        [
+         -55.846346,
+         -12.449405
+        ],
+        [
+         -55.846608,
+         -12.449734
+        ],
+        [
+         -55.846819,
+         -12.449997
+        ],
+        [
+         -55.846667,
+         -12.450313
+        ],
+        [
+         -55.846285,
+         -12.450514
+        ],
+        [
+         -55.845925,
+         -12.450486
+        ],
+        [
+         -55.845655,
+         -12.450381
+        ],
+        [
+         -55.845455,
+         -12.450035
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 1.2173,
+     "findings": [],
+     "screening": {
+      "status": "done",
+      "signal": "none",
+      "forestShare": 0,
+      "layer": "gfc2020_v4",
+      "at": "2026-12-13T11:30:14.650Z",
+      "bbox": {
+       "minLat": -12.451,
+       "maxLat": -12.449,
+       "minLon": -55.848,
+       "maxLon": -55.845
+      },
+      "width": 33,
+      "height": 23,
+      "metresPerPixel": 9.882024829376359,
+      "assumedHa": null,
+      "centrePixel": false,
+      "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+      "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=-12.451%2C-55.848%2C-12.449%2C-55.845&WIDTH=33&HEIGHT=23&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+     }
+    },
+    {
+     "index": 6,
+     "label": "TPG-007",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         -55.852853,
+         -12.446369
+        ],
+        [
+         -55.853354,
+         -12.445485
+        ],
+        [
+         -55.853947,
+         -12.445267
+        ],
+        [
+         -55.854738,
+         -12.445616
+        ],
+        [
+         -55.854697,
+         -12.446528
+        ],
+        [
+         -55.854033,
+         -12.44707
+        ],
+        [
+         -55.853491,
+         -12.446965
+        ],
+        [
+         -55.852853,
+         -12.446369
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 2.8371,
+     "findings": [],
+     "screening": {
+      "status": "done",
+      "signal": "none",
+      "forestShare": 0,
+      "layer": "gfc2020_v4",
+      "at": "2026-12-13T11:30:15.093Z",
+      "bbox": {
+       "minLat": -12.448,
+       "maxLat": -12.445,
+       "minLon": -55.855,
+       "maxLon": -55.852
+      },
+      "width": 33,
+      "height": 34,
+      "metresPerPixel": 9.882169163451639,
+      "assumedHa": null,
+      "centrePixel": false,
+      "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+      "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=-12.448%2C-55.855%2C-12.445%2C-55.852&WIDTH=33&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+     }
+    },
+    {
+     "index": 7,
+     "label": "TPG-008",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         -55.849291,
+         -12.44611
+        ],
+        [
+         -55.84952,
+         -12.445611
+        ],
+        [
+         -55.849868,
+         -12.445561
+        ],
+        [
+         -55.85045,
+         -12.445695
+        ],
+        [
+         -55.85087,
+         -12.446308
+        ],
+        [
+         -55.850546,
+         -12.446597
+        ],
+        [
+         -55.849989,
+         -12.446968
+        ],
+        [
+         -55.849529,
+         -12.446694
+        ],
+        [
+         -55.849291,
+         -12.44611
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 1.7467,
+     "findings": [],
+     "screening": {
+      "status": "done",
+      "signal": "none",
+      "forestShare": 0,
+      "layer": "gfc2020_v4",
+      "at": "2026-12-13T11:30:15.562Z",
+      "bbox": {
+       "minLat": -12.448,
+       "maxLat": -12.445,
+       "minLon": -55.852,
+       "maxLon": -55.849
+      },
+      "width": 33,
+      "height": 34,
+      "metresPerPixel": 9.882165508994449,
+      "assumedHa": null,
+      "centrePixel": false,
+      "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+      "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=-12.448%2C-55.852%2C-12.445%2C-55.849&WIDTH=33&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+     }
+    }
+   ]
+  },
+  {
+   "key": "B",
+   "supplier": "Blue Hill Coffee Collective (sample)",
+   "commodity": "coffee",
+   "country": "VN",
+   "periodStart": "2025-11-01",
+   "periodEnd": "2026-02-28",
+   "fileSha256": "26ea48be6981c6a061e3e620bfbf02a23900276d5243f632f9adf307a939b997",
+   "findings": [],
+   "plots": [
+    {
+     "index": 0,
+     "label": "BHC-001",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         108.116757,
+         12.716345
+        ],
+        [
+         108.116516,
+         12.716765
+        ],
+        [
+         108.116196,
+         12.716866
+        ],
+        [
+         108.115647,
+         12.716685
+        ],
+        [
+         108.115517,
+         12.716338
+        ],
+        [
+         108.115564,
+         12.715721
+        ],
+        [
+         108.11605,
+         12.715541
+        ],
+        [
+         108.116542,
+         12.715681
+        ],
+        [
+         108.116757,
+         12.716345
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 1.5061,
+     "findings": [],
+     "screening": {
+      "status": "done",
+      "signal": "none",
+      "forestShare": 0,
+      "layer": "gfc2020_v4",
+      "at": "2026-12-13T11:30:15.991Z",
+      "bbox": {
+       "minLat": 12.715,
+       "maxLat": 12.718,
+       "minLon": 108.115,
+       "maxLon": 108.117
+      },
+      "width": 22,
+      "height": 34,
+      "metresPerPixel": 9.871779994385708,
+      "assumedHa": null,
+      "centrePixel": false,
+      "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+      "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=12.715%2C108.115%2C12.718%2C108.117&WIDTH=22&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+     }
+    },
+    {
+     "index": 1,
+     "label": "BHC-002",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         108.120903,
+         12.716321
+        ],
+        [
+         108.120422,
+         12.716998
+        ],
+        [
+         108.11961,
+         12.71711
+        ],
+        [
+         108.119193,
+         12.716715
+        ],
+        [
+         108.119186,
+         12.715928
+        ],
+        [
+         108.119735,
+         12.715383
+        ],
+        [
+         108.120353,
+         12.715516
+        ],
+        [
+         108.120903,
+         12.716321
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 2.5592,
+     "findings": [],
+     "screening": {
+      "status": "done",
+      "signal": "none",
+      "forestShare": 0,
+      "layer": "gfc2020_v4",
+      "at": "2026-12-13T11:30:16.475Z",
+      "bbox": {
+       "minLat": 12.715,
+       "maxLat": 12.718,
+       "minLon": 108.119,
+       "maxLon": 108.122
+      },
+      "width": 33,
+      "height": 34,
+      "metresPerPixel": 9.871778322514514,
+      "assumedHa": null,
+      "centrePixel": false,
+      "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+      "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=12.715%2C108.119%2C12.718%2C108.122&WIDTH=33&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+     }
+    },
+    {
+     "index": 2,
+     "label": "BHC-003",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         108.124828,
+         12.716234
+        ],
+        [
+         108.1246,
+         12.716874
+        ],
+        [
+         108.123555,
+         12.717027
+        ],
+        [
+         108.12297,
+         12.716432
+        ],
+        [
+         108.123096,
+         12.715883
+        ],
+        [
+         108.123797,
+         12.715381
+        ],
+        [
+         108.124477,
+         12.7156
+        ],
+        [
+         108.124828,
+         12.716234
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 2.5953,
+     "findings": [],
+     "screening": {
+      "status": "done",
+      "signal": "none",
+      "forestShare": 0,
+      "layer": "gfc2020_v4",
+      "at": "2026-12-13T11:30:16.976Z",
+      "bbox": {
+       "minLat": 12.715,
+       "maxLat": 12.718,
+       "minLon": 108.122,
+       "maxLon": 108.126
+      },
+      "width": 44,
+      "height": 34,
+      "metresPerPixel": 9.87177997491085,
+      "assumedHa": null,
+      "centrePixel": false,
+      "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+      "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=12.715%2C108.122%2C12.718%2C108.126&WIDTH=44&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+     }
+    },
+    {
+     "index": 3,
+     "label": "BHC-004",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         108.116732,
+         12.720119
+        ],
+        [
+         108.116598,
+         12.720395
+        ],
+        [
+         108.116041,
+         12.720674
+        ],
+        [
+         108.115467,
+         12.720247
+        ],
+        [
+         108.115539,
+         12.719544
+        ],
+        [
+         108.115919,
+         12.719384
+        ],
+        [
+         108.116593,
+         12.719412
+        ],
+        [
+         108.116732,
+         12.720119
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 1.4971,
+     "findings": [],
+     "screening": {
+      "status": "done",
+      "signal": "none",
+      "forestShare": 0,
+      "layer": "gfc2020_v4",
+      "at": "2026-12-13T11:30:17.452Z",
+      "bbox": {
+       "minLat": 12.719,
+       "maxLat": 12.721,
+       "minLon": 108.115,
+       "maxLon": 108.117
+      },
+      "width": 22,
+      "height": 23,
+      "metresPerPixel": 9.87163123857436,
+      "assumedHa": null,
+      "centrePixel": false,
+      "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+      "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=12.719%2C108.115%2C12.721%2C108.117&WIDTH=22&HEIGHT=23&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+     }
+    },
+    {
+     "index": 4,
+     "label": "BHC-005",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         108.120666,
+         12.720067
+        ],
+        [
+         108.120561,
+         12.720355
+        ],
+        [
+         108.120248,
+         12.720632
+        ],
+        [
+         108.119854,
+         12.720541
+        ],
+        [
+         108.119478,
+         12.720396
+        ],
+        [
+         108.119279,
+         12.720092
+        ],
+        [
+         108.119477,
+         12.719635
+        ],
+        [
+         108.119675,
+         12.719371
+        ],
+        [
+         108.120105,
+         12.719386
+        ],
+        [
+         108.120516,
+         12.71974
+        ],
+        [
+         108.120666,
+         12.720067
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 1.4648,
+     "findings": [],
+     "screening": {
+      "status": "done",
+      "signal": "none",
+      "forestShare": 0,
+      "layer": "gfc2020_v4",
+      "at": "2026-12-13T11:30:17.950Z",
+      "bbox": {
+       "minLat": 12.719,
+       "maxLat": 12.721,
+       "minLon": 108.119,
+       "maxLon": 108.121
+      },
+      "width": 22,
+      "height": 23,
+      "metresPerPixel": 9.871632308007698,
+      "assumedHa": null,
+      "centrePixel": false,
+      "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+      "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=12.719%2C108.119%2C12.721%2C108.121&WIDTH=22&HEIGHT=23&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+     }
+    },
+    {
+     "index": 5,
+     "label": "BHC-006",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         108.124685,
+         12.720135
+        ],
+        [
+         108.124524,
+         12.720372
+        ],
+        [
+         108.124122,
+         12.720714
+        ],
+        [
+         108.123347,
+         12.720694
+        ],
+        [
+         108.123164,
+         12.720289
+        ],
+        [
+         108.123138,
+         12.719796
+        ],
+        [
+         108.123354,
+         12.719403
+        ],
+        [
+         108.124031,
+         12.719085
+        ],
+        [
+         108.124645,
+         12.71951
+        ],
+        [
+         108.124685,
+         12.720135
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 2.3219,
+     "findings": [],
+     "screening": {
+      "status": "done",
+      "signal": "none",
+      "forestShare": 0,
+      "layer": "gfc2020_v4",
+      "at": "2026-12-13T11:30:18.392Z",
+      "bbox": {
+       "minLat": 12.718,
+       "maxLat": 12.721,
+       "minLon": 108.122,
+       "maxLon": 108.125
+      },
+      "width": 33,
+      "height": 34,
+      "metresPerPixel": 9.871636274896849,
+      "assumedHa": null,
+      "centrePixel": false,
+      "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+      "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=12.718%2C108.122%2C12.721%2C108.125&WIDTH=33&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+     }
+    },
+    {
+     "index": 6,
+     "label": "BHC-007",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         108.116964,
+         12.723729
+        ],
+        [
+         108.116691,
+         12.724126
+        ],
+        [
+         108.116385,
+         12.724532
+        ],
+        [
+         108.115779,
+         12.724446
+        ],
+        [
+         108.115494,
+         12.724115
+        ],
+        [
+         108.11534,
+         12.723618
+        ],
+        [
+         108.115745,
+         12.72302
+        ],
+        [
+         108.116222,
+         12.723045
+        ],
+        [
+         108.116752,
+         12.72322
+        ],
+        [
+         108.116964,
+         12.723729
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 2.0967,
+     "findings": [],
+     "screening": {
+      "status": "done",
+      "signal": "none",
+      "forestShare": 0,
+      "layer": "gfc2020_v4",
+      "at": "2026-12-13T11:30:18.857Z",
+      "bbox": {
+       "minLat": 12.722,
+       "maxLat": 12.725,
+       "minLon": 108.115,
+       "maxLon": 108.118
+      },
+      "width": 33,
+      "height": 34,
+      "metresPerPixel": 9.87148549255272,
+      "assumedHa": null,
+      "centrePixel": false,
+      "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+      "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=12.722%2C108.115%2C12.725%2C108.118&WIDTH=33&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+     }
+    }
+   ]
+  },
+  {
+   "key": "C",
+   "supplier": "Riverbend Palm Smallholders (sample)",
+   "commodity": "oil palm",
+   "country": "ID",
+   "periodStart": "2026-01-01",
+   "periodEnd": "2026-06-30",
+   "fileSha256": "32915b3f2fe38cc94a91cec94e8203c54e3e512aa9fe96b8b8965ef22c84c679",
+   "findings": [],
+   "plots": [
+    {
+     "index": 0,
+     "label": "RPS-001",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         101.347014,
+         0.846116
+        ],
+        [
+         101.346716,
+         0.846858
+        ],
+        [
+         101.346115,
+         0.846929
+        ],
+        [
+         101.345624,
+         0.84662
+        ],
+        [
+         101.345402,
+         0.845924
+        ],
+        [
+         101.345933,
+         0.845507
+        ],
+        [
+         101.346633,
+         0.845436
+        ],
+        [
+         101.347014,
+         0.846116
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 2.1282,
+     "findings": [],
+     "screening": {
+      "status": "done",
+      "signal": "none",
+      "forestShare": 0,
+      "layer": "gfc2020_v4",
+      "at": "2026-12-13T11:30:19.292Z",
+      "bbox": {
+       "minLat": 0.845,
+       "maxLat": 0.848,
+       "minLon": 101.345,
+       "maxLon": 101.348
+      },
+      "width": 34,
+      "height": 34,
+      "metresPerPixel": 9.82235294117648,
+      "assumedHa": null,
+      "centrePixel": false,
+      "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+      "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=0.845%2C101.345%2C0.848%2C101.348&WIDTH=34&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+     }
+    },
+    {
+     "index": 1,
+     "label": "RPS-002",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         101.350676,
+         0.84631
+        ],
+        [
+         101.35048,
+         0.846648
+        ],
+        [
+         101.350238,
+         0.846955
+        ],
+        [
+         101.349754,
+         0.846916
+        ],
+        [
+         101.349486,
+         0.846617
+        ],
+        [
+         101.3492,
+         0.846188
+        ],
+        [
+         101.349503,
+         0.845869
+        ],
+        [
+         101.349788,
+         0.84553
+        ],
+        [
+         101.350277,
+         0.845578
+        ],
+        [
+         101.350438,
+         0.845818
+        ],
+        [
+         101.350676,
+         0.84631
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 1.7104,
+     "findings": [],
+     "screening": {
+      "status": "done",
+      "signal": "none",
+      "forestShare": 0,
+      "layer": "gfc2020_v4",
+      "at": "2026-12-13T11:30:19.751Z",
+      "bbox": {
+       "minLat": 0.845,
+       "maxLat": 0.848,
+       "minLon": 101.349,
+       "maxLon": 101.351
+      },
+      "width": 23,
+      "height": 34,
+      "metresPerPixel": 9.82235294117648,
+      "assumedHa": null,
+      "centrePixel": false,
+      "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+      "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=0.845%2C101.349%2C0.848%2C101.351&WIDTH=23&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+     }
+    },
+    {
+     "index": 2,
+     "label": "RPS-003",
+     "kind": "point",
+     "points": [
+      [
+       101.353773,
+       0.846227
+      ]
+     ],
+     "polygons": [],
+     "areaHa": 6,
+     "findings": [
+      {
+       "check": "G5",
+       "outcome": "blocked",
+       "reason": "pointTooLarge",
+       "params": {
+        "ha": 6,
+        "max": 4
+       }
+      }
+     ],
+     "screening": null
+    },
+    {
+     "index": 3,
+     "label": "RPS-004",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         101.34706,
+         0.849972
+        ],
+        [
+         101.346848,
+         0.850579
+        ],
+        [
+         101.346383,
+         0.851009
+        ],
+        [
+         101.345901,
+         0.85088
+        ],
+        [
+         101.345422,
+         0.850198
+        ],
+        [
+         101.345264,
+         0.849672
+        ],
+        [
+         101.345802,
+         0.849305
+        ],
+        [
+         101.346397,
+         0.848978
+        ],
+        [
+         101.347094,
+         0.84941
+        ],
+        [
+         101.34706,
+         0.849972
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 3.0376,
+     "findings": [],
+     "screening": {
+      "status": "done",
+      "signal": "none",
+      "forestShare": 0,
+      "layer": "gfc2020_v4",
+      "at": "2026-12-13T11:30:20.192Z",
+      "bbox": {
+       "minLat": 0.848,
+       "maxLat": 0.852,
+       "minLon": 101.345,
+       "maxLon": 101.348
+      },
+      "width": 34,
+      "height": 45,
+      "metresPerPixel": 9.895111111111119,
+      "assumedHa": null,
+      "centrePixel": false,
+      "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+      "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=0.848%2C101.345%2C0.852%2C101.348&WIDTH=34&HEIGHT=45&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+     }
+    },
+    {
+     "index": 4,
+     "label": "RPS-005",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         101.349191,
+         0.849461
+        ],
+        [
+         101.350809,
+         0.850539
+        ],
+        [
+         101.350809,
+         0.849461
+        ],
+        [
+         101.349191,
+         0.850539
+        ],
+        [
+         101.349191,
+         0.849461
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 0,
+     "findings": [
+      {
+       "check": "G4",
+       "outcome": "blocked",
+       "reason": "selfCrossing",
+       "params": {
+        "polygon": 1,
+        "edgeA": 1,
+        "edgeB": 3
+       }
+      }
+     ],
+     "screening": null
+    },
+    {
+     "index": 5,
+     "label": "RPS-006",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         101.354634,
+         0.850008
+        ],
+        [
+         101.354419,
+         0.850384
+        ],
+        [
+         101.354052,
+         0.850924
+        ],
+        [
+         101.353633,
+         0.850823
+        ],
+        [
+         101.353163,
+         0.850497
+        ],
+        [
+         101.352939,
+         0.849886
+        ],
+        [
+         101.353043,
+         0.84949
+        ],
+        [
+         101.353542,
+         0.849228
+        ],
+        [
+         101.353919,
+         0.849253
+        ],
+        [
+         101.354364,
+         0.84953
+        ],
+        [
+         101.354634,
+         0.850008
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 2.4284,
+     "findings": [],
+     "screening": {
+      "status": "done",
+      "signal": "none",
+      "forestShare": 0,
+      "layer": "gfc2020_v4",
+      "at": "2026-12-13T11:30:20.650Z",
+      "bbox": {
+       "minLat": 0.849,
+       "maxLat": 0.852,
+       "minLon": 101.352,
+       "maxLon": 101.355
+      },
+      "width": 34,
+      "height": 34,
+      "metresPerPixel": 9.82235294117648,
+      "assumedHa": null,
+      "centrePixel": false,
+      "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+      "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=0.849%2C101.352%2C0.852%2C101.355&WIDTH=34&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+     }
+    }
+   ]
+  },
+  {
+   "key": "D",
+   "supplier": "Sunfield Cocoa Union (sample)",
+   "commodity": "cocoa",
+   "country": "CI",
+   "periodStart": "2025-10-01",
+   "periodEnd": "2026-03-31",
+   "fileSha256": "59520307b7d69071a90be1af65839b7fc915e24ef05e0f1c97b40a0eba5a0c5a",
+   "findings": [],
+   "plots": [
+    {
+     "index": 0,
+     "label": "SCU-001",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         -6.553275,
+         5.896275
+        ],
+        [
+         -6.553226,
+         5.896564
+        ],
+        [
+         -6.553741,
+         5.896894
+        ],
+        [
+         -6.553994,
+         5.89672
+        ],
+        [
+         -6.55434,
+         5.89637
+        ],
+        [
+         -6.554322,
+         5.896023
+        ],
+        [
+         -6.554119,
+         5.895645
+        ],
+        [
+         -6.553624,
+         5.895709
+        ],
+        [
+         -6.553322,
+         5.895894
+        ],
+        [
+         -6.553275,
+         5.896275
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 1.2168,
+     "findings": [],
+     "screening": {
+      "status": "done",
+      "signal": "none",
+      "forestShare": 0,
+      "layer": "gfc2020_v4",
+      "at": "2026-12-13T11:30:21.085Z",
+      "bbox": {
+       "minLat": 5.895,
+       "maxLat": 5.898,
+       "minLon": -6.555,
+       "maxLon": -6.553
+      },
+      "width": 23,
+      "height": 34,
+      "metresPerPixel": 9.822352941176844,
+      "assumedHa": null,
+      "centrePixel": false,
+      "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+      "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=5.895%2C-6.555%2C5.898%2C-6.553&WIDTH=23&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+     }
+    },
+    {
+     "index": 1,
+     "label": "SCU-002",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         -6.54942,
+         5.896237
+        ],
+        [
+         -6.549554,
+         5.896587
+        ],
+        [
+         -6.550038,
+         5.896787
+        ],
+        [
+         -6.550364,
+         5.896734
+        ],
+        [
+         -6.550483,
+         5.896305
+        ],
+        [
+         -6.550481,
+         5.895896
+        ],
+        [
+         -6.550074,
+         5.895698
+        ],
+        [
+         -6.54954,
+         5.895843
+        ],
+        [
+         -6.54942,
+         5.896237
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 1.0992,
+     "findings": [],
+     "screening": {
+      "status": "done",
+      "signal": "none",
+      "forestShare": 0,
+      "layer": "gfc2020_v4",
+      "at": "2026-12-13T11:30:21.549Z",
+      "bbox": {
+       "minLat": 5.895,
+       "maxLat": 5.897,
+       "minLon": -6.551,
+       "maxLon": -6.549
+      },
+      "width": 23,
+      "height": 23,
+      "metresPerPixel": 9.680000000003233,
+      "assumedHa": null,
+      "centrePixel": false,
+      "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+      "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=5.895%2C-6.551%2C5.897%2C-6.549&WIDTH=23&HEIGHT=23&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+     }
+    },
+    {
+     "index": 2,
+     "label": "SCU-003",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         -6.545374,
+         5.896124
+        ],
+        [
+         -6.545439,
+         5.896757
+        ],
+        [
+         -6.545827,
+         5.897053
+        ],
+        [
+         -6.546568,
+         5.897143
+        ],
+        [
+         -6.546852,
+         5.896579
+        ],
+        [
+         -6.547094,
+         5.896273
+        ],
+        [
+         -6.546854,
+         5.8956
+        ],
+        [
+         -6.546506,
+         5.895519
+        ],
+        [
+         -6.546069,
+         5.895477
+        ],
+        [
+         -6.545485,
+         5.895568
+        ],
+        [
+         -6.545374,
+         5.896124
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 2.7245,
+     "findings": [],
+     "screening": {
+      "status": "done",
+      "signal": "none",
+      "forestShare": 0,
+      "layer": "gfc2020_v4",
+      "at": "2026-12-13T11:30:21.975Z",
+      "bbox": {
+       "minLat": 5.895,
+       "maxLat": 5.898,
+       "minLon": -6.548,
+       "maxLon": -6.545
+      },
+      "width": 34,
+      "height": 34,
+      "metresPerPixel": 9.822352941176844,
+      "assumedHa": null,
+      "centrePixel": false,
+      "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+      "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=5.895%2C-6.548%2C5.898%2C-6.545&WIDTH=34&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+     }
+    },
+    {
+     "index": 3,
+     "label": "SCU-004",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         -6.552831,
+         5.900109
+        ],
+        [
+         -6.553199,
+         5.90049
+        ],
+        [
+         -6.553606,
+         5.900944
+        ],
+        [
+         -6.554195,
+         5.900693
+        ],
+        [
+         -6.554671,
+         5.900349
+        ],
+        [
+         -6.554706,
+         5.899576
+        ],
+        [
+         -6.554285,
+         5.899235
+        ],
+        [
+         -6.553729,
+         5.899138
+        ],
+        [
+         -6.553034,
+         5.899355
+        ],
+        [
+         -6.552831,
+         5.900109
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 2.953,
+     "findings": [],
+     "screening": {
+      "status": "done",
+      "signal": "none",
+      "forestShare": 0,
+      "layer": "gfc2020_v4",
+      "at": "2026-12-13T11:30:22.449Z",
+      "bbox": {
+       "minLat": 5.898,
+       "maxLat": 5.902,
+       "minLon": -6.555,
+       "maxLon": -6.552
+      },
+      "width": 34,
+      "height": 45,
+      "metresPerPixel": 9.895111111112218,
+      "assumedHa": null,
+      "centrePixel": false,
+      "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+      "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=5.898%2C-6.555%2C5.902%2C-6.552&WIDTH=34&HEIGHT=45&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+     }
+    },
+    {
+     "index": 4,
+     "label": "SCU-005",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         -6.5492,
+         5.899917
+        ],
+        [
+         -6.549297,
+         5.900408
+        ],
+        [
+         -6.549733,
+         5.90067
+        ],
+        [
+         -6.550128,
+         5.900733
+        ],
+        [
+         -6.550591,
+         5.90054
+        ],
+        [
+         -6.550755,
+         5.900066
+        ],
+        [
+         -6.550639,
+         5.899673
+        ],
+        [
+         -6.550189,
+         5.899185
+        ],
+        [
+         -6.549819,
+         5.899234
+        ],
+        [
+         -6.549421,
+         5.899585
+        ],
+        [
+         -6.5492,
+         5.899917
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 2.1147,
+     "findings": [],
+     "screening": {
+      "status": "done",
+      "signal": "none",
+      "forestShare": 0,
+      "layer": "gfc2020_v4",
+      "at": "2026-12-13T11:30:22.889Z",
+      "bbox": {
+       "minLat": 5.899,
+       "maxLat": 5.901,
+       "minLon": -6.551,
+       "maxLon": -6.549
+      },
+      "width": 23,
+      "height": 23,
+      "metresPerPixel": 9.679999999998934,
+      "assumedHa": null,
+      "centrePixel": false,
+      "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+      "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=5.899%2C-6.551%2C5.901%2C-6.549&WIDTH=23&HEIGHT=23&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+     }
+    },
+    {
+     "index": 5,
+     "label": "SCU-006",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         -6.545452,
+         5.900064
+        ],
+        [
+         -6.54542,
+         5.900444
+        ],
+        [
+         -6.545934,
+         5.900676
+        ],
+        [
+         -6.546523,
+         5.900671
+        ],
+        [
+         -6.546966,
+         5.90053
+        ],
+        [
+         -6.546941,
+         5.900079
+        ],
+        [
+         -6.54679,
+         5.899602
+        ],
+        [
+         -6.546474,
+         5.89918
+        ],
+        [
+         -6.546057,
+         5.899154
+        ],
+        [
+         -6.5457,
+         5.899505
+        ],
+        [
+         -6.545452,
+         5.900064
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 2.1938,
+     "findings": [],
+     "screening": {
+      "status": "done",
+      "signal": "none",
+      "forestShare": 0,
+      "layer": "gfc2020_v4",
+      "at": "2026-12-13T11:30:23.353Z",
+      "bbox": {
+       "minLat": 5.898,
+       "maxLat": 5.901,
+       "minLon": -6.548,
+       "maxLon": -6.545
+      },
+      "width": 34,
+      "height": 34,
+      "metresPerPixel": 9.822352941176844,
+      "assumedHa": null,
+      "centrePixel": false,
+      "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+      "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=5.898%2C-6.548%2C5.901%2C-6.545&WIDTH=34&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+     }
+    },
+    {
+     "index": 6,
+     "label": "SCU-007",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         -7.149389,
+         5.849939
+        ],
+        [
+         -7.149675,
+         5.850461
+        ],
+        [
+         -7.150088,
+         5.850521
+        ],
+        [
+         -7.150362,
+         5.850369
+        ],
+        [
+         -7.150492,
+         5.849995
+        ],
+        [
+         -7.150408,
+         5.849713
+        ],
+        [
+         -7.150044,
+         5.849356
+        ],
+        [
+         -7.149639,
+         5.849566
+        ],
+        [
+         -7.149389,
+         5.849939
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 1.0623,
+     "findings": [],
+     "screening": {
+      "status": "done",
+      "signal": "forest",
+      "forestShare": 1,
+      "layer": "gfc2020_v4",
+      "at": "2026-12-13T11:30:23.785Z",
+      "bbox": {
+       "minLat": 5.849,
+       "maxLat": 5.851,
+       "minLon": -7.151,
+       "maxLon": -7.149
+      },
+      "width": 23,
+      "height": 23,
+      "metresPerPixel": 9.679999999998934,
+      "assumedHa": null,
+      "centrePixel": false,
+      "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+      "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=5.849%2C-7.151%2C5.851%2C-7.149&WIDTH=23&HEIGHT=23&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+     }
+    }
+   ]
+  },
+  {
+   "key": "E",
+   "supplier": "Kestrel Cocoa Partners (sample)",
+   "commodity": "cocoa",
+   "country": "CI",
+   "periodStart": "2025-10-01",
+   "periodEnd": "2026-03-31",
+   "fileSha256": "c1fe137e0a7b7311e3967b960cb6a9970401678e479ceef7762c10862cf1d3dc",
+   "findings": [],
+   "plots": [
+    {
+     "index": 0,
+     "label": "KCP-001",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         -6.54906,
+         5.89624
+        ],
+        [
+         -6.54919,
+         5.89659
+        ],
+        [
+         -6.54968,
+         5.89679
+        ],
+        [
+         -6.55,
+         5.89673
+        ],
+        [
+         -6.55012,
+         5.8963
+        ],
+        [
+         -6.55012,
+         5.8959
+        ],
+        [
+         -6.54971,
+         5.8957
+        ],
+        [
+         -6.54918,
+         5.89584
+        ],
+        [
+         -6.54906,
+         5.89624
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 1.0974,
+     "findings": [
+      {
+       "check": "G3",
+       "outcome": "warn",
+       "reason": "fewDecimals",
+       "params": {
+        "decimals": 5,
+        "want": 6,
+        "metres": 1.1
+       }
+      },
+      {
+       "check": "G10",
+       "outcome": "review",
+       "reason": "overlap",
+       "params": {
+        "other": "SCU-002",
+        "supplier": "Sunfield Cocoa Union (sample)",
+        "share": 58
+       }
+      }
+     ],
+     "screening": {
+      "status": "done",
+      "signal": "none",
+      "forestShare": 0,
+      "layer": "gfc2020_v4",
+      "at": "2026-12-13T11:30:24.250Z",
+      "bbox": {
+       "minLat": 5.895,
+       "maxLat": 5.897,
+       "minLon": -6.551,
+       "maxLon": -6.548
+      },
+      "width": 34,
+      "height": 23,
+      "metresPerPixel": 9.770388290827228,
+      "assumedHa": null,
+      "centrePixel": false,
+      "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+      "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=5.895%2C-6.551%2C5.897%2C-6.548&WIDTH=34&HEIGHT=23&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+     }
+    },
+    {
+     "index": 1,
+     "label": "KCP-002",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         -6.52937,
+         5.89615
+        ],
+        [
+         -6.52935,
+         5.89659
+        ],
+        [
+         -6.52979,
+         5.89692
+        ],
+        [
+         -6.53014,
+         5.89681
+        ],
+        [
+         -6.53042,
+         5.8966
+        ],
+        [
+         -6.53063,
+         5.89622
+        ],
+        [
+         -6.53046,
+         5.89592
+        ],
+        [
+         -6.53018,
+         5.89565
+        ],
+        [
+         -6.52989,
+         5.89567
+        ],
+        [
+         -6.52948,
+         5.89583
+        ],
+        [
+         -6.52937,
+         5.89615
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 1.4224,
+     "findings": [
+      {
+       "check": "G3",
+       "outcome": "warn",
+       "reason": "fewDecimals",
+       "params": {
+        "decimals": 5,
+        "want": 6,
+        "metres": 1.1
+       }
+      }
+     ],
+     "screening": {
+      "status": "done",
+      "signal": "none",
+      "forestShare": 0,
+      "layer": "gfc2020_v4",
+      "at": "2026-12-13T11:30:24.677Z",
+      "bbox": {
+       "minLat": 5.895,
+       "maxLat": 5.898,
+       "minLon": -6.531,
+       "maxLon": -6.529
+      },
+      "width": 23,
+      "height": 34,
+      "metresPerPixel": 9.822352941176844,
+      "assumedHa": null,
+      "centrePixel": false,
+      "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+      "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=5.895%2C-6.531%2C5.898%2C-6.529&WIDTH=23&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+     }
+    },
+    {
+     "index": 2,
+     "label": "KCP-003",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         -6.52526,
+         5.89612
+        ],
+        [
+         -6.52537,
+         5.89681
+        ],
+        [
+         -6.5259,
+         5.89709
+        ],
+        [
+         -6.52678,
+         5.89692
+        ],
+        [
+         -6.52719,
+         5.89644
+        ],
+        [
+         -6.52701,
+         5.89601
+        ],
+        [
+         -6.52681,
+         5.89543
+        ],
+        [
+         -6.52615,
+         5.89542
+        ],
+        [
+         -6.5256,
+         5.8956
+        ],
+        [
+         -6.52526,
+         5.89612
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 2.9756,
+     "findings": [
+      {
+       "check": "G3",
+       "outcome": "warn",
+       "reason": "fewDecimals",
+       "params": {
+        "decimals": 5,
+        "want": 6,
+        "metres": 1.1
+       }
+      }
+     ],
+     "screening": {
+      "status": "done",
+      "signal": "none",
+      "forestShare": 0,
+      "layer": "gfc2020_v4",
+      "at": "2026-12-13T11:30:25.162Z",
+      "bbox": {
+       "minLat": 5.895,
+       "maxLat": 5.898,
+       "minLon": -6.528,
+       "maxLon": -6.525
+      },
+      "width": 34,
+      "height": 34,
+      "metresPerPixel": 9.822352941176844,
+      "assumedHa": null,
+      "centrePixel": false,
+      "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+      "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=5.895%2C-6.528%2C5.898%2C-6.525&WIDTH=34&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+     }
+    },
+    {
+     "index": 3,
+     "label": "KCP-004",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         -6.53273,
+         5.90008
+        ],
+        [
+         -6.53322,
+         5.90092
+        ],
+        [
+         -6.53414,
+         5.90077
+        ],
+        [
+         -6.53484,
+         5.90029
+        ],
+        [
+         -6.53471,
+         5.89955
+        ],
+        [
+         -6.53388,
+         5.89905
+        ],
+        [
+         -6.53335,
+         5.89922
+        ],
+        [
+         -6.53273,
+         5.90008
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 3.2576,
+     "findings": [
+      {
+       "check": "G3",
+       "outcome": "warn",
+       "reason": "fewDecimals",
+       "params": {
+        "decimals": 5,
+        "want": 6,
+        "metres": 1.1
+       }
+      }
+     ],
+     "screening": {
+      "status": "done",
+      "signal": "none",
+      "forestShare": 0,
+      "layer": "gfc2020_v4",
+      "at": "2026-12-13T11:30:25.588Z",
+      "bbox": {
+       "minLat": 5.898,
+       "maxLat": 5.902,
+       "minLon": -6.536,
+       "maxLon": -6.532
+      },
+      "width": 45,
+      "height": 45,
+      "metresPerPixel": 9.895111111112218,
+      "assumedHa": null,
+      "centrePixel": false,
+      "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+      "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=5.898%2C-6.536%2C5.902%2C-6.532&WIDTH=45&HEIGHT=45&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+     }
+    },
+    {
+     "index": 4,
+     "label": "KCP-005",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         -6.52924,
+         5.90012
+        ],
+        [
+         -6.52955,
+         5.90054
+        ],
+        [
+         -6.53014,
+         5.90063
+        ],
+        [
+         -6.53066,
+         5.90039
+        ],
+        [
+         -6.53059,
+         5.89966
+        ],
+        [
+         -6.53012,
+         5.8993
+        ],
+        [
+         -6.52962,
+         5.89953
+        ],
+        [
+         -6.52924,
+         5.90012
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 1.6094,
+     "findings": [
+      {
+       "check": "G3",
+       "outcome": "warn",
+       "reason": "fewDecimals",
+       "params": {
+        "decimals": 5,
+        "want": 6,
+        "metres": 1.1
+       }
+      }
+     ],
+     "screening": {
+      "status": "done",
+      "signal": "none",
+      "forestShare": 0,
+      "layer": "gfc2020_v4",
+      "at": "2026-12-13T11:30:26.052Z",
+      "bbox": {
+       "minLat": 5.899,
+       "maxLat": 5.901,
+       "minLon": -6.531,
+       "maxLon": -6.529
+      },
+      "width": 23,
+      "height": 23,
+      "metresPerPixel": 9.679999999998934,
+      "assumedHa": null,
+      "centrePixel": false,
+      "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+      "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=5.899%2C-6.531%2C5.901%2C-6.529&WIDTH=23&HEIGHT=23&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+     }
+    },
+    {
+     "index": 5,
+     "label": "KCP-006",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         -6.5254,
+         5.89994
+        ],
+        [
+         -6.52558,
+         5.90059
+        ],
+        [
+         -6.52608,
+         5.90071
+        ],
+        [
+         -6.52654,
+         5.90072
+        ],
+        [
+         -6.52697,
+         5.90044
+        ],
+        [
+         -6.5269,
+         5.9
+        ],
+        [
+         -6.52674,
+         5.89954
+        ],
+        [
+         -6.52643,
+         5.89929
+        ],
+        [
+         -6.52606,
+         5.89934
+        ],
+        [
+         -6.52559,
+         5.89952
+        ],
+        [
+         -6.5254,
+         5.89994
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 2.1141,
+     "findings": [
+      {
+       "check": "G3",
+       "outcome": "warn",
+       "reason": "fewDecimals",
+       "params": {
+        "decimals": 5,
+        "want": 6,
+        "metres": 1.1
+       }
+      }
+     ],
+     "screening": {
+      "status": "done",
+      "signal": "none",
+      "forestShare": 0,
+      "layer": "gfc2020_v4",
+      "at": "2026-12-13T11:30:26.478Z",
+      "bbox": {
+       "minLat": 5.899,
+       "maxLat": 5.901,
+       "minLon": -6.528,
+       "maxLon": -6.525
+      },
+      "width": 34,
+      "height": 23,
+      "metresPerPixel": 9.770322053194983,
+      "assumedHa": null,
+      "centrePixel": false,
+      "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+      "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=5.899%2C-6.528%2C5.901%2C-6.525&WIDTH=34&HEIGHT=23&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+     }
+    }
+   ]
+  },
+  {
+   "key": "F",
+   "supplier": "Goldleaf Farmers Group (sample)",
+   "commodity": "cocoa",
+   "country": "GH",
+   "periodStart": "2025-10-01",
+   "periodEnd": "2026-03-31",
+   "fileSha256": "e9219e76e4ba272fa3c3f113c3af1591ac915a385c7e199bf200455e29bfa0cf",
+   "findings": [],
+   "plots": [
+    {
+     "index": 0,
+     "label": "GFG-001",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         6.596324,
+         -2.00307
+        ],
+        [
+         6.596824,
+         -2.003125
+        ],
+        [
+         6.597012,
+         -2.003782
+        ],
+        [
+         6.596763,
+         -2.004501
+        ],
+        [
+         6.596399,
+         -2.004701
+        ],
+        [
+         6.595668,
+         -2.004559
+        ],
+        [
+         6.595426,
+         -2.003721
+        ],
+        [
+         6.595493,
+         -2.003268
+        ],
+        [
+         6.596324,
+         -2.00307
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 2.4934,
+     "findings": [
+      {
+       "check": "G7",
+       "outcome": "blocked",
+       "reason": "swapped",
+       "params": {
+        "country": "GH"
+       }
+      }
+     ],
+     "screening": null
+    },
+    {
+     "index": 1,
+     "label": "GFG-002",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         6.596203,
+         -1.999385
+        ],
+        [
+         6.596929,
+         -1.999628
+        ],
+        [
+         6.596995,
+         -2.000079
+        ],
+        [
+         6.596525,
+         -2.000536
+        ],
+        [
+         6.595912,
+         -2.000663
+        ],
+        [
+         6.595463,
+         -2.000083
+        ],
+        [
+         6.595668,
+         -1.999508
+        ],
+        [
+         6.596203,
+         -1.999385
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 1.7044,
+     "findings": [
+      {
+       "check": "G7",
+       "outcome": "blocked",
+       "reason": "swapped",
+       "params": {
+        "country": "GH"
+       }
+      }
+     ],
+     "screening": null
+    },
+    {
+     "index": 2,
+     "label": "GFG-003",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         6.596324,
+         -1.995279
+        ],
+        [
+         6.596731,
+         -1.995363
+        ],
+        [
+         6.597065,
+         -1.995878
+        ],
+        [
+         6.597114,
+         -1.996642
+        ],
+        [
+         6.596804,
+         -1.996821
+        ],
+        [
+         6.596078,
+         -1.997156
+        ],
+        [
+         6.595695,
+         -1.996911
+        ],
+        [
+         6.595277,
+         -1.996531
+        ],
+        [
+         6.595193,
+         -1.995963
+        ],
+        [
+         6.595735,
+         -1.995527
+        ],
+        [
+         6.596324,
+         -1.995279
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 3.1278,
+     "findings": [
+      {
+       "check": "G7",
+       "outcome": "blocked",
+       "reason": "swapped",
+       "params": {
+        "country": "GH"
+       }
+      }
+     ],
+     "screening": null
+    },
+    {
+     "index": 3,
+     "label": "GFG-004",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         6.600006,
+         -2.003167
+        ],
+        [
+         6.600469,
+         -2.0034
+        ],
+        [
+         6.600679,
+         -2.003776
+        ],
+        [
+         6.600489,
+         -2.004203
+        ],
+        [
+         6.600045,
+         -2.004408
+        ],
+        [
+         6.599568,
+         -2.004296
+        ],
+        [
+         6.599294,
+         -2.003781
+        ],
+        [
+         6.599532,
+         -2.003163
+        ],
+        [
+         6.600006,
+         -2.003167
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 1.54,
+     "findings": [
+      {
+       "check": "G7",
+       "outcome": "blocked",
+       "reason": "swapped",
+       "params": {
+        "country": "GH"
+       }
+      }
+     ],
+     "screening": null
+    },
+    {
+     "index": 4,
+     "label": "GFG-005",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         6.599954,
+         -1.999234
+        ],
+        [
+         6.600585,
+         -1.999412
+        ],
+        [
+         6.600686,
+         -2.000244
+        ],
+        [
+         6.600164,
+         -2.00067
+        ],
+        [
+         6.599601,
+         -2.000564
+        ],
+        [
+         6.59927,
+         -2.00014
+        ],
+        [
+         6.599466,
+         -1.999466
+        ],
+        [
+         6.599954,
+         -1.999234
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 1.8487,
+     "findings": [
+      {
+       "check": "G7",
+       "outcome": "blocked",
+       "reason": "swapped",
+       "params": {
+        "country": "GH"
+       }
+      }
+     ],
+     "screening": null
+    },
+    {
+     "index": 5,
+     "label": "GFG-006",
+     "kind": "polygon",
+     "points": [],
+     "polygons": [
+      [
+       [
+        [
+         6.599992,
+         -1.995438
+        ],
+        [
+         6.600714,
+         -1.995499
+        ],
+        [
+         6.600796,
+         -1.996552
+        ],
+        [
+         6.600515,
+         -1.996968
+        ],
+        [
+         6.599761,
+         -1.997041
+        ],
+        [
+         6.59916,
+         -1.996447
+        ],
+        [
+         6.599148,
+         -1.995714
+        ],
+        [
+         6.599992,
+         -1.995438
+        ]
+       ]
+      ]
+     ],
+     "areaHa": 2.6554,
+     "findings": [
+      {
+       "check": "G7",
+       "outcome": "blocked",
+       "reason": "swapped",
+       "params": {
+        "country": "GH"
+       }
+      }
+     ],
+     "screening": null
+    }
+   ]
+  }
+ ],
+ "shipments": [
+  {
+   "ref": "NW-26-101",
+   "summary": "Soya beans, 240 t",
+   "sets": [
+    "A"
+   ],
+   "quantityKg": 240000,
+   "decision": "complete",
+   "because": []
+  },
+  {
+   "ref": "NW-26-102",
+   "summary": "Green coffee, 38 t",
+   "sets": [
+    "B"
+   ],
+   "quantityKg": 38000,
+   "decision": "complete",
+   "because": []
+  },
+  {
+   "ref": "NW-26-103",
+   "summary": "Cocoa beans, 61 t",
+   "sets": [
+    "D",
+    "E"
+   ],
+   "quantityKg": 61000,
+   "decision": "review",
+   "because": [
+    "G3",
+    "G10",
+    "forestNoEvidence"
+   ]
+  },
+  {
+   "ref": "NW-26-104",
+   "summary": "Palm oil, 120 t",
+   "sets": [
+    "C"
+   ],
+   "quantityKg": 120000,
+   "decision": "blocked",
+   "because": [
+    "G5",
+    "G4"
+   ]
+  },
+  {
+   "ref": "NW-26-105",
+   "summary": "Cocoa beans, 22 t",
+   "sets": [
+    "F"
+   ],
+   "quantityKg": 22000,
+   "decision": "blocked",
+   "because": [
+    "G7"
+   ]
+  }
+ ]
+}

@@ -362,8 +362,8 @@ export async function adminSave(payload: unknown, caller: Caller, deps: Shipment
 }
 
 /** Wraps a function so a bad request comes back as { error } instead of a Forge invoke failure. */
-export function answer<T>(fn: (payload: unknown, caller: Caller, deps: ShipmentDeps) => Promise<T>) {
-  return async (payload: unknown, caller: Caller, deps: ShipmentDeps): Promise<T | { error: string }> => {
+export function answer<T, D = ShipmentDeps>(fn: (payload: unknown, caller: Caller, deps: D) => Promise<T>) {
+  return async (payload: unknown, caller: Caller, deps: D): Promise<T | { error: string }> => {
     try {
       return await fn(payload, caller, deps);
     } catch (err) {

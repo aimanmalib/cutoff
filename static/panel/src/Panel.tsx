@@ -2,9 +2,8 @@
 // reason in one sentence → every reason (plot, check, source, who acts) → the plot on the 2020 forest map → one primary
 // button «Create follow-up tasks» → the linked plot sets → «Export» (files + evidence summary) → history. All state comes from resolver `shipment.panel`.
 import { useCallback, useEffect, useState } from 'react';
-import Lozenge from '@atlaskit/lozenge';
+import { ShipmentLozenge } from '../../shared/src/ShipmentLozenge.js';
 import type { PanelState } from '../../../src/shipment-api.js';
-import type { ShipmentOutcome } from '../../../engine/index.js';
 import { call, messageOf } from '../../shared/src/call.js';
 import { fill } from '../../page/src/model.js';
 import type { Strings } from '../../page/src/i18n.js';
@@ -15,15 +14,7 @@ import { FollowUps } from './FollowUps.js';
 import { PlotSets } from './PlotSets.js';
 import { ExportFiles } from './ExportFiles.js';
 
-const APPEARANCE: Record<ShipmentOutcome, 'success' | 'moved' | 'removed'> = { complete: 'success', review: 'moved', blocked: 'removed' };
-
-export function ShipmentLozenge({ s, outcome }: { s: Strings; outcome: ShipmentOutcome }) {
-  return (
-    <Lozenge appearance={APPEARANCE[outcome]} isBold>
-      {s.panel.outcome[outcome]}
-    </Lozenge>
-  );
-}
+export { ShipmentLozenge };
 
 export interface Act {
   /** Runs a resolver call, shows `done` (or `failed` with {error}) in the status line, then reloads the panel. */

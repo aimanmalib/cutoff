@@ -73,10 +73,12 @@ resources:
     path: static/page/build
 permissions:
   # Follow-up sub-tasks are created as the user (src/jira.ts): read the work item's project, create sub-tasks.
+  # «Load sample» creates and «Remove sample» deletes the sample project CUT as the user (src/jira-sample.ts, docs/P0.md §7).
   scopes:
     - read:jira-work
     - write:jira-work
     - read:jira-user
+    - manage:jira-configuration
   external:
     fetch:
       backend:

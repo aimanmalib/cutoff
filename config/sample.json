@@ -65,5 +65,186 @@
         }
       }
     ]
+  },
+  "data": {
+    "_note": "One-click sample (PRD §5.7, PELAN C9). Every name is fictional and marked (sample); plot shapes are drawn by src/sample/build.ts from this seed around each centre, never copied from real lots. Centres sit in farming areas; the one forest plot sits inside a protected forest (forestCentre). defects lists the faults PRD §5.7 requires. After editing run: node scripts/jana-contoh.mjs --saring (fetches the 2020 map for new shapes) — the tests reject a stale data/sample.json.",
+    "seed": 20261213,
+    "exporter": "Northwind Trading (sample)",
+    "plotHa": {
+      "min": 1.2,
+      "max": 3.6
+    },
+    "spacingM": 420,
+    "suppliers": [
+      {
+        "key": "A",
+        "name": "Tamarind Plateau Growers (sample)",
+        "country": "BR",
+        "commodity": "soya",
+        "centre": [
+          -55.85,
+          -12.45
+        ],
+        "plots": 8,
+        "prefix": "TPG-",
+        "period": [
+          "2025-10-01",
+          "2026-03-31"
+        ]
+      },
+      {
+        "key": "B",
+        "name": "Blue Hill Coffee Collective (sample)",
+        "country": "VN",
+        "commodity": "coffee",
+        "centre": [
+          108.12,
+          12.72
+        ],
+        "plots": 7,
+        "prefix": "BHC-",
+        "period": [
+          "2025-11-01",
+          "2026-02-28"
+        ]
+      },
+      {
+        "key": "C",
+        "name": "Riverbend Palm Smallholders (sample)",
+        "country": "ID",
+        "commodity": "oil palm",
+        "centre": [
+          101.35,
+          0.85
+        ],
+        "plots": 6,
+        "prefix": "RPS-",
+        "period": [
+          "2026-01-01",
+          "2026-06-30"
+        ],
+        "defects": {
+          "pointPlot": {
+            "at": 2,
+            "areaHa": 6
+          },
+          "selfCrossing": {
+            "at": 4
+          }
+        }
+      },
+      {
+        "key": "D",
+        "name": "Sunfield Cocoa Union (sample)",
+        "country": "CI",
+        "commodity": "cocoa",
+        "centre": [
+          -6.55,
+          5.9
+        ],
+        "plots": 7,
+        "prefix": "SCU-",
+        "period": [
+          "2025-10-01",
+          "2026-03-31"
+        ],
+        "defects": {
+          "forest": {
+            "at": 6,
+            "centre": [
+              -7.15,
+              5.85
+            ]
+          }
+        }
+      },
+      {
+        "key": "E",
+        "name": "Kestrel Cocoa Partners (sample)",
+        "country": "CI",
+        "commodity": "cocoa",
+        "centre": [
+          -6.53,
+          5.9
+        ],
+        "plots": 6,
+        "prefix": "KCP-",
+        "period": [
+          "2025-10-01",
+          "2026-03-31"
+        ],
+        "decimals": 5,
+        "defects": {
+          "overlap": {
+            "at": 0,
+            "with": "D",
+            "plot": 1,
+            "shiftM": 40
+          }
+        }
+      },
+      {
+        "key": "F",
+        "name": "Goldleaf Farmers Group (sample)",
+        "country": "GH",
+        "commodity": "cocoa",
+        "centre": [
+          -2.0,
+          6.6
+        ],
+        "plots": 6,
+        "prefix": "GFG-",
+        "period": [
+          "2025-10-01",
+          "2026-03-31"
+        ],
+        "defects": {
+          "swapped": true
+        }
+      }
+    ],
+    "shipments": [
+      {
+        "ref": "NW-26-101",
+        "summary": "Soya beans, 240 t",
+        "sets": [
+          "A"
+        ],
+        "quantityKg": 240000
+      },
+      {
+        "ref": "NW-26-102",
+        "summary": "Green coffee, 38 t",
+        "sets": [
+          "B"
+        ],
+        "quantityKg": 38000
+      },
+      {
+        "ref": "NW-26-103",
+        "summary": "Cocoa beans, 61 t",
+        "sets": [
+          "D",
+          "E"
+        ],
+        "quantityKg": 61000
+      },
+      {
+        "ref": "NW-26-104",
+        "summary": "Palm oil, 120 t",
+        "sets": [
+          "C"
+        ],
+        "quantityKg": 120000
+      },
+      {
+        "ref": "NW-26-105",
+        "summary": "Cocoa beans, 22 t",
+        "sets": [
+          "F"
+        ],
+        "quantityKg": 22000
+      }
+    ]
   }
 }

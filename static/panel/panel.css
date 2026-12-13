@@ -14,7 +14,6 @@
 .cutoff-reason-actions:empty { display: none; }
 .cutoff-evidence { flex: 1 1 100%; gap: var(--ds-space-150, 12px); }
 .cutoff-evidence textarea { min-height: 5rem; font-family: inherit; }
-.cutoff-buttons { display: flex; flex-wrap: wrap; gap: var(--ds-space-100, 8px); }
 .cutoff-evidence-list { list-style: none; margin: var(--ds-space-150, 12px) 0 0; padding: 0; display: grid; gap: var(--ds-space-100, 8px); overflow-wrap: anywhere; }
 
 .cutoff-panel-map-body { display: grid; gap: var(--ds-space-200, 16px); grid-template-columns: minmax(0, 1fr); }
@@ -25,8 +24,6 @@
   .cutoff-panel-map-body { grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); }
 }
 
-.cutoff-confirm { display: grid; gap: var(--ds-space-150, 12px); padding: var(--ds-space-200, 16px); border: 1px solid var(--ds-border, #091e4224); border-radius: var(--ds-radius-medium, 6px); }
-.cutoff-confirm ul, .cutoff-history ul { margin: 0; padding-left: var(--ds-space-250, 20px); display: grid; gap: var(--ds-space-075, 6px); overflow-wrap: anywhere; }
 
 .cutoff-set { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ds-space-100, 8px); padding: var(--ds-space-100, 8px) 0; }
 .cutoff-set-text { min-width: 0; flex: 1 1 12rem; overflow-wrap: anywhere; }

@@ -496,5 +496,43 @@
       "admin.save": "Mengubah tetapan"
     },
     "entry": "{action} oleh {who} pada {at}"
+  },
+  "sample": {
+    "notice": "Plot contoh ialah bentuk sintetik. Ia tidak mewakili ladang atau syarikat sebenar.",
+    "title": "Cuba dengan data contoh",
+    "lead": "Mencipta {shipments} work item penghantaran dengan {plots} plot daripada {suppliers} pembekal rekaan, supaya setiap keputusan ada contoh yang boleh dibuka.",
+    "load": "Muat contoh",
+    "loading": "Memuat contoh: mencipta work item dan menyimpan set plot…",
+    "pickProject": "Anda tidak boleh mencipta projek {key} di tapak ini. Pilih projek untuk work item contoh:",
+    "pickLabel": "Projek",
+    "pickLoad": "Muat ke projek ini",
+    "noProjects": "Tiada projek tempat anda boleh mencipta work item. Minta admin Jira memuat contoh.",
+    "loaded": "Contoh dimuat dalam projek {project}.",
+    "open": "Buka satu penghantaran dan lihat panel Cutoff:",
+    "screenedAt": "Jawapan peta hutan dibaca pada {date}.",
+    "rescreen": "Jalankan semula secara langsung",
+    "rescreening": "Menyaring plot {done} daripada {total} dengan peta langsung…",
+    "rescreened": "Peta langsung dibaca untuk {done} daripada {total} plot.",
+    "rescreenKept": "{count} plot tidak mendapat jawapan daripada peta langsung; jawapan bertarikhnya kekal.",
+    "remove": "Buang contoh",
+    "confirmTitle": "Buang contoh?",
+    "confirmBody": "Ini memadam {issues} work item contoh (bersama sub-tugas di bawahnya), {sets} set plot contoh dan bukti yang direkod padanya. Set plot yang anda simpan sendiri kekal.",
+    "confirmProject": "Projek {key} dicipta untuk contoh, jadi ia turut masuk ke tong sampah Jira.",
+    "confirm": "Buang contoh",
+    "cancel": "Kekalkan",
+    "removing": "Membuang contoh…",
+    "removed": "Contoh dibuang: {issues} work item, {sets} set plot, {plots} plot, {links} pautan, {evidence} catatan bukti.",
+    "removedProject": "Projek {key} dipindah ke tong sampah Jira.",
+    "notRemoved": "Jira tidak memadam {keys}. Pastikan anda dibenarkan memadam work item, kemudian buang contoh sekali lagi.",
+    "failed": "Tidak berjaya: {error}",
+    "issue": {
+      "summary": "{summary} · {ref}",
+      "intro": "Penghantaran contoh yang dicipta oleh Cutoff. {notice}",
+      "exporter": "Pengeksport: {exporter}",
+      "quantity": "Kuantiti: {kg} kg",
+      "sets": "Set plot:",
+      "set": "- {supplier}: {plots} plot {commodity} dari {country}",
+      "next": "Buka panel Cutoff pada work item ini untuk melihat keputusan dan sebabnya."
+    }
   }
 }

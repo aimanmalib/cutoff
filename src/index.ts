@@ -20,6 +20,12 @@ import { taskText } from './follow-up-text.js';
 import { createSubtasks, displayNames, type RequestJira } from './jira.js';
 import * as shipment from './shipment-api.js';
 import { shipmentConfig } from './shipment-config.js';
+import sampleConfig from '../config/sample.json' with { type: 'json' };
+import sampleData from '../data/sample.json' with { type: 'json' };
+import { SAMPLE_FUNCTIONS, type SampleDeps } from './sample-api.js';
+import type { SampleData } from './sample/types.js';
+import { sampleJira } from './jira-sample.js';
+import { liveScreen, sampleIssueText } from './sample-text.js';
 
 const screening = parseScreeningRules(rules.screening);
 const ensureSchema = schemaGuard(migrationRunner as unknown as RunnerLike, MIGRATIONS);
@@ -67,6 +73,29 @@ for (const [key, fn] of Object.entries(shipment.SHIPMENT_FUNCTIONS)) {
     const reply = await handler(payload, callerOf(context), shipmentDeps());
     const error = reply && typeof reply === 'object' && 'error' in reply ? (reply as { error: string }).error : null;
     console.log(JSON.stringify({ event: 'shipment.call', key, error }));
+    return reply;
+  });
+}
+
+// «Load sample» / «Remove sample» / «Re-run live» on the Cutoff page (PELAN C9): data/sample.json, Jira calls as the user.
+const sampleDeps = (caller: shipment.Caller): SampleDeps => ({
+  store,
+  data: sampleData as unknown as SampleData,
+  project: sampleConfig.project,
+  wmsUrl: rules.screening.wmsUrl,
+  imagePrefix: rules.screening.wmsUrl,
+  issueText: sampleIssueText,
+  jira: sampleJira(asUserRequest, () => caller.accountId),
+  screen: liveScreen(() => pageDeps()),
+  ready: ensureSchema,
+});
+for (const [key, fn] of Object.entries(SAMPLE_FUNCTIONS)) {
+  const handler = shipment.answer(fn);
+  resolverApp.define(key, async ({ payload, context }) => {
+    const caller = callerOf(context);
+    const reply = await handler(payload, caller, sampleDeps(caller));
+    const error = reply && typeof reply === 'object' && 'error' in reply ? (reply as { error: string }).error : null;
+    console.log(JSON.stringify({ event: 'sample.call', key, error }));
     return reply;
   });
 }

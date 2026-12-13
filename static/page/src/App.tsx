@@ -7,6 +7,7 @@ import Button from '@atlaskit/button/new';
 import { call, messageOf, sha256Hex } from '../../shared/src/call.js';
 import { checkText, EMPTY_META, fill, savePlan, screenRequestOf, type Checked, type SetMeta } from './model.js';
 import { SetForm } from './SetForm.js';
+import { SampleData } from './SampleData.js';
 import { Results, type ScreenState } from './Results.js';
 import type { Strings } from './i18n.js';
 
@@ -120,6 +121,7 @@ export function App({ s, lang }: { s: Strings; lang: string }) {
         <h1>{s.page.title}</h1>
         <p>{s.page.lead}</p>
       </header>
+      <SampleData s={s} lang={lang} />
       <div className="cutoff-layout">
         <SetForm s={s} lang={lang} meta={meta} onMeta={setMeta} text={text} onText={setText} busy={busy} onCheck={() => void check()} />
         <section ref={resultsRef} className="cutoff-results" aria-live="polite" aria-busy={busy}>

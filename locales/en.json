@@ -496,5 +496,43 @@
       "admin.save": "Changed settings"
     },
     "entry": "{action} by {who} on {at}"
+  },
+  "sample": {
+    "notice": "Sample plots are synthetic shapes. They do not represent real farms or companies.",
+    "title": "Try it with sample data",
+    "lead": "Creates {shipments} shipment work items with {plots} plots from {suppliers} fictional suppliers, so each decision has an example you can open.",
+    "load": "Load sample",
+    "loading": "Loading the sample: creating work items and saving plot sets…",
+    "pickProject": "You can’t create the project {key} on this site. Choose a project for the sample work items:",
+    "pickLabel": "Project",
+    "pickLoad": "Load into this project",
+    "noProjects": "There is no project where you can create work items. Ask a Jira admin to load the sample.",
+    "loaded": "Sample loaded in project {project}.",
+    "open": "Open a shipment and look at the Cutoff panel:",
+    "screenedAt": "Forest map answers were read on {date}.",
+    "rescreen": "Re-run live",
+    "rescreening": "Screening plot {done} of {total} against the live map…",
+    "rescreened": "Live map read for {done} of {total} plots.",
+    "rescreenKept": "{count} plots got no answer from the live map; their dated answers stay.",
+    "remove": "Remove sample",
+    "confirmTitle": "Remove the sample?",
+    "confirmBody": "This deletes the {issues} sample work items (with any sub-tasks under them), the {sets} sample plot sets and the evidence recorded on them. Plot sets you saved yourself stay.",
+    "confirmProject": "The project {key} was created for the sample, so it goes to the Jira trash too.",
+    "confirm": "Remove sample",
+    "cancel": "Keep it",
+    "removing": "Removing the sample…",
+    "removed": "Sample removed: {issues} work items, {sets} plot sets, {plots} plots, {links} links, {evidence} evidence notes.",
+    "removedProject": "Project {key} moved to the Jira trash.",
+    "notRemoved": "Jira did not delete {keys}. Check that you may delete work items, then remove the sample again.",
+    "failed": "That did not work: {error}",
+    "issue": {
+      "summary": "{summary} · {ref}",
+      "intro": "Sample shipment created by Cutoff. {notice}",
+      "exporter": "Exporter: {exporter}",
+      "quantity": "Quantity: {kg} kg",
+      "sets": "Plot sets:",
+      "set": "- {supplier}: {plots} plots of {commodity} from {country}",
+      "next": "Open the Cutoff panel on this work item to see the decision and the reasons."
+    }
   }
 }

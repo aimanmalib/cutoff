@@ -16,6 +16,11 @@ import * as shipment from '../shipment-api.js';
 import { shipmentConfig } from '../shipment-config.js';
 import { taskText } from '../follow-up-text.js';
 import { memoryShipmentStore } from '../storage/memory-store.js';
+import sampleConfig from '../../config/sample.json' with { type: 'json' };
+import sampleData from '../../data/sample.json' with { type: 'json' };
+import { SAMPLE_FUNCTIONS, type SampleDeps, type SampleJira } from '../sample-api.js';
+import type { SampleData } from '../sample/types.js';
+import { liveScreen, sampleIssueText } from '../sample-text.js';
 
 
 const TYPES: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' };
@@ -27,14 +32,39 @@ export async function startPreview(opts: { root: string; uiDir: string; port: nu
   const base = `http://${opts.host ?? '127.0.0.1'}:${opts.port}`;
   const screening = { ...parseScreeningRules(rules.screening), wmsUrl: `${base}/wms` };
   const cache = memoryScreeningCache();
-  let taskNo = 100;
-  const shipDeps: shipment.ShipmentDeps = {
-    store: memoryShipmentStore(),
-    config: shipmentConfig(`${base}/wms`),
-    taskText,
-    createSubtasks: async (_key, tasks) => tasks.map(() => `CUT-${++taskNo}`),
-    // Jira gives display names; the preview has one signed-in user and no directory.
-    people: async (ids) => Object.fromEntries(ids.filter((id) => id === PREVIEW_USER).map((id) => [id, 'Preview user'])),
+  // Each ?site= is its own Jira site with its own storage, so e2e tests that load and remove the sample do not meet.
+  const sites = new Map<string, { ship: shipment.ShipmentDeps; jira: ReturnType<typeof previewJira> }>();
+  const siteOf = (name: string) => {
+    let site = sites.get(name);
+    if (!site) {
+      let taskNo = 100;
+      site = {
+        ship: {
+          store: memoryShipmentStore(),
+          config: shipmentConfig(`${base}/wms`),
+          taskText,
+          createSubtasks: async (_key, tasks) => tasks.map(() => `CUT-${++taskNo}`),
+          // Jira gives display names; the preview has one signed-in user and no directory.
+          people: async (ids) => Object.fromEntries(ids.filter((id) => id === PREVIEW_USER).map((id) => [id, 'Preview user'])),
+        },
+        jira: previewJira(),
+      };
+      sites.set(name, site);
+    }
+    return site;
+  };
+  const sampleDeps = (name: string, cut: string, down: boolean): SampleDeps => {
+    const site = siteOf(name);
+    return {
+      store: site.ship.store,
+      data: sampleData as unknown as SampleData,
+      project: sampleConfig.project,
+      wmsUrl: rules.screening.wmsUrl,
+      imagePrefix: `${base}/wms`,
+      issueText: sampleIssueText,
+      jira: site.jira.as(cut === 'forbidden'),
+      screen: liveScreen(async () => deps(down)),
+    };
   };
   // The preview user is signed in; the panel sits on work item CUT-<issue> (?issue=, default 10001 → CUT-1). Forge
   // passes these in the resolver context; e2e tests give each test its own work item.
@@ -73,10 +103,17 @@ export async function startPreview(opts: { root: string; uiDir: string; port: nu
       const key = body.functionKey ?? '';
       if (key === 'screen') return send(res, 200, 'application/json', JSON.stringify(await screenOne(body.payload, deps(req.headers['x-pratonton-wms'] === 'down'))));
       if (key === 'hello') return send(res, 200, 'application/json', JSON.stringify({ app: 'cutoff', preview: true }));
+      const module = String(req.headers['x-pratonton-module'] ?? 'cutoff-page');
+      const caller = callerOf(module, String(req.headers['x-pratonton-issue'] ?? '10001'));
+      const site = /^[a-z0-9-]{0,24}$/.test(String(req.headers['x-pratonton-site'] ?? '')) ? String(req.headers['x-pratonton-site'] ?? '') : '';
+      const sampleFn = SAMPLE_FUNCTIONS[key];
+      if (sampleFn) {
+        const d = sampleDeps(site, String(req.headers['x-pratonton-cut'] ?? ''), req.headers['x-pratonton-wms'] === 'down');
+        return send(res, 200, 'application/json', JSON.stringify(await shipment.answer(sampleFn)(body.payload, caller, d)));
+      }
       const fn = shipment.SHIPMENT_FUNCTIONS[key]; // real shipment code over memory storage
       if (!fn) return send(res, 404, 'application/json', JSON.stringify({ error: 'unknown function' }));
-      const module = String(req.headers['x-pratonton-module'] ?? 'cutoff-page');
-      return send(res, 200, 'application/json', JSON.stringify(await shipment.answer(fn)(body.payload, callerOf(module, String(req.headers['x-pratonton-issue'] ?? '10001')), shipDeps)));
+      return send(res, 200, 'application/json', JSON.stringify(await shipment.answer(fn)(body.payload, caller, siteOf(site).ship)));
     }
     if (url.pathname === '/wms') {
       const body = png(url.toString());
@@ -95,6 +132,36 @@ export async function startPreview(opts: { root: string; uiDir: string; port: nu
   }
   await new Promise<void>((resolve) => server.listen(opts.port, opts.host ?? '127.0.0.1', resolve));
   console.log(`pratonton: ${base}/  ${base}/panel/  ${base}/admin/  (?lang=ms · ?theme=dark · ?wms=down)`);
+}
+
+/** Stand-in Jira for the sample: projects and work items in memory; `forbidden` = a user who may not create projects. */
+function previewJira() {
+  const projects = new Map<string, { id: string; key: string; name: string }>([['OPS', { id: '10300', key: 'OPS', name: 'Operations' }]]);
+  const issues = new Map<string, string>();
+  let next = 10100;
+  const as = (forbidden: boolean): SampleJira => ({
+    findProject: async (key) => {
+      const p = projects.get(key);
+      return p ? { id: p.id, key: p.key } : null;
+    },
+    createProject: async (key, name) => {
+      if (forbidden) return 'forbidden';
+      projects.set(key, { id: '10200', key, name });
+      return { id: '10200', key };
+    },
+    projects: async () => [...projects.values()].map(({ key, name }) => ({ key, name })),
+    createIssues: async (projectId, items) => {
+      const key = [...projects.values()].find((p) => p.id === projectId)?.key ?? 'CUT';
+      return items.map(() => {
+        const id = String(++next);
+        issues.set(id, `${key}-${next - 10000}`);
+        return { id, key: issues.get(id)! };
+      });
+    },
+    deleteIssue: async (id) => issues.delete(id) || true,
+    deleteProject: async (key) => projects.delete(key) || true,
+  });
+  return { as };
 }
 
 function send(res: ServerResponse, status: number, type: string, body: string | Uint8Array): void {

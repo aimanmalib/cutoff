@@ -1,0 +1,741 @@
+{
+ "_note": "JRC GFC2020 v4 answers for the sample plots, fetched by scripts/jana-contoh.mjs --saring. at = when the map was read.",
+ "plots": {
+  "BHC-001": {
+   "shape": "219dd5094f75e985",
+   "screening": {
+    "status": "done",
+    "signal": "none",
+    "forestShare": 0,
+    "layer": "gfc2020_v4",
+    "at": "2026-12-13T11:30:15.991Z",
+    "bbox": {
+     "minLat": 12.715,
+     "maxLat": 12.718,
+     "minLon": 108.115,
+     "maxLon": 108.117
+    },
+    "width": 22,
+    "height": 34,
+    "metresPerPixel": 9.871779994385708,
+    "assumedHa": null,
+    "centrePixel": false,
+    "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+    "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=12.715%2C108.115%2C12.718%2C108.117&WIDTH=22&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+   }
+  },
+  "BHC-002": {
+   "shape": "b9c14e6e9958999b",
+   "screening": {
+    "status": "done",
+    "signal": "none",
+    "forestShare": 0,
+    "layer": "gfc2020_v4",
+    "at": "2026-12-13T11:30:16.475Z",
+    "bbox": {
+     "minLat": 12.715,
+     "maxLat": 12.718,
+     "minLon": 108.119,
+     "maxLon": 108.122
+    },
+    "width": 33,
+    "height": 34,
+    "metresPerPixel": 9.871778322514514,
+    "assumedHa": null,
+    "centrePixel": false,
+    "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+    "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=12.715%2C108.119%2C12.718%2C108.122&WIDTH=33&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+   }
+  },
+  "BHC-003": {
+   "shape": "d0b1479446bf9707",
+   "screening": {
+    "status": "done",
+    "signal": "none",
+    "forestShare": 0,
+    "layer": "gfc2020_v4",
+    "at": "2026-12-13T11:30:16.976Z",
+    "bbox": {
+     "minLat": 12.715,
+     "maxLat": 12.718,
+     "minLon": 108.122,
+     "maxLon": 108.126
+    },
+    "width": 44,
+    "height": 34,
+    "metresPerPixel": 9.87177997491085,
+    "assumedHa": null,
+    "centrePixel": false,
+    "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+    "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=12.715%2C108.122%2C12.718%2C108.126&WIDTH=44&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+   }
+  },
+  "BHC-004": {
+   "shape": "aa624f39c556bf15",
+   "screening": {
+    "status": "done",
+    "signal": "none",
+    "forestShare": 0,
+    "layer": "gfc2020_v4",
+    "at": "2026-12-13T11:30:17.452Z",
+    "bbox": {
+     "minLat": 12.719,
+     "maxLat": 12.721,
+     "minLon": 108.115,
+     "maxLon": 108.117
+    },
+    "width": 22,
+    "height": 23,
+    "metresPerPixel": 9.87163123857436,
+    "assumedHa": null,
+    "centrePixel": false,
+    "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+    "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=12.719%2C108.115%2C12.721%2C108.117&WIDTH=22&HEIGHT=23&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+   }
+  },
+  "BHC-005": {
+   "shape": "4b0fa5340a91b242",
+   "screening": {
+    "status": "done",
+    "signal": "none",
+    "forestShare": 0,
+    "layer": "gfc2020_v4",
+    "at": "2026-12-13T11:30:17.950Z",
+    "bbox": {
+     "minLat": 12.719,
+     "maxLat": 12.721,
+     "minLon": 108.119,
+     "maxLon": 108.121
+    },
+    "width": 22,
+    "height": 23,
+    "metresPerPixel": 9.871632308007698,
+    "assumedHa": null,
+    "centrePixel": false,
+    "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+    "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=12.719%2C108.119%2C12.721%2C108.121&WIDTH=22&HEIGHT=23&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+   }
+  },
+  "BHC-006": {
+   "shape": "2c11df54d11cd690",
+   "screening": {
+    "status": "done",
+    "signal": "none",
+    "forestShare": 0,
+    "layer": "gfc2020_v4",
+    "at": "2026-12-13T11:30:18.392Z",
+    "bbox": {
+     "minLat": 12.718,
+     "maxLat": 12.721,
+     "minLon": 108.122,
+     "maxLon": 108.125
+    },
+    "width": 33,
+    "height": 34,
+    "metresPerPixel": 9.871636274896849,
+    "assumedHa": null,
+    "centrePixel": false,
+    "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+    "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=12.718%2C108.122%2C12.721%2C108.125&WIDTH=33&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+   }
+  },
+  "BHC-007": {
+   "shape": "07b84e728700e566",
+   "screening": {
+    "status": "done",
+    "signal": "none",
+    "forestShare": 0,
+    "layer": "gfc2020_v4",
+    "at": "2026-12-13T11:30:18.857Z",
+    "bbox": {
+     "minLat": 12.722,
+     "maxLat": 12.725,
+     "minLon": 108.115,
+     "maxLon": 108.118
+    },
+    "width": 33,
+    "height": 34,
+    "metresPerPixel": 9.87148549255272,
+    "assumedHa": null,
+    "centrePixel": false,
+    "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+    "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=12.722%2C108.115%2C12.725%2C108.118&WIDTH=33&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+   }
+  },
+  "KCP-001": {
+   "shape": "f22438cf8d82ddbc",
+   "screening": {
+    "status": "done",
+    "signal": "none",
+    "forestShare": 0,
+    "layer": "gfc2020_v4",
+    "at": "2026-12-13T11:30:24.250Z",
+    "bbox": {
+     "minLat": 5.895,
+     "maxLat": 5.897,
+     "minLon": -6.551,
+     "maxLon": -6.548
+    },
+    "width": 34,
+    "height": 23,
+    "metresPerPixel": 9.770388290827228,
+    "assumedHa": null,
+    "centrePixel": false,
+    "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+    "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=5.895%2C-6.551%2C5.897%2C-6.548&WIDTH=34&HEIGHT=23&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+   }
+  },
+  "KCP-002": {
+   "shape": "6e267d8312976881",
+   "screening": {
+    "status": "done",
+    "signal": "none",
+    "forestShare": 0,
+    "layer": "gfc2020_v4",
+    "at": "2026-12-13T11:30:24.677Z",
+    "bbox": {
+     "minLat": 5.895,
+     "maxLat": 5.898,
+     "minLon": -6.531,
+     "maxLon": -6.529
+    },
+    "width": 23,
+    "height": 34,
+    "metresPerPixel": 9.822352941176844,
+    "assumedHa": null,
+    "centrePixel": false,
+    "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+    "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=5.895%2C-6.531%2C5.898%2C-6.529&WIDTH=23&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+   }
+  },
+  "KCP-003": {
+   "shape": "52447b75b8c0a792",
+   "screening": {
+    "status": "done",
+    "signal": "none",
+    "forestShare": 0,
+    "layer": "gfc2020_v4",
+    "at": "2026-12-13T11:30:25.162Z",
+    "bbox": {
+     "minLat": 5.895,
+     "maxLat": 5.898,
+     "minLon": -6.528,
+     "maxLon": -6.525
+    },
+    "width": 34,
+    "height": 34,
+    "metresPerPixel": 9.822352941176844,
+    "assumedHa": null,
+    "centrePixel": false,
+    "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+    "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=5.895%2C-6.528%2C5.898%2C-6.525&WIDTH=34&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+   }
+  },
+  "KCP-004": {
+   "shape": "656770ec0a895db1",
+   "screening": {
+    "status": "done",
+    "signal": "none",
+    "forestShare": 0,
+    "layer": "gfc2020_v4",
+    "at": "2026-12-13T11:30:25.588Z",
+    "bbox": {
+     "minLat": 5.898,
+     "maxLat": 5.902,
+     "minLon": -6.536,
+     "maxLon": -6.532
+    },
+    "width": 45,
+    "height": 45,
+    "metresPerPixel": 9.895111111112218,
+    "assumedHa": null,
+    "centrePixel": false,
+    "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+    "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=5.898%2C-6.536%2C5.902%2C-6.532&WIDTH=45&HEIGHT=45&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+   }
+  },
+  "KCP-005": {
+   "shape": "499e4f60fbb7ee5c",
+   "screening": {
+    "status": "done",
+    "signal": "none",
+    "forestShare": 0,
+    "layer": "gfc2020_v4",
+    "at": "2026-12-13T11:30:26.052Z",
+    "bbox": {
+     "minLat": 5.899,
+     "maxLat": 5.901,
+     "minLon": -6.531,
+     "maxLon": -6.529
+    },
+    "width": 23,
+    "height": 23,
+    "metresPerPixel": 9.679999999998934,
+    "assumedHa": null,
+    "centrePixel": false,
+    "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+    "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=5.899%2C-6.531%2C5.901%2C-6.529&WIDTH=23&HEIGHT=23&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+   }
+  },
+  "KCP-006": {
+   "shape": "4f1a6e28390c7d84",
+   "screening": {
+    "status": "done",
+    "signal": "none",
+    "forestShare": 0,
+    "layer": "gfc2020_v4",
+    "at": "2026-12-13T11:30:26.478Z",
+    "bbox": {
+     "minLat": 5.899,
+     "maxLat": 5.901,
+     "minLon": -6.528,
+     "maxLon": -6.525
+    },
+    "width": 34,
+    "height": 23,
+    "metresPerPixel": 9.770322053194983,
+    "assumedHa": null,
+    "centrePixel": false,
+    "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+    "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=5.899%2C-6.528%2C5.901%2C-6.525&WIDTH=34&HEIGHT=23&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+   }
+  },
+  "RPS-001": {
+   "shape": "48541aef15991e86",
+   "screening": {
+    "status": "done",
+    "signal": "none",
+    "forestShare": 0,
+    "layer": "gfc2020_v4",
+    "at": "2026-12-13T11:30:19.292Z",
+    "bbox": {
+     "minLat": 0.845,
+     "maxLat": 0.848,
+     "minLon": 101.345,
+     "maxLon": 101.348
+    },
+    "width": 34,
+    "height": 34,
+    "metresPerPixel": 9.82235294117648,
+    "assumedHa": null,
+    "centrePixel": false,
+    "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+    "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=0.845%2C101.345%2C0.848%2C101.348&WIDTH=34&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+   }
+  },
+  "RPS-002": {
+   "shape": "024fdcbded48d2c2",
+   "screening": {
+    "status": "done",
+    "signal": "none",
+    "forestShare": 0,
+    "layer": "gfc2020_v4",
+    "at": "2026-12-13T11:30:19.751Z",
+    "bbox": {
+     "minLat": 0.845,
+     "maxLat": 0.848,
+     "minLon": 101.349,
+     "maxLon": 101.351
+    },
+    "width": 23,
+    "height": 34,
+    "metresPerPixel": 9.82235294117648,
+    "assumedHa": null,
+    "centrePixel": false,
+    "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+    "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=0.845%2C101.349%2C0.848%2C101.351&WIDTH=23&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+   }
+  },
+  "RPS-004": {
+   "shape": "a2ea691af7418194",
+   "screening": {
+    "status": "done",
+    "signal": "none",
+    "forestShare": 0,
+    "layer": "gfc2020_v4",
+    "at": "2026-12-13T11:30:20.192Z",
+    "bbox": {
+     "minLat": 0.848,
+     "maxLat": 0.852,
+     "minLon": 101.345,
+     "maxLon": 101.348
+    },
+    "width": 34,
+    "height": 45,
+    "metresPerPixel": 9.895111111111119,
+    "assumedHa": null,
+    "centrePixel": false,
+    "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+    "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=0.848%2C101.345%2C0.852%2C101.348&WIDTH=34&HEIGHT=45&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+   }
+  },
+  "RPS-006": {
+   "shape": "1c1d34249222d275",
+   "screening": {
+    "status": "done",
+    "signal": "none",
+    "forestShare": 0,
+    "layer": "gfc2020_v4",
+    "at": "2026-12-13T11:30:20.650Z",
+    "bbox": {
+     "minLat": 0.849,
+     "maxLat": 0.852,
+     "minLon": 101.352,
+     "maxLon": 101.355
+    },
+    "width": 34,
+    "height": 34,
+    "metresPerPixel": 9.82235294117648,
+    "assumedHa": null,
+    "centrePixel": false,
+    "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+    "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=0.849%2C101.352%2C0.852%2C101.355&WIDTH=34&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+   }
+  },
+  "SCU-001": {
+   "shape": "e5a6de04ed2eb88d",
+   "screening": {
+    "status": "done",
+    "signal": "none",
+    "forestShare": 0,
+    "layer": "gfc2020_v4",
+    "at": "2026-12-13T11:30:21.085Z",
+    "bbox": {
+     "minLat": 5.895,
+     "maxLat": 5.898,
+     "minLon": -6.555,
+     "maxLon": -6.553
+    },
+    "width": 23,
+    "height": 34,
+    "metresPerPixel": 9.822352941176844,
+    "assumedHa": null,
+    "centrePixel": false,
+    "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+    "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=5.895%2C-6.555%2C5.898%2C-6.553&WIDTH=23&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+   }
+  },
+  "SCU-002": {
+   "shape": "9f77b6d2e623a7ae",
+   "screening": {
+    "status": "done",
+    "signal": "none",
+    "forestShare": 0,
+    "layer": "gfc2020_v4",
+    "at": "2026-12-13T11:30:21.549Z",
+    "bbox": {
+     "minLat": 5.895,
+     "maxLat": 5.897,
+     "minLon": -6.551,
+     "maxLon": -6.549
+    },
+    "width": 23,
+    "height": 23,
+    "metresPerPixel": 9.680000000003233,
+    "assumedHa": null,
+    "centrePixel": false,
+    "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+    "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=5.895%2C-6.551%2C5.897%2C-6.549&WIDTH=23&HEIGHT=23&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+   }
+  },
+  "SCU-003": {
+   "shape": "9b0b31929ca0d443",
+   "screening": {
+    "status": "done",
+    "signal": "none",
+    "forestShare": 0,
+    "layer": "gfc2020_v4",
+    "at": "2026-12-13T11:30:21.975Z",
+    "bbox": {
+     "minLat": 5.895,
+     "maxLat": 5.898,
+     "minLon": -6.548,
+     "maxLon": -6.545
+    },
+    "width": 34,
+    "height": 34,
+    "metresPerPixel": 9.822352941176844,
+    "assumedHa": null,
+    "centrePixel": false,
+    "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+    "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=5.895%2C-6.548%2C5.898%2C-6.545&WIDTH=34&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+   }
+  },
+  "SCU-004": {
+   "shape": "721261eab0d477b1",
+   "screening": {
+    "status": "done",
+    "signal": "none",
+    "forestShare": 0,
+    "layer": "gfc2020_v4",
+    "at": "2026-12-13T11:30:22.449Z",
+    "bbox": {
+     "minLat": 5.898,
+     "maxLat": 5.902,
+     "minLon": -6.555,
+     "maxLon": -6.552
+    },
+    "width": 34,
+    "height": 45,
+    "metresPerPixel": 9.895111111112218,
+    "assumedHa": null,
+    "centrePixel": false,
+    "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+    "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=5.898%2C-6.555%2C5.902%2C-6.552&WIDTH=34&HEIGHT=45&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+   }
+  },
+  "SCU-005": {
+   "shape": "81b32dfd082dbed1",
+   "screening": {
+    "status": "done",
+    "signal": "none",
+    "forestShare": 0,
+    "layer": "gfc2020_v4",
+    "at": "2026-12-13T11:30:22.889Z",
+    "bbox": {
+     "minLat": 5.899,
+     "maxLat": 5.901,
+     "minLon": -6.551,
+     "maxLon": -6.549
+    },
+    "width": 23,
+    "height": 23,
+    "metresPerPixel": 9.679999999998934,
+    "assumedHa": null,
+    "centrePixel": false,
+    "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+    "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=5.899%2C-6.551%2C5.901%2C-6.549&WIDTH=23&HEIGHT=23&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+   }
+  },
+  "SCU-006": {
+   "shape": "3adc6e29f44ca295",
+   "screening": {
+    "status": "done",
+    "signal": "none",
+    "forestShare": 0,
+    "layer": "gfc2020_v4",
+    "at": "2026-12-13T11:30:23.353Z",
+    "bbox": {
+     "minLat": 5.898,
+     "maxLat": 5.901,
+     "minLon": -6.548,
+     "maxLon": -6.545
+    },
+    "width": 34,
+    "height": 34,
+    "metresPerPixel": 9.822352941176844,
+    "assumedHa": null,
+    "centrePixel": false,
+    "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+    "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=5.898%2C-6.548%2C5.901%2C-6.545&WIDTH=34&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+   }
+  },
+  "SCU-007": {
+   "shape": "d202b67331da5e39",
+   "screening": {
+    "status": "done",
+    "signal": "forest",
+    "forestShare": 1,
+    "layer": "gfc2020_v4",
+    "at": "2026-12-13T11:30:23.785Z",
+    "bbox": {
+     "minLat": 5.849,
+     "maxLat": 5.851,
+     "minLon": -7.151,
+     "maxLon": -7.149
+    },
+    "width": 23,
+    "height": 23,
+    "metresPerPixel": 9.679999999998934,
+    "assumedHa": null,
+    "centrePixel": false,
+    "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+    "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=5.849%2C-7.151%2C5.851%2C-7.149&WIDTH=23&HEIGHT=23&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+   }
+  },
+  "TPG-001": {
+   "shape": "d2d875f2c321fa71",
+   "screening": {
+    "status": "done",
+    "signal": "none",
+    "forestShare": 0,
+    "layer": "gfc2020_v4",
+    "at": "2026-12-13T11:30:11.051Z",
+    "bbox": {
+     "minLat": -12.455,
+     "maxLat": -12.452,
+     "minLon": -55.855,
+     "maxLon": -55.852
+    },
+    "width": 33,
+    "height": 34,
+    "metresPerPixel": 9.881880471083884,
+    "assumedHa": null,
+    "centrePixel": false,
+    "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+    "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=-12.455%2C-55.855%2C-12.452%2C-55.852&WIDTH=33&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+   }
+  },
+  "TPG-002": {
+   "shape": "8148cd936818e8ef",
+   "screening": {
+    "status": "done",
+    "signal": "none",
+    "forestShare": 0,
+    "layer": "gfc2020_v4",
+    "at": "2026-12-13T11:30:12.378Z",
+    "bbox": {
+     "minLat": -12.455,
+     "maxLat": -12.452,
+     "minLon": -55.852,
+     "maxLon": -55.848
+    },
+    "width": 44,
+    "height": 34,
+    "metresPerPixel": 9.881881651864727,
+    "assumedHa": null,
+    "centrePixel": false,
+    "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+    "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=-12.455%2C-55.852%2C-12.452%2C-55.848&WIDTH=44&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+   }
+  },
+  "TPG-003": {
+   "shape": "a1d9896725e76ef9",
+   "screening": {
+    "status": "done",
+    "signal": "none",
+    "forestShare": 0,
+    "layer": "gfc2020_v4",
+    "at": "2026-12-13T11:30:13.299Z",
+    "bbox": {
+     "minLat": -12.455,
+     "maxLat": -12.452,
+     "minLon": -55.848,
+     "maxLon": -55.845
+    },
+    "width": 33,
+    "height": 34,
+    "metresPerPixel": 9.881880185409248,
+    "assumedHa": null,
+    "centrePixel": false,
+    "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+    "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=-12.455%2C-55.848%2C-12.452%2C-55.845&WIDTH=33&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+   }
+  },
+  "TPG-004": {
+   "shape": "2c59b7144f75432b",
+   "screening": {
+    "status": "done",
+    "signal": "none",
+    "forestShare": 0,
+    "layer": "gfc2020_v4",
+    "at": "2026-12-13T11:30:13.731Z",
+    "bbox": {
+     "minLat": -12.451,
+     "maxLat": -12.449,
+     "minLon": -55.855,
+     "maxLon": -55.852
+    },
+    "width": 33,
+    "height": 23,
+    "metresPerPixel": 9.882023820294263,
+    "assumedHa": null,
+    "centrePixel": false,
+    "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+    "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=-12.451%2C-55.855%2C-12.449%2C-55.852&WIDTH=33&HEIGHT=23&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+   }
+  },
+  "TPG-005": {
+   "shape": "b85f8cd240e139cf",
+   "screening": {
+    "status": "done",
+    "signal": "none",
+    "forestShare": 0,
+    "layer": "gfc2020_v4",
+    "at": "2026-12-13T11:30:14.194Z",
+    "bbox": {
+     "minLat": -12.452,
+     "maxLat": -12.448,
+     "minLon": -55.852,
+     "maxLon": -55.848
+    },
+    "width": 44,
+    "height": 45,
+    "metresPerPixel": 9.895111111110023,
+    "assumedHa": null,
+    "centrePixel": false,
+    "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+    "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=-12.452%2C-55.852%2C-12.448%2C-55.848&WIDTH=44&HEIGHT=45&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+   }
+  },
+  "TPG-006": {
+   "shape": "0d7c530f86546a8f",
+   "screening": {
+    "status": "done",
+    "signal": "none",
+    "forestShare": 0,
+    "layer": "gfc2020_v4",
+    "at": "2026-12-13T11:30:14.650Z",
+    "bbox": {
+     "minLat": -12.451,
+     "maxLat": -12.449,
+     "minLon": -55.848,
+     "maxLon": -55.845
+    },
+    "width": 33,
+    "height": 23,
+    "metresPerPixel": 9.882024829376359,
+    "assumedHa": null,
+    "centrePixel": false,
+    "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+    "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=-12.451%2C-55.848%2C-12.449%2C-55.845&WIDTH=33&HEIGHT=23&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+   }
+  },
+  "TPG-007": {
+   "shape": "34dd23907605494e",
+   "screening": {
+    "status": "done",
+    "signal": "none",
+    "forestShare": 0,
+    "layer": "gfc2020_v4",
+    "at": "2026-12-13T11:30:15.093Z",
+    "bbox": {
+     "minLat": -12.448,
+     "maxLat": -12.445,
+     "minLon": -55.855,
+     "maxLon": -55.852
+    },
+    "width": 33,
+    "height": 34,
+    "metresPerPixel": 9.882169163451639,
+    "assumedHa": null,
+    "centrePixel": false,
+    "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+    "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=-12.448%2C-55.855%2C-12.445%2C-55.852&WIDTH=33&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+   }
+  },
+  "TPG-008": {
+   "shape": "1a1670dcc0d7b035",
+   "screening": {
+    "status": "done",
+    "signal": "none",
+    "forestShare": 0,
+    "layer": "gfc2020_v4",
+    "at": "2026-12-13T11:30:15.562Z",
+    "bbox": {
+     "minLat": -12.448,
+     "maxLat": -12.445,
+     "minLon": -55.852,
+     "maxLon": -55.849
+    },
+    "width": 33,
+    "height": 34,
+    "metresPerPixel": 9.882165508994449,
+    "assumedHa": null,
+    "centrePixel": false,
+    "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
+    "imageUrl": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=gfc2020_v4&STYLES=&CRS=EPSG%3A4326&BBOX=-12.448%2C-55.852%2C-12.445%2C-55.849&WIDTH=33&HEIGHT=34&FORMAT=image%2Fpng&TRANSPARENT=TRUE"
+   }
+  }
+ }
+}

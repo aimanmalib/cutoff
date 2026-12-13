@@ -117,6 +117,18 @@ export interface ShipmentStore {
   auditFor(subject: string | null, limit: number): Promise<AuditRow[]>;
   getSettings(): Promise<Record<string, string>>;
   putSetting(name: string, value: string): Promise<void>;
+  /** Replaces one plot's stored 2020 screening («Re-run live» on the sample). */
+  setScreening(plotId: string, screening: StoredScreening): Promise<void>;
+  /** Deletes every row «Load sample» stored (is_sample = 1) and what hangs off it; returns how many of each. */
+  removeSample(): Promise<SampleRemoved>;
+}
+
+export interface SampleRemoved {
+  suppliers: number;
+  sets: number;
+  plots: number;
+  links: number;
+  evidence: number;
 }
 
 const iso = (v: unknown): string => (v instanceof Date ? v.toISOString() : typeof v === 'string' ? new Date(v.replace(' ', 'T') + (/[zZ+]/.test(v) ? '' : 'Z')).toISOString() : '');
@@ -317,6 +329,31 @@ export function sqlShipmentStore(sql: SqlLike, newId: () => string = () => crypt
     async getSettings() {
       const { rows } = await run<{ name: string; value: string }>('SELECT name, value FROM setting');
       return Object.fromEntries(rows.map((r) => [r.name, r.value]));
+    },
+    async setScreening(plotId, screening) {
+      await run('UPDATE plot SET screening = ? WHERE id = ?', JSON.stringify(screening), plotId);
+    },
+    async removeSample() {
+      // No foreign keys in Forge SQL (deletes do not cascade): children first, each counted before it goes.
+      const ids = (await run<{ id: string }>('SELECT id FROM plot_set WHERE is_sample = 1')).rows.map((r) => r.id);
+      const count = async (q: string, ...a: unknown[]) => Number((await run<{ n: number }>(q, ...a)).rows[0]?.n ?? 0);
+      const out: SampleRemoved = { suppliers: 0, sets: ids.length, plots: 0, links: 0, evidence: 0 };
+      if (ids.length) {
+        const inSets = `(${marks(ids.length)})`;
+        const inPlots = `(SELECT id FROM plot WHERE plot_set_id IN ${inSets})`;
+        out.evidence = await count(`SELECT COUNT(*) AS n FROM evidence WHERE plot_id IN ${inPlots}`, ...ids);
+        out.links = await count(`SELECT COUNT(*) AS n FROM shipment_link WHERE plot_set_id IN ${inSets}`, ...ids);
+        out.plots = await count(`SELECT COUNT(*) AS n FROM plot WHERE plot_set_id IN ${inSets}`, ...ids);
+        await run(`DELETE FROM evidence WHERE plot_id IN ${inPlots}`, ...ids);
+        await run(`DELETE FROM shipment_link WHERE plot_set_id IN ${inSets}`, ...ids);
+        await run(`DELETE FROM plot WHERE plot_set_id IN ${inSets}`, ...ids);
+        await run(`DELETE FROM plot_set_file WHERE plot_set_id IN ${inSets}`, ...ids);
+        await run(`DELETE FROM plot_set WHERE id IN ${inSets}`, ...ids);
+      }
+      const orphan = 'FROM supplier WHERE is_sample = 1 AND id NOT IN (SELECT supplier_id FROM plot_set)';
+      out.suppliers = await count(`SELECT COUNT(*) AS n ${orphan}`);
+      await run(`DELETE ${orphan}`);
+      return out;
     },
     async putSetting(name, value) {
       await run('INSERT INTO setting (name, value) VALUES (?, ?) ON DUPLICATE KEY UPDATE value = ?, updated_at = CURRENT_TIMESTAMP(3)', name, value, value);

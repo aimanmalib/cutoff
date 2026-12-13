@@ -149,6 +149,8 @@ export function pathOf(plot: Plot, project: (lon: number, lat: number) => [numbe
 /** «Use an example plot»: synthetic shapes from config/sample.json (not real farms), so the page can be tried without a file. */
 const { _note: _exampleNote, ...example } = sample.pageExample;
 export const EXAMPLE = JSON.stringify(example, null, 2);
+/** Key of the Jira project «Load sample» creates or reuses (config/sample.json). */
+export const SAMPLE_PROJECT_KEY: string = sample.project.key;
 
 // ---- «Save plot set» (PELAN C7): the checked set goes to the resolver in chunks of at most transport.chunkMaxBytes ----
 

@@ -3,13 +3,13 @@ import type { Finding } from '../../engine/index.js';
 import type { AuditRow, EvidenceRow, LinkRow, NewPlot, NewSet, PlotGeometry, PlotRow, SetSummary, ShipmentStore } from './shipment-store.js';
 
 export function memoryShipmentStore(newId: () => string = counter(), now: () => Date = () => new Date()): ShipmentStore & { dump(): unknown } {
-  const sets = new Map<string, SetSummary & { findings: Finding[] }>();
+  const sets = new Map<string, SetSummary & { findings: Finding[]; isSample?: boolean }>();
   const plots = new Map<string, PlotRow & { geometry: NewPlot }>();
   const links = new Map<string, LinkRow[]>();
   const evidence: EvidenceRow[] = [];
   const audit: AuditRow[] = [];
   const settings = new Map<string, string>();
-  const plain = ({ findings: _f, ...s }: SetSummary & { findings: Finding[] }): SetSummary => s;
+  const plain = ({ findings: _f, isSample: _s, ...s }: SetSummary & { findings: Finding[]; isSample?: boolean }): SetSummary => s;
 
   return {
     async createSet(set: NewSet) {
@@ -25,6 +25,7 @@ export function memoryShipmentStore(newId: () => string = counter(), now: () => 
         status: 'saving',
         createdAt: now().toISOString(),
         findings: set.findings,
+        isSample: set.isSample,
       });
       return id;
     },
@@ -112,6 +113,24 @@ export function memoryShipmentStore(newId: () => string = counter(), now: () => 
     },
     async putSetting(name, value) {
       settings.set(name, value);
+    },
+    async setScreening(plotId, screening) {
+      const p = plots.get(plotId);
+      if (p) p.screening = screening;
+    },
+    async removeSample() {
+      const ids = new Set([...sets.values()].filter((s) => s.isSample).map((s) => s.id));
+      const gone = [...plots.values()].filter((p) => ids.has(p.setId)).map((p) => p.id);
+      const out = { suppliers: new Set([...sets.values()].filter((s) => ids.has(s.id)).map((s) => `${s.supplier}|${s.country}`)).size, sets: ids.size, plots: gone.length, links: 0, evidence: 0 };
+      for (const [issue, list] of links) {
+        const kept = list.filter((l) => !ids.has(l.setId));
+        out.links += list.length - kept.length;
+        links.set(issue, kept);
+      }
+      for (let i = evidence.length - 1; i >= 0; i--) if (gone.includes(evidence[i]!.plotId)) (evidence.splice(i, 1), out.evidence++);
+      for (const id of gone) plots.delete(id);
+      for (const id of ids) sets.delete(id);
+      return out;
     },
     dump: () => ({ sets: sets.size, plots: plots.size, links: Object.fromEntries(links), evidence: evidence.length, audit: audit.length }),
   };

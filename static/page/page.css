@@ -148,3 +148,27 @@ button.cutoff-row[aria-current='true'] { background: var(--ds-background-selecte
 /* Save plot set (C7): one quiet row under the progress line, the status sentence beside the button. */
 .cutoff-save { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-100, 8px) var(--ds-space-200, 16px); margin-bottom: var(--ds-space-300, 24px); }
 .cutoff-save p { flex: 1 1 16rem; min-width: 0; }
+
+/* Shared with the panel and admin (they load this file first): button rows and the one-step confirmation. */
+.cutoff-buttons { display: flex; flex-wrap: wrap; gap: var(--ds-space-100, 8px); }
+.cutoff-confirm { display: grid; gap: var(--ds-space-150, 12px); padding: var(--ds-space-200, 16px); border: 1px solid var(--ds-border, #091e4224); border-radius: var(--ds-radius-medium, 6px); }
+.cutoff-confirm ul, .cutoff-history ul { margin: 0; padding-left: var(--ds-space-250, 20px); display: grid; gap: var(--ds-space-075, 6px); overflow-wrap: anywhere; }
+
+/* Sample data strip (C9): a quiet bordered region under the page lead; the shipment list carries the three decisions. */
+.cutoff-sample {
+  display: grid; gap: var(--ds-space-200, 16px); max-width: 68ch; margin-bottom: var(--ds-space-400, 32px);
+  padding: var(--ds-space-200, 16px) var(--ds-space-250, 20px);
+  border: 1px solid var(--ds-border, #091e4224); border-radius: var(--ds-radius-medium, 6px);
+}
+.cutoff-sample-text { display: grid; gap: var(--ds-space-075, 6px); }
+.cutoff-sample-title { font: var(--ds-font-heading-small, normal 653 1rem/1.25rem system-ui, sans-serif); text-wrap: balance; }
+.cutoff-sample-list { display: grid; gap: var(--ds-space-100, 8px); }
+.cutoff-sample-list ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ds-border, #091e4224); }
+.cutoff-sample-list li {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-050, 4px) var(--ds-space-150, 12px);
+  padding: var(--ds-space-100, 8px) 0; border-bottom: 1px solid var(--ds-border, #091e4224);
+}
+.cutoff-sample-summary { flex: 1 1 10rem; min-width: 0; overflow-wrap: anywhere; }
+.cutoff-sample-pick { gap: var(--ds-space-100, 8px); }
+.cutoff-sample-pick label { margin-top: 0; }
+.cutoff-sample .cutoff-confirm h3 { margin: 0; }
