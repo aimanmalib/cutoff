@@ -3,7 +3,8 @@
 ## MULA DI SINI
 - **Potongan seterusnya: C13h** — deploy laman `v0.2.0` (pratonton; `df -h /` dahulu; `cd site && bash deploy/deploy.sh v0.2.0`),
   WebKit iPhone 13 pratonton tanpa limpahan, `~/bin/meta-awam https://cutoff.sasateguh.com/` rc 0. R1 hanya bila muat sebelum
-  beku Kha 17 Dis 08:00 MYT.
+  beku Kha 17 Dis 08:00 MYT. Video `/` (D50): URL YouTube wakil `k-8e11323f` → `site/kit.config.json` `video` (pemain
+  `components/kit/video.tsx`, `lib/video.ts`); kosong = poster `public/video/poster.jpg` + nota.
 - **Laman C13 ✅ (D49):** `/` (`app/(site)/page.tsx`), `/try` (`components/check/{checker,results,plot-map,texts,verdict-mark}`,
   `lib/engine.ts`), `/judges` (`components/judges/guide.tsx` atas `site/content/judges.md`), `/deck` (`app/deck/route.ts`, 404
   semasa menunggu). Enjin laman = `src/site/bundle.ts` → `node scripts/jana-laman.mjs` (bundle, `forest-tile.bin`, borders,

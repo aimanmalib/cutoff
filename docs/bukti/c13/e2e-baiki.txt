@@ -1,0 +1,41 @@
+# C13 fix (video embed + Malay toast) — Depot Sandbox (berat --hanya sandbox, git archive HEAD 28f1caf site/), 13 Dec 2026
+
+Running 36 tests using 1 worker
+
+[1/36] [webkit-iphone13] › tests/e2e/floor.spec.ts:10:3 › floor /
+[2/36] [webkit-iphone13] › tests/e2e/floor.spec.ts:10:3 › floor /try
+[3/36] [webkit-iphone13] › tests/e2e/floor.spec.ts:10:3 › floor /judges
+[4/36] [webkit-iphone13] › tests/e2e/floor.spec.ts:30:1 › floor: end states of the checker at 320 px (answer, opened source, error)
+[5/36] [webkit-iphone13] › tests/e2e/judge-path.spec.ts:10:1 › first screen: one sentence names the problem, one primary action, the forest map counting a plot
+[6/36] [webkit-iphone13] › tests/e2e/judge-path.spec.ts:44:1 › judge path: home → checker → every example gives the answer the engine gives
+[7/36] [webkit-iphone13] › tests/e2e/judge-path.spec.ts:69:1 › checker: an empty file is refused with a sentence that says what to do; a source opens with its quote
+[8/36] [webkit-iphone13] › tests/e2e/judge-path.spec.ts:85:1 › checker in Malay: app texts in Malay, answer stamped
+[9/36] [webkit-iphone13] › tests/e2e/judge-path.spec.ts:101:1 › judges' guide: the numbers table and the install line
+[10/36] [webkit-iphone13] › tests/e2e/launch.spec.ts:13:5 › waiting mode (before site.publicAt) › / is the waiting page, noindex
+[11/36] [webkit-iphone13] › tests/e2e/launch.spec.ts:13:5 › waiting mode (before site.publicAt) › /try is the waiting page, noindex
+[12/36] [webkit-iphone13] › tests/e2e/launch.spec.ts:13:5 › waiting mode (before site.publicAt) › /judges is the waiting page, noindex
+[13/36] [webkit-iphone13] › tests/e2e/launch.spec.ts:23:3 › waiting mode (before site.publicAt) › raw HTML carries the share card, description and noindex; robots.txt lets preview bots in
+[14/36] [webkit-iphone13] › tests/e2e/launch.spec.ts:41:3 › waiting mode (before site.publicAt) › visual floor: brand mark, a real image, four sections, no overflow at 320 px, both languages
+[15/36] [webkit-iphone13] › tests/e2e/launch.spec.ts:66:3 › waiting mode (before site.publicAt) › the preview token opens the full site, drops itself from the address, and stays noindex
+[16/36] [webkit-iphone13] › tests/e2e/launch.spec.ts:82:3 › waiting mode (before site.publicAt) › a wrong token is the waiting page, with no hint
+[17/36] [webkit-iphone13] › tests/e2e/launch.spec.ts:88:3 › waiting mode (before site.publicAt) › the slides are not served before the switch
+[18/36] [webkit-iphone13] › tests/e2e/launch.spec.ts:94:3 › public mode (after site.publicAt) › pages are the full site and indexable
+[19/36] [chromium-1440] › tests/e2e/floor.spec.ts:10:3 › floor /
+[20/36] [chromium-1440] › tests/e2e/floor.spec.ts:10:3 › floor /try
+[21/36] [chromium-1440] › tests/e2e/floor.spec.ts:10:3 › floor /judges
+[22/36] [chromium-1440] › tests/e2e/floor.spec.ts:30:1 › floor: end states of the checker at 320 px (answer, opened source, error)
+[23/36] [chromium-1440] › tests/e2e/judge-path.spec.ts:10:1 › first screen: one sentence names the problem, one primary action, the forest map counting a plot
+[24/36] [chromium-1440] › tests/e2e/judge-path.spec.ts:44:1 › judge path: home → checker → every example gives the answer the engine gives
+[25/36] [chromium-1440] › tests/e2e/judge-path.spec.ts:69:1 › checker: an empty file is refused with a sentence that says what to do; a source opens with its quote
+[26/36] [chromium-1440] › tests/e2e/judge-path.spec.ts:85:1 › checker in Malay: app texts in Malay, answer stamped
+[27/36] [chromium-1440] › tests/e2e/judge-path.spec.ts:101:1 › judges' guide: the numbers table and the install line
+[28/36] [chromium-1440] › tests/e2e/launch.spec.ts:13:5 › waiting mode (before site.publicAt) › / is the waiting page, noindex
+[29/36] [chromium-1440] › tests/e2e/launch.spec.ts:13:5 › waiting mode (before site.publicAt) › /try is the waiting page, noindex
+[30/36] [chromium-1440] › tests/e2e/launch.spec.ts:13:5 › waiting mode (before site.publicAt) › /judges is the waiting page, noindex
+[31/36] [chromium-1440] › tests/e2e/launch.spec.ts:23:3 › waiting mode (before site.publicAt) › raw HTML carries the share card, description and noindex; robots.txt lets preview bots in
+[32/36] [chromium-1440] › tests/e2e/launch.spec.ts:41:3 › waiting mode (before site.publicAt) › visual floor: brand mark, a real image, four sections, no overflow at 320 px, both languages
+[33/36] [chromium-1440] › tests/e2e/launch.spec.ts:66:3 › waiting mode (before site.publicAt) › the preview token opens the full site, drops itself from the address, and stays noindex
+[34/36] [chromium-1440] › tests/e2e/launch.spec.ts:82:3 › waiting mode (before site.publicAt) › a wrong token is the waiting page, with no hint
+[35/36] [chromium-1440] › tests/e2e/launch.spec.ts:88:3 › waiting mode (before site.publicAt) › the slides are not served before the switch
+[36/36] [chromium-1440] › tests/e2e/launch.spec.ts:94:3 › public mode (after site.publicAt) › pages are the full site and indexable
+  36 passed (42.8s)
