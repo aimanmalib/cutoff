@@ -89,7 +89,7 @@ test('a user who may not create projects picks one (Malay), and «Re-run live» 
   await expect(strip.getByRole('heading', { name: fillT(ms.sample.loaded, { project: 'OPS' }) })).toBeVisible({ timeout: 30_000 });
   await expect(strip.locator('.cutoff-sample-list li').first()).toContainText('OPS-');
 
-  const screened = data.sets.flatMap((s) => s.plots).filter((p) => p.screening).length;
+  const screened = (data.sets as { plots: { screening: unknown }[] }[]).flatMap((s) => s.plots).filter((p) => p.screening).length;
   await strip.getByRole('button', { name: ms.sample.rescreen }).click();
   await expect(page.getByTestId('sample-status')).toHaveText(fillT(ms.sample.rescreened, { done: screened, total: screened }), { timeout: 90_000 });
   await noSideScroll(page, 'rescreened');
