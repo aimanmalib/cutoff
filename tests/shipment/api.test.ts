@@ -213,4 +213,31 @@ describe('admin page', () => {
   it('a stored value outside the bounds falls back to config', () => {
     expect(api.settingsOf({ evidenceSharePct: '900', layer: 'nope' }, config)).toEqual({ layer: config.screening.layer, evidenceSharePct: config.screening.evidenceSharePct });
   });
+  it('names who acted in history, evidence and admin activity (PRD §5.5); a failed lookup leaves the ids', async () => {
+    const { deps } = setup();
+    const asked: string[][] = [];
+    deps.people = async (ids) => {
+      asked.push(ids);
+      return Object.fromEntries(ids.map((id) => [id, `Name of ${id}`]));
+    };
+    const { setId } = await saveSet(deps, [plot(0, 0.29)]);
+    await api.linkSet({ setId }, panelCaller, deps);
+    let state = await api.panel(null, panelCaller, deps);
+    await api.addEvidence({ plotId: state.plots[0]!.id, note: 'Land title on file.' }, { ...panelCaller, accountId: 'acc-2' }, deps);
+    state = await api.panel(null, panelCaller, deps);
+    expect(asked.at(-1)!.sort()).toEqual(['acc-1', 'acc-2']);
+    expect(state.names).toEqual({ 'acc-1': 'Name of acc-1', 'acc-2': 'Name of acc-2' });
+    expect((await api.adminState(null, adminCaller, deps)).names).toHaveProperty('acc-1', 'Name of acc-1');
+    deps.people = async () => {
+      throw new Error('HTTP 403');
+    };
+    expect((await api.panel(null, panelCaller, deps)).names).toEqual({});
+  });
+
+  it('offers at most decision.setsOffered sets for linking', async () => {
+    const { deps } = setup();
+    for (let i = 0; i < 3; i++) await saveSet(deps, [plot(0, null)]);
+    const limited = { ...deps, config: { ...deps.config, decision: { ...deps.config.decision, setsOffered: 2 } } };
+    expect((await api.panel(null, panelCaller, limited)).available).toHaveLength(2);
+  });
 });

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import sources from '../config/sources.json' with { type: 'json' };
+import en from '../locales/en.json' with { type: 'json' };
 
 // Every citation the app shows must be a verbatim quote from evidence stored in the repo (docs/bukti/c3).
 // Whitespace is ignored because PDF and HTML extraction break lines in different places.
@@ -11,6 +12,7 @@ const squash = (s: string) => s.replace(/\s+/g, '');
 type Cite = { doc: string; at: string; quote: string };
 const docs = sources.documents as Record<string, { title: string; url: string; evidence: string }>;
 const checks = sources.checks as Record<string, { basis: string; cite: Cite[] }>;
+const reasons = Object.fromEntries(Object.entries(sources.reasons).filter(([k]) => !k.startsWith('_'))) as Record<string, { basis: string; cite: Cite[] }>;
 const evidence = (doc: string) => squash(readFileSync(root + docs[doc]!.evidence, 'utf8'));
 
 describe('config/sources.json', () => {
@@ -34,7 +36,16 @@ describe('config/sources.json', () => {
     }
   });
 
+  it('cites a source for every shipment reason that is not a geometry check (PRD §5.5)', () => {
+    expect(Object.keys(reasons).sort()).toEqual(Object.keys(en.panel.reason).sort());
+    for (const [code, r] of Object.entries(reasons)) {
+      expect(r.basis, code).toBe('official');
+      expect(r.cite.length, code).toBeGreaterThan(0);
+    }
+  });
+
   const all: [string, Cite][] = [
+    ...Object.entries(reasons).flatMap(([id, c]) => c.cite.map((x): [string, Cite] => [id, x])),
     ...Object.entries(checks).flatMap(([id, c]) => c.cite.map((x): [string, Cite] => [id, x])),
     ...sources.screening.cite.map((x): [string, Cite] => ['screening', x]),
   ];

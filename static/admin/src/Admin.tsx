@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import Button from '@atlaskit/button/new';
 import type { AuditRow } from '../../../src/storage/shipment-store.js';
 import { call, messageOf } from '../../shared/src/call.js';
+import { whoLabel } from '../../shared/src/who.js';
 import { fill } from '../../page/src/model.js';
 import type { Strings } from '../../page/src/i18n.js';
 
@@ -13,9 +14,10 @@ interface AdminState {
   layers: string[];
   bounds: { min: number; max: number; step: number };
   audit: AuditRow[];
+  names: Record<string, string>;
 }
 
-export function Admin({ s, lang }: { s: Strings; lang: string }) {
+export function Admin({ s, lang, accountId }: { s: Strings; lang: string; accountId: string | null }) {
   const [state, setState] = useState<AdminState | null>(null);
   const [layer, setLayer] = useState('');
   const [pct, setPct] = useState('');
@@ -107,7 +109,11 @@ export function Admin({ s, lang }: { s: Strings; lang: string }) {
               <ul className="cutoff-activity">
                 {state.audit.map((a, i) => (
                   <li key={i}>
-                    {fill(s.admin.entry, { action: (s.admin.action as Record<string, string>)[a.action] ?? a.action, at: new Date(a.at).toLocaleString(lang) })}
+                    {fill(s.admin.entry, {
+                      action: (s.admin.action as Record<string, string>)[a.action] ?? a.action,
+                      who: whoLabel(a.account, state.names, accountId, { you: s.panel.evidence.you, unknown: s.panel.history.unknown }),
+                      at: new Date(a.at).toLocaleString(lang),
+                    })}
                   </li>
                 ))}
               </ul>

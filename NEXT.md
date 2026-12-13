@@ -4,7 +4,8 @@
 - **Potongan seterusnya: C8** (PELAN baris C8): Eksport GeoJSON bersih satu fail setiap negara pengeluaran (`splitByCountry` dalam
   `engine/split.ts` sedia ada) + ringkasan bukti halaman cetak; butang «Export» → toast «Exported», tiada «Submit». Ujian bentuk fail:
   G1/G2/G8 lulus atas keluaran sendiri. Tempat semula jadi: panel C7 (set dipaut) dan/atau halaman C6.
-- **Panel + admin C7 (D39):** `static/panel/` (Panel, ShipmentReasons, PanelMap, FollowUps, PlotSets) · `static/admin/` · resolver
+- **Panel + admin C7 (D39, D40):** sumber sebab bukan-semakan = `config/sources.json` → `reasons`; pelaku = `static/shared/src/who.ts` + resolver `people` (skop `read:jira-user`).
+   `static/panel/` (Panel, ShipmentReasons, PanelMap, FollowUps, PlotSets) · `static/admin/` · resolver
   `src/shipment-api.ts` (`SHIPMENT_FUNCTIONS`, kunci `set.*`, `shipment.*`, `admin.*`) · storan `src/storage/shipment-store.ts` (SQL) +
   `memory-store.ts` · keputusan `engine/decision.ts` · config `decision`/`admin` dalam `config/rules.json`. Pratonton `/panel/?issue=N`,
   `/admin/`; e2e `tests/e2e/panel.spec.ts` (`C7_BUKTI_DIR=<folder>` simpan tangkapan).

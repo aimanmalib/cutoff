@@ -89,7 +89,8 @@
         "evidence.add": "Recorded evidence",
         "tasks.create": "Created follow-up tasks"
       },
-      "entry": "{action} on {at}"
+      "entry": "{action} by {who} on {at}",
+      "unknown": "an unknown user"
     },
     "errorAction": "That did not work: {error}"
   },
@@ -443,6 +444,6 @@
       "tasks.create": "Created follow-up tasks",
       "admin.save": "Changed settings"
     },
-    "entry": "{action} on {at}"
+    "entry": "{action} by {who} on {at}"
   }
 }

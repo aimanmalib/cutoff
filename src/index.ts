@@ -17,7 +17,7 @@ import { sqlProbe, type SqlLike } from './storage/probe.js';
 import { MIGRATIONS } from './storage/schema.js';
 import { sqlShipmentStore } from './storage/shipment-store.js';
 import { taskText } from './follow-up-text.js';
-import { createSubtasks, type RequestJira } from './jira.js';
+import { createSubtasks, displayNames, type RequestJira } from './jira.js';
 import * as shipment from './shipment-api.js';
 import { shipmentConfig } from './shipment-config.js';
 
@@ -33,14 +33,13 @@ resolverApp.define('hello', ({ context }) => {
 });
 // Shipment panel, admin page and «Save plot set» (PELAN C7): pure functions in src/shipment-api.ts over Forge SQL.
 const store = sqlShipmentStore(sql as unknown as SqlLike);
+const asUserRequest: RequestJira = async (path, init) => asUser().requestJira(assumeTrustedRoute(path), init);
 const shipmentDeps = (): shipment.ShipmentDeps => ({
   store,
   config: shipmentConfig(),
   taskText,
-  createSubtasks: (issueKey, tasks) => {
-    const request: RequestJira = async (path, init) => asUser().requestJira(assumeTrustedRoute(path), init);
-    return createSubtasks(request, issueKey, tasks);
-  },
+  createSubtasks: (issueKey, tasks) => createSubtasks(asUserRequest, issueKey, tasks),
+  people: (ids) => displayNames(asUserRequest, ids),
   ready: ensureSchema,
 });
 

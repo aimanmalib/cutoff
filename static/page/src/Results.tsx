@@ -225,33 +225,36 @@ export function Reason({ s, r, aside, context, children }: { s: Strings; r: Chec
       {context}
       <p>{reason}</p>
       {fix && <p className="cutoff-fix">{fix}</p>}
-      {r.basis === 'good-practice' ? (
-        <p className="cutoff-hint">{s.page.detail.goodPractice}</p>
-      ) : (
-        r.cite.length > 0 && (
-          <details className="cutoff-cite">
-            <summary>
-              {s.page.detail.source}: {r.cite.map((c) => `${shortDoc(c.doc)} ${c.at}`).join('; ')}
-            </summary>
-            {r.cite.map((c, i) => (
-              <blockquote key={i} lang="en">
-                <p>{c.quote}</p>
-                <footer>
-                  {documents[c.doc]?.title ?? c.doc}, {c.at}.{' '}
-                  {documents[c.doc]?.url && (
-                    <a href={documents[c.doc]!.url} target="_blank" rel="noreferrer">
-                      {s.page.detail.open}
-                    </a>
-                  )}
-                  <span className="cutoff-hint"> {s.page.detail.officialQuote}</span>
-                </footer>
-              </blockquote>
-            ))}
-          </details>
-        )
-      )}
+      <Citations s={s} basis={r.basis} cite={r.cite} />
       {children}
     </li>
+  );
+}
+
+/** «Source: …» with the verbatim quotes behind it, or the good-practice note when there is no legal source. */
+export function Citations({ s, basis, cite }: { s: Strings; basis: string; cite: readonly CheckResult['cite'][number][] }) {
+  if (basis === 'good-practice') return <p className="cutoff-hint">{s.page.detail.goodPractice}</p>;
+  if (cite.length === 0) return null;
+  return (
+    <details className="cutoff-cite">
+      <summary>
+        {s.page.detail.source}: {cite.map((c) => `${shortDoc(c.doc)} ${c.at}`).join('; ')}
+      </summary>
+      {cite.map((c, i) => (
+        <blockquote key={i} lang="en">
+          <p>{c.quote}</p>
+          <footer>
+            {documents[c.doc]?.title ?? c.doc}, {c.at}.{' '}
+            {documents[c.doc]?.url && (
+              <a href={documents[c.doc]!.url} target="_blank" rel="noreferrer">
+                {s.page.detail.open}
+              </a>
+            )}
+            <span className="cutoff-hint"> {s.page.detail.officialQuote}</span>
+          </footer>
+        </blockquote>
+      ))}
+    </details>
   );
 }
 

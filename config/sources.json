@@ -124,6 +124,37 @@
       ]
     }
   },
+  "reasons": {
+    "_note": "Citations for the shipment reasons that are not geometry checks (PRD §5.5, engine/decision.ts ReasonCode). Same rules as checks: verbatim quotes from docs/bukti/c3.",
+    "noLink": {
+      "basis": "official",
+      "cite": [
+        { "doc": "faq", "at": "FAQ 1.3, p. 13", "quote": "the operator needs to ensure that all plots of land involved in a shipment are identified" },
+        { "doc": "eudr", "at": "Article 9(1), point (d)", "quote": "the geolocation of all plots of land where the relevant commodities that the relevant product contains, or has been made using, were produced" }
+      ]
+    },
+    "screeningMissing": {
+      "basis": "official",
+      "cite": [
+        { "doc": "eudr", "at": "Article 2, point (13)", "quote": "that the relevant products contain, have been fed with or have been made using, relevant commodities that were produced on land that has not been subject to deforestation after 31 December, 2020" },
+        { "doc": "faq", "at": "FAQ, p. 90", "quote": "Maps made available by the EU Observatory may be used for risk assessment." }
+      ]
+    },
+    "screeningUnavailable": {
+      "basis": "official",
+      "cite": [
+        { "doc": "eudr", "at": "Article 2, point (13)", "quote": "that the relevant products contain, have been fed with or have been made using, relevant commodities that were produced on land that has not been subject to deforestation after 31 December, 2020" },
+        { "doc": "faq", "at": "FAQ, p. 90", "quote": "Maps made available by the EU Observatory may be used for risk assessment." }
+      ]
+    },
+    "forestNoEvidence": {
+      "basis": "official",
+      "cite": [
+        { "doc": "eudr", "at": "Article 2, point (13)", "quote": "that the relevant products contain, have been fed with or have been made using, relevant commodities that were produced on land that has not been subject to deforestation after 31 December, 2020" },
+        { "doc": "faq", "at": "FAQ, p. 90", "quote": "the fact that the geolocation provided falls within an area considered as forest does not automatically lead to a conclusion of non-compliance." }
+      ]
+    }
+  },
   "screening": {
     "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision.",
     "attribution": "Bourgoin, Clement; Achard, Frederic; Beuchle, Rene; Carboni, Silvia; Carreiras, Joao; Marinelli, Daniele; Rotllan-Puig, Xavier; Simonetti, Dario; Colditz, Rene (2026): Global map of forest cover 2020 - version 4. European Commission, Joint Research Centre [Dataset] doi: 10.2905/JRC.3KATEH8 PID: http://data.europa.eu/89h/cf7c49ea-8f00-4c5a-bd40-6f25dc341580",

@@ -45,3 +45,13 @@ export async function createSubtasks(request: RequestJira, issueKey: string, tas
   if (!res.ok && !(out.issues?.length ?? 0)) throw new Error(`sub-tasks: HTTP ${res.status}`);
   return (out.issues ?? []).map((i) => i.key);
 }
+
+/** Display names for account ids (GET /rest/api/3/user/bulk, scope read:jira-user), as the signed-in user may see them. */
+export async function displayNames(request: RequestJira, accountIds: readonly string[]): Promise<Record<string, string>> {
+  if (accountIds.length === 0) return {};
+  const query = accountIds.map((id) => `accountId=${encodeURIComponent(id)}`).join('&');
+  const res = await request(`/rest/api/3/user/bulk?${query}&maxResults=${accountIds.length}`);
+  if (!res.ok) throw new Error(`users: HTTP ${res.status}`);
+  const out = (await res.json()) as { values?: { accountId?: string; displayName?: string }[] };
+  return Object.fromEntries((out.values ?? []).filter((u) => u.accountId && u.displayName).map((u) => [u.accountId!, u.displayName!]));
+}

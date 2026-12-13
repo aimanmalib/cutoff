@@ -8,11 +8,14 @@ import { citer } from '../../../engine/run.js';
 import type { PanelState } from '../../../src/shipment-api.js';
 import { fill } from '../../page/src/model.js';
 import type { Strings } from '../../page/src/i18n.js';
-import { OutcomeLozenge, Reason } from '../../page/src/Results.js';
+import { Citations, OutcomeLozenge, Reason } from '../../page/src/Results.js';
+import { whoLabel } from '../../shared/src/who.js';
 import type { Act } from './Panel.js';
 
 // Citations without the boundary data that engine/bundled.ts pulls in (the panel never runs the checks).
 const citeFinding = citer(sources);
+/** Sources for the reasons that are not geometry checks (config/sources.json → reasons). */
+const reasonSources = sources.reasons as unknown as Record<string, { basis: string; cite: Parameters<typeof Citations>[0]['cite'] }>;
 
 /** The one-sentence form of a reason, for the verdict line. */
 export function reasonSentence(s: Strings, r: DecisionReason): string {
@@ -77,6 +80,7 @@ export function ShipmentReasons({ s, lang, state, accountId, selected, onSelect,
               </div>
               {r.code !== 'noLink' && context}
               <p>{fill(s.panel.reason[r.code as Exclude<DecisionReason['code'], 'check'>], r.params ?? {})}</p>
+              {reasonSources[r.code] && <Citations s={s} basis={reasonSources[r.code]!.basis} cite={reasonSources[r.code]!.cite} />}
               {actions}
             </li>
           );
@@ -135,7 +139,7 @@ function EvidenceList({ s, lang, state, accountId }: { s: Strings; lang: string;
       {rows.map((e, i) => (
         <li key={i}>
           <span className="cutoff-mono">{e.plot}</span> {e.note}
-          <span className="cutoff-hint"> {fill(s.panel.evidence.by, { who: e.reviewer === accountId ? s.panel.evidence.you : e.reviewer, at: new Date(e.at).toLocaleString(lang) })}</span>
+          <span className="cutoff-hint"> {fill(s.panel.evidence.by, { who: whoLabel(e.reviewer, state.names, accountId, { you: s.panel.evidence.you, unknown: s.panel.history.unknown }), at: new Date(e.at).toLocaleString(lang) })}</span>
         </li>
       ))}
     </ul>

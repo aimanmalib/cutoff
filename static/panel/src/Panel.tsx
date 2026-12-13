@@ -8,6 +8,7 @@ import type { ShipmentOutcome } from '../../../engine/index.js';
 import { call, messageOf } from '../../shared/src/call.js';
 import { fill } from '../../page/src/model.js';
 import type { Strings } from '../../page/src/i18n.js';
+import { whoLabel } from '../../shared/src/who.js';
 import { reasonSentence, ShipmentReasons } from './ShipmentReasons.js';
 import { PanelMap } from './PanelMap.js';
 import { FollowUps } from './FollowUps.js';
@@ -78,8 +79,7 @@ export function Panel({ s, lang, accountId }: { s: Strings; lang: string; accoun
           {status.text}
         </p>
       )}
-      {/* With nothing linked the only reason is the verdict sentence itself; the plot sets section below is the action. */}
-      {decision.reasons.some((r) => r.code !== 'noLink') && <ShipmentReasons s={s} lang={lang} state={state} accountId={accountId} selected={plotId} onSelect={setPlotId} act={act} />}
+      {decision.reasons.length > 0 && <ShipmentReasons s={s} lang={lang} state={state} accountId={accountId} selected={plotId} onSelect={setPlotId} act={act} />}
       {plotId && <PanelMap key={plotId} s={s} lang={lang} plot={state.plots.find((p) => p.id === plotId) ?? null} />}
       <FollowUps s={s} state={state} act={act} />
       <PlotSets s={s} lang={lang} state={state} act={act} />
@@ -93,6 +93,7 @@ export function Panel({ s, lang, accountId }: { s: Strings; lang: string; accoun
               <li key={i}>
                 {fill(s.panel.history.entry, {
                   action: (s.panel.history.action as Record<string, string>)[a.action] ?? a.action,
+                  who: whoLabel(a.account, state.names, accountId, { you: s.panel.evidence.you, unknown: s.panel.history.unknown }),
                   at: new Date(a.at).toLocaleString(lang),
                 })}
               </li>

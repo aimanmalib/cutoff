@@ -15,6 +15,18 @@ const noSideScroll = async (page: Page) => {
   const o = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
   expect(o.sw, `scrollWidth ${o.sw} > clientWidth ${o.cw}`).toBeLessThanOrEqual(o.cw);
 };
+// PRD §5.5: every reason shows who acts and its source (a legal quote, or the good-practice note when there is none).
+const everyReasonSourcedWithActor = async (page: Page, s: typeof en) => {
+  const rows = page.locator('ul.cutoff-reasons > li');
+  const n = await rows.count();
+  expect(n).toBeGreaterThan(0);
+  for (let i = 0; i < n; i++) {
+    const row = rows.nth(i);
+    await expect(row.locator('.cutoff-actor')).toHaveText(new RegExp(`^(${s.panel.actor.supplier}|${s.panel.actor.compliance})$`));
+    const source = row.locator('details.cutoff-cite > summary', { hasText: `${s.page.detail.source}:` });
+    if ((await source.count()) === 0) await expect(row).toContainText(s.page.detail.goodPractice);
+  }
+};
 const fillT = (t: string, p: Record<string, string | number>) => t.replace(/\{(\w+)\}/g, (_, k: string) => String(p[k]));
 
 async function saveExampleSet(page: Page, supplier: string): Promise<void> {
@@ -59,6 +71,7 @@ test('save a set, link it to a shipment, create follow-ups, record evidence → 
   await expect(page.getByTestId('panel-forest')).toHaveText('29 % forest on 31 Dec 2020');
   await expect(page.locator('svg.cutoff-map image')).toHaveCount(1);
   await expect(page.getByText('Not a compliance decision.').first()).toBeVisible();
+  await everyReasonSourcedWithActor(page, en);
   await noSideScroll(page);
   await shot(page, 'panel-review', info.project.name);
 
@@ -87,6 +100,8 @@ test('save a set, link it to a shipment, create follow-ups, record evidence → 
   await expect(page.getByTestId('evidence-list')).toContainText(fillT(en.panel.evidence.by, { who: en.panel.evidence.you, at: '' }).trim().split(' on')[0]!);
   await page.locator('details.cutoff-history > summary').click();
   await expect(page.locator('details.cutoff-history')).toContainText(en.panel.history.action['evidence.add']);
+  await expect(page.locator('details.cutoff-history li').first()).toContainText(fillT(en.panel.history.entry, { action: en.panel.history.action['evidence.add'], who: en.panel.evidence.you, at: '' }).trim());
+  await everyReasonSourcedWithActor(page, en);
   await shot(page, 'panel-evidenced', info.project.name);
 });
 
@@ -95,6 +110,11 @@ test('panel in Malay, dark, 320 px: blocked with no set, link form and history o
   await page.goto(`/panel/?lang=ms&theme=dark&issue=${90000 + Math.floor(Math.random() * 9000)}`);
   await expect(page.getByTestId('verdict')).toContainText(ms.panel.outcome.blocked);
   await expect(page.locator('html')).toHaveAttribute('data-color-mode', 'dark');
+  // No set linked is itself a reason: who acts and the source that asks for every plot of a shipment.
+  const reason = page.locator('ul.cutoff-reasons > li', { hasText: ms.panel.reason.noLink });
+  await expect(reason.locator('.cutoff-actor')).toHaveText(ms.panel.actor.compliance);
+  await expect(reason.locator('details.cutoff-cite > summary')).toContainText(`${ms.page.detail.source}: EUDR FAQ 1.3`);
+  await everyReasonSourcedWithActor(page, ms as typeof en);
   await page.locator('details.cutoff-history > summary').click();
   await noSideScroll(page);
   await shot(page, 'panel-ms-dark-320', info.project.name);
@@ -108,6 +128,7 @@ test('admin page: settings save and appear in the activity list', async ({ page 
   await page.getByRole('button', { name: en.admin.save }).click();
   await expect(page.getByTestId('admin-status')).toHaveText(en.admin.saved);
   await expect(page.locator('.cutoff-activity')).toContainText(en.admin.action['admin.save']);
+  await expect(page.locator('.cutoff-activity li').first()).toContainText(fillT(en.admin.entry, { action: en.admin.action['admin.save'], who: en.panel.evidence.you, at: '' }).trim());
   await noSideScroll(page);
   await shot(page, 'admin', info.project.name);
 });

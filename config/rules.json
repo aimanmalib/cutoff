@@ -160,7 +160,7 @@
     }
   },
   "decision": {
-    "_note": "Shipment decision on a work item (PRD §5.5, engine/decision.ts). A plot finding whose outcome is in blockedOutcomes blocks the shipment; one in reviewOutcomes needs review. Forest at or above screening.evidenceSharePct (admin may override) needs evidence with a named reviewer. actors = who acts on each reason (supplier fixes the file, compliance reviews). followUp caps the sub-tasks one click creates and the plots listed in each. Edit here, not in code.",
+    "_note": "Shipment decision on a work item (PRD §5.5, engine/decision.ts). A plot finding whose outcome is in blockedOutcomes blocks the shipment; one in reviewOutcomes needs review. Forest at or above screening.evidenceSharePct (admin may override) needs evidence with a named reviewer. actors = who acts on each reason (supplier fixes the file, compliance reviews). followUp caps the sub-tasks one click creates and the plots listed in each. auditShown = history rows shown; setsOffered = most recent plot sets offered for linking. Edit here, not in code.",
     "blockedOutcomes": [
       "blocked"
     ],
@@ -191,7 +191,8 @@
       "maxTasks": 10,
       "maxPlotsListed": 25
     },
-    "auditShown": 20
+    "auditShown": 20,
+    "setsOffered": 50
   },
   "admin": {
     "_note": "What the Cutoff admin page may override (PRD §5.1 «tetapan admin menindih yang munasabah»). layers = the JRC WMS layers offered; evidenceSharePct bounds the forest threshold. Stored per site in Forge SQL table setting.",

@@ -19,7 +19,7 @@ export interface TaskText {
 }
 
 export interface ShipmentConfig {
-  decision: { followUp: { maxTasks: number; maxPlotsListed: number }; auditShown: number } & Record<string, unknown>;
+  decision: { followUp: { maxTasks: number; maxPlotsListed: number }; auditShown: number; setsOffered: number } & Record<string, unknown>;
   admin: { layers: string[]; evidenceSharePct: { min: number; max: number } };
   screening: { layer: string; evidenceSharePct: number };
   commodities: readonly string[];
@@ -37,6 +37,8 @@ export interface ShipmentDeps {
   taskText: (task: FollowUp, locale: string | null) => TaskText;
   /** Creates sub-tasks under the work item as the user; returns the new keys. */
   createSubtasks?: (issueKey: string, tasks: TaskText[]) => Promise<string[]>;
+  /** Display names for account ids, as the caller may see them; missing ids are shown as the id. */
+  people?: (accountIds: string[]) => Promise<Record<string, string>>;
   ready?: () => Promise<unknown>;
 }
 
@@ -176,6 +178,19 @@ export interface PanelState {
   tasks: TaskText[];
   settings: { layer: string; evidenceSharePct: number };
   audit: { account: string | null; action: string; at: string }[];
+  /** accountId → display name for everyone named in audit and evidence (PRD §5.5 «siapa bertindak»). */
+  names: Record<string, string>;
+}
+
+/** Names for the accounts shown; a failed lookup leaves the ids (the UI falls back to them). */
+async function namesOf(ids: (string | null)[], deps: ShipmentDeps): Promise<Record<string, string>> {
+  const unique = [...new Set(ids.filter((id): id is string => !!id))];
+  if (unique.length === 0 || !deps.people) return {};
+  try {
+    return await deps.people(unique);
+  } catch {
+    return {};
+  }
 }
 
 const issueOf = (caller: Caller): string => caller.issueId ?? fail('no work item in the context');
@@ -209,8 +224,9 @@ export async function panel(_payload: unknown, caller: Caller, deps: ShipmentDep
   await deps.ready?.();
   const { links, sets, plots, ev, settings, decision, tasks } = await evaluate(issueId, caller.locale, deps);
   const linkedIds = new Set(links.map((l) => l.setId));
-  const all = await deps.store.listSets(50);
+  const all = await deps.store.listSets(deps.config.decision.setsOffered);
   const audit = await deps.store.auditFor(`issue:${issueId}`, deps.config.decision.auditShown);
+  const names = await namesOf([...audit.map((a) => a.account), ...ev.map((e) => e.reviewer)], deps);
   return {
     issueKey: caller.issueKey,
     linked: sets.map((s) => ({ ...s, quantityKg: links.find((l) => l.setId === s.id)?.quantityKg ?? null })),
@@ -220,6 +236,7 @@ export async function panel(_payload: unknown, caller: Caller, deps: ShipmentDep
     tasks,
     settings,
     audit: audit.map(({ account, action, at }) => ({ account, action, at })),
+    names,
   };
 }
 
@@ -291,6 +308,7 @@ export async function adminState(_payload: unknown, caller: Caller, deps: Shipme
     layers: deps.config.admin.layers,
     bounds: deps.config.admin.evidenceSharePct,
     audit,
+    names: await namesOf(audit.map((a) => a.account), deps),
   };
 }
 

@@ -89,7 +89,8 @@
         "evidence.add": "Merekod bukti",
         "tasks.create": "Mencipta tugasan susulan"
       },
-      "entry": "{action} pada {at}"
+      "entry": "{action} oleh {who} pada {at}",
+      "unknown": "pengguna tidak dikenali"
     },
     "errorAction": "Tidak berjaya: {error}"
   },
@@ -443,6 +444,6 @@
       "tasks.create": "Mencipta tugasan susulan",
       "admin.save": "Mengubah tetapan"
     },
-    "entry": "{action} pada {at}"
+    "entry": "{action} oleh {who} pada {at}"
   }
 }

@@ -20,6 +20,8 @@ import { memoryShipmentStore } from '../storage/memory-store.js';
 
 const TYPES: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' };
 
+const PREVIEW_USER = 'preview-user';
+
 export async function startPreview(opts: { root: string; uiDir: string; port: number; host?: string }): Promise<void> {
   const tile = recordedTile(new Uint8Array(await readFile(path.join(opts.root, 'tests/fixtures/jrc-gfc2020v4-tai-1024.png'))), probe.bbox);
   const base = `http://${opts.host ?? '127.0.0.1'}:${opts.port}`;
@@ -31,13 +33,15 @@ export async function startPreview(opts: { root: string; uiDir: string; port: nu
     config: shipmentConfig(`${base}/wms`),
     taskText,
     createSubtasks: async (_key, tasks) => tasks.map(() => `CUT-${++taskNo}`),
+    // Jira gives display names; the preview has one signed-in user and no directory.
+    people: async (ids) => Object.fromEntries(ids.filter((id) => id === PREVIEW_USER).map((id) => [id, 'Preview user'])),
   };
   // The preview user is signed in; the panel sits on work item CUT-<issue> (?issue=, default 10001 → CUT-1). Forge
   // passes these in the resolver context; e2e tests give each test its own work item.
   const callerOf = (moduleKey: string, issue: string): shipment.Caller => {
     const id = /^\d{1,12}$/.test(issue) ? issue : '10001';
     const onPanel = moduleKey === 'cutoff-shipment-panel';
-    return { accountId: 'preview-user', moduleKey, issueId: onPanel ? id : null, issueKey: onPanel ? `CUT-${Number(id) - 10000}` : null, locale: 'en_US' };
+    return { accountId: PREVIEW_USER, moduleKey, issueId: onPanel ? id : null, issueKey: onPanel ? `CUT-${Number(id) - 10000}` : null, locale: 'en_US' };
   };
   const png = (url: string) => {
     const req = readGetMap(url);
