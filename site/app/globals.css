@@ -103,3 +103,25 @@
     outline-offset: calc(var(--space-unit) / 4);
   }
 }
+
+/* /try: pixels inside a plot light up row by row once (opacity only); reduced motion = final state at once. */
+@keyframes px-in {
+  from {
+    opacity: 0;
+  }
+}
+.px-row {
+  animation: px-in 0.24s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .px-row {
+    animation: none;
+  }
+}
+
+/* Sonner's phone layout sets width:100% AND side offsets, so the toast list sticks out by one offset at 320 px. */
+@media (width <= 37.5em) {
+  [data-sonner-toaster][data-sonner-toaster] {
+    width: auto;
+  }
+}

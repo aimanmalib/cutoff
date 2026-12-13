@@ -1,92 +1,137 @@
+/* eslint-disable @next/next/no-img-element -- product screenshots at their own size; next/image adds a loader for nothing */
 import Link from "next/link";
-import { demo } from "@/lib/config";
+import { config } from "@/lib/config";
+import world from "@/data/world.json";
+import tryData from "@/data/try.json";
 import { getT } from "@/lib/i18n-server";
-import { BuildStatus } from "@/components/kit/build-status";
 import { Button } from "@/components/ui/button";
-import { HeroCard, HeroPhone, HeroRail, HeroRun } from "@/components/product/hero-run";
+import { BrowserFrame } from "@/components/kit/device";
+import { WorldFigure } from "@/components/launch/world-figure";
+import { VerdictMark } from "@/components/check/verdict-mark";
 
 const section = "mx-auto max-w-content px-5 sm:px-8";
-// A long translation wraps inside the button instead of pushing the page wider than a small phone.
+const row = "grid gap-3 border-t py-8 lg:grid-cols-12 lg:gap-x-14";
 const cta = "h-auto min-h-13 max-w-full py-2 text-center whitespace-normal max-sm:w-full";
+const ANSWERS = ["blocked", "review", "complete"] as const;
+const SHOTS = [
+  { src: "/product/panel-review-light.png", width: 1000, height: 640, label: "home.panelLabel", address: "one-atlas-asus.atlassian.net/browse/CUT-3" },
+  { src: "/product/page-dark.png", width: 820, height: 540, label: "home.pageLabel", address: "one-atlas-asus.atlassian.net/jira/apps/cutoff" },
+] as const;
 
-// First screen, in the order a stranger reads it: ONE sentence that names the problem, what the product is, the product
-// itself (in a frame on a laptop, as its key card on a phone), the one thing to click, then how it works in one sentence.
-// Two blind readers scored the earlier version 3/5 on a phone because the product was below the fold: keep it above.
+// First screen: the problem in one sentence, the real 2020 forest pixels with a plot being counted, one action.
+// Then the three answers, the thirteen checks (titles from the app's own locales), the app in Jira, and the judge path.
 export default async function Home() {
-  const { t } = await getT();
+  const { t, locale } = await getT();
+  const checks = (tryData.texts as Record<string, { checks: Record<string, { title: string }> }>)[locale]?.checks ?? tryData.texts.en.checks;
+  const decision = (tryData.texts as Record<string, { decision: Record<string, string> }>)[locale]?.decision ?? tryData.texts.en.decision;
 
   return (
     <>
-      <HeroRun>
-        <section className={`${section} pt-4 lg:pt-6`}>
-          <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)]">
-            <div className="min-w-0">
-              <h1 className="text-7xl font-bold tracking-display">{t("hero.title")}</h1>
-              <p className="mt-4 max-w-prose text-muted-foreground lg:mt-6 lg:text-lg">{t("hero.lead")}</p>
-              <div className="mt-4">
-                <HeroCard />
-              </div>
-              {/* on a phone the reassurance sits above the buttons it belongs to, inside the first screen */}
-              <p className="mt-3 text-sm text-muted-foreground lg:hidden">{t("hero.proofTry")}</p>
-              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2.5 lg:mt-8">
-                <Button asChild size="lg" className={cta}>
-                  <Link href="/try" prefetch={false}>{t("hero.primary")}</Link>
-                </Button>
-                <Button asChild size="lg" variant="outline" className={cta}>
-                  <Link href="/stage" prefetch={false}>{t("hero.secondary")}</Link>
-                </Button>
-              </div>
-              <div className="mt-8 max-w-prose border-l-2 border-primary pl-4">
-                <p>{t("hero.how")}</p>
-                <p className="mt-2 text-sm text-muted-foreground max-lg:hidden">{t("hero.proofTry")}</p>
-              </div>
+      <section className={`${section} pt-6 sm:pt-12`}>
+        <h1 className="max-w-5xl text-7xl font-bold tracking-display text-balance hyphens-auto wrap-break-word">{t("home.title")}</h1>
+        <div className="mt-8 grid gap-8 lg:mt-12 lg:grid-cols-12 lg:gap-x-14">
+          <div className="flex flex-col gap-6 lg:col-span-4">
+            <p className="text-lg max-lg:order-2">{t("home.lead")}</p>
+            <div className="flex flex-wrap gap-3 max-lg:order-1">
+              <Button asChild size="lg" className={cta}>
+                <Link href="/try" prefetch={false}>{t("home.primary")}</Link>
+              </Button>
+              <Button asChild size="lg" variant="outline" className={cta}>
+                <Link href="/judges" prefetch={false}>{t("home.secondary")}</Link>
+              </Button>
             </div>
-            <HeroPhone note={t("try.notePlaceholder")} />
+            <p className="text-sm text-muted-foreground max-lg:order-3">{t("home.proof")}</p>
           </div>
-          <div className="mt-10 border-t border-foreground pt-6 lg:mt-6">
-            <HeroRail />
+          <div className="lg:col-span-8">
+            <WorldFigure />
           </div>
-        </section>
-      </HeroRun>
-
-      <section className={`${section} mt-section pt-section`}>
-        <h2 className="text-3xl font-bold tracking-display">{t("how.title")}</h2>
-        <p className="mt-3 text-lg text-muted-foreground">{t("how.lead")}</p>
-        <ol className="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-5">
-          {demo.steps.map((step) => (
-            <li key={step.id} className="border-t border-foreground pt-4">
-              <h3 className="font-semibold">{t(`steps.${step.id}.label`)}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{t(`steps.${step.id}.detail`)}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className={`${section} mt-section pt-section`}>
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-          <div>
-            <h2 className="text-3xl font-bold tracking-display">{t("endings.title")}</h2>
-            <p className="mt-3 text-lg text-muted-foreground">{t("endings.lead")}</p>
-            <Button asChild variant="outline" className="mt-6">
-              <Link href="/stage" prefetch={false}>{t("endings.cta")}</Link>
-            </Button>
-          </div>
-          <dl className="flex flex-col">
-            {(["short", "expired"] as const).map((id) => (
-              <div key={id} className="border-t border-foreground py-5">
-                <dt className="text-xl font-semibold">{t(`endings.${id}Title`)}</dt>
-                <dd className="mt-2 max-w-prose text-muted-foreground">{t(`endings.${id}Body`)}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </section>
 
-      <section className={`${section} mt-section pt-section`}>
-        <h2 className="text-3xl font-bold tracking-display">{t("build.title")}</h2>
-        <p className="mt-3 mb-8 text-lg text-muted-foreground">{t("build.lead")}</p>
-        <BuildStatus />
-      </section>
+      <div className={`${section} mt-section`}>
+        <section aria-labelledby="answers" className={row}>
+          <div className="lg:col-span-4">
+            <h2 id="answers" className="text-3xl font-bold tracking-display">{t("home.answersTitle")}</h2>
+            <p className="mt-3 text-muted-foreground">{t("home.answersLead")}</p>
+          </div>
+          <dl className="flex flex-col lg:col-span-8">
+            {ANSWERS.map((key) => (
+              <div key={key} className="flex gap-4 border-t py-5 first:border-t-0 first:pt-0">
+                <VerdictMark outcome={key} className="mt-1" />
+                <div>
+                  <dt className="text-xl font-semibold">{decision[key]}</dt>
+                  <dd className="mt-1 max-w-prose text-muted-foreground">{t(`home.answers.${key}`)}</dd>
+                </div>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section aria-labelledby="checks" className={row}>
+          <div className="lg:col-span-4">
+            <h2 id="checks" className="text-3xl font-bold tracking-display">{t("home.checksTitle")}</h2>
+            <p className="mt-3 text-muted-foreground">{t("home.checksLead")}</p>
+          </div>
+          <ol className="grid gap-x-8 sm:grid-cols-2 lg:col-span-8">
+            {Object.entries(checks).map(([id, c]) => (
+              <li key={id} className="flex gap-3 border-t py-3">
+                <span className="w-10 shrink-0 font-mono text-sm leading-7">{id}</span>
+                <span>{c.title}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section aria-labelledby="jira" className={row}>
+          <div className="lg:col-span-4">
+            <h2 id="jira" className="text-3xl font-bold tracking-display">{t("home.jiraTitle")}</h2>
+            <p className="mt-3 text-muted-foreground">{t("home.jiraLead")}</p>
+          </div>
+          <div className="grid gap-8 lg:col-span-8">
+            {SHOTS.map((shot) => (
+              <BrowserFrame key={shot.src} label={t(shot.label)} address={shot.address}>
+                <img src={shot.src} width={shot.width} height={shot.height} alt={t(shot.label)} loading="lazy" className="block h-auto w-full" />
+              </BrowserFrame>
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="judge" className={row}>
+          <div className="lg:col-span-4">
+            <h2 id="judge" className="text-3xl font-bold tracking-display">{t("home.judgeTitle")}</h2>
+            <p className="mt-3 text-muted-foreground">{t("home.judgeLead")}</p>
+          </div>
+          <div className="flex flex-col gap-4 lg:col-span-8">
+            <div className="flex flex-wrap gap-3">
+              {config.install && (
+                <Button asChild size="lg" className={cta}>
+                  <a href={config.install}>{t("home.install")}</a>
+                </Button>
+              )}
+              <Button asChild size="lg" variant="outline" className={cta}>
+                <Link href="/judges" prefetch={false}>{t("home.guide")}</Link>
+              </Button>
+              <Button asChild size="lg" variant="outline" className={cta}>
+                <a href="/deck">{t("home.deck")}</a>
+              </Button>
+              {config.video && (
+                <Button asChild size="lg" variant="outline" className={cta}>
+                  <a href={config.video}>{t("home.video")}</a>
+                </Button>
+              )}
+            </div>
+            {!config.install && <p className="text-muted-foreground">{t("home.installPending")}</p>}
+          </div>
+        </section>
+
+        <section aria-labelledby="limits" className={row}>
+          <h2 id="limits" className="text-3xl font-bold tracking-display lg:col-span-4">{t("home.limitsTitle")}</h2>
+          <div className="flex max-w-prose flex-col gap-3 lg:col-span-8">
+            <p>{t("home.limits")}</p>
+            <p className="text-sm text-muted-foreground wrap-anywhere">{world.attribution}</p>
+          </div>
+        </section>
+      </div>
     </>
   );
 }

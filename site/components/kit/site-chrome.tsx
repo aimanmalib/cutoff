@@ -43,10 +43,10 @@ export async function SiteHeader() {
       </Link>
       <nav className="flex items-center gap-5 text-sm">
         <Link href="/try" prefetch={false} className={`${linkClass} max-md:hidden`}>
-          {t("hero.primary")}
+          {t("nav.check")}
         </Link>
-        <Link href="/stage" prefetch={false} className={`${linkClass} max-md:hidden`}>
-          {t("hero.secondary")}
+        <Link href="/judges" prefetch={false} className={`${linkClass} max-md:hidden`}>
+          {t("nav.judges")}
         </Link>
         <LangToggle />
       </nav>
@@ -64,11 +64,14 @@ export async function SiteFooter() {
         </p>
         <nav className="flex flex-wrap items-center gap-x-6">
           <Link href="/try" prefetch={false} className={linkClass}>
-            {t("hero.primary")}
+            {t("nav.check")}
           </Link>
-          <Link href="/stage" prefetch={false} className={linkClass}>
-            {t("hero.secondary")}
+          <Link href="/judges" prefetch={false} className={linkClass}>
+            {t("nav.judges")}
           </Link>
+          <a href="/deck" className={linkClass}>
+            {t("footer.deck")}
+          </a>
           {config.repo && (
             <a href={config.repo} className={linkClass}>
               {t("footer.source")}

@@ -9,7 +9,7 @@ const NARROW = { width: 320, height: 640 };
 const W = waitingUrl();
 
 test.describe("waiting mode (before site.publicAt)", () => {
-  for (const path of ["/", "/try", "/stage", "/dev"]) {
+  for (const path of ["/", "/try", "/judges"]) {
     test(`${path} is the waiting page, noindex`, async ({ page }) => {
       const log = watch(page);
       const response = await page.goto(W + path);
@@ -72,7 +72,11 @@ test.describe("waiting mode (before site.publicAt)", () => {
     expect(cookie?.value).not.toContain(E2E_PREVIEW_TOKEN);
     const home = await page.goto(W + "/");
     expect(home!.headers()["x-robots-tag"]).toBe("noindex");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(fill(en.hero.title));
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(fill(en.home.title));
+    // the slides open with the preview cookie, like every other page
+    const deck = await page.request.get(W + "/deck");
+    expect(deck.status()).toBe(200);
+    expect(deck.headers()["content-type"]).toBe("application/pdf");
   });
 
   test("a wrong token is the waiting page, with no hint", async ({ page, context }) => {
@@ -80,15 +84,22 @@ test.describe("waiting mode (before site.publicAt)", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(fill(en.launch.title));
     expect((await context.cookies()).find((c) => c.name === config.site.previewCookie)).toBeUndefined();
   });
+
+  test("the slides are not served before the switch", async ({ request }) => {
+    expect((await request.get(W + "/deck")).status()).toBe(404);
+  });
 });
 
 test.describe("public mode (after site.publicAt)", () => {
   test("pages are the full site and indexable", async ({ page }) => {
-    for (const path of ["/", "/try"]) {
+    for (const path of ["/", "/try", "/judges"]) {
       const response = await page.goto(path);
       expect(response!.headers()["x-robots-tag"]).toBeUndefined();
       await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
       await expect(page.getByRole("heading", { level: 1 })).not.toHaveText(fill(en.launch.title));
     }
+    const deck = await page.request.get("/deck");
+    expect(deck.status()).toBe(200);
+    expect((await deck.body()).subarray(0, 5).toString()).toBe("%PDF-");
   });
 });

@@ -14,7 +14,7 @@ const url = (path) => new URL(path, "http://127.0.0.1:3000");
 const ask = (path, extra = {}) => decide({ url: url(path), cookie: undefined, now: before, token, settings, ...extra });
 
 test("before publicAt every page is the waiting page", () => {
-  for (const path of ["/", "/try", "/stage?x=1", "/dev"]) assert.equal(ask(path).kind, "waiting", path);
+  for (const path of ["/", "/try", "/judges?x=1", "/deck"]) assert.equal(ask(path).kind, "waiting", path);
 });
 
 test("publicAt opens the site at that second, preview token or not", () => {

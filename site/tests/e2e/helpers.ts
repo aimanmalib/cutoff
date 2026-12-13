@@ -6,7 +6,7 @@ const read = (file: string) => JSON.parse(readFileSync(join(__dirname, "..", "..
 export const en = read("messages/en.json");
 export const ms = read("messages/ms.json");
 export const config = read("kit.config.json");
-export const demo = read("data/demo.json");
+export const tryData = read("data/try.json");
 
 /** Fill `{name}`-style placeholders the way lib/i18n.ts does. */
 export const fill = (text: string, vars: Record<string, string | number> = {}) => {
@@ -14,8 +14,6 @@ export const fill = (text: string, vars: Record<string, string | number> = {}) =
   return text.replace(/\{(\w+)\}/g, (whole, key: string) => String(all[key] ?? whole));
 };
 
-export const money = (value: number) =>
-  `${config.currencySymbol} ${value.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}`;
 
 /** Collects console errors, page errors and failed requests; call `expectClean()` at the end of a test. */
 export function watch(page: Page) {

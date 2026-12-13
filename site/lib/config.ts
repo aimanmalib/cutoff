@@ -1,5 +1,4 @@
 import kit from "@/kit.config.json";
-import raw from "@/data/demo.json";
 
 // Identity of this entry (name, URL, event, accent, radius) lives in kit.config.json.
 export const config = kit as {
@@ -9,6 +8,8 @@ export const config = kit as {
   repo: string;
   slides: string;
   video: string;
+  /** Jira install (Sharing) link from the developer console; empty until the production build (J2). */
+  install: string;
   event: string;
   defaultLocale: string;
   locales: string[];
@@ -22,22 +23,3 @@ export const config = kit as {
 
 /** Public address. KIT_URL overrides kit.config.json for local checks and previews; production reads the file. */
 export const siteUrl = (process.env.KIT_URL || config.url).replace(/\/$/, "");
-
-export type Step = { id: string; ms: number; simSeconds: number };
-export type Scenario = { id: string; paidRatio: number; failsAt: string | null; simSecondsAtFail?: number };
-export type LedgerRow = { id: string; customer: string; amount: number; time: string };
-export type StatusRow = { id: string; state: "works" | "scripted" | "notBuilt" };
-
-// Everything the demo plays (steps, timings, scenarios, seed rows) lives in data/demo.json.
-export const demo = raw as {
-  sellerName: string;
-  hero: { scenario: string };
-  request: { defaultAmount: number; min: number; max: number };
-  steps: Step[];
-  scenarios: Scenario[];
-  clock: { startsAt: string };
-  ledger: { arrivedBefore: number; rows: LedgerRow[]; newRow: { id: string; customer: string } };
-  build: StatusRow[];
-};
-
-export const scenarioById = (id: string) => demo.scenarios.find((s) => s.id === id) ?? demo.scenarios[0];
