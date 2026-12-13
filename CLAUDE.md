@@ -25,4 +25,4 @@ App Jira (Atlassian Forge) yang menyemak fail koordinat plot di sebalik penghant
 - Keaslian: tiada kod/nama/teks/aset dikongsi dengan Ratchet (`~/codegeist`), Linkproof, Sunclaim. Tulis sendiri walaupun serupa.
 - Tiada perkataan «compliant»; tiada logo/bendera EU, JRC, Copernicus; egress hanya `ies-ows.jrc.ec.europa.eu`; tiada Forge LLM.
 - Nama servis compose laman = `cutoff-web` (alias global rangkaian `coolify`).
-- `entri.py trek-projek … ~/cutoff` menolak sehingga entri `masuk --repo ~/cutoff` (C10) — daftar trek Cutoff pada C10.
+- `entri.py status …` menjana semula `SYARAT.md` entri dari cache (boleh memadam salinan RT-P5 b) — semak `git diff` di ~/hackathon selepasnya (D44).
