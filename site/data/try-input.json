@@ -1,0 +1,250 @@
+{
+ "_note": "Input of the /try page (scripts/jana-laman.mjs at the repo root). Every example is a SYNTHETIC shape drawn by us inside the recorded JRC GFC2020 v4 window (tile below; the same file as data/world-input.json). Context = what a shipment would declare. Edit here, run `node scripts/jana-laman.mjs`, commit site/data/try.json and site/public/engine/.",
+ "tile": {
+  "file": "tests/fixtures/jrc-gfc2020v4-tai-1024.png",
+  "sha256": "4a7b2b6cb8f9a42d90c4f43ff367240afae7d1bd459dcf47be7550c09efec7eb",
+  "bbox": {
+   "minLat": 5.5,
+   "minLon": -7.3,
+   "maxLat": 5.6,
+   "maxLon": -7.2
+  },
+  "size": 1024
+ },
+ "map": {
+  "date": "2020-12-31",
+  "cutoff": "2026-12-30"
+ },
+ "context": {
+  "country": "CI",
+  "commodity": "cocoa",
+  "supplier": "Sample cooperative (synthetic)",
+  "productionPeriod": {
+   "start": "2025-10-01",
+   "end": "2026-03-31"
+  }
+ },
+ "examples": [
+  {
+   "id": "clean",
+   "label": "DEMO-CLEAN-01",
+   "features": [
+    {
+     "type": "Feature",
+     "properties": {
+      "ProductionPlace": "DEMO-CLEAN-01",
+      "ProducerName": "Sample grower A (synthetic)"
+     },
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -7.266895,
+         5.551172
+        ],
+        [
+         -7.267308,
+         5.550588
+        ],
+        [
+         -7.267989,
+         5.550229
+        ],
+        [
+         -7.268526,
+         5.55081
+        ],
+        [
+         -7.268605,
+         5.551572
+        ],
+        [
+         -7.26793,
+         5.551857
+        ],
+        [
+         -7.267225,
+         5.551859
+        ],
+        [
+         -7.266895,
+         5.551172
+        ]
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "forest",
+   "label": "DEMO-EDGE-02",
+   "features": [
+    {
+     "type": "Feature",
+     "properties": {
+      "ProductionPlace": "DEMO-EDGE-02",
+      "ProducerName": "Sample grower B (synthetic)"
+     },
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -7.235253,
+         5.554102
+        ],
+        [
+         -7.235644,
+         5.553418
+        ],
+        [
+         -7.236328,
+         5.55292
+        ],
+        [
+         -7.237087,
+         5.553342
+        ],
+        [
+         -7.237241,
+         5.554102
+        ],
+        [
+         -7.237125,
+         5.554899
+        ],
+        [
+         -7.236328,
+         5.555122
+        ],
+        [
+         -7.235568,
+         5.554861
+        ],
+        [
+         -7.235253,
+         5.554102
+        ]
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "point",
+   "label": "DEMO-POINT-03",
+   "features": [
+    {
+     "type": "Feature",
+     "properties": {
+      "ProductionPlace": "DEMO-POINT-03",
+      "ProducerName": "Sample grower C (synthetic)",
+      "Area": 6
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -7.258984,
+       5.570703
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "swapped",
+   "label": "DEMO-SWAP-04",
+   "features": [
+    {
+     "type": "Feature",
+     "properties": {
+      "ProductionPlace": "DEMO-SWAP-04",
+      "ProducerName": "Sample grower D (synthetic)"
+     },
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         5.551172,
+         -7.266895
+        ],
+        [
+         5.550588,
+         -7.267308
+        ],
+        [
+         5.550229,
+         -7.267989
+        ],
+        [
+         5.55081,
+         -7.268526
+        ],
+        [
+         5.551572,
+         -7.268605
+        ],
+        [
+         5.551857,
+         -7.26793
+        ],
+        [
+         5.551859,
+         -7.267225
+        ],
+        [
+         5.551172,
+         -7.266895
+        ]
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "crossing",
+   "label": "DEMO-CROSS-05",
+   "features": [
+    {
+     "type": "Feature",
+     "properties": {
+      "ProductionPlace": "DEMO-CROSS-05",
+      "ProducerName": "Sample grower E (synthetic)"
+     },
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -7.260937,
+         5.541406
+        ],
+        [
+         -7.25918,
+         5.539648
+        ],
+        [
+         -7.25918,
+         5.541406
+        ],
+        [
+         -7.260937,
+         5.539648
+        ],
+        [
+         -7.260937,
+         5.541406
+        ]
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

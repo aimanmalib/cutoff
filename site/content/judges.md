@@ -1,0 +1,104 @@
+# Cutoff for judges
+
+Jira. Rovo optional. Teamwork Graph step needs an org admin.
+
+About 10 minutes. Cutoff checks the plot coordinate files behind a commodity shipment and puts one decision on the Jira
+work item: `Evidence complete`, `Needs review` or `Blocked`, with every reason, who must act, and the source behind it.
+
+**Install link:** <!-- install-link: J2 writes the Sharing link from the developer console here --> (the same link is on the submission page).
+Install it on a Jira Cloud site where you are a Jira admin (the app asks for permission to create the sample project).
+
+## Six steps
+
+1. **Open Cutoff.** In Jira, open *Apps → Cutoff*. The page has a plot file form on the left and a strip *Try it with sample data*.
+2. **Load the sample.** Select **Load sample**. Cutoff creates the project `CUT` (*Cutoff sample*) and five shipment work
+   items, and saves six plot sets from fictional suppliers. If you may not create projects, it asks you to pick an
+   existing project instead. The strip then lists the five shipments with their decisions.
+3. **Open a blocked shipment.** Select the palm oil shipment. The Cutoff panel on the work item says `Blocked` and names
+   each plot: a point given for a 6 ha plot, and a polygon whose outline crosses itself. Each reason shows the check, the
+   quoted source, and who acts (the supplier).
+4. **Open the shipment that needs review.** Select the 61 t cocoa shipment. One plot sits inside a protected forest that was
+   forest on 31 December 2020 (JRC Global Forest Cover 2020, 10 m): the panel draws the plot over the forest pixels and
+   asks a named reviewer for evidence. Two suppliers claim the same land, and one file has only five decimal digits.
+   Select **Create follow-up tasks**: Cutoff shows the sub-tasks first, then creates them after you confirm.
+5. **Export a clean shipment.** Open the soya shipment (`Evidence complete`) and select **Export**: one clean GeoJSON file
+   per country of production and an evidence summary you can print. Cutoff never submits anything anywhere.
+6. **Try your own polygon.** Back on the Cutoff page, paste any GeoJSON polygon (or select *Use an example plot*) and
+   select **Check plots**. Within seconds you see the share of the plot that was forest in 2020, drawn on the map, and
+   what is wrong with the geometry.
+
+Sample plots are synthetic shapes. They do not represent real farms or companies.
+
+## Numbers you should see
+
+Right after **Load sample** (no evidence recorded yet). Generated from the sample data by `scripts/jana-contoh.mjs`;
+the 2020 forest answers were read from the JRC map once, dated, and **Re-run live** reads them again.
+
+<!-- numbers:start (scripts/jana-contoh.mjs) -->
+| What | Count |
+|---|---|
+| Suppliers (all fictional) | 6 |
+| Plot sets | 6 |
+| Plots | 40 |
+| Countries | 5 (BR, CI, GH, ID, VN) |
+| Commodities | 4 (cocoa, coffee, oil palm, soya) |
+| Shipment work items | 5 |
+| Evidence complete / Needs review / Blocked | 2 / 1 / 2 |
+| Plots with forest on 31 Dec 2020 | 1 |
+| Plots blocked by a geometry check | 8 |
+
+| # | Shipment | Plot sets | Plots | Decision | Because |
+|---|---|---|---|---|---|
+| 1 | Soya beans, 240 t (NW-26-101) | Tamarind Plateau Growers (sample), BR | 8 | **Evidence complete** | — |
+| 2 | Green coffee, 38 t (NW-26-102) | Blue Hill Coffee Collective (sample), VN | 7 | **Evidence complete** | — |
+| 3 | Cocoa beans, 61 t (NW-26-103) | Sunfield Cocoa Union (sample), CI; Kestrel Cocoa Partners (sample), CI | 13 | **Needs review** | G3 Six decimal digits, G10 No overlap with other suppliers, forest in 2020, no evidence yet |
+| 4 | Palm oil, 120 t (NW-26-104) | Riverbend Palm Smallholders (sample), ID | 6 | **Blocked** | G5 Points only for plots up to 4 ha, G4 Closed, simple rings without holes |
+| 5 | Cocoa beans, 22 t (NW-26-105) | Goldleaf Farmers Group (sample), GH | 6 | **Blocked** | G7 Inside the country of production |
+<!-- numbers:end -->
+
+## Optional: Rovo (2 minutes)
+
+On a site with Rovo, open Rovo Chat, choose the *Cutoff* agent, and ask the three starter questions. The agent answers
+only from Cutoff's actions (the same decisions as the panel, and only work items you can see); it runs no model of its
+own. Keys below are those of a new `CUT` project from step 2.
+
+1. «Which shipments are blocked and why?» Expected: CUT-4 (palm oil: a point given for a 6 ha plot, a polygon whose
+   outline crosses itself) and CUT-5 (cocoa, 22 t: latitude and longitude written the wrong way round).
+2. «What is missing from Riverbend Palm Smallholders?» Expected: the same two problems, the plots they concern, and that
+   the supplier acts, with the fix for each.
+3. «Is CUT-3 ready to declare?» Expected: no, `Needs review`: five-decimal coordinates, two suppliers claiming the same
+   land, and a plot that was forest in 2020 without reviewed evidence, with the note that the forest result is a
+   screening signal, not a compliance decision.
+
+Then ask «Create the follow-up tasks for CUT-3». The agent lists the sub-tasks and creates them only after you agree.
+You can also paste a GeoJSON polygon into the chat with its country: the agent runs the same geometry checks as the page
+(forest screening stays on the Cutoff page).
+
+## Optional: Teamwork Graph (3 minutes, org admin)
+
+Cutoff ships a Teamwork Graph connector, *Cutoff*, that sends one searchable document per plot set: supplier,
+commodity, country, plot count, area and the set's verdict. It never sends coordinates, plot names or people.
+
+1. As an org admin open **Atlassian Administration → Apps → Sites →** your site **→ Connected apps → Cutoff → View app
+   details → Connections**, and select **Connect** on *Cutoff*. There is nothing to fill in.
+2. Cutoff sends the plot sets it already holds right away; later sets are sent when they are saved.
+3. In Rovo Search, search for `Goldleaf Farmers Group`. Expected: the document *Plot set Goldleaf Farmers Group
+   (sample): cocoa, GH (Blocked)*; it opens the Cutoff page. With the sample loaded there are six such documents.
+
+**Remove sample** also removes the sample documents from the graph. Disconnecting removes every Cutoff document.
+Details: [CONNECTOR.md](CONNECTOR.md).
+
+## Remove the sample
+
+On the Cutoff page select **Remove sample**. One confirmation says exactly what goes; after it, Cutoff lists what it
+removed. Plot sets you saved yourself stay.
+
+## What Cutoff creates on your site
+
+- The Jira project `CUT` (*Cutoff sample*), only if you load the sample and it does not exist yet. Remove sample moves
+  it to the Jira trash.
+- Five sample work items in that project, and any follow-up sub-tasks you ask for.
+- Plot sets, plots, evidence notes and an activity log in the app's own storage on your site (Forge SQL). Nothing leaves
+  your site except requests for map images to the JRC forest map service.
+- Only if an org admin connects the Teamwork Graph connector: one summary document per plot set in your Atlassian
+  Teamwork Graph (no coordinates, no people), removed with the sample or when the connector is disconnected.

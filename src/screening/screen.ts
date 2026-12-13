@@ -9,8 +9,9 @@ import { countArea } from './mask.js';
 import { fetchTile, type FetchLike } from './tile.js';
 import type { LatLonBox, ScreeningConfig } from './wms.js';
 
-export const SIGNALS = ['forest', 'edge', 'none', 'unavailable'] as const;
-export type Signal = (typeof SIGNALS)[number];
+import { signalFor, type Signal } from './signal.js';
+
+export { SIGNALS, signalFor, type Signal } from './signal.js';
 
 export interface ScreeningRules extends ScreeningConfig, GridRules {
   evidenceSharePct: number;
@@ -66,11 +67,6 @@ export interface ScreenDeps {
    * waits at most min(timeoutMs, budget left), and no attempt starts once the budget is spent (D34). Unset = timeoutMs × attempts.
    */
   budgetMs?: number;
-}
-
-export function signalFor(forestPixels: number, pixelsInside: number, evidenceSharePct: number): Signal {
-  if (forestPixels <= 0 || pixelsInside <= 0) return 'none';
-  return (forestPixels / pixelsInside) * 100 >= evidenceSharePct ? 'forest' : 'edge';
 }
 
 export function fingerprint(area: ScreeningArea, rules: ScreeningRules): string {
