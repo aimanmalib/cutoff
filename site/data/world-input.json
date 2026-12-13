@@ -1,0 +1,24 @@
+{
+  "_note": "Input of the waiting-page world (scripts/jana-dunia.mjs at the repo root). The map is the REAL JRC GFC2020 v4 tile recorded from the Forge runtime in P0 §3 (tests/fixtures/jrc-gfc2020v4-tai-1024.png, 1024 px over 5.5–5.6 N, 7.3–7.2 W). The plot is SYNTHETIC: drawn by us on cleared land at a forest edge, not any real farm. Edit here, run `node scripts/jana-dunia.mjs`, commit data/world.json and public/world.svg.",
+  "tile": {
+    "file": "tests/fixtures/jrc-gfc2020v4-tai-1024.png",
+    "sha256": "4a7b2b6cb8f9a42d90c4f43ff367240afae7d1bd459dcf47be7550c09efec7eb",
+    "bbox": { "minLat": 5.5, "minLon": -7.3, "maxLat": 5.6, "maxLon": -7.2 },
+    "size": 1024
+  },
+  "window": { "col": 206, "row": 0, "width": 72, "height": 40 },
+  "plot": {
+    "id": "DEMO-PLOT-07",
+    "ring": [
+      [-7.276758, 5.599219],
+      [-7.274414, 5.599121],
+      [-7.273633, 5.597949],
+      [-7.274805, 5.596875],
+      [-7.276562, 5.597168],
+      [-7.277246, 5.59834],
+      [-7.276758, 5.599219]
+    ]
+  },
+  "map": { "date": "2020-12-31", "cutoff": "2026-12-30" },
+  "motion": { "delayMs": 600, "sweepMs": 2400, "pixelMs": 240 }
+}

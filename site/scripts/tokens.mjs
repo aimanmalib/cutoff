@@ -100,7 +100,9 @@ export function build(tokens, config) {
     "}",
   ];
   // The favicon cannot read CSS variables, so it is generated from the same values.
-  const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="${c.background}"/><circle cx="12" cy="9" r="6" fill="${accent}"/><rect x="3" y="18" width="18" height="3" rx="1.5" fill="${c.text}"/></svg>\n`;
+  // Cutoff's mark: four 10 m map pixels, one of them flagged. It is the product's world (a plot counted pixel by pixel).
+  const cell = (x, y, fill) => `<rect x="${x}" y="${y}" width="8" height="8" rx="1" fill="${fill}"/>`;
+  const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="${c.background}"/>${cell(3, 3, c.text)}${cell(13, 3, accent)}${cell(3, 13, c.text)}${cell(13, 13, c.text)}</svg>\n`;
   return { css: lines.join("\n") + "\n", icon, checks };
 }
 

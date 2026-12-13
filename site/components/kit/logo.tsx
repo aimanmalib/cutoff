@@ -3,7 +3,7 @@ import icon from "@/app/icon.svg";
 import { config } from "@/lib/config";
 
 /**
- * The mark: money (the dot) landing on the line. It is the real asset file app/icon.svg, generated from the tokens
+ * The mark: four map pixels, one flagged (Cutoff counts plots pixel by pixel). It is the real asset file app/icon.svg, generated from the tokens
  * (`npm run tokens`), so the favicon and the logo cannot drift apart. To rebrand, change the two shapes in scripts/tokens.mjs.
  * It is also the page's one guaranteed image: the house visual floor fails a first screen with no image, canvas or video.
  */
