@@ -1,19 +1,18 @@
 # NEXT — Cutoff
 
 ## MULA DI SINI
-- **Potongan seterusnya: C5h** (PELAN baris C5h, [hos]): webtrigger dev-sahaja `cutoff-p0-screen` (dibuang sebelum J2 bersama
-  `cutoff-p0-*`) memanggil `screenPlot` (`src/screening/screen.ts`) atas 20 poligon 5 ha sintetik berbeza (cap jari berbeza) dengan
-  `fetch` Forge + `sqlScreeningCache` (`src/storage/screening-cache.ts`; migrasi v007 dipakai semasa deploy), kemudian ulangan
-  geometri yang sama → p95 ≤ 8 s, cache ≤ 1 s. `forge logs` dipetik ke `docs/TEST-RESULTS.md` jadual H4. Ukur juga had masa fungsi
-  Forge berbanding `timeoutMs × attempts` = 40 s (D32) dan pilih resolver terus atau acara async untuk C6.
+- **Potongan seterusnya: W1** (PELAN baris W1): halaman menunggu + pratonton bertoken dalam `site/`; `site.publicAt`
+  `2026-12-21T20:00:00Z` dalam `kit.config.json`; lantai rupa RT-P4. Baca `docs/REKA.md` + panggil skil `impeccable` dan
+  `frontend-design` sebelum menyentuh UI. Jangan bina Next di hos — gerbang penuh di Depot. Kemudian W1h, C6.
 - Langkah pertama: `date -u`; `python3 ~/kit-pemenang/alat/cari.py giliran 2026-codegeist-2026 --fasa bina`; `df -h /`.
-- Saringan C5: `screenPlot(plot, {rules: parseScreeningRules(rules.screening), point, metresPerDegree, notice, fetch, cache})`;
-  `plot` dari `parseGeoJson` enjin. Nilai = `config/rules.json` `screening` (D31); teks = `locales/*.json` `screening.*`.
-- Enjin C4: `defaultEngine().check(text, context)` (`engine/bundled.ts`); jadual semakan `docs/CHECKS.md` (jana semula
-  `node scripts/jana-checks.mjs`). Emas berubah sengaja → `EMAS_KEMAS=1 npx vitest run tests/emas.test.ts`.
-- Rujukan C3: `docs/SOURCES.md`, `docs/DATA-SOURCES.md`, `docs/REKA.md` (baca sebelum UI), `video/SKRIP.md`.
-- Alat: `bash scripts/forge-deploy.sh development [--approve MAJOR_VERSION_RULE]` (tree bersih), `scripts/forge-undur.sh development`.
-  Webtrigger dev `cutoff-p0-*` SEMUA dibuang dari manifest sebelum J2.
+- **C6 (selepas W1/W1h) ikut D34:** saringan dari UI = resolver terus, SATU plot setiap invoke; tambah `screening.invokeBudgetMs`
+  (23 000) ke `config/rules.json` + pemendekan cubaan kedua dalam `screenPlot` (had resolver 25 s, dokumen). Setiap fungsi yang
+  memakai SQL memanggil `ensureSchema()` (`schemaGuard`, D33) — deploy minor TIDAK mencetus `upgraded`.
+- H4 ✅: `docs/TEST-RESULTS.md` (ukur semula: `node scripts/p0-h4.mjs <out.jsonl> [holdMs,…]`, URL `~/.config/cutoff/p0-screen.url`).
+- Enjin C4: `defaultEngine().check(text, context)` (`engine/bundled.ts`); jadual `docs/CHECKS.md` (`node scripts/jana-checks.mjs`).
+  Saringan C5: `screenPlot(plot, {rules, point, metresPerDegree, notice, fetch, cache})` — contoh pendawaian: `p0Screen` dalam `src/index.ts`.
+- Alat: `bash scripts/forge-deploy.sh development` (tree bersih), `scripts/forge-undur.sh development`.
+  Webtrigger dev `cutoff-p0-*` (probe, sql, payload, screen) SEMUA dibuang dari manifest sebelum J2.
 
 ## Jurang dibawa
 - **C1 = ◐, bukan ✅**: resolver + panel belum terbukti dalam Jira. Ditutup bila PNG wakil `k-5e83f4be` wujud
