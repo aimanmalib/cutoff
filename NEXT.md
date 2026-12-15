@@ -11,7 +11,7 @@
   `content/`, `site/data/try.json`; `--semak` = basi?). **Ubah `docs/JUDGES.md` / `docs/deck.pdf` / `locales/` / `config/` =
   jalankan semula `node scripts/jana-laman.mjs` dan komit** (`tests/site-try.test.ts` merah jika lupa). Contoh = `site/data/try-input.json`.
   Pautan pasang = `site/kit.config.json` `install` (J2 mengisi; kosong = «published with the production build»). Tangkapan
-  produk `site/public/product/` = pratonton C9; ganti dengan tangkapan Jira sebenar bila wakil `k-68b4edbc` tiba.
+  produk `site/public/product/` = pratonton C9; ganti dengan tangkapan Jira sebenar bila wakil `k-0d3e0943` tiba.
   E2e laman: `berat --resepi node --rangkaian --hanya sandbox --dari <salinan site/ tanpa deploy/site.env> -- '<npm ci; build; e2e>'`
   (kolam tiada pustaka pelayar).
 - **Contoh dibaiki C9p ✅ (D51):** dev **5.1.0** di kedua tapak. Wakil **k-0d3e0943** (H2 + H6 + H7 sekali gus, had Kha 17 Dis 20:00 MYT) →
