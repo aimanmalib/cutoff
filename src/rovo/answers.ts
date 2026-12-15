@@ -2,8 +2,8 @@
 // Jira reader: src/index.ts wires Forge (asUser), tests wire memory storage. No language model runs here; each action
 // returns structured facts the agent turns into a sentence. Reading is as the user: a work item the user cannot see in
 // Jira is never listed or explained. The only writing action (follow-up sub-tasks) does nothing until `confirm` is true.
-import { decide, decisionRules, SHIPMENT_OUTCOMES, type Decision, type DecisionReason, type Engine, type ShipmentOutcome } from '../../engine/index.js';
-import { evaluate, settingsOf, toDecisionSets, type ShipmentDeps, type TaskText } from '../shipment-api.js';
+import { SHIPMENT_OUTCOMES, type Decision, type DecisionReason, type Engine, type ShipmentOutcome } from '../../engine/index.js';
+import { decideMany, evaluate, type ShipmentDeps, type TaskText } from '../shipment-api.js';
 import type { SetSummary } from '../storage/shipment-store.js';
 import { reasonText, type Strings } from './text.js';
 
@@ -86,20 +86,6 @@ function reasonsOut(d: Decision, deps: RovoDeps) {
   };
 }
 
-/** Decisions of many work items at once: one read of the stored sets, plots and evidence for all of them. */
-async function decideMany(groups: ReadonlyMap<string, readonly string[]>, deps: ShipmentDeps) {
-  const ids = [...new Set([...groups.values()].flat())];
-  const [sets, fileFindings, plots, stored] = await Promise.all([deps.store.getSets(ids), deps.store.setFindings(ids), deps.store.getPlots(ids), deps.store.getSettings()]);
-  const ev = await deps.store.evidence(plots.map((p) => p.id));
-  const rules = decisionRules(deps.config.decision, settingsOf(stored, deps.config).evidenceSharePct);
-  const all = toDecisionSets(sets, fileFindings, plots, ev);
-  const out = new Map<string, { decision: Decision; sets: SetSummary[] }>();
-  for (const [key, setIds] of groups) {
-    out.set(key, { decision: decide(all.filter((s) => setIds.includes(s.id)), rules), sets: sets.filter((s) => setIds.includes(s.id)) });
-  }
-  return { out };
-}
-
 /** list-shipments-by-verdict: the work items linked to plot sets, with each verdict and its first reasons. */
 export async function listShipments(call: RovoCall, deps: RovoDeps, catalogues: readonly Strings[]) {
   const verdict = parseVerdict(call.inputs.verdict, [deps.strings, ...catalogues]);
@@ -107,7 +93,7 @@ export async function listShipments(call: RovoCall, deps: RovoDeps, catalogues: 
   const byIssue = new Map<string, string[]>();
   for (const l of await deps.shipment.store.allLinks(deps.config.maxLinks)) byIssue.set(l.issueId, [...(byIssue.get(l.issueId) ?? []), l.setId]);
   const visible = await deps.jira.issuesById([...byIssue.keys()]);
-  const { out } = await decideMany(new Map(visible.map((i) => [i.id, byIssue.get(i.id) ?? []])), deps.shipment);
+  const out = await decideMany(new Map(visible.map((i) => [i.id, byIssue.get(i.id) ?? []])), deps.shipment);
   const s = deps.strings;
   const rows = visible
     .map((issue) => ({ issue, ...out.get(issue.id)! }))
@@ -173,7 +159,7 @@ export async function supplierGaps(call: RovoCall, deps: RovoDeps) {
   const matched = norm(wanted) ? recent.filter((x) => norm(x.supplier).includes(norm(wanted))) : [];
   if (matched.length === 0) return { supplier: wanted, found: false, note: fill(s.rovo.noSupplier, { supplier: wanted }), suppliers: suppliers.slice(0, deps.config.maxSuppliers) };
 
-  const { out } = await decideMany(new Map(matched.map((x) => [x.id, [x.id]])), deps.shipment);
+  const out = await decideMany(new Map(matched.map((x) => [x.id, [x.id]])), deps.shipment);
   const gaps = new Map<string, Gap>();
   for (const set of matched) {
     for (const r of out.get(set.id)!.decision.reasons) {

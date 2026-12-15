@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest';
 import rules from '../../config/rules.json' with { type: 'json' };
 import data from '../../data/sample.json' with { type: 'json' };
 import * as ship from '../../src/shipment-api.js';
+import sampleConfig from '../../config/sample.json' with { type: 'json' };
+import { fakeJira, type FakeJiraOptions } from '../../src/preview/fake-jira.js';
 import * as sample from '../../src/sample-api.js';
 import { taskText } from '../../src/follow-up-text.js';
 import { sampleIssueText } from '../../src/sample-text.js';
@@ -15,46 +17,24 @@ import type { StoredScreening } from '../../src/storage/shipment-store.js';
 const d = data as unknown as SampleData;
 const caller: ship.Caller = { accountId: 'acc-1', moduleKey: 'cutoff-page', issueId: null, issueKey: null, locale: 'en_US' };
 
-function setup(opts: { forbidden?: boolean; failDelete?: string[]; cut?: boolean; screen?: StoredScreening | null } = {}) {
+function setup(opts: FakeJiraOptions & { screen?: StoredScreening | null } = {}) {
   const store = memoryShipmentStore();
-  const projects = new Map<string, string>([['OPS', '10300']]);
-  if (opts.cut) projects.set('CUT', '10200');
-  const created: { projectId: string; summaries: string[] }[] = [];
-  const deleted: string[] = [];
-  const deletedProjects: string[] = [];
-  let next = 10100;
-  const jira: sample.SampleJira = {
-    findProject: async (key) => (projects.has(key) ? { id: projects.get(key)!, key } : null),
-    createProject: async (key) => {
-      if (opts.forbidden) return 'forbidden';
-      projects.set(key, '10200');
-      return { id: '10200', key };
-    },
-    projects: async () => [...projects.keys()].map((key) => ({ key, name: key })),
-    createIssues: async (projectId, items) => {
-      created.push({ projectId, summaries: items.map((i) => i.summary) });
-      return items.map(() => ({ id: String(++next), key: `X-${next - 10100}` }));
-    },
-    deleteIssue: async (id) => {
-      if (opts.failDelete?.includes(id)) return false;
-      deleted.push(id);
-      return true;
-    },
-    deleteProject: async (key) => (deletedProjects.push(key), true),
-  };
+  const site = fakeJira(opts);
+  const inProject = (key: string) => [...site.issues.values()].filter((i) => i.projectId === site.projects.get(key)?.id);
   const deps: sample.SampleDeps = {
     store,
     data: d,
-    project: { key: 'CUT', name: 'Cutoff sample' },
+    project: sampleConfig.project,
+    config: shipmentConfig(),
     wmsUrl: rules.screening.wmsUrl,
     imagePrefix: rules.screening.wmsUrl,
     issueText: sampleIssueText,
-    jira,
+    jira: site.as(),
     screen: async () => opts.screen ?? null,
   };
   const shipDeps: ship.ShipmentDeps = { store, config: shipmentConfig(), taskText };
   const panelOf = (issueId: string) => ship.panel(null, { ...caller, moduleKey: 'cutoff-shipment-panel', issueId, issueKey: 'X' }, shipDeps);
-  return { store, deps, created, deleted, deletedProjects, panelOf };
+  return { store, deps, site, inProject, panelOf };
 }
 
 const loaded = (v: unknown) => (v as sample.SampleView).loaded!;
@@ -65,8 +45,9 @@ describe('sample.load', () => {
     const view = loaded(await sample.sampleLoad(null, caller, t.deps));
     expect(view.projectKey).toBe('CUT');
     expect(view.createdProject).toBe(true);
-    expect(t.created).toHaveLength(1);
-    expect(t.created[0]!.summaries).toEqual(d.shipments.map((s) => `${s.summary} · ${s.ref}`));
+    expect(view.partial).toBe(false);
+    expect(view.shipments.map((s) => s.decision)).toEqual(d.shipments.map((s) => s.decision));
+    expect(t.inProject('CUT').map((i) => i.summary)).toEqual(d.shipments.map((s) => `${s.summary} · ${s.ref}`));
     expect(view.issues).toHaveLength(5);
     for (const [n, issue] of view.issues.entries()) {
       const panel = await t.panelOf(issue.id);
@@ -89,25 +70,26 @@ describe('sample.load', () => {
     const t = setup();
     await sample.sampleLoad(null, caller, t.deps);
     const again = loaded(await sample.sampleLoad(null, caller, t.deps));
-    expect(t.created).toHaveLength(1);
+    expect(t.inProject('CUT')).toHaveLength(5);
     expect(again.issues).toHaveLength(5);
   });
 
-  it('reuses an existing CUT and does not claim it was created', async () => {
-    const t = setup({ cut: true });
+  it('reuses somebody else’s CUT and never removes it', async () => {
+    const t = setup({ projects: { CUT: 'Cutlery' } });
     expect(loaded(await sample.sampleLoad(null, caller, t.deps)).createdProject).toBe(false);
     const removed = await sample.sampleRemove(null, caller, t.deps);
-    expect(removed.project).toBeNull();
-    expect(t.deletedProjects).toEqual([]);
+    expect(removed).toMatchObject({ project: null, failed: [] });
+    expect(t.site.projects.get('CUT')!.trashed).toBe(false);
+    expect(t.inProject('CUT')).toEqual([]);
   });
 
   it('asks for a project when the user may not create one, then loads into the chosen project', async () => {
     const t = setup({ forbidden: true });
-    expect(await sample.sampleLoad(null, caller, t.deps)).toEqual({ needProject: true, projects: [{ key: 'OPS', name: 'OPS' }] });
-    expect(t.created).toEqual([]);
+    expect(await sample.sampleLoad(null, caller, t.deps)).toEqual({ needProject: true, projects: [{ key: 'OPS', name: 'Operations' }] });
+    expect(t.site.issues.size).toBe(0);
     const view = loaded(await sample.sampleLoad({ projectKey: 'OPS' }, caller, t.deps));
     expect(view.projectKey).toBe('OPS');
-    expect(t.created[0]!.projectId).toBe('10300');
+    expect(t.inProject('OPS')).toHaveLength(5);
     await expect(sample.sampleLoad({ projectKey: 'bad key' }, caller, setup().deps)).rejects.toThrow(/project key/);
   });
 
@@ -132,7 +114,7 @@ describe('sample.remove', () => {
     await t.store.addEvidence(forestPlot.id, 'Field visit', 'acc-1');
     const out = await sample.sampleRemove(null, caller, t.deps);
     expect(out).toMatchObject({ issues: view.issues.map((i) => i.key), project: 'CUT', failed: [], sets: 6, plots: 40, links: 6, evidence: 1 });
-    expect(t.deleted).toEqual(view.issues.map((i) => i.id));
+    expect(t.site.projects.get('CUT')!.trashed).toBe(true);
     expect((await t.store.listSets(100)).map((s) => s.id)).toEqual([own]);
     expect((await sample.sampleState(null, caller, t.deps)).loaded).toBeNull();
     for (const i of view.issues) expect((await t.panelOf(i.id)).linked).toEqual([]);
@@ -140,15 +122,59 @@ describe('sample.remove', () => {
     expect(audit.map((a) => a.action)).toEqual(['sample.remove', 'sample.load']);
   });
 
-  it('keeps the work items Jira would not delete (and the project) for another try', async () => {
-    const t = setup({ failDelete: ['10103'] });
+  // Found live on 14 Dec 2026 (docs/bukti/c9h): Jira gives the creator of a project no «Delete work items» in it.
+  it('a removal Jira refuses leaves a partial sample that says so, and loading again completes it with the same work items', async () => {
+    const t = setup({ keepProjects: true });
     const view = loaded(await sample.sampleLoad(null, caller, t.deps));
+    const keys = view.issues.map((i) => i.key);
     const out = await sample.sampleRemove(null, caller, t.deps);
-    expect(out.failed).toEqual([view.issues[2]!.key]);
-    expect(out.project).toBeNull();
-    expect(out.sets).toBe(6);
+    expect(out).toMatchObject({ failed: keys, project: null, sets: 6 });
     const left = loaded(await sample.sampleState(null, caller, t.deps));
-    expect(left.issues.map((i) => i.id)).toEqual(['10103']);
+    expect(left).toMatchObject({ partial: true, setIds: [] });
+    expect(left.shipments.map((s) => s.decision)).toEqual(['', '', '', '', '']);
+    const again = loaded(await sample.sampleLoad(null, caller, t.deps));
+    expect(again).toMatchObject({ partial: false, createdProject: true });
+    expect(again.issues.map((i) => i.key)).toEqual(keys);
+    expect(again.shipments.map((s) => s.decision)).toEqual(d.shipments.map((s) => s.decision));
+    expect(t.inProject('CUT')).toHaveLength(5);
+    expect(await t.store.listSets(100)).toHaveLength(6);
+  });
+
+  it('completes the record an older version left: createdProject false, no plot sets', async () => {
+    const t = setup();
+    const view = loaded(await sample.sampleLoad(null, caller, t.deps));
+    await t.store.removeSample();
+    await t.store.putSetting('sample', JSON.stringify({ projectKey: 'CUT', projectId: view.projectId, createdProject: false, issues: view.issues, setIds: [], loadedAt: view.loadedAt, by: 'acc-1' }));
+    expect(loaded(await sample.sampleLoad(null, caller, t.deps)).issues).toEqual(view.issues);
+    expect((await sample.sampleRemove(null, caller, t.deps)).project).toBe('CUT');
+  });
+
+  it('load → remove → load works: Jira keeps the key of a trashed project, so the project is restored with the same work items', async () => {
+    const t = setup();
+    const first = loaded(await sample.sampleLoad(null, caller, t.deps));
+    await sample.sampleRemove(null, caller, t.deps);
+    const second = loaded(await sample.sampleLoad(null, caller, t.deps));
+    expect(second.issues).toEqual(first.issues);
+    expect(t.site.projects.get('CUT')!.trashed).toBe(false);
+    expect((await sample.sampleRemove(null, caller, t.deps)).project).toBe('CUT');
+  });
+
+  it('never restores another project from the trash: the user picks one instead', async () => {
+    const t = setup({ projects: { CUT: 'Cutlery', OPS: 'Operations' } });
+    t.site.projects.get('CUT')!.trashed = true;
+    expect(await sample.sampleLoad(null, caller, t.deps)).toMatchObject({ needProject: true, projects: [{ key: 'OPS' }] });
+    expect(t.site.projects.get('CUT')!.trashed).toBe(true);
+  });
+
+  it('a load that stops halfway in Jira keeps nothing, and the next load starts clean', async () => {
+    const t = setup();
+    const full = t.deps.jira!;
+    t.deps.jira = t.site.as({ createAtMost: 3 });
+    await expect(sample.sampleLoad(null, caller, t.deps)).rejects.toThrow(/3 of 5/);
+    expect((await sample.sampleState(null, caller, t.deps)).loaded).toBeNull();
+    t.deps.jira = full;
+    expect(loaded(await sample.sampleLoad(null, caller, t.deps)).issues).toHaveLength(5);
+    expect(t.inProject('CUT')).toHaveLength(5);
   });
 });
 
@@ -170,6 +196,10 @@ describe('sample.rescreen («Re-run live»)', () => {
     expect(r).toMatchObject({ n: 0, label: d.sets[0]!.plots[0]!.label, status: 'done' });
     const plot = (await t.store.getPlots(view.setIds)).find((p) => p.label === r.label)!;
     expect(plot.screening!.at).toBe('2026-12-20T00:00:00.000Z');
+    // The strip dates the OLDEST answer: it moves only when every plot has a new one.
+    expect((await sample.sampleState(null, caller, t.deps)).screenedAt!.slice(0, 10)).toBe(state.screenedAt!.slice(0, 10));
+    for (let n = 1; n < state.rescreen; n++) await sample.sampleRescreen({ n }, caller, t.deps);
+    expect((await sample.sampleState(null, caller, t.deps)).screenedAt).toBe('2026-12-20T00:00:00.000Z');
     await expect(sample.sampleRescreen({ n: 999 }, caller, t.deps)).rejects.toThrow(/n must be/);
   });
 

@@ -51,6 +51,8 @@ test('Load sample → five shipments with the three decisions → Remove sample 
     await page.goto(`/panel/?issue=${issue.id}&site=${site}`);
     await expect(page.getByTestId('verdict')).toContainText(WORD[data.shipments[n]!.decision]!, { timeout: 20_000 });
     if (n === 2) await shot(page, 'c9-3-panel-review', info.project.name);
+    // A plot with a blocked outline was never sent to the map: the panel must not say the map failed to answer.
+    if (n === 3) await expect(page.getByTestId('panel-forest')).toHaveText(en.page.headlineNotScreened);
   }
 
   await page.goto(`/?site=${site}`);
@@ -74,6 +76,12 @@ test('Load sample → five shipments with the three decisions → Remove sample 
   expect((await sampleState(page, site)).loaded).toBeNull();
   await page.goto(`/panel/?issue=${state.loaded!.issues[0]!.id}&site=${site}`);
   await expect(page.getByTestId('verdict')).toContainText(en.panel.reason.noLink);
+
+  // Start over: the project comes back from the trash with the same work items (and the same keys as docs/JUDGES.md).
+  await page.goto(`/?site=${site}`);
+  await strip.getByRole('button', { name: en.sample.load }).click();
+  await expect(rows).toHaveCount(data.shipments.length, { timeout: 30_000 });
+  expect((await sampleState(page, site)).loaded!.issues).toEqual(state.loaded!.issues);
 });
 
 test('a user who may not create projects picks one (Malay), and «Re-run live» reads the map for every screened plot', async ({ page }, info) => {
@@ -101,4 +109,25 @@ test('a user who may not create projects picks one (Malay), and «Re-run live» 
   await confirm.getByRole('button', { name: ms.sample.cancel }).click();
   await expect(confirm).toHaveCount(0);
   expect((await sampleState(page, site)).loaded).not.toBeNull();
+});
+
+test('Jira refuses the removal: the strip says what is left and Load sample completes it', async ({ page }, info) => {
+  test.setTimeout(150_000);
+  const site = siteName(info.project.name);
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto(`/?site=${site}&cut=kept`);
+  const strip = page.getByTestId('sample');
+  await strip.getByRole('button', { name: en.sample.load }).click();
+  await expect(strip.getByRole('heading', { name: fillT(en.sample.loaded, { project: 'CUT' }) })).toBeVisible({ timeout: 30_000 });
+  await strip.getByRole('button', { name: en.sample.remove }).click();
+  await page.getByRole('alertdialog').getByRole('button', { name: en.sample.confirm }).click();
+  await expect(strip.getByRole('heading', { name: fillT(en.sample.partial, { project: 'CUT' }) })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByTestId('sample-status')).toContainText(fillT(en.sample.notRemoved, { keys: 'CUT-1, CUT-2, CUT-3, CUT-4, CUT-5' }));
+  for (const w of Object.values(WORD)) await expect(strip.locator('.cutoff-sample-list')).not.toContainText(w);
+  await expect(strip.getByRole('button', { name: en.sample.rescreen })).toHaveCount(0);
+  await noSideScroll(page, 'partial at 320 px');
+  await shot(page, 'c9-8-partial-320', info.project.name);
+  await strip.getByRole('button', { name: en.sample.load }).click();
+  await expect(strip.getByRole('heading', { name: fillT(en.sample.loaded, { project: 'CUT' }) })).toBeVisible({ timeout: 30_000 });
+  await expect(strip.locator('.cutoff-sample-list li').nth(2)).toContainText(WORD.review!);
 });

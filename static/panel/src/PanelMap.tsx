@@ -45,7 +45,7 @@ export function PanelMap({ s, lang, plot }: { s: Strings; lang: string; plot: Pa
         <div className="cutoff-focus-text">
           <p className="cutoff-mono">{plot.label}</p>
           <p className="cutoff-headline" data-testid="panel-forest">
-            {share === null ? s.page.headlineUnavailable : share === 0 ? s.page.headlineNone : fill(s.page.headline, { share: formatShare(share) })}
+            {!sc ? s.page.headlineNotScreened : share === null ? s.page.headlineUnavailable : share === 0 ? s.page.headlineNone : fill(s.page.headline, { share: formatShare(share) })}
           </p>
           {sc?.status === 'done' && <p className="cutoff-source">{fill(s.page.source, { m: new Intl.NumberFormat(lang, { maximumFractionDigits: 2 }).format(sc.metresPerPixel) })}</p>}
           {sc && <p className="cutoff-notice">{sc.notice}</p>}

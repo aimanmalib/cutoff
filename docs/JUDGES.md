@@ -91,7 +91,8 @@ Details: [CONNECTOR.md](CONNECTOR.md).
 ## Remove the sample
 
 On the Cutoff page select **Remove sample**. One confirmation says exactly what goes; after it, Cutoff lists what it
-removed. Plot sets you saved yourself stay.
+removed. Plot sets you saved yourself stay. The project `CUT` goes to the Jira trash; **Load sample** brings it back from
+there with the same five work items, so you can start over at any time.
 
 ## What Cutoff creates on your site
 

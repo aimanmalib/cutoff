@@ -8,6 +8,8 @@ import rules from '../../config/rules.json' with { type: 'json' };
 import sources from '../../config/sources.json' with { type: 'json' };
 import data from '../../data/sample.json' with { type: 'json' };
 import * as ship from '../../src/shipment-api.js';
+import sampleConfig from '../../config/sample.json' with { type: 'json' };
+import { fakeJira } from '../../src/preview/fake-jira.js';
 import * as sample from '../../src/sample-api.js';
 import { stringsFor, taskText } from '../../src/follow-up-text.js';
 import { sampleIssueText } from '../../src/sample-text.js';
@@ -30,19 +32,14 @@ async function setup(opts: { hidden?: string[]; config?: Partial<RovoConfig> } =
   const store = memoryShipmentStore();
   const issues: IssueRef[] = [];
   const created: { key: string; tasks: TaskText[] }[] = [];
-  let next = 10100;
+  const site = fakeJira().as();
   const jira: sample.SampleJira = {
-    findProject: async () => null,
-    createProject: async (key) => ({ id: '10200', key }),
-    projects: async () => [],
-    createIssues: async (_p, items) =>
-      items.map((t) => {
-        const r = { id: String(++next), key: `CUT-${next - 10100}` };
-        issues.push({ ...r, summary: t.summary });
-        return r;
-      }),
-    deleteIssue: async () => true,
-    deleteProject: async () => true,
+    ...site,
+    createIssues: async (p, items) => {
+      const made = await site.createIssues(p, items);
+      issues.push(...made.map((r, n) => ({ ...r, summary: items[n]!.summary })));
+      return made;
+    },
   };
   const shipment: ship.ShipmentDeps = {
     store,
@@ -53,7 +50,8 @@ async function setup(opts: { hidden?: string[]; config?: Partial<RovoConfig> } =
   await sample.sampleLoad(null, caller, {
     store,
     data: d,
-    project: { key: 'CUT', name: 'Cutoff sample' },
+    project: sampleConfig.project,
+    config: shipmentConfig(),
     wmsUrl: rules.screening.wmsUrl,
     imagePrefix: rules.screening.wmsUrl,
     issueText: sampleIssueText,

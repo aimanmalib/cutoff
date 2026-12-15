@@ -32,6 +32,7 @@ test('example plot: forest share headline, map over the 2020 layer, one row per 
   // Forest in 2020 maps to Needs review through config (screening.outcomes.forest), never Blocked.
   await expect(page.locator('.cutoff-focus-title')).toContainText(en.outcome.review);
   await expect(page.getByText(en.screening.signal.forest.split(':')[0]!)).toBeVisible();
+  await expect(page.getByTestId('nothing-to-fix')).toHaveText(en.page.detail.nothingForest);
   await expect(page.getByText('Not a compliance decision.').first()).toBeVisible();
   await noSideScroll(page);
   await shot(page, 'en-light', info.project.name);

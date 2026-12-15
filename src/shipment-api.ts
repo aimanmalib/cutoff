@@ -214,6 +214,20 @@ export function toDecisionSets(sets: readonly SetSummary[], fileFindings: Map<st
   }));
 }
 
+/** Decisions of many work items at once (group key → set ids): one read of the stored sets, plots and evidence for all. */
+export async function decideMany(groups: ReadonlyMap<string, readonly string[]>, deps: Pick<ShipmentDeps, 'store' | 'config'>) {
+  const ids = [...new Set([...groups.values()].flat())];
+  const [sets, fileFindings, plots, stored] = await Promise.all([deps.store.getSets(ids), deps.store.setFindings(ids), deps.store.getPlots(ids), deps.store.getSettings()]);
+  const ev = await deps.store.evidence(plots.map((p) => p.id));
+  const rules = decisionRules(deps.config.decision, settingsOf(stored, deps.config).evidenceSharePct);
+  const all = toDecisionSets(sets, fileFindings, plots, ev);
+  const out = new Map<string, { decision: Decision; sets: SetSummary[] }>();
+  for (const [key, setIds] of groups) {
+    out.set(key, { decision: decide(all.filter((s) => setIds.includes(s.id)), rules), sets: sets.filter((s) => setIds.includes(s.id)) });
+  }
+  return out;
+}
+
 /** Decision, linked sets and follow-up task texts of one work item (the panel, follow-ups and the Rovo actions). */
 export async function evaluate(issueId: string, locale: string | null, deps: ShipmentDeps) {
   const links = await deps.store.links(issueId);

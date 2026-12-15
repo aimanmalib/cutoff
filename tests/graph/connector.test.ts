@@ -7,6 +7,8 @@ import rules from '../../config/rules.json' with { type: 'json' };
 import data from '../../data/sample.json' with { type: 'json' };
 import en from '../../locales/en.json' with { type: 'json' };
 import * as ship from '../../src/shipment-api.js';
+import sampleConfig from '../../config/sample.json' with { type: 'json' };
+import { fakeJira } from '../../src/preview/fake-jira.js';
 import * as sample from '../../src/sample-api.js';
 import { taskText } from '../../src/follow-up-text.js';
 import { sampleIssueText } from '../../src/sample-text.js';
@@ -46,19 +48,12 @@ function setup(opts: { connected?: boolean; batch?: number; reject?: boolean; th
   };
   const logs: { event: string; detail: unknown }[] = [];
   const graph = graphNotifier(() => graphDeps, (event, detail) => logs.push({ event, detail }));
-  let next = 10100;
-  const jira: sample.SampleJira = {
-    findProject: async () => null,
-    createProject: async (key) => ({ id: '10200', key }),
-    projects: async () => [],
-    createIssues: async (_p, items) => items.map(() => ({ id: String(++next), key: `CUT-${next - 10100}` })),
-    deleteIssue: async () => true,
-    deleteProject: async () => true,
-  };
+  const jira = fakeJira().as();
   const sampleDeps: sample.SampleDeps = {
     store,
     data: d,
-    project: { key: 'CUT', name: 'Cutoff sample' },
+    project: sampleConfig.project,
+    config: shipmentConfig(),
     wmsUrl: rules.screening.wmsUrl,
     imagePrefix: rules.screening.wmsUrl,
     issueText: sampleIssueText,

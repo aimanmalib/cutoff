@@ -130,6 +130,13 @@ function headline(s: Strings, sc: ScreenState | undefined): string {
   return share === 0 ? s.page.headlineNone : fill(s.page.headline, { share: formatShare(share) });
 }
 
+/** No file check failed: say what is still open when the forest map is the reason the plot is not done. */
+function nothingToFix(s: Strings, sc: ScreenState | undefined): string {
+  if (sc?.state === 'done' && sc.result?.outcome === 'review') return s.page.detail.nothingForest;
+  if (sc?.state === 'unavailable' || sc?.state === 'error') return s.page.detail.nothingUnread;
+  return s.page.detail.nothing;
+}
+
 interface FocusProps {
   s: Strings;
   lang: string;
@@ -183,7 +190,7 @@ function PlotFocus({ s, lang, checked, plot, screen, outcome, onRerun }: FocusPr
         )}
         <h4 className="cutoff-subhead">{s.page.detail.reasons}</h4>
         {issues.length === 0 ? (
-          <p>{s.page.detail.nothing}</p>
+          <p data-testid="nothing-to-fix">{nothingToFix(s, screen)}</p>
         ) : (
           <ul className="cutoff-reasons">
             {issues.map((res, i) => (

@@ -18,7 +18,8 @@ import { taskText } from '../follow-up-text.js';
 import { memoryShipmentStore } from '../storage/memory-store.js';
 import sampleConfig from '../../config/sample.json' with { type: 'json' };
 import sampleData from '../../data/sample.json' with { type: 'json' };
-import { SAMPLE_FUNCTIONS, type SampleDeps, type SampleJira } from '../sample-api.js';
+import { SAMPLE_FUNCTIONS, type SampleDeps } from '../sample-api.js';
+import { fakeJira } from './fake-jira.js';
 import type { SampleData } from '../sample/types.js';
 import { liveScreen, sampleIssueText } from '../sample-text.js';
 
@@ -33,7 +34,7 @@ export async function startPreview(opts: { root: string; uiDir: string; port: nu
   const screening = { ...parseScreeningRules(rules.screening), wmsUrl: `${base}/wms` };
   const cache = memoryScreeningCache();
   // Each ?site= is its own Jira site with its own storage, so e2e tests that load and remove the sample do not meet.
-  const sites = new Map<string, { ship: shipment.ShipmentDeps; jira: ReturnType<typeof previewJira> }>();
+  const sites = new Map<string, { ship: shipment.ShipmentDeps; jira: ReturnType<typeof fakeJira> }>();
   const siteOf = (name: string) => {
     let site = sites.get(name);
     if (!site) {
@@ -47,7 +48,7 @@ export async function startPreview(opts: { root: string; uiDir: string; port: nu
           // Jira gives display names; the preview has one signed-in user and no directory.
           people: async (ids) => Object.fromEntries(ids.filter((id) => id === PREVIEW_USER).map((id) => [id, 'Preview user'])),
         },
-        jira: previewJira(),
+        jira: fakeJira(),
       };
       sites.set(name, site);
     }
@@ -59,10 +60,11 @@ export async function startPreview(opts: { root: string; uiDir: string; port: nu
       store: site.ship.store,
       data: sampleData as unknown as SampleData,
       project: sampleConfig.project,
+      config: shipmentConfig(),
       wmsUrl: rules.screening.wmsUrl,
       imagePrefix: `${base}/wms`,
       issueText: sampleIssueText,
-      jira: site.jira.as(cut === 'forbidden'),
+      jira: site.jira.as({ forbidden: cut === 'forbidden', keepProjects: cut === 'kept' }),
       screen: liveScreen(async () => deps(down)),
     };
   };
@@ -132,36 +134,6 @@ export async function startPreview(opts: { root: string; uiDir: string; port: nu
   }
   await new Promise<void>((resolve) => server.listen(opts.port, opts.host ?? '127.0.0.1', resolve));
   console.log(`pratonton: ${base}/  ${base}/panel/  ${base}/admin/  (?lang=ms · ?theme=dark · ?wms=down)`);
-}
-
-/** Stand-in Jira for the sample: projects and work items in memory; `forbidden` = a user who may not create projects. */
-function previewJira() {
-  const projects = new Map<string, { id: string; key: string; name: string }>([['OPS', { id: '10300', key: 'OPS', name: 'Operations' }]]);
-  const issues = new Map<string, string>();
-  let next = 10100;
-  const as = (forbidden: boolean): SampleJira => ({
-    findProject: async (key) => {
-      const p = projects.get(key);
-      return p ? { id: p.id, key: p.key } : null;
-    },
-    createProject: async (key, name) => {
-      if (forbidden) return 'forbidden';
-      projects.set(key, { id: '10200', key, name });
-      return { id: '10200', key };
-    },
-    projects: async () => [...projects.values()].map(({ key, name }) => ({ key, name })),
-    createIssues: async (projectId, items) => {
-      const key = [...projects.values()].find((p) => p.id === projectId)?.key ?? 'CUT';
-      return items.map(() => {
-        const id = String(++next);
-        issues.set(id, `${key}-${next - 10000}`);
-        return { id, key: issues.get(id)! };
-      });
-    },
-    deleteIssue: async (id) => issues.delete(id) || true,
-    deleteProject: async (key) => projects.delete(key) || true,
-  });
-  return { as };
 }
 
 function send(res: ServerResponse, status: number, type: string, body: string | Uint8Array): void {

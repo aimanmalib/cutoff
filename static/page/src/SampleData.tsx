@@ -81,6 +81,8 @@ export function SampleData({ s, lang }: { s: Strings; lang: string }) {
       const text = [fill(t.rescreened, { done: read, total })];
       if (read < total) text.push(fill(t.rescreenKept, { count: total - read }));
       setStatus({ text: text.join(' ') });
+      // The decisions and the date of the map answers may have moved with the new answers.
+      setView(await call<SampleView>('sample.state'));
     } catch (err) {
       setStatus({ text: fill(t.failed, { error: messageOf(err) }), error: true });
     }
@@ -96,15 +98,16 @@ export function SampleData({ s, lang }: { s: Strings; lang: string }) {
     <section className="cutoff-sample" aria-labelledby="cutoff-sample-h" data-testid="sample">
       <div className="cutoff-sample-text">
         <h2 id="cutoff-sample-h" className="cutoff-sample-title">
-          {loaded ? fill(t.loaded, { project: loaded.projectKey }) : t.title}
+          {loaded ? fill(loaded.partial ? t.partial : t.loaded, { project: loaded.projectKey }) : t.title}
         </h2>
+        {loaded?.partial && <p>{t.partialLead}</p>}
         {!loaded && <p>{fill(t.lead, { shipments: view.counts.shipments, plots: view.counts.plots, suppliers: view.counts.suppliers })}</p>}
         <p className="cutoff-notice">{t.notice}</p>
       </div>
 
       {loaded && (
         <div className="cutoff-sample-list">
-          <p className="cutoff-hint">{t.open}</p>
+          {!loaded.partial && <p className="cutoff-hint">{t.open}</p>}
           <ul>
             {loaded.shipments.map((sh) => (
               <li key={sh.key}>
@@ -116,7 +119,7 @@ export function SampleData({ s, lang }: { s: Strings; lang: string }) {
               </li>
             ))}
           </ul>
-          {date && <p className="cutoff-hint">{fill(t.screenedAt, { date })}</p>}
+          {date && !loaded.partial && <p className="cutoff-hint">{fill(t.screenedAt, { date })}</p>}
         </div>
       )}
 
@@ -151,7 +154,7 @@ export function SampleData({ s, lang }: { s: Strings; lang: string }) {
             {t.confirmTitle}
           </h3>
           <div id="cutoff-sample-confirm-b" className="cutoff-sample-text">
-            <p>{fill(t.confirmBody, { issues: loaded.issues.length, sets: loaded.setIds.length })}</p>
+            <p>{fill(loaded.partial ? t.confirmPartial : t.confirmBody, { issues: loaded.issues.length, sets: loaded.setIds.length })}</p>
             {loaded.createdProject && <p>{fill(t.confirmProject, { key: loaded.projectKey })}</p>}
           </div>
           <div className="cutoff-buttons">
@@ -169,7 +172,12 @@ export function SampleData({ s, lang }: { s: Strings; lang: string }) {
         <div className="cutoff-buttons">
           {loaded ? (
             <>
-              {view.rescreen > 0 && (
+              {loaded.partial && (
+                <Button appearance="primary" onClick={() => void load()} isDisabled={busy}>
+                  {t.load}
+                </Button>
+              )}
+              {view.rescreen > 0 && !loaded.partial && (
                 <Button onClick={() => void rescreen()} isDisabled={busy}>
                   {t.rescreen}
                 </Button>

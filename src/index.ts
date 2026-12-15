@@ -117,6 +117,7 @@ const sampleDeps = (caller: shipment.Caller): SampleDeps => ({
   store,
   data: sampleData as unknown as SampleData,
   project: sampleConfig.project,
+  config: shipmentConfig(),
   wmsUrl: rules.screening.wmsUrl,
   imagePrefix: rules.screening.wmsUrl,
   issueText: sampleIssueText,
@@ -129,9 +130,10 @@ for (const [key, fn] of Object.entries(SAMPLE_FUNCTIONS)) {
   const handler = shipment.answer(fn);
   resolverApp.define(key, async ({ payload, context }) => {
     const caller = callerOf(context);
+    const started = Date.now();
     const reply = await handler(payload, caller, sampleDeps(caller));
     const error = reply && typeof reply === 'object' && 'error' in reply ? (reply as { error: string }).error : null;
-    console.log(JSON.stringify({ event: 'sample.call', key, error }));
+    console.log(JSON.stringify({ event: 'sample.call', key, error, ms: Date.now() - started }));
     return reply;
   });
 }

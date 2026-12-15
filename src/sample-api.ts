@@ -2,18 +2,31 @@
 // src/index.ts, the preview server wires the same functions to memory storage and a stand-in Jira. Work items and the
 // sample project are created AS THE USER (src/jira-sample.ts); the plot sets come from data/sample.json.
 import type { SampleData } from './sample/types.js';
-import type { Caller, TaskText } from './shipment-api.js';
-import { RequestError } from './shipment-api.js';
+import type { Caller, ShipmentConfig, TaskText } from './shipment-api.js';
+import { decideMany, RequestError } from './shipment-api.js';
 import type { PlotGeometry, SampleRemoved, ShipmentStore, StoredScreening } from './storage/shipment-store.js';
 import type { GraphNotifier } from './graph/sync.js';
 
+export interface SampleProject {
+  id: string;
+  key: string;
+  name: string;
+}
+
 export interface SampleJira {
-  findProject(key: string): Promise<{ id: string; key: string } | null>;
-  /** 'forbidden' when the user may not create projects (PRD §5.7: then the user picks an existing one). */
-  createProject(key: string, name: string): Promise<{ id: string; key: string } | 'forbidden'>;
+  findProject(key: string): Promise<SampleProject | null>;
+  /**
+   * 'forbidden' when the user may not create projects (PRD §5.7: then the user picks an existing one); 'taken' when Jira
+   * still holds the key or the name, as it does for a project in its trash.
+   */
+  createProject(key: string, name: string): Promise<SampleProject | 'forbidden' | 'taken'>;
+  /** Brings the project back from the Jira trash, only when it carries exactly this name (another project is never restored). */
+  restoreProject(key: string, name: string): Promise<SampleProject | null>;
   /** Projects where the user may create work items, for the picker. */
   projects(): Promise<{ key: string; name: string }[]>;
   createIssues(projectId: string, items: TaskText[]): Promise<{ id: string; key: string }[]>;
+  /** Work items by id or key as the user sees them; missing ones are left out. Read directly, not through search (its index lags). */
+  readIssues(idsOrKeys: string[]): Promise<{ id: string; key: string; projectId: string; summary: string }[]>;
   /** true when the work item is gone (deleted now or already). */
   deleteIssue(id: string): Promise<boolean>;
   deleteProject(key: string): Promise<boolean>;
@@ -22,7 +35,9 @@ export interface SampleJira {
 export interface SampleDeps {
   store: ShipmentStore;
   data: SampleData;
-  project: { key: string; name: string };
+  /** config/sample.json → project; `lookback` = how many of its first work items Load sample checks for reuse. */
+  project: { key: string; name: string; lookback: number };
+  config: ShipmentConfig;
   /** WMS URL the stored images were read from, and the one this runtime shows (the preview serves its own tile). */
   wmsUrl: string;
   imagePrefix: string;
@@ -41,6 +56,7 @@ export interface SampleState {
   projectId: string;
   createdProject: boolean;
   issues: { id: string; key: string; ref: string }[];
+  /** Empty while only the work items exist: a load that stopped, or a removal Jira did not finish. */
   setIds: string[];
   loadedAt: string;
   by: string | null;
@@ -63,10 +79,18 @@ async function stateOf(deps: SampleDeps): Promise<SampleState | null> {
 
 /** Plots that carry a stored screening, in data order: what «Re-run live» walks through. */
 const screenedLabels = (data: SampleData) => data.sets.flatMap((s) => s.plots.filter((p) => p.screening).map((p) => p.label));
-const screenedAt = (data: SampleData) => data.sets.flatMap((s) => s.plots.map((p) => p.screening?.at ?? '')).filter(Boolean).sort()[0] ?? null;
+/** The oldest stored map answer: what the strip dates, also after «Re-run live» replaced some or all of them. */
+const oldest = (plots: readonly { screening: { at: string } | null }[]) => plots.map((p) => p.screening?.at ?? '').filter(Boolean).sort()[0] ?? null;
+
+/** The decision each sample panel shows now, from the stored sets (evidence and «Re-run live» may have changed it). */
+async function decisionsOf(state: SampleState, deps: SampleDeps): Promise<Map<string, string>> {
+  const links = await Promise.all(state.issues.map(async (i) => [i.id, (await deps.store.links(i.id)).map((l) => l.setId)] as const));
+  return new Map([...(await decideMany(new Map(links), deps))].map(([id, r]) => [id, r.decision.outcome]));
+}
 
 export interface SampleView {
-  loaded: (SampleState & { shipments: { key: string; ref: string; summary: string; decision: string }[] }) | null;
+  /** `partial`: the sample work items are there, the plot sets are not; Load sample completes it, Remove sample tries again. */
+  loaded: (SampleState & { partial: boolean; shipments: { key: string; ref: string; summary: string; decision: string }[] }) | null;
   counts: { suppliers: number; plots: number; shipments: number };
   screenedAt: string | null;
   rescreen: number;
@@ -76,46 +100,86 @@ export async function sampleState(_payload: unknown, _caller: Caller, deps: Samp
   await deps.ready?.();
   const state = await stateOf(deps);
   const { data } = deps;
+  const partial = state?.setIds.length === 0;
+  const decisions = state && !partial ? await decisionsOf(state, deps) : null;
   return {
     loaded: state && {
       ...state,
+      partial,
       shipments: state.issues.map((i) => {
         const sh = data.shipments.find((x) => x.ref === i.ref);
-        return { key: i.key, ref: i.ref, summary: sh?.summary ?? '', decision: sh?.decision ?? '' };
+        return { key: i.key, ref: i.ref, summary: sh?.summary ?? '', decision: decisions?.get(i.id) ?? '' };
       }),
     },
     counts: { suppliers: new Set(data.sets.map((s) => s.supplier)).size, plots: data.sets.reduce((n, s) => n + s.plots.length, 0), shipments: data.shipments.length },
-    screenedAt: screenedAt(data),
+    screenedAt: oldest(state && !partial ? await deps.store.getPlots(state.setIds) : data.sets.flatMap((s) => s.plots)),
     rescreen: deps.screen ? screenedLabels(data).length : 0,
   };
+}
+
+/** The sample project: the one that exists, a new one, or the one an earlier «Remove sample» moved to the Jira trash. */
+async function openProject(jira: SampleJira, { key, name }: SampleDeps['project']): Promise<{ project: SampleProject; created: boolean } | null> {
+  const found = await jira.findProject(key);
+  // Only the project Cutoff makes carries this exact name: it stays the sample's own when the app lost its record of it.
+  if (found) return { project: found, created: found.name === name };
+  const made = await jira.createProject(key, name);
+  if (made !== 'taken') return made === 'forbidden' ? null : { project: made, created: true };
+  const restored = await jira.restoreProject(key, name);
+  return restored && { project: restored, created: true };
+}
+
+/** Sample work items already in the project (a restored project, an unfinished removal), by shipment reference. */
+async function existingIssues(jira: SampleJira, project: SampleProject, created: boolean, state: SampleState | null, deps: SampleDeps) {
+  const own = created ? Array.from({ length: deps.project.lookback }, (_, n) => `${project.key}-${n + 1}`) : [];
+  const wanted = [...new Set([...(state?.issues.map((i) => i.id) ?? []), ...own])];
+  const out = new Map<string, { id: string; key: string }>();
+  if (wanted.length === 0) return out;
+  const there = (await jira.readIssues(wanted)).filter((i) => i.projectId === project.id);
+  for (const sh of deps.data.shipments) {
+    const hit = there.find((i) => i.summary.endsWith(sh.ref));
+    if (hit) out.set(sh.ref, { id: hit.id, key: hit.key });
+  }
+  return out;
 }
 
 export async function sampleLoad(payload: unknown, caller: Caller, deps: SampleDeps): Promise<SampleView | { needProject: true; projects: { key: string; name: string }[] }> {
   const jira = deps.jira ?? fail('loading the sample is not available here');
   await deps.ready?.();
-  if (await stateOf(deps)) return sampleState(null, caller, deps);
+  const before = await stateOf(deps);
+  if (before?.setIds.length) return sampleState(null, caller, deps);
   const chosen = (payload as { projectKey?: unknown } | null)?.projectKey;
-  let project: { id: string; key: string } | null;
+  let project: SampleProject;
   let created = false;
   if (typeof chosen === 'string' && chosen) {
     if (!/^[A-Z][A-Z0-9_]{1,9}$/.test(chosen)) fail('projectKey is not a Jira project key');
     project = (await jira.findProject(chosen)) ?? fail(`project ${chosen} was not found`);
   } else {
-    project = await jira.findProject(deps.project.key);
-    if (!project) {
-      const made = await jira.createProject(deps.project.key, deps.project.name);
-      if (made === 'forbidden') return { needProject: true, projects: await jira.projects() };
-      project = made;
-      created = true;
-    }
+    const kept = before && before.projectKey !== deps.project.key ? await jira.findProject(before.projectKey) : null;
+    const open = kept ? { project: kept, created: before!.createdProject } : await openProject(jira, deps.project);
+    if (!open) return { needProject: true, projects: await jira.projects() };
+    ({ project, created } = open);
   }
   const { data } = deps;
-  const issues = await jira.createIssues(project.id, data.shipments.map((sh) => deps.issueText(sh, data, caller.locale)));
-  if (issues.length !== data.shipments.length) {
-    for (const i of issues) await jira.deleteIssue(i.id);
-    if (created) await jira.deleteProject(project.key);
-    fail(`Jira created ${issues.length} of ${data.shipments.length} work items; nothing was kept`);
+  const reused = await existingIssues(jira, project, created, before, deps);
+  const missing = data.shipments.filter((sh) => !reused.has(sh.ref));
+  const made = missing.length ? await jira.createIssues(project.id, missing.map((sh) => deps.issueText(sh, data, caller.locale))) : [];
+  if (made.length !== missing.length) {
+    const projectGone = created && reused.size === 0 && (await jira.deleteProject(project.key));
+    if (!projectGone) for (const i of made) await jira.deleteIssue(i.id);
+    fail(`Jira created ${made.length} of ${missing.length} work items; nothing was kept`);
   }
+  const issues = data.shipments.map((sh) => reused.get(sh.ref) ?? made[missing.indexOf(sh)]!);
+  const base = {
+    projectKey: project.key,
+    projectId: project.id,
+    createdProject: created,
+    issues: issues.map((i, n) => ({ ...i, ref: data.shipments[n]!.ref })),
+    by: caller.accountId,
+  };
+  const save = (setIds: string[]) => deps.store.putSetting(SETTING, JSON.stringify({ ...base, setIds, loadedAt: new Date().toISOString() } satisfies SampleState));
+  // Recorded before the plot sets: a load that stops here is completed (or removed) later instead of being forgotten.
+  await save([]);
+  await deps.store.removeSample();
   const setIds = new Map<string, string>();
   for (const s of data.sets) {
     const id = await deps.store.createSet({ ...s, findings: s.findings, isSample: true, plotCount: s.plots.length });
@@ -127,18 +191,9 @@ export async function sampleLoad(payload: unknown, caller: Caller, deps: SampleD
     const share = Math.round(sh.quantityKg / sh.sets.length);
     for (const key of sh.sets) await deps.store.link(issues[n]!.id, setIds.get(key)!, data.sets.find((s) => s.key === key)!.commodity, share);
   }
-  const state: SampleState = {
-    projectKey: project.key,
-    projectId: project.id,
-    createdProject: created,
-    issues: issues.map((i, n) => ({ ...i, ref: data.shipments[n]!.ref })),
-    setIds: [...setIds.values()],
-    loadedAt: new Date().toISOString(),
-    by: caller.accountId,
-  };
-  await deps.store.putSetting(SETTING, JSON.stringify(state));
-  await deps.store.audit(caller.accountId, 'sample.load', 'sample', { project: project.key, created, issues: issues.map((i) => i.key) });
-  await deps.graph?.changed(state.setIds);
+  await save([...setIds.values()]);
+  await deps.store.audit(caller.accountId, 'sample.load', 'sample', { project: project.key, created, issues: issues.map((i) => i.key), reused: reused.size });
+  await deps.graph?.changed([...setIds.values()]);
   return sampleState(null, caller, deps);
 }
 
@@ -160,11 +215,18 @@ export async function sampleRemove(_payload: unknown, caller: Caller, deps: Samp
   const state = await stateOf(deps);
   const removedIssues: string[] = [];
   const failed: SampleState['issues'] = [];
-  if (state && state.issues.length) {
+  let project: string | null = null;
+  if (state) {
     const jira = deps.jira ?? fail('removing the sample work items is not available here');
-    for (const i of state.issues) ((await jira.deleteIssue(i.id).catch(() => false)) ? removedIssues.push(i.key) : failed.push(i));
+    // The project goes first, with everything in it: Jira does not give the creator «Delete work items» in a new project,
+    // so deleting the items one by one fails there. Restorable from the Jira trash; Load sample restores it too.
+    if (state.createdProject && (await jira.deleteProject(state.projectKey).catch(() => false))) {
+      project = state.projectKey;
+      removedIssues.push(...state.issues.map((i) => i.key));
+    } else {
+      for (const i of state.issues) ((await jira.deleteIssue(i.id).catch(() => false)) ? removedIssues.push(i.key) : failed.push(i));
+    }
   }
-  const project = state?.createdProject && failed.length === 0 && (await deps.jira!.deleteProject(state.projectKey).catch(() => false)) ? state.projectKey : null;
   if (state?.setIds.length) await deps.graph?.removed(state.setIds);
   const rows = await deps.store.removeSample();
   if (failed.length && state) await deps.store.putSetting(SETTING, JSON.stringify({ ...state, issues: failed, setIds: [] }));
