@@ -1,0 +1,23 @@
+Cutoff H7 (Teamwork Graph) — org one-atlas-asus (ca4e4c01-…), laman one-atlas-asus (cloudId 1dbe69de-4acb-4824-905a-c0f12fb3afce)
+Sesi: sesi:tangan-2026-codegeist-2026-202612141448 · Isnin 14 Dis 2026 (UTC; MYT = +8 j) · akaun admin <akaun wakil>
+
+15:01Z admin.atlassian.com → sidebar Apps → Sites → one-atlas-asus → Connected apps (/s/1dbe69de…/user-connected-apps; jadual ±25 s).
+        Baris «Cutoff DEV · Admin · 1 connection» → View app details (…/user-connected-apps/JF4Bo4TEhET72Yn1PaiTVirgImoGE9Kv/details?product=jira):
+        Environment Development, Version 5.0.0 «Up to date», Installed Dec 12, 2026, Manual.
+15:03Z tab Connections: Jira Apps = Connected; «Teamwork Graph connectors» → Cutoff = NOT CONNECTED → klik «Connect».
+15:04Z dialog «Configure and connect Cutoff»: medan Connector name* sudah «Cutoff» (tiada medan lain diisi). Teks dialog: «The connector does not
+        replicate source data permissions. Ingested data is visible to every user in your workspace.» · «Replicates the source data (including adds,
+        updates and deletes)» · «Only data changes since the last run are synchronised.» · klausa «By clicking "Install", you: allow Atlassian to access or
+        ingest sensitive data … agree that Atlassian will collect data from the third-party app and process it … in accordance with the Atlassian Customer
+        Agreement and Privacy Policy … confirm that you have obtained the rights, consents and authorisations necessary …». Klik «Install» 15:04:31Z.
+15:04Z status Cutoff = «CONNECTED» (butang Update + ⋯) — connect.png. Jalan undur: ⋯ → Disconnect (membuang semua dokumen Cutoff).
+15:06Z (±2 min selepas sambung) Jira Rovo Search «Goldleaf Farmers Group» → /jira/rovo-search?text=Goldleaf+Farmers+Group — carian.png.
+        Hasil: TIADA dokumen «Plot set Goldleaf Farmers Group (sample): cocoa, GH (Blocked)»; 0 dokumen Cutoff. Jawapan AI menyenaraikan CUT-5 (work item
+        Jira, bukan dokumen graf); senarai = PLAT-33510, CUT-5, MSD-19, FAC-265, FAC-271, MC-9, DESIGN-10, DESIGN-8 … («Plot set» = 0 padanan dalam teks halaman).
+        buka.png TIDAK diambil: tiada dokumen Cutoff untuk diklik.
+SEBAB (diukur): set plot sampel = 0. 14 Dis 12:51Z «Remove sample» membuang 6 set plot (item CUT-1..8 kekal kerana tiada DELETE_ISSUES —
+        ../cutoff-teras/catatan.txt langkah-8). Halaman app masih «Sample loaded in project CUT.» TANPA butang Load sample, jadi sampel tidak boleh
+        dimuat semula dari UI. Rovo (H6) juga menjawab «no suppliers with saved plot sets» (../cutoff-h6/transkrip.txt). Connector menghantar set plot yang
+        ADA sahaja → 0 dokumen dijangka. Bilangan dokumen = 0 (dijangka 6 bila sampel dimuat).
+KEADAAN DITINGGALKAN: connector Cutoff KEKAL CONNECTED (supaya ulangan selepas sampel dimuat semula terus menghantar dokumen).
+ULANG H7 langkah 3 (carian + buka.png) selepas pembina membaiki muat semula sampel.

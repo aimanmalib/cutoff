@@ -1,0 +1,24 @@
+Tue Dec 15 09:12:22 PM UTC 2026
+  GET /rest/api/3/myself → 200 (1288 ms)
+  GET /rest/api/3/project/CUT → 404 (186 ms)
+  GET /rest/api/3/project/CUT → 404 (299 ms)
+  POST /rest/api/3/project → 201 (2881 ms)
+  POST /rest/api/3/issue/bulkfetch → 200 (197 ms)
+  GET /rest/api/3/issuetype/project?projectId=10034 → 200 (179 ms)
+  POST /rest/api/3/issue/bulk → 201 (2526 ms)
+load 1: CUT created=true CUT-1=complete CUT-2=complete CUT-3=review CUT-4=blocked CUT-5=blocked
+  DELETE /rest/api/3/project/CUT?enableUndo=true → 204 (317 ms)
+remove 1: {"suppliers":6,"sets":6,"plots":40,"links":6,"evidence":0,"issues":["CUT-1","CUT-2","CUT-3","CUT-4","CUT-5"],"project":"CUT","failed":[]}
+loaded after remove: null
+  GET /rest/api/3/project/CUT → 404 (177 ms)
+  POST /rest/api/3/project → 400 (200 ms)
+  GET /rest/api/3/project/search?status=deleted&keys=CUT → 200 (195 ms)
+  POST /rest/api/3/project/CUT/restore → 200 (396 ms)
+  POST /rest/api/3/issue/bulkfetch → 200 (203 ms)
+load 2: CUT created=true CUT-1=complete CUT-2=complete CUT-3=review CUT-4=blocked CUT-5=blocked
+PASS: the same work items came back
+  DELETE /rest/api/3/project/CUT?enableUndo=true → 204 (292 ms)
+remove 2: {"suppliers":6,"sets":6,"plots":40,"links":6,"evidence":0,"issues":["CUT-1","CUT-2","CUT-3","CUT-4","CUT-5"],"project":"CUT","failed":[]}
+  GET /rest/api/3/project/search?status=deleted&keys=CUT → 200 (175 ms)
+  POST /rest/api/3/project/CUT/restore → 200 (315 ms)
+  DELETE /rest/api/3/project/CUT?enableUndo=false → 204 (2090 ms)

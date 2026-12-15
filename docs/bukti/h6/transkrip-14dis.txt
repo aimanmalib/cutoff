@@ -1,0 +1,47 @@
+Cutoff H6 (Rovo) — one-atlas-asus.atlassian.net, app Cutoff DEV (53d66154…, env fc884711-b1b1-4556-9ec1-e6873520a215)
+Sesi: sesi:tangan-2026-codegeist-2026-202612141448 · Isnin 14 Dis 2026 (UTC di bawah; MYT = +8 j)
+Akaun Jira: <akaun wakil> (butang profil). Ejen Rovo: «Cutoff (Jira)» — satu-satunya ejen Cutoff di laman (GraphQL
+extensionContexts rovo:agent → DEVELOPMENT, fc884711…, static/cutoff-agent). Konteks: halaman app Cutoff (/jira/apps/53d66154…/fc884711…).
+
+KEADAAN SEBELUM: halaman app = «Sample loaded in project CUT.» dengan lencana CUT-1/2 Evidence complete, CUT-3 Needs review,
+CUT-4/5 Blocked; TIADA butang «Load sample» (jalur menganggap sampel dimuat). JQL project=CUT = CUT-1..8. Tetapi 14 Dis 12:51 UTC
+«Remove sample» telah membuang 6 set plot (Jira menolak padam item: tiada DELETE_ISSUES) — lihat ../cutoff-teras/catatan.txt langkah-8.
+Jadi set plot sampel TIADA; projek CUT ADA → arahan butir «jika projek CUT tiada, Load sample» tidak terpakai, dan Load sample tidak ditawarkan.
+
+[1] soalan 14:53:19Z (starter) · jawapan dibaca 14:54:33Z · soalan-1.png
+S: Which shipments are blocked and why?
+J: There are currently no shipments linked to plot sets that have a Blocked verdict.
+   To see results, you can load the sample data on the Cutoff page or link a plot set to a shipment work item using the Cutoff panel.
+   Notice: Screening results are based on the JRC Global Forest Cover 2020 map and do not constitute a compliance decision.
+   (Dijangka JUDGES.md: CUT-4 + CUT-5 — TIDAK dipenuhi kerana tiada set plot.)
+
+[2] soalan 14:54:52Z · jawapan 14:56:01Z · soalan-2.png
+S: What is missing from Riverbend Palm Smallholders?
+J: I couldn't find any saved plot sets for a supplier matching Riverbend Palm Smallholders.
+   Currently, there are no suppliers with saved plot sets in the system. To check for gaps, please ensure the supplier name is
+   correct or that their plot sets have been uploaded and saved on the Cutoff page.
+   (Dijangka: dua masalah RPS-003/RPS-005 — TIDAK dipenuhi.)
+
+[3] soalan 14:56:15Z · jawapan 14:57:22Z · soalan-3.png
+S: Is CUT-3 ready to declare?
+J: No, CUT-3 is Blocked and not ready to declare.
+   Reason: No plot set is linked to this shipment.
+   Who acts: Compliance.
+   Fix: Link a plot set to this shipment in the Cutoff panel.
+   Notice: The forest result is a screening signal from the JRC 2020 map, not a compliance decision. The company that places the
+   product on the market decides and declares; Cutoff does not submit anything to the EU information system.
+   (Dijangka: Needs review + tiga sebab. PERCANGGAHAN dalam syot yang sama: jalur halaman app masih melabel CUT-3 «Needs review».)
+
+[4] soalan 14:57:36Z · kad pengesahan dibaca 14:58:56Z · soalan-4.png
+S: Create the follow-up tasks for CUT-3
+J: kad «Please review — Create follow-up tasks · Work item key: CUT-3 · Confirmed by the user: false» + butang «Confirm selected» / «Cancel».
+   «Confirm selected» TIDAK diklik: pengawal butang akhir pandu (corak \bconfirm\b) menahannya dan laman Atlassian bukan hos dalam
+   pengecualian bernama butang akhir. Diukur: Confirm selected x=1646.6 y=478 w=138.9 h=32 (paparan 1920x1080). REST CUT-3 subtasks
+   selepas = CUT-6, CUT-7, CUT-8 (tiada perubahan). Kad dibiarkan tanpa jawapan (tiada tindakan).
+
+DAPATAN UNTUK PEMBINA:
+(a) Selepas «Remove sample» separa (item kekal, set plot dibuang), halaman app masih «Sample loaded» + lencana lama dan TIDAK
+    menawarkan «Load sample» → juri yang mengalami Remove gagal tidak boleh memuat semula; ejen Rovo kemudian menjawab «tiada data».
+(b) Jalur halaman (CUT-3 Needs review) bercanggah dengan ejen/panel (CUT-3 Blocked, tiada set plot) — jalur dibaca dari cache sampel lama.
+(c) H6 perlu diulang selepas (a) dibaiki dan sampel dimuat semula; soalan 4 «Confirm» perlu lorong yang dibenarkan (tangan pemilik atau
+    --akhir-benar dengan petikan pemilik).
