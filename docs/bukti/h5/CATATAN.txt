@@ -1,0 +1,14 @@
+H5 bahagian Jira (PELAN J2h 3), 16 Dis 2026 21:09–21:15 UTC — scripts/ukur-contoh-jira.ts --key=CUH
+Kod app sendiri (src/sample-api.ts + src/jira-sample.ts, storan memori) atas Jira SEBENAR melalui REST (token API = akaun yang sama dengan asUser).
+Setiap larian: Load sample → Remove sample → Load sample (mesti work item yang SAMA kembali, keputusan = data/sample.json)
+→ Remove sample → projek sementara CUH tiada lagi. Projek CUT juri tidak disentuh (rest-sasateguh-dev.txt dibaca semula selepasnya: PASS).
+
+SEBELUM BAIKI (gagal-sebelum-baiki-1.txt, -2.txt): Load kedua selepas Remove = «work items: HTTP 404». Jira menjawab 404
+«Issue does not exist or you do not have permission to see it.» kepada issue/bulkfetch sejurus projek dipulihkan dari tong sampah
+(< ~1 s; restore-404-curl.txt: dengan curl yang lebih perlahan bacaan pertama sudah 200). Juri yang menekan Load → Remove → Load
+dengan pantas akan melihat ralat.
+BAIKI: readIssues membaca semula pada 404 (config/sample.json → readRetry, 6 × 400 ms); ujian tests/sample/jira-sample.test.ts
+(merah atas kod lama).
+SELEPAS BAIKI (lulus-*.txt): 5/5 sasateguh-dev + 5/5 one-atlas-asus, rc 0; 404 jurang pemulihan berlaku dalam 6/10 larian dan
+pulih pada bacaan kedua. Kedua-dua tapak selepasnya: tiada CUH, tong sampah kosong.
+BELUM: laluan yang sama melalui app terpasang (Forge SQL) 5× = H5r selepas deploy kod ini (dev + production).

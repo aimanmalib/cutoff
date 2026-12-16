@@ -1,0 +1,32 @@
+2026-12-16T21:09:57Z
+  GET /rest/api/3/myself → 200 (788 ms)
+  GET /rest/api/3/project/CUH → 404 (197 ms)
+  GET /rest/api/3/project/CUH → 404 (299 ms)
+  POST /rest/api/3/project → 201 (2209 ms)
+  POST /rest/api/3/issue/bulkfetch → 200 (265 ms)
+  GET /rest/api/3/issuetype/project?projectId=10039 → 200 (182 ms)
+  POST /rest/api/3/issue/bulk → 201 (2503 ms)
+load 1: CUH created=true CUH-1=complete CUH-2=complete CUH-3=review CUH-4=blocked CUH-5=blocked
+  DELETE /rest/api/3/project/CUH?enableUndo=true → 204 (295 ms)
+remove 1: {"suppliers":6,"sets":6,"plots":40,"links":6,"evidence":0,"issues":["CUH-1","CUH-2","CUH-3","CUH-4","CUH-5"],"project":"CUH","failed":[]}
+loaded after remove: null
+  GET /rest/api/3/project/CUH → 404 (149 ms)
+  POST /rest/api/3/project → 400 (195 ms)
+  GET /rest/api/3/project/search?status=deleted&keys=CUH → 200 (155 ms)
+  POST /rest/api/3/project/CUH/restore → 200 (290 ms)
+  POST /rest/api/3/issue/bulkfetch → 404 (195 ms)
+  GET /rest/api/3/project/search?status=deleted&keys=CUH → 200 (141 ms)
+file:///tmp/cutoff-h2/ukur.mjs:3569
+      if (!res.ok) throw new Error(`work items: HTTP ${res.status}`);
+                         ^
+
+Error: work items: HTTP 404
+    at Object.readIssues (file:///tmp/cutoff-h2/ukur.mjs:3569:26)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async existingIssues (file:///tmp/cutoff-h2/ukur.mjs:3770:18)
+    at async sampleLoad (file:///tmp/cutoff-h2/ukur.mjs:3795:18)
+    at async file:///tmp/cutoff-h2/ukur.mjs:5366:33
+
+Node.js v22.23.5
+rc=1
+2026-12-16T21:10:05Z

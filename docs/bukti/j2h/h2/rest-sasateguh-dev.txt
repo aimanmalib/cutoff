@@ -1,0 +1,12 @@
+2026-12-16T21:08:00Z
+  GET /rest/api/3/project/CUT → 200
+  POST(search) /rest/api/3/search/jql → 200
+CUT-1 NW-26-101: text same as Load sample · 8 plots (JUDGES 8) · To Do
+CUT-2 NW-26-102: text same as Load sample · 7 plots (JUDGES 7) · To Do
+CUT-3 NW-26-103: text same as Load sample · 13 plots (JUDGES 13) · To Do
+CUT-4 NW-26-104: text same as Load sample · 6 plots (JUDGES 6) · To Do
+CUT-5 NW-26-105: text same as Load sample · 6 plots (JUDGES 6) · To Do
+CUT-6 sub-task of CUT-3: Fix G3 Six decimal digits in the plot file (To Do)
+CUT-7 sub-task of CUT-3: Fix G10 No overlap with other suppliers in the plot file (To Do)
+CUT-8 sub-task of CUT-3: Review forest evidence for plots that were forest in 2020 (To Do)
+PASS: CUT on sasateguh-dev.atlassian.net = the documented sample (5 shipments, 3 sub-tasks)

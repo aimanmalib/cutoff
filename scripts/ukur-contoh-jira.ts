@@ -2,7 +2,8 @@
 // src/jira-sample.ts) and memory storage. REST with an API token stands in for asUser(): same account, same permissions.
 // Refuses a site that already has the sample project, and deletes its own project for good at the end.
 //   set -a; . ~/ops/codegeist/atlassian.env; set +a
-//   npx esbuild scripts/ukur-contoh-jira.ts --bundle --platform=node --format=esm --outfile=/tmp/ukur.mjs && node /tmp/ukur.mjs <site>.atlassian.net
+//   npx esbuild scripts/ukur-contoh-jira.ts --bundle --platform=node --format=esm --outfile=/tmp/ukur.mjs && node /tmp/ukur.mjs <site>.atlassian.net [--key=CUH]
+// --key: a temporary project key (and name «<sample name> <key>») for a site that already holds the sample project (H5, PELAN J2h 3).
 import rules from '../config/rules.json' with { type: 'json' };
 import sampleConfig from '../config/sample.json' with { type: 'json' };
 import data from '../data/sample.json' with { type: 'json' };
@@ -15,6 +16,8 @@ import { shipmentConfig } from '../src/shipment-config.js';
 import { memoryShipmentStore } from '../src/storage/memory-store.js';
 
 const site = process.argv[2];
+const keyArg = /^--key=([A-Z][A-Z0-9]{1,9})$/.exec(process.argv[3] ?? '')?.[1];
+if (process.argv[3] && !keyArg) throw new Error('--key=<2–10 capitals>');
 const { ATLASSIAN_EMAIL: email, ATLASSIAN_API_TOKEN: token } = process.env;
 if (!site || !email || !token) throw new Error('usage: ukur-contoh-jira <site>.atlassian.net, with atlassian.env loaded');
 const auth = `Basic ${Buffer.from(`${email}:${token}`).toString('base64')}`;
@@ -25,14 +28,15 @@ const request: RequestJira = async (path, init) => {
   return res;
 };
 const { accountId } = (await (await request('/rest/api/3/myself')).json()) as { accountId: string };
-const jira = sampleJira(request, () => accountId);
-const { key } = sampleConfig.project;
+const jira = sampleJira(request, () => accountId, sampleConfig.readRetry);
+const project = keyArg ? { ...sampleConfig.project, key: keyArg, name: `${sampleConfig.project.name} ${keyArg}` } : sampleConfig.project;
+const { key } = project;
 if (await jira.findProject(key)) throw new Error(`${key} already exists on ${site}: not touched`);
 
 const deps: SampleDeps = {
   store: memoryShipmentStore(),
   data: data as unknown as SampleData,
-  project: sampleConfig.project,
+  project,
   config: shipmentConfig(),
   wmsUrl: rules.screening.wmsUrl,
   imagePrefix: rules.screening.wmsUrl,
@@ -40,9 +44,12 @@ const deps: SampleDeps = {
   jira,
 };
 const caller = { accountId, moduleKey: 'cutoff-page', issueId: null, issueKey: null, locale: 'en' };
+const documented = data.shipments.map((s) => s.decision).join();
+const fail = (why: string) => { console.log(`FAIL: ${why}`); process.exitCode = 1; };
 const show = (step: string, v: unknown) => {
   const l = (v as SampleView).loaded;
   console.log(`${step}: ${l ? `${l.projectKey} created=${l.createdProject} ${l.shipments.map((s) => `${s.key}=${s.decision}`).join(' ')}` : JSON.stringify(v)}`);
+  if (l?.shipments.map((s) => s.decision).join() !== documented) fail(`${step} decisions ≠ data/sample.json (${documented})`);
   return l?.issues.map((i) => i.id).join() ?? '';
 };
 try {
@@ -50,10 +57,12 @@ try {
   console.log('remove 1:', JSON.stringify(await sampleRemove(null, caller, deps)));
   console.log('loaded after remove:', (await sampleState(null, caller, deps)).loaded);
   const second = show('load 2', await sampleLoad(null, caller, deps));
-  console.log(first && first === second ? 'PASS: the same work items came back' : 'FAIL: different work items');
-  if (first !== second) process.exitCode = 1;
+  if (first && first === second) console.log('PASS: the same work items came back');
+  else fail('different work items');
   console.log('remove 2:', JSON.stringify(await sampleRemove(null, caller, deps)));
+  if (await jira.findProject(key)) fail(`${key} still open after Remove sample`);
+  else console.log(`PASS: ${key} gone after Remove sample (site as before)`);
 } finally {
-  const back = await jira.restoreProject(key, sampleConfig.project.name);
+  const back = await jira.restoreProject(key, project.name);
   if (back) await request(`/rest/api/3/project/${key}?enableUndo=false`, { method: 'DELETE' });
 }

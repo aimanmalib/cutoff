@@ -5,6 +5,11 @@
     "name": "Cutoff sample",
     "lookback": 20
   },
+  "readRetry": {
+    "_note": "Jira answers 404 to issue/bulkfetch for under a second after a project comes back from the trash (measured 16 Dec 2026, docs/bukti/h5/gagal-sebelum-baiki-1.txt). Load sample reads again up to `attempts` times, `delayMs` apart, before giving up.",
+    "attempts": 6,
+    "delayMs": 400
+  },
   "pageExample": {
     "_note": "«Use an example plot» on the Cutoff page. SYNTHETIC shapes over the recorded JRC tile area (the same DEMO-PLOT-07 as site/data/world-input.json), not real farms.",
     "type": "FeatureCollection",

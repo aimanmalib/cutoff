@@ -1,0 +1,29 @@
+2026-12-16T21:14:34Z
+  GET /rest/api/3/myself → 200 (710 ms)
+  GET /rest/api/3/project/CUH → 404 (203 ms)
+  GET /rest/api/3/project/CUH → 404 (291 ms)
+  POST /rest/api/3/project → 201 (2199 ms)
+  POST /rest/api/3/issue/bulkfetch → 200 (168 ms)
+  GET /rest/api/3/issuetype/project?projectId=10046 → 200 (204 ms)
+  POST /rest/api/3/issue/bulk → 201 (2287 ms)
+load 1: CUH created=true CUH-1=complete CUH-2=complete CUH-3=review CUH-4=blocked CUH-5=blocked
+  DELETE /rest/api/3/project/CUH?enableUndo=true → 204 (261 ms)
+remove 1: {"suppliers":6,"sets":6,"plots":40,"links":6,"evidence":0,"issues":["CUH-1","CUH-2","CUH-3","CUH-4","CUH-5"],"project":"CUH","failed":[]}
+loaded after remove: null
+  GET /rest/api/3/project/CUH → 404 (205 ms)
+  POST /rest/api/3/project → 400 (195 ms)
+  GET /rest/api/3/project/search?status=deleted&keys=CUH → 200 (203 ms)
+  POST /rest/api/3/project/CUH/restore → 200 (292 ms)
+  POST /rest/api/3/issue/bulkfetch → 404 (202 ms)
+  POST /rest/api/3/issue/bulkfetch → 200 (171 ms)
+load 2: CUH created=true CUH-1=complete CUH-2=complete CUH-3=review CUH-4=blocked CUH-5=blocked
+PASS: the same work items came back
+  DELETE /rest/api/3/project/CUH?enableUndo=true → 204 (287 ms)
+remove 2: {"suppliers":6,"sets":6,"plots":40,"links":6,"evidence":0,"issues":["CUH-1","CUH-2","CUH-3","CUH-4","CUH-5"],"project":"CUH","failed":[]}
+  GET /rest/api/3/project/CUH → 404 (200 ms)
+PASS: CUH gone after Remove sample (site as before)
+  GET /rest/api/3/project/search?status=deleted&keys=CUH → 200 (201 ms)
+  POST /rest/api/3/project/CUH/restore → 200 (318 ms)
+  DELETE /rest/api/3/project/CUH?enableUndo=false → 204 (1775 ms)
+rc=0
+2026-12-16T21:14:46Z

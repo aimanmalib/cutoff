@@ -18,7 +18,14 @@ const project = (json: unknown): SampleProject => {
   return { id: String(p.id), key: p.key ?? '', name: p.name ?? '' };
 };
 
-export function sampleJira(request: RequestJira, accountId: () => string | null): SampleJira {
+/** config/sample.json → readRetry: how long Load sample waits for the work items of a project just restored from the trash. */
+export interface ReadRetry {
+  attempts: number;
+  delayMs: number;
+}
+const pause = (ms: number) => new Promise<void>((done) => setTimeout(done, ms));
+
+export function sampleJira(request: RequestJira, accountId: () => string | null, retry: ReadRetry, sleep = pause): SampleJira {
   return {
     async findProject(key) {
       const res = await request(`/rest/api/3/project/${encodeURIComponent(key)}`);
@@ -64,7 +71,13 @@ export function sampleJira(request: RequestJira, accountId: () => string | null)
       return (out.issues ?? []).map((i) => ({ id: String(i.id), key: i.key }));
     },
     async readIssues(idsOrKeys) {
-      const res = await request('/rest/api/3/issue/bulkfetch', { method: 'POST', headers: JSON_HEADERS, body: JSON.stringify({ issueIdsOrKeys: idsOrKeys, fields: ['summary', 'project'] }) });
+      const body = JSON.stringify({ issueIdsOrKeys: idsOrKeys, fields: ['summary', 'project'] });
+      let res = await request('/rest/api/3/issue/bulkfetch', { method: 'POST', headers: JSON_HEADERS, body });
+      // A missing key is not a 404 (it is left out of `issues`); a 404 here is the short gap after a project restore.
+      for (let n = 1; res.status === 404 && n < retry.attempts; n++) {
+        await sleep(retry.delayMs);
+        res = await request('/rest/api/3/issue/bulkfetch', { method: 'POST', headers: JSON_HEADERS, body });
+      }
       if (!res.ok) throw new Error(`work items: HTTP ${res.status}`);
       const out = (await res.json()) as { issues?: { id: string; key: string; fields?: { summary?: string; project?: { id?: string } } }[] };
       return (out.issues ?? []).map((i) => ({ id: String(i.id), key: i.key, projectId: String(i.fields?.project?.id ?? ''), summary: i.fields?.summary ?? '' }));

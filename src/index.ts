@@ -134,7 +134,7 @@ const sampleDeps = (caller: shipment.Caller): SampleDeps => ({
   wmsUrl: rules.screening.wmsUrl,
   imagePrefix: rules.screening.wmsUrl,
   issueText: sampleIssueText,
-  jira: sampleJira(asUserRequest, () => caller.accountId),
+  jira: sampleJira(asUserRequest, () => caller.accountId, sampleConfig.readRetry),
   screen: liveScreen(() => pageDeps()),
   ready: ensureSchema,
   graph,
