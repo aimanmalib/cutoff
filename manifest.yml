@@ -71,6 +71,16 @@ modules:
         - supplier-gaps
         - check-geojson
         - create-follow-up-tasks
+  # Forge-hosted MCP server (PELAN R3, PRD §4.3 d, D58): the read-only actions above as tools for MCP clients connected
+  # through Atlassian's Rovo MCP server. Same handlers, same user, no server of our own; the writing action stays agent-only.
+  rovo:mcp:
+    - key: cutoff-mcp
+      name: Cutoff plot checks
+      tools:
+        - list-shipments-by-verdict
+        - explain-shipment
+        - supplier-gaps
+        - check-geojson
   action:
     - key: list-shipments-by-verdict
       name: List shipments by verdict
@@ -214,6 +224,15 @@ permissions:
     images:
       - address: https://ies-ows.jrc.ec.europa.eu
 app:
+  rovo:
+    tag: cutoff
+    description: Checks the plot files behind EUDR shipments in Jira and explains each verdict.
+    keywords:
+      - EUDR
+      - deforestation
+      - GeoJSON
+      - plots
+      - shipments
   runtime:
     name: nodejs22.x
   package:
