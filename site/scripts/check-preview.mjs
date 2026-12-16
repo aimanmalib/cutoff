@@ -83,7 +83,11 @@ for (const target of targets) {
       check(seen, at(`/try ${example.id}: not ${example.expected.decision}`));
       for (const code of example.expected.checks) check((await answer.locator(`[data-check=${code}]`).count()) > 0, at(`/try ${example.id}: ${code} missing`));
       await noOverflow(`/try ${example.id}`);
-      if (example.id === "forest") await shot("try-forest", true);
+      if (example.id === "forest") {
+        await page.waitForTimeout(2500); // the scroll to the answer and the pixel count end
+        await shot("try-answer"); // what the reader sees, toast included
+        await shot("try-forest", true);
+      }
     }
 
     await page.goto(`${base}/judges`, { waitUntil: "load" });
