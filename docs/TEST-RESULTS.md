@@ -108,3 +108,45 @@ Valid files: 541 (662 plots). Plot verdicts: 542 pass, 120 note, 0 warn, 0 revie
 | 0.5–2 km outside the simplified country outline | 60 | 0 |
 | Golden file `g00-clean-cocoa-ci` | 1 | 0 |
 <!-- accuracy:end -->
+
+## H1 — install link to first decision (PELAN J2, J2h 3)
+
+Target (PRD §3 H1): ≤ 3 minutes and ≤ 6 clicks from the install link to the first decision, on the SECOND site.
+
+| Run | Date (UTC) | Build | Time | Clicks | Result | Evidence |
+|---|---|---|---|---|---|---|
+| 1 | 16 Dec 2026 17:17–17:21 | production 3.1.0 | 3 min 31 s | 10 | not met | `docs/bukti/h1/catatan-larian-1.txt` |
+| 2 | pending (k-c9dca685, by Fri 18 Dec 20:00 MYT) | production 3.3.0 | — | — | — | — |
+
+Run 1 broke down as 4 clicks in the Atlassian install flow (Get app, site picker, site, Install) and 64 s waiting for
+Atlassian to install, 3 clicks in Cutoff (Apps, Cutoff, Load sample), and 3 to reach the panel (CUT-1, *View app actions*,
+Cutoff). Its three findings were fixed in H1p (D66). The click floor of this route is 10 (D69).
+
+## H2 — the sample on a real site (PELAN J2h 3)
+
+`scripts/ukur-h2.ts` reads the sample project over REST (read only) and compares every work item with what *Load sample*
+writes (`src/sample-text.ts` over `data/sample.json`) and with the plots column of the table in `docs/JUDGES.md`.
+
+| Site | Read (UTC) | Shipment work items | Text = Load sample | Plots = JUDGES (8 / 7 / 13 / 6 / 6) | Sub-tasks | Result |
+|---|---|---|---|---|---|---|
+| sasateguh-dev (production, loaded by the judge run) | 16 Dec 2026 21:08 | 5 | 5 / 5 | 5 / 5 | CUT-6..8 under CUT-3 | PASS |
+| one-atlas-asus (development) | 16 Dec 2026 21:08 | 5 | 5 / 5 | 5 / 5 | CUT-6..8 under CUT-3 | PASS |
+
+The decisions on the panel (2 Evidence complete, 1 Needs review, 2 Blocked) were read in judge run 1. Production log for the
+day (`forge logs -e production --since 1d`): 26 lines, all INFO, every call `error:null`, *Load sample* 7.6 s
+(`docs/bukti/j2h/h2/`). That *Remove sample* leaves the site as it was is measured in H5 below.
+
+## H5 — golden path five times (PELAN J2h 3; installed-app part = H5r)
+
+`scripts/ukur-contoh-jira.ts --key=CUH` runs the app's own sample code (memory storage) against the real Jira: Load sample
+→ Remove sample → Load sample (the SAME work items must come back with the decisions in `data/sample.json`) → Remove
+sample → the temporary project is gone.
+
+| Site | Runs | Passed | Notes |
+|---|---|---|---|
+| sasateguh-dev | 5 | 5 | Jira's post-restore 404 seen in 5 / 5, absorbed by one retry |
+| one-atlas-asus | 5 | 5 | post-restore 404 seen in 1 / 5 |
+
+Before the fix the second *Load sample* failed 2 / 2 with `work items: HTTP 404`: for under a second after a project
+leaves the Jira trash, `issue/bulkfetch` answers 404. Fixed in `src/jira-sample.ts` (retry from `config/sample.json` →
+`readRetry`), test `tests/sample/jira-sample.test.ts`, deployed as dev 6.4.0 + production 3.3.0. Logs: `docs/bukti/h5/`.

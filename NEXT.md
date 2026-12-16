@@ -1,11 +1,12 @@
 # NEXT — Cutoff
 
 ## MULA DI SINI
-- **Potongan seterusnya:** **J2h (3)** (R3h ✅ D68: Studio memanggil empat alat, 7 `rovo.action` tanpa ralat; `docs/bukti/r3/hidup-r3h.txt`).
-  Pautan pasang = `site/kit.config.json` `install` + `docs/JUDGES.md` antara penanda `install-link` (sama; `site/tests/judges.test.mjs`). Wakil terbuka: **J3** tangkapan
-  (k-dbd25869, had Jum 18 Dis 20:00), **R2h** (k-c7224b2d), **J2h (1)** (k-0d3e0943), **R3k** klien MCP luar (k-040caed7, OAuth sahaja — token API 401).
-  **Contoh di `one-atlas-asus` tiada set plot**: tangkapan dan soalan Rovo salah sehingga k-0d3e0943 langkah 1 «Load sample» (Forge SQL tidak boleh ditulis dari hos).
-  JUDGES berubah (butang «Enable tools») — laman hidup v0.2.6 belum membawanya; deploy laman seterusnya. Banding juri rumah = `docs/juri/banding-1.md` (keluar repo dalam J5).
+- **Potongan seterusnya:** **J7** teks hantar (`docs/SUBMISSION.md`, PELAN baris J7), kemudian deploy laman (JUDGES «Enable tools» belum hidup di v0.2.6).
+  Wakil terbuka: **J3** tangkapan (k-dbd25869), **R2h** (k-c7224b2d), **J2h (1)** + **H5r** (k-0d3e0943), **R3k** klien MCP luar (k-040caed7),
+  **H1r** larian juri kedua (k-c9dca685, had Jum 18 Dis 20:00 MYT). **Contoh di `one-atlas-asus` tiada set plot** sehingga k-0d3e0943 langkah 1.
+- **J2h (3) ✅ (D69):** H2 = `scripts/ukur-h2.ts <tapak>` (baca sahaja; banding teks *Load sample* + lajur Plots JUDGES). H5 Jira = `ukur-contoh-jira.ts
+  <tapak> --key=CUH` (projek sementara, padam kekal di hujung; jangan guna kunci projek yang wujud). Jira menjawab 404 kepada `issue/bulkfetch` < 1 s selepas
+  projek dipulihkan dari tong sampah → `config/sample.json` → `readRetry`. Dev **6.4.0** + production **3.3.0** = 0337326. Jadual `docs/TEST-RESULTS.md` § H1/H2/H5.
 - **H1p ✅ (D66):** susunan sebab = `config/rules.json` → `decision.reasonOrder` (tajuk panel, plot peta lalai, susunan sub-tugas); ubah = jalankan
   semula `jana-contoh.mjs`, `jana-laman.mjs`, `semak-syot.mjs` + `ukur-ketepatan.mjs --semak`. Teks pembaikan sub-tugas = `checks.*.fix` +
   `panel.task.fix`. Panel isu tidak terbuka sendiri (Jira): setiap teks juri/syot mesti menyebut «View app actions» → Cutoff.
@@ -30,7 +31,7 @@
   POST TWG menolak token API: pertanyaan hanya hidup melalui pengguna Forge. Ubah pertanyaan = sahkan atas SDL
   `curl …/gateway/api/graphql/twg/schema` + `GRAPHQL_FROM=<package.json ber-graphql> node docs/bukti/r2/sahkan-skema.mjs <sdl> <query>`.
   Dev **6.0.0** di `one-atlas-asus` (skrin «Allow access» skop baharu dijangka semasa wakil k-0d3e0943).
-- **Production J2 (D56, D59, D62, D66):** 3.2.0 = 1521aef (tag `forge-production-kini`; `-sebelum` = 3.1.0 4ed7fe6); dev 6.3.0. Kod app berubah sebelum juri = deploy semula. Satu tapak = satu persekitaran: `sasateguh-dev` = production
+- **Production J2 (D56, D59, D62, D66, D69):** 3.3.0 = 0337326 (tag `forge-production-kini`; `-sebelum` = 3.2.0 1521aef); dev 6.4.0. Kod app berubah sebelum juri = deploy semula. Satu tapak = satu persekitaran: `sasateguh-dev` = production
   (dipasang H1 melalui pautan, contoh CUT-1..8 dimuat), `one-atlas-asus` = dev 6 (D57). Webtrigger P0 tiada lagi (`tests/manifest-production.test.ts`); ukur semula
   H4 = pulihkan blok dari `git show 41608fe:manifest.yml` dalam cawangan sementara, deploy dev sahaja.
 - **Peraturan aliran kerja R1 ✅ (D55):** `src/workflow/gate.ts` + `rules.json` → `workflow.gates` (kunci = kunci modul manifest) + teks
