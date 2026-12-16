@@ -70,7 +70,7 @@ function inline(text: string, install: ReactNode): ReactNode[] {
       const tok = m[0];
       const key = `${n}-${m.index}`;
       if (tok.startsWith("**")) out.push(<strong key={key}>{tok.slice(2, -2)}</strong>);
-      else if (tok.startsWith("`")) out.push(<code key={key} className="font-mono text-sm">{tok.slice(1, -1)}</code>);
+      else if (tok.startsWith("`")) out.push(<code key={key} className="font-mono text-sm wrap-anywhere">{tok.slice(1, -1)}</code>);
       else if (tok.startsWith("[")) {
         const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(tok)!;
         out.push(<a key={key} href={link[2]} className="underline underline-offset-4">{link[1]}</a>);

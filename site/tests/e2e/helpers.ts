@@ -66,6 +66,13 @@ export async function expectFloor(page: Page) {
     const wide = [...document.querySelectorAll("body *")]
       .map((el) => ({ el, right: el.getBoundingClientRect().right }))
       .filter((x) => x.right > root.clientWidth + 0.5)
+      // Content clipped by its own scroll box (a wide table in overflow-x:auto) does not widen the page: skip it.
+      .filter((x) => {
+        for (let p = x.el.parentElement; p && p !== document.body; p = p.parentElement) {
+          if (getComputedStyle(p).overflowX !== "visible") return false;
+        }
+        return true;
+      })
       .sort((a, b) => b.right - a.right)
       .slice(0, 6)
       .map((x) => `${x.el.tagName.toLowerCase()}.${String(x.el.className).split(" ").slice(0, 4).join(".")} right=${Math.round(x.right)} "${(x.el.textContent ?? "").trim().slice(0, 24)}"`);

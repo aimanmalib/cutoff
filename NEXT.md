@@ -7,6 +7,7 @@
   k-0d3e0943 → `forge uninstall` dev + `forge install -e production` di `one-atlas-asus`; k-bbda87af (pautan Sharing, baris `cutoff` dalam
   `~/ops/codegeist/pautan-pasang.txt`) → `site/kit.config.json` `install` + `install-link` JUDGES → laman v0.2.6 (bawa juga JUDGES MCP, D58); k-8e775d55
   (H1 di `sasateguh-dev`) → `docs/bukti/h1/` + H2/H5 dalam `docs/TEST-RESULTS.md`.
+- **Teks panduan juri dengan kod/URL panjang:** kod sebaris `wrap-anywhere` (guide.tsx); `floor /judges` di 320 px menangkapnya.
 - **Pelayan MCP R3 (D58):** `manifest.yml` `rovo:mcp` `cutoff-mcp` = senarai kunci tindakan GET (tambah alat = kunci `action` sedia ada; CREATE tidak
   didedah) + `app.rovo` (`tag` huruf kecil, `description` ≤ 100 aksara — `forge lint` menolak selain itu; `tests/rovo/mcp-manifest.test.ts`).
   Alat luar mati secara lalai: admin → Connected apps → Cutoff. Titik klien `https://mcp.atlassian.com/forge/<uuid app.id>`. Dev **6.1.0**.

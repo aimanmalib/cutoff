@@ -41,6 +41,7 @@ App Forge di AKAR repo (`manifest.yml`, `package.json`, `src/`, `static/`), enji
 ## ⭐ MULA DI SINI — keadaan
 
 <!-- Pembina: GANTI blok ini setiap potongan (jangan tambah blok bertarikh). -->
+- **Gerbang R3 dibaiki (16 Dis 15:20):** URL MCP dalam `site/content/judges.md` melimpah 28 px pada 320 px (`floor /judges` merah di Depot) → kod sebaris `wrap-anywhere` dalam `site/components/judges/guide.tsx`; penanda limpahan e2e kini melangkau kandungan yang dikurung kotak tatal sendiri. Laman hidup v0.2.5 belum membawa teks MCP (dibawa v0.2.6 dalam J2h).
 - **R3 ✅ (16 Dis 14:38–, D58).** Pelayan MCP Forge `rovo:mcp` «Cutoff plot checks»: empat tindakan baca ejen (tanpa cipta sub-tugas) untuk ejen
   Rovo Studio dan klien MCP (`mcp.atlassian.com/forge/<appId>`, admin tapak menghidupkan alat). `app.rovo` diisytihar; dev **6.1.0** di `one-atlas-asus`.
   Borang portal JSM DIPOTONG (tapak juri 0 meja servis; ≈ 360 min > baki hingga beku). Hidup = wakil **k-b4fce3e2** → **R3h**.
