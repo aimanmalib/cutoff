@@ -1,64 +1,18 @@
-# C13h — cutoff.sasateguh.com v0.2.3, 16 Dec 2026 10:21 UTC
-site     : https://cutoff.sasateguh.com
-recorded : v0.2.3   previous: v0.2.2
-running  : cutoff-web:v0.2.3 (healthy)
+# C13h — cutoff.sasateguh.com v0.2.4, 16 Dec 2026 10:50 UTC
+recorded : v0.2.4   previous: v0.2.3
+running  : cutoff-web:v0.2.4 (healthy)
 answers  : 200
 ## meta-awam
 LULUS https://cutoff.sasateguh.com/  (og:image 64 KB)
 rc=0
-## Public (waiting) responses: matches of closed-site text in HTML and in RSC data, must be 0
-/ [X-A: 1] 200 closed=0
-/ [RSC: 1] 200 closed=0
-/try [X-A: 1] 200 closed=0
-/try [RSC: 1] 200 closed=0
-/judges [X-A: 1] 200 closed=0
-/judges [RSC: 1] 200 closed=0
-/deck 404
+## Public (waiting) scan: check-preview.mjs <url> <dir> waiting
+v0.2.3 (before): 317 closed texts looked for in 3 pages, their page data and 11 scripts; 2 leaks
+  static/chunks/1bgqu0xqyzewt.js: 90 closed texts; static/chunks/3lhwwy8cz-2ka.js: 227 closed texts
+v0.2.4 (after):  317 closed texts looked for in 3 pages, their page data and 11 scripts; 0 leaks
+## Old scripts at the CDN edge (v0.2.0 to v0.2.3), after the purge
+1bgqu0xqyzewt.js 404   3lhwwy8cz-2ka.js 404   3n1bxj87bsd3h.js 404
 ## scripts/check-preview.mjs (live host; Chromium 1440, WebKit iPhone 13 + 320 px, EN + BM)
-138 checks, 0 problems
-## Site e2e on Depot Sandbox, same code
-# pass 21
-# fail 0
-  ✓   1 [webkit-iphone13] › tests/e2e/floor.spec.ts:10:3 › floor / (1.9s)
-  ✓   2 [webkit-iphone13] › tests/e2e/floor.spec.ts:10:3 › floor /try (1.6s)
-  ✓   3 [webkit-iphone13] › tests/e2e/floor.spec.ts:10:3 › floor /judges (1.4s)
-  ✓   4 [webkit-iphone13] › tests/e2e/floor.spec.ts:30:1 › floor: end states of the checker at 320 px (answer, opened source, error) (1.6s)
-  ✓   5 [webkit-iphone13] › tests/e2e/floor.spec.ts:50:1 › floor: the stamp landing never widens the page at 320 px (measured on every frame) (9.6s)
-  ✓   6 [webkit-iphone13] › tests/e2e/floor.spec.ts:77:1 › floor: the toast never covers the answer stamp (1.8s)
-  ✓   7 [webkit-iphone13] › tests/e2e/judge-path.spec.ts:10:1 › first screen: one sentence names the problem, one primary action, the forest map counting a plot (3.8s)
-  ✓   8 [webkit-iphone13] › tests/e2e/judge-path.spec.ts:44:1 › judge path: home → checker → every example gives the answer the engine gives (2.5s)
-  ✓   9 [webkit-iphone13] › tests/e2e/judge-path.spec.ts:69:1 › checker: an empty file is refused with a sentence that says what to do; a source opens with its quote (971ms)
-  ✓  10 [webkit-iphone13] › tests/e2e/judge-path.spec.ts:85:1 › checker in Malay: app texts in Malay, answer stamped (1.2s)
-  ✓  11 [webkit-iphone13] › tests/e2e/judge-path.spec.ts:101:1 › judges' guide: the numbers table and the install line (466ms)
-  ✓  12 [webkit-iphone13] › tests/e2e/launch.spec.ts:13:5 › waiting mode (before site.publicAt) › / is the waiting page, noindex (367ms)
-  ✓  13 [webkit-iphone13] › tests/e2e/launch.spec.ts:13:5 › waiting mode (before site.publicAt) › /try is the waiting page, noindex (320ms)
-  ✓  14 [webkit-iphone13] › tests/e2e/launch.spec.ts:13:5 › waiting mode (before site.publicAt) › /judges is the waiting page, noindex (293ms)
-  ✓  15 [webkit-iphone13] › tests/e2e/launch.spec.ts:23:3 › waiting mode (before site.publicAt) › raw HTML carries the share card, description and noindex; robots.txt lets preview bots in (43ms)
-  ✓  16 [webkit-iphone13] › tests/e2e/launch.spec.ts:41:3 › waiting mode (before site.publicAt) › the response holds nothing of the site that is still closed, in HTML or in page data (79ms)
-  ✓  17 [webkit-iphone13] › tests/e2e/launch.spec.ts:52:3 › waiting mode (before site.publicAt) › visual floor: brand mark, a real image, four sections, no overflow at 320 px, both languages (4.0s)
-  ✓  18 [webkit-iphone13] › tests/e2e/launch.spec.ts:77:3 › waiting mode (before site.publicAt) › the preview token opens the full site, drops itself from the address, and stays noindex (655ms)
-  ✓  19 [webkit-iphone13] › tests/e2e/launch.spec.ts:93:3 › waiting mode (before site.publicAt) › a wrong token is the waiting page, with no hint (316ms)
-  ✓  20 [webkit-iphone13] › tests/e2e/launch.spec.ts:99:3 › waiting mode (before site.publicAt) › the slides are not served before the switch (17ms)
-  ✓  21 [webkit-iphone13] › tests/e2e/launch.spec.ts:105:3 › public mode (after site.publicAt) › pages are the full site and indexable (690ms)
-  ✓  22 [chromium-1440] › tests/e2e/floor.spec.ts:10:3 › floor / (2.4s)
-  ✓  23 [chromium-1440] › tests/e2e/floor.spec.ts:10:3 › floor /try (1.5s)
-  ✓  24 [chromium-1440] › tests/e2e/floor.spec.ts:10:3 › floor /judges (1.3s)
-  ✓  25 [chromium-1440] › tests/e2e/floor.spec.ts:30:1 › floor: end states of the checker at 320 px (answer, opened source, error) (1.3s)
-  ✓  26 [chromium-1440] › tests/e2e/floor.spec.ts:50:1 › floor: the stamp landing never widens the page at 320 px (measured on every frame) (9.0s)
-  ✓  27 [chromium-1440] › tests/e2e/floor.spec.ts:77:1 › floor: the toast never covers the answer stamp (1.6s)
-  ✓  28 [chromium-1440] › tests/e2e/judge-path.spec.ts:10:1 › first screen: one sentence names the problem, one primary action, the forest map counting a plot (4.0s)
-  ✓  29 [chromium-1440] › tests/e2e/judge-path.spec.ts:44:1 › judge path: home → checker → every example gives the answer the engine gives (1.5s)
-  ✓  30 [chromium-1440] › tests/e2e/judge-path.spec.ts:69:1 › checker: an empty file is refused with a sentence that says what to do; a source opens with its quote (477ms)
-  ✓  31 [chromium-1440] › tests/e2e/judge-path.spec.ts:85:1 › checker in Malay: app texts in Malay, answer stamped (747ms)
-  ✓  32 [chromium-1440] › tests/e2e/judge-path.spec.ts:101:1 › judges' guide: the numbers table and the install line (702ms)
-  ✓  33 [chromium-1440] › tests/e2e/launch.spec.ts:13:5 › waiting mode (before site.publicAt) › / is the waiting page, noindex (193ms)
-  ✓  34 [chromium-1440] › tests/e2e/launch.spec.ts:13:5 › waiting mode (before site.publicAt) › /try is the waiting page, noindex (205ms)
-  ✓  35 [chromium-1440] › tests/e2e/launch.spec.ts:13:5 › waiting mode (before site.publicAt) › /judges is the waiting page, noindex (200ms)
-  ✓  36 [chromium-1440] › tests/e2e/launch.spec.ts:23:3 › waiting mode (before site.publicAt) › raw HTML carries the share card, description and noindex; robots.txt lets preview bots in (33ms)
-  ✓  37 [chromium-1440] › tests/e2e/launch.spec.ts:41:3 › waiting mode (before site.publicAt) › the response holds nothing of the site that is still closed, in HTML or in page data (73ms)
-  ✓  38 [chromium-1440] › tests/e2e/launch.spec.ts:52:3 › waiting mode (before site.publicAt) › visual floor: brand mark, a real image, four sections, no overflow at 320 px, both languages (3.7s)
-  ✓  39 [chromium-1440] › tests/e2e/launch.spec.ts:77:3 › waiting mode (before site.publicAt) › the preview token opens the full site, drops itself from the address, and stays noindex (734ms)
-  ✓  40 [chromium-1440] › tests/e2e/launch.spec.ts:93:3 › waiting mode (before site.publicAt) › a wrong token is the waiting page, with no hint (197ms)
-  ✓  41 [chromium-1440] › tests/e2e/launch.spec.ts:99:3 › waiting mode (before site.publicAt) › the slides are not served before the switch (8ms)
-  ✓  42 [chromium-1440] › tests/e2e/launch.spec.ts:105:3 › public mode (after site.publicAt) › pages are the full site and indexable (821ms)
-  42 passed (1.1m)
+140 checks, 0 problems
+## Site tests on Depot Sandbox, same code
+unit: pass 22, fail 0
+e2e (WebKit iPhone 13 + Chromium 1440): 42 passed (1.1m)
