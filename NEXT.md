@@ -1,10 +1,11 @@
 # NEXT — Cutoff
 
 ## MULA DI SINI
-- **Potongan seterusnya:** **R3h**, kemudian **J2h (3)** (J2h 2 ✅ D67: laman v0.2.6 + pautan pasang; k-bbda87af, k-8e775d55, k-b4fce3e2 ditutup).
+- **Potongan seterusnya:** **J2h (3)** (R3h ✅ D68: Studio memanggil empat alat, 7 `rovo.action` tanpa ralat; `docs/bukti/r3/hidup-r3h.txt`).
   Pautan pasang = `site/kit.config.json` `install` + `docs/JUDGES.md` antara penanda `install-link` (sama; `site/tests/judges.test.mjs`). Wakil terbuka: **J3** tangkapan
-  (k-dbd25869, had Jum 18 Dis 20:00), **R2h** (k-c7224b2d), **J2h (1)** (k-0d3e0943). **Contoh di `one-atlas-asus` tiada set plot** (bukti R3):
-  tangkapan dan soalan Rovo salah sehingga «Load sample» dijalankan semula. Banding juri rumah = `docs/juri/banding-1.md` (keluar repo dalam J5).
+  (k-dbd25869, had Jum 18 Dis 20:00), **R2h** (k-c7224b2d), **J2h (1)** (k-0d3e0943), **R3k** klien MCP luar (k-040caed7, OAuth sahaja — token API 401).
+  **Contoh di `one-atlas-asus` tiada set plot**: tangkapan dan soalan Rovo salah sehingga k-0d3e0943 langkah 1 «Load sample» (Forge SQL tidak boleh ditulis dari hos).
+  JUDGES berubah (butang «Enable tools») — laman hidup v0.2.6 belum membawanya; deploy laman seterusnya. Banding juri rumah = `docs/juri/banding-1.md` (keluar repo dalam J5).
 - **H1p ✅ (D66):** susunan sebab = `config/rules.json` → `decision.reasonOrder` (tajuk panel, plot peta lalai, susunan sub-tugas); ubah = jalankan
   semula `jana-contoh.mjs`, `jana-laman.mjs`, `semak-syot.mjs` + `ukur-ketepatan.mjs --semak`. Teks pembaikan sub-tugas = `checks.*.fix` +
   `panel.task.fix`. Panel isu tidak terbuka sendiri (Jira): setiap teks juri/syot mesti menyebut «View app actions» → Cutoff.
