@@ -1,0 +1,25 @@
+# R3 deploy (dev) 2026-12-16T14:47:42Z, commit 3a9b313
+bina ok
+Deploying your app to the development environment.
+Press Ctrl+C to cancel.
+Running forge lint...
+No issues found.
+Deploying Cutoff to development...
+ℹ Packaging app files
+ℹ Uploading app
+ℹ Validating manifest
+ℹ Deploying to environment
+✔ Deployed
+Deployed Cutoff to the development environment.
+ℹ The version of your app [6.1.0] that was just deployed to [development] is not eligible for the Runs on Atlassian program. Run forge eligibility to know more.
+To know more about Runs on Atlassian, go to https://go.atlassian.com/runs-on-atlassian.
+deployed 3a9b3131c38452ed1350698d067f823a7a163f0c to development
+
+# forge install list
+Showing all the current installations and connections for your app.
+┌──────────────────────────────────────┬─────────────┬──────────────┬────────────────────────────────────┬─────────┬────────────┐
+│ Installation ID                      │ Environment │ Installed in │ Connected to                       │ Version │ Status     │
+├──────────────────────────────────────┼─────────────┼──────────────┼────────────────────────────────────┼─────────┼────────────┤
+│ 99e62971-6d9f-4c64-9f98-ae9d3edf3faf │ development │ Site         │ one-atlas-asus.atlassian.net: Jira │ 6       │ Up-to-date │
+└──────────────────────────────────────┴─────────────┴──────────────┴────────────────────────────────────┴─────────┴────────────┘
+View the full list in the developer console: https://developer.atlassian.com/console/myapps/53d66154-57cb-447f-8878-432a2ab10fe3/monitoring/installations

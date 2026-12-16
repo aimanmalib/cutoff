@@ -41,12 +41,16 @@ App Forge di AKAR repo (`manifest.yml`, `package.json`, `src/`, `static/`), enji
 ## ⭐ MULA DI SINI — keadaan
 
 <!-- Pembina: GANTI blok ini setiap potongan (jangan tambah blok bertarikh). -->
+- **R3 ✅ (16 Dis 14:38–, D58).** Pelayan MCP Forge `rovo:mcp` «Cutoff plot checks»: empat tindakan baca ejen (tanpa cipta sub-tugas) untuk ejen
+  Rovo Studio dan klien MCP (`mcp.atlassian.com/forge/<appId>`, admin tapak menghidupkan alat). `app.rovo` diisytihar; dev **6.1.0** di `one-atlas-asus`.
+  Borang portal JSM DIPOTONG (tapak juri 0 meja servis; ≈ 360 min > baki hingga beku). Hidup = wakil **k-b4fce3e2** → **R3h**.
+- **Potongan seterusnya:** beku keluasan Kha 17 Dis 00:00 UTC — tiada permukaan baharu selepas itu. Baris agen terbuka menunggu wakil:
+  **R2h** (k-c7224b2d), **R3h** (k-b4fce3e2), **J2h** (k-0d3e0943 / k-bbda87af / k-8e775d55; (0) production deploy semula SEBELUM H1 kini membawa R2 + R3).
+  Tanpa wakil: J3/J4/J6/J7 ikut tarikh lajur «Bila».
 - **R2 ✅ bahagian hos (16 Dis 13:52–, D57).** Panel work item kini ada «Related work»: Teamwork Graph API curated query `jiraWorkItemHierarchy`
   sebagai pengguna (sub-tugas + kerja dipaut/menyekat/induk), config `rules.json` → `graph.related`, skop `read:graph:issue:jira` +
   `read:graph:issue-status:jira`. Pertanyaan sah atas SDL TWG hidup; dev **6.0.0** di `one-atlas-asus`. Log hidup = wakil **k-c7224b2d** → **R2h**.
   Production 2.0.0 belum membawa R2 → J2h (0) deploy semula production SEBELUM H1.
-- **Potongan seterusnya:** R3 HANYA jika siap sebelum beku Kha 17 Dis 08:00 MYT (00:00 UTC); selepas itu R3 = potong dengan angka (PRD §13).
-  Bila wakil ditutup: **R2h** (k-c7224b2d) dan **J2h** (k-0d3e0943 / k-bbda87af / k-8e775d55).
 - **J2 bahagian hos ✅ (16 Dis 12:50–, D56).** Webtrigger P0 dibuang (manifest + `src/index.ts`, ujian `tests/manifest-production.test.ts`);
   **production 2.0.0** dideploy (`forge-deploy.sh production`, tag `forge-production-kini` = 7b6ddf8; tidak layak Runs on Atlassian = egress JRC, dijangka).
   Satu tapak = satu persekitaran: dev di `sasateguh-dev` DIBUANG (tapak bersih, tiada CUT) untuk H1 juri; `one-atlas-asus` kekal dev (kini 6, D57) sehingga
@@ -125,7 +129,8 @@ pemilik sendiri. Pembina meneruskan baris lain sementara butir wakil terbuka (bu
 | R1 | **Regangan (b)** `jira:workflowValidator` pilihan admin (`projectTypes`). Hanya bila anggaran minit ≤ baki hingga had ciri; selepas Kha 17 Dis 08:00 tiada permukaan baharu → potong + angka dalam NEXT. | agen | selepas C12h | ujian + `forge lint` | §4.3(b), §13 | ✅ 16 Dis 2026 — D55; ujian `tests/workflow/gate.test.ts` (12), `forge lint` bersih, `docs/bukti/r1/hidup.txt` |
 | R2 | **Regangan (e)** pertanyaan Teamwork Graph API (curated query) menyenaraikan kerja berkaitan (sandaran tangga bonus 2). Peraturan minit sama. | agen | selepas R1 | ujian + log hidup | §4.3(e), §5.6 | ✅ 16 Dis (bahagian hos, D57) — «Related work» panel (`src/graph/related.ts`, `jiraWorkItemHierarchy`), 14 ujian + e2e panel 8/8, pertanyaan sah atas SDL TWG hidup, dev **6.0.0** di `one-atlas-asus`; log hidup = R2h |
 | R2h | [hos] **Log hidup R2.** Bila wakil **k-c7224b2d** ditutup (`~/hackathon/entri/2026-codegeist-2026/bukti/cutoff-r2/catatan.txt`): salin teks (tanpa e-mel) ke `docs/bukti/r2/`, `forge logs -e development --since 2d -n 2000 \| grep graph.related` (status 200, `rows` > 0 bila sub-tugas wujud, `errors` 0); «did not answer» / `errors` > 0 = potongan pembaikan; kosong walaupun sub-tugas wujud = semak skop + masa indeks, catat. Tutup butir. | agen | Kha 17 Dis | `docs/bukti/r2/` + baris log | §4.3(e), §5.6 | ⬜ |
-| R3 | **Regangan (c)/(d)** borang portal JSM «Submit plot data» bila JSM ada di tapak; `rovo:mcp` alat semak plot hanya jika `forge lint` menerima `app.rovo`. Peraturan minit sama. | agen | selepas R2 | ujian + `forge lint` | §4.3(c)(d) | ⬜ |
+| R3 | **Regangan (c)/(d)** borang portal JSM «Submit plot data» bila JSM ada di tapak; `rovo:mcp` alat semak plot hanya jika `forge lint` menerima `app.rovo`. Peraturan minit sama. | agen | selepas R2 | ujian + `forge lint` | §4.3(c)(d) | ✅ 16 Dis (D58) — (d) `rovo:mcp` «Cutoff plot checks» = 4 tindakan GET, `app.rovo`, 5 ujian `tests/rovo/mcp-manifest.test.ts`, `forge lint` bersih, dev **6.1.0** `one-atlas-asus` (`docs/bukti/r3/`); (c) JSM DIPOTONG dengan angka (tapak juri 0 meja servis; ≈ 360 min > baki hingga beku); hidup = R3h |
+| R3h | [hos] **Pelayan MCP hidup.** Bila wakil **k-b4fce3e2** ditutup (`~/hackathon/entri/2026-codegeist-2026/bukti/cutoff-r3/catatan.txt`): salin teks (tanpa e-mel) ke `docs/bukti/r3/`, `forge logs -e development --since 2d -n 2000 \| grep rovo.action` (panggilan dari ejen Rovo Studio, tiada ralat); alat tidak tersenarai / ralat = potongan pembaikan; tutup butir. | agen | Jum 18 Dis | `docs/bukti/r3/` + baris log | §4.3(d) | ⬜ |
 | R4 | [hos] **Regangan (f)** bahan penyenaraian Marketplace + hantar salinan kedua untuk disenarai HANYA jika akaun rakan Marketplace wujud menjelang Jum 18 Dis (butir `k-46c4e602` entri kembar); salinan juri kekal pautan Sharing. Tiada akaun = potong (D-entri). | agen | Jum 18 Dis | pautan tiket semakan dalam NEXT, atau D-entri potong | §4.3(f), §5.6 | ⬜ |
 | K1 | **Kod pengesahan log masuk Atlassian (OTP) — HANYA bila lorong wakil memintanya** (PRD §7 S3). Sebab T1: `login`. Syarat dunia selesai: `grep >/dev/null -i cutoff ~/ops/codegeist/pautan-pasang.txt` (pautan pasang Cutoff direkod lorong wakil). Pembina merekod butir Baki KAU `entri.py pemilik 2026-codegeist-2026 "<kod OTP log masuk Atlassian untuk lorong wakil>" --syarat …` HANYA bila wakil melapor gagal kerana OTP; tiada permintaan = baris ini ➖ dengan bukti «pautan-pasang wujud». Tidak menahan potongan agen. | pemilik | bila diminta | syarat dunia di kiri | §7 S3, §16 | ⬜ |
 

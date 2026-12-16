@@ -1,12 +1,15 @@
 # NEXT — Cutoff
 
 ## MULA DI SINI
-- **Potongan seterusnya:** R3 HANYA jika siap sebelum beku Kha 17 Dis 00:00 UTC; jika tidak = R3 potong dengan angka (PRD §13).
-  Wakil ditutup → **R2h** (k-c7224b2d: `docs/bukti/r2/` + `forge logs -e development --since 2d -n 2000 | grep graph.related`) dan **J2h** (PELAN):
-  (0) `CUTOFF_J2=1 bash scripts/forge-deploy.sh production --approve MAJOR_VERSION_RULE` SEBELUM H1 (production 2.0.0 tiada R2);
+- **Potongan seterusnya:** tiada permukaan baharu selepas beku Kha 17 Dis 00:00 UTC (R3 ✅, D58). Wakil ditutup → **R2h** (k-c7224b2d:
+  `docs/bukti/r2/` + `forge logs -e development --since 2d -n 2000 | grep graph.related`), **R3h** (k-b4fce3e2: `docs/bukti/r3/` + `grep rovo.action`)
+  dan **J2h** (PELAN): (0) `CUTOFF_J2=1 bash scripts/forge-deploy.sh production --approve MAJOR_VERSION_RULE` SEBELUM H1 (production 2.0.0 tiada R2/R3);
   k-0d3e0943 → `forge uninstall` dev + `forge install -e production` di `one-atlas-asus`; k-bbda87af (pautan Sharing, baris `cutoff` dalam
-  `~/ops/codegeist/pautan-pasang.txt`) → `site/kit.config.json` `install` + `install-link` JUDGES → laman v0.2.6; k-8e775d55 (H1 di `sasateguh-dev`)
-  → `docs/bukti/h1/` + H2/H5 dalam `docs/TEST-RESULTS.md`.
+  `~/ops/codegeist/pautan-pasang.txt`) → `site/kit.config.json` `install` + `install-link` JUDGES → laman v0.2.6 (bawa juga JUDGES MCP, D58); k-8e775d55
+  (H1 di `sasateguh-dev`) → `docs/bukti/h1/` + H2/H5 dalam `docs/TEST-RESULTS.md`.
+- **Pelayan MCP R3 (D58):** `manifest.yml` `rovo:mcp` `cutoff-mcp` = senarai kunci tindakan GET (tambah alat = kunci `action` sedia ada; CREATE tidak
+  didedah) + `app.rovo` (`tag` huruf kecil, `description` ≤ 100 aksara — `forge lint` menolak selain itu; `tests/rovo/mcp-manifest.test.ts`).
+  Alat luar mati secara lalai: admin → Connected apps → Cutoff. Titik klien `https://mcp.atlassian.com/forge/<uuid app.id>`. Dev **6.1.0**.
 - **Related work R2 (D57):** `src/graph/related.ts` (curated query `jiraWorkItemHierarchy`, satu alias setiap kumpulan) + `static/panel/src/RelatedWork.tsx`;
   config `rules.json` → `graph.related`; teks `locales/*` → `panel.related`; resolver `shipment.related`; pratonton `src/preview/fake-twg.ts`.
   POST TWG menolak token API: pertanyaan hanya hidup melalui pengguna Forge. Ubah pertanyaan = sahkan atas SDL

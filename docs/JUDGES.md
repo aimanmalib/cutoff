@@ -74,6 +74,11 @@ Then ask «Create the follow-up tasks for CUT-3». The agent lists the sub-tasks
 You can also paste a GeoJSON polygon into the chat with its country: the agent runs the same geometry checks as the page
 (forest screening stays on the Cutoff page).
 
+The same four reading actions are also an MCP server, *Cutoff plot checks*: custom agents in Rovo Studio can use them,
+and once a site admin turns the tools on (Atlassian Administration → Apps → Sites → your site → Connected apps → Cutoff),
+an MCP client can connect to `https://mcp.atlassian.com/forge/53d66154-57cb-447f-8878-432a2ab10fe3` and sign in as you.
+Creating sub-tasks is not one of its tools; it stays with the agent, which asks first.
+
 ## Optional: Teamwork Graph (3 minutes, org admin)
 
 Cutoff ships a Teamwork Graph connector, *Cutoff*, that sends one searchable document per plot set: supplier,

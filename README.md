@@ -64,6 +64,8 @@ read. Thresholds live in [`config/rules.json`](config/rules.json), not in code.
 
 - **Rovo agent:** ask *Which shipments are blocked and why?* or *What is missing from this supplier?* It answers from the same stored
   decisions as the panel, and only about work items you can see.
+- **MCP server:** the agent's four reading actions are also MCP tools (*Cutoff plot checks*) for custom Rovo agents and, once a
+  site admin turns them on, for MCP clients signed in as you. Creating sub-tasks stays with the agent, which asks first.
 - **Teamwork Graph connector:** one searchable document per plot set, without coordinates, plot names or people. An org admin switches
   it on ([`docs/CONNECTOR.md`](docs/CONNECTOR.md)).
 - **Related work from Teamwork Graph:** the panel lists the sub-tasks and the linked, blocking or parent work items around a shipment,
@@ -107,7 +109,7 @@ npx forge install -e development # choose your Jira site
 
 | Criterion | Where to see it |
 |---|---|
-| Technological Implementation | `engine/` and its golden files in `tests/emas/`, the forest pixel count in `src/screening/`, Forge SQL, five Rovo actions, the graph connector, two workflow rules |
+| Technological Implementation | `engine/` and its golden files in `tests/emas/`, the forest pixel count in `src/screening/`, Forge SQL, five Rovo actions (four also served as a Forge MCP server), the graph connector, two workflow rules |
 | Design | One decision first, then the reasons; a word and a shape for each decision, never colour alone; both Jira themes |
 | Potential Impact | The regulation applies from 30 December 2026, and plot locations are part of what it asks for |
 | Innovation/Idea | The official forest map under each plot, inside the work item where the shipment is already tracked |
