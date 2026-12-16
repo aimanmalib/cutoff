@@ -1,0 +1,23 @@
+# J2h (0) — production semula SEBELUM H1, 16 Dec 2026 15:29 UTC, HEAD kod 5c372e6
+
+## CUTOFF_J2=1 bash scripts/forge-deploy.sh production --approve MAJOR_VERSION_RULE --non-interactive (rc 0)
+ℹ Packaging app files
+ℹ Uploading app
+ℹ Validating manifest
+ℹ Deploying to environment
+✔ Deployed
+Deployed Cutoff to the production environment with 1 approval acknowledged.
+To install on a site that you're an admin of, run forge install.
+To install on any other site, generate an installation link in the developer console and share it with the site admin: https://developer.atlassian.com/console/myapps/53d66154-57cb-447f-8878-432a2ab10fe3/manage/distribution
+We've detected new scopes or egress URLs in your app.
+Run forge install --upgrade and restart your tunnel to put them into effect.
+ℹ The version of your app [3.0.0] that was just deployed to [production] is not eligible for the Runs on Atlassian program. Run forge eligibility to know more.
+deployed 5c372e608c0b4ccf72f1ecbe9acdc57e58b8451a to production
+
+## forge install list selepasnya
+development · one-atlas-asus.atlassian.net: Jira · 6 · Up-to-date (wakil k-0d3e0943 / k-c7224b2d / k-b4fce3e2 masih memakainya)
+production · tiada pemasangan lagi (H1 juri = pautan Sharing k-bbda87af → k-8e775d55 di sasateguh-dev)
+
+## Kandungan 3.0.0 lawan 2.0.0 (7b6ddf8..5c372e6)
+R2 Related work (skop read:graph:issue:jira + read:graph:issue-status:jira → major), R3 rovo:mcp cutoff-mcp + app.rovo.
+Tag forge-production-kini = 5c372e6, forge-production-sebelum = 7b6ddf8.

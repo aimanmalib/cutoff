@@ -3,7 +3,7 @@
 ## MULA DI SINI
 - **Potongan seterusnya:** tiada permukaan baharu selepas beku Kha 17 Dis 00:00 UTC (R3 ✅, D58). Wakil ditutup → **R2h** (k-c7224b2d:
   `docs/bukti/r2/` + `forge logs -e development --since 2d -n 2000 | grep graph.related`), **R3h** (k-b4fce3e2: `docs/bukti/r3/` + `grep rovo.action`)
-  dan **J2h** (PELAN): (0) `CUTOFF_J2=1 bash scripts/forge-deploy.sh production --approve MAJOR_VERSION_RULE` SEBELUM H1 (production 2.0.0 tiada R2/R3);
+  dan **J2h** (PELAN): (0) ✅ production **3.0.0** = 5c372e6 (D59; deploy semula hanya bila kod app berubah sebelum H1);
   k-0d3e0943 → `forge uninstall` dev + `forge install -e production` di `one-atlas-asus`; k-bbda87af (pautan Sharing, baris `cutoff` dalam
   `~/ops/codegeist/pautan-pasang.txt`) → `site/kit.config.json` `install` + `install-link` JUDGES → laman v0.2.6 (bawa juga JUDGES MCP, D58); k-8e775d55
   (H1 di `sasateguh-dev`) → `docs/bukti/h1/` + H2/H5 dalam `docs/TEST-RESULTS.md`.
@@ -16,7 +16,7 @@
   POST TWG menolak token API: pertanyaan hanya hidup melalui pengguna Forge. Ubah pertanyaan = sahkan atas SDL
   `curl …/gateway/api/graphql/twg/schema` + `GRAPHQL_FROM=<package.json ber-graphql> node docs/bukti/r2/sahkan-skema.mjs <sdl> <query>`.
   Dev **6.0.0** di `one-atlas-asus` (skrin «Allow access» skop baharu dijangka semasa wakil k-0d3e0943).
-- **Production J2 (D56):** 2.0.0 = 7b6ddf8 (tag `forge-production-kini`). Satu tapak = satu persekitaran: `sasateguh-dev` kini TIADA Cutoff
+- **Production J2 (D56, D59):** 3.0.0 = 5c372e6 (tag `forge-production-kini`; `-sebelum` = 2.0.0 7b6ddf8). Satu tapak = satu persekitaran: `sasateguh-dev` kini TIADA Cutoff
   (menunggu H1 melalui pautan), `one-atlas-asus` = dev 6 (D57). Webtrigger P0 tiada lagi (`tests/manifest-production.test.ts`); ukur semula
   H4 = pulihkan blok dari `git show 41608fe:manifest.yml` dalam cawangan sementara, deploy dev sahaja.
 - **Peraturan aliran kerja R1 ✅ (D55):** `src/workflow/gate.ts` + `rules.json` → `workflow.gates` (kunci = kunci modul manifest) + teks
