@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { expect, type Page } from "@playwright/test";
+import { expect, type Page, type Request } from "@playwright/test";
 
 const read = (file: string) => JSON.parse(readFileSync(join(__dirname, "..", "..", file), "utf8"));
 export const en = read("messages/en.json");
@@ -21,14 +21,25 @@ export function watch(page: Page) {
   // A route prefetch (?_rsc=) cut short by navigation: Chromium reports a failed request, WebKit a page error.
   // The kit's own links do not prefetch; this keeps the watcher honest if an entry adds one that does.
   const prefetchCut = (text: string) => text.includes("_rsc=") && /cancel|abort|access control checks/i.test(text);
-  page.on("console", (m) => m.type() === "error" && !prefetchCut(m.text()) && problems.push(`console: ${m.text()}`));
+  // The embedded video player is another site's page: what it loads, and cancels when the reader leaves, is not this site's
+  // error. Only its own frame is left out; scripts/check-preview.mjs checks on the live host that the player loads.
+  const inPlayer = (url: string) => /^https:\/\/www\.youtube-nocookie\.com\//.test(url);
+  const fromPlayer = (r: Request) => {
+    if (inPlayer(r.url())) return true;
+    try {
+      return inPlayer(r.frame().url());
+    } catch {
+      return false; // no frame yet: a navigation of the page itself
+    }
+  };
+  page.on("console", (m) => m.type() === "error" && !prefetchCut(m.text()) && !inPlayer(m.location().url) && problems.push(`console: ${m.text()}`));
   page.on("pageerror", (e) => !prefetchCut(e.message) && problems.push(`pageerror: ${e.message}`));
   page.on("requestfailed", (r) => {
     const why = r.failure()?.errorText ?? "";
-    if (prefetchCut(`${r.url()} ${why}`)) return;
+    if (prefetchCut(`${r.url()} ${why}`) || fromPlayer(r)) return;
     problems.push(`requestfailed: ${r.url()} ${why}`);
   });
-  page.on("response", (r) => r.status() >= 400 && problems.push(`http ${r.status()}: ${r.url()}`));
+  page.on("response", (r) => r.status() >= 400 && !fromPlayer(r.request()) && problems.push(`http ${r.status()}: ${r.url()}`));
   return { expectClean: () => expect(problems).toEqual([]) };
 }
 

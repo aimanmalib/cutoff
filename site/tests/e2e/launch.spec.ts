@@ -38,6 +38,17 @@ test.describe("waiting mode (before site.publicAt)", () => {
     expect(robots).not.toMatch(/Disallow:\s*\/\s*$/m);
   });
 
+  test("the response holds nothing of the site that is still closed, in HTML or in page data", async ({ request }) => {
+    const closed = [en.home.title, en.home.videoLead, en.check.title, en.judges.title, "Numbers you should see", "data-video-player", config.video].filter(Boolean);
+    for (const path of ["/", "/try", "/judges"]) {
+      for (const headers of [{}, { RSC: "1" }] as Record<string, string>[]) {
+        const body = await (await request.get(W + path, { headers })).text();
+        expect(body, path).toContain(en.launch.title.slice(0, 20));
+        expect(closed.filter((text) => body.includes(text)), `${path} ${JSON.stringify(headers)}`).toEqual([]);
+      }
+    }
+  });
+
   test("visual floor: brand mark, a real image, four sections, no overflow at 320 px, both languages", async ({ page }) => {
     const log = watch(page);
     await page.goto(W + "/");

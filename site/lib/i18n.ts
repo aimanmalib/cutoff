@@ -16,7 +16,7 @@ export const defaultLocale: Locale = isLocale(config.defaultLocale) ? config.def
 /** `{name}` and `{event}` are always available, so copy never hard-codes the product or the event. */
 const shared: Vars = { name: config.name, event: config.event };
 
-export function createT(messages: Messages): T {
+export function createT(messages: object): T {
   return (key, vars) => {
     let node: unknown = messages;
     for (const part of key.split(".")) node = (node as Record<string, unknown> | undefined)?.[part];

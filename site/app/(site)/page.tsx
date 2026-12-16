@@ -4,6 +4,7 @@ import { config } from "@/lib/config";
 import world from "@/data/world.json";
 import tryData from "@/data/try.json";
 import { getT } from "@/lib/i18n-server";
+import { isWaiting } from "@/lib/gate";
 import { Button } from "@/components/ui/button";
 import { BrowserFrame } from "@/components/kit/device";
 import { WorldFigure } from "@/components/launch/world-figure";
@@ -22,6 +23,8 @@ const SHOTS = [
 // First screen: the problem in one sentence, the real 2020 forest pixels with a plot being counted, one action.
 // Then the three answers, the thirteen checks (titles from the app's own locales), the app in Jira, and the judge path.
 export default async function Home() {
+  // The layout already shows the waiting page; returning nothing here keeps this page out of the response data too.
+  if (await isWaiting()) return null;
   const { t, locale } = await getT();
   const checks = (tryData.texts as Record<string, { checks: Record<string, { title: string }> }>)[locale]?.checks ?? tryData.texts.en.checks;
   const decision = (tryData.texts as Record<string, { decision: Record<string, string> }>)[locale]?.decision ?? tryData.texts.en.decision;

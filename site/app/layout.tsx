@@ -33,13 +33,15 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const { locale, messages } = await getT();
+  // Client text travels in the page data: before the reveal only the waiting page's own texts are sent.
+  const clientMessages = (await isWaiting()) ? { nav: { language: messages.nav.language }, launch: messages.launch } : messages;
   return (
     <html lang={locale}>
       <head>
         <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
       </head>
       <body>
-        <Providers locale={locale} messages={messages}>
+        <Providers locale={locale} messages={clientMessages}>
           {children}
           <Toaster />
         </Providers>

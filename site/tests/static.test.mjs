@@ -105,6 +105,12 @@ test("generated files are listed and reproducible", () => {
   for (const file of GENERATED) assert.ok(statSync(join(root, file)).size > 0, relative(root, file));
 });
 
+test("late reveal: every page of the site checks the gate itself (a layout alone leaves the page in the response data)", () => {
+  const pages = walk("app/(site)").filter((f) => f.endsWith("page.tsx"));
+  assert.ok(pages.length > 0);
+  for (const page of pages) assert.match(readFileSync(join(root, page), "utf8"), /if \(await isWaiting\(\)\) return null;/, page);
+});
+
 test("deploy checks only pages that exist: a removed page in ALIVE_PATHS rolls back a good release", () => {
   const line = readFileSync(join(root, "deploy/site.env.example"), "utf8").match(/^ALIVE_PATHS="([^"]*)"$/m);
   assert.ok(line, "ALIVE_PATHS is set");

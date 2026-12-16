@@ -2,10 +2,13 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { config } from "@/lib/config";
 import { getT } from "@/lib/i18n-server";
+import { isWaiting } from "@/lib/gate";
 import { Guide } from "@/components/judges/guide";
 
 // docs/JUDGES.md, copied to content/judges.md by scripts/jana-laman.mjs (one source; tests/site-try.test.ts keeps it fresh).
 export default async function JudgesPage() {
+  // The layout already shows the waiting page; returning nothing here keeps this page out of the response data too.
+  if (await isWaiting()) return null;
   const { t } = await getT();
   const md = await readFile(join(process.cwd(), "content", "judges.md"), "utf8");
   const install = config.install ? (

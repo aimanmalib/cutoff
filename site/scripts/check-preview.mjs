@@ -16,6 +16,7 @@ const json = (path) => JSON.parse(file(path));
 const config = json("kit.config.json");
 const examples = json("data/try.json").examples;
 const settle = json("data/world.json").motion.totalMs + 800; // the count and the stamp
+const PLAYER_MS = 30_000;
 const token = file("deploy/preview.token").trim();
 const texts = Object.fromEntries(config.locales.map((lang) => [lang, json(`messages/${lang}.json`)]));
 
@@ -59,8 +60,10 @@ for (const target of targets) {
     const id = youtubeId(config.video);
     check((await player.getAttribute("src")) === embedUrl(id ?? ""), at("/: the demo video is not embedded"));
     await player.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(3000); // the player is another site's page, loaded on scroll
-    check((await page.frames().find((f) => f.url().includes(`/embed/${id}`))?.locator("video, .html5-video-player").count()) > 0, at("/: the player did not load"));
+    // Another site's page, loaded on scroll; WebKit needs several seconds. Its title shows only when it can play.
+    const ready = page.frameLocator("iframe[data-video-player]").getByText(config.name).first();
+    check(await ready.waitFor({ timeout: PLAYER_MS }).then(() => true, () => false), at("/: the player did not load"));
+    await page.waitForTimeout(1500); // its picture
     await shot("video");
     for (const img of await page.locator("main img").all()) {
       await img.scrollIntoViewIfNeeded();

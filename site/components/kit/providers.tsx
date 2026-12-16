@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useMemo, type ReactNode } from "react";
 import { MotionConfig } from "motion/react";
-import { createT, type Locale, type Messages, type T } from "@/lib/i18n";
+import { createT, type Locale, type T } from "@/lib/i18n";
 
 const I18n = createContext<{ locale: Locale; t: T } | null>(null);
 
@@ -13,7 +13,7 @@ export function useT() {
   return value;
 }
 
-export function Providers({ locale, messages, children }: { locale: Locale; messages: Messages; children: ReactNode }) {
+export function Providers({ locale, messages, children }: { locale: Locale; messages: object; children: ReactNode }) {
   const value = useMemo(() => ({ locale, t: createT(messages) }), [locale, messages]);
   return (
     <I18n.Provider value={value}>
