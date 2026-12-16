@@ -72,10 +72,10 @@ describe('engine accuracy measurement', { timeout: 30_000 }, () => {
     expect(a.valid.blocked.length).toBe(a.valid.files);
   });
 
-  it('README EN and BM quote the published numbers', () => {
+  it('README EN and BM and the submission text quote the published numbers', () => {
     const json = JSON.parse(readFileSync(`${root}docs/bukti/j6a/ketepatan.json`, 'utf8'));
     const h = headline(json);
-    for (const f of ['README.md', 'README.ms.md']) {
+    for (const f of ['README.md', 'README.ms.md', 'docs/SUBMISSION.md']) {
       const text = readFileSync(`${root}${f}`, 'utf8');
       for (const v of Object.values(h)) expect(text, `${f} lacks «${v}»`).toContain(v);
     }

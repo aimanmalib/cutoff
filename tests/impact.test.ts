@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 
 // Impact figures (PELAN J6b): each row of the table in docs/SOURCES.md quotes a stored page of an official document, and the
-// README (EN, BM) and the deck all carry the same figures.
+// README (EN, BM), the deck and the submission text (J7) all carry the same figures.
 const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const squash = (s: string) => s.replace(/\s+/g, '');
 
@@ -25,9 +25,9 @@ describe('impact figures', () => {
     expect(doc).toMatch(/\]\(https:\/\/[a-z.-]+\.europa\.eu\//);
   });
 
-  it.each(rows)('%s is in the README, its Malay version and the deck', (figure) => {
+  it.each(rows)('%s is in the README, its Malay version, the deck and the submission text', (figure) => {
     const number = new RegExp(`(?<![\\d,.])${figure!.replace(' billion', '')}(?![\\d]|,\\d)`);
     const deck = JSON.stringify((JSON.parse(read('deck/kandungan.json')) as { slaid: { kriteria?: string }[] }).slaid.filter((s) => s.kriteria === 'Potential Impact'));
-    for (const text of [read('README.md'), read('README.ms.md'), deck]) expect(text).toMatch(number);
+    for (const text of [read('README.md'), read('README.ms.md'), deck, read('docs/SUBMISSION.md')]) expect(text).toMatch(number);
   });
 });

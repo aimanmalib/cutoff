@@ -1,0 +1,228 @@
+# Cutoff: submission text for Codegeist 2026
+
+One section per field of the Devpost form, in the order the form asks for them. The text under each `##` heading is what goes
+into that field, nothing more. `tests/submission.test.ts` checks the limits, the install link, the App ID and the figures against
+their sources; `semak_hantar.py` reads the same sections through `hantar.json`.
+
+## Project name
+
+Cutoff: plot evidence for EUDR shipments in Jira
+
+## Elevator pitch
+
+Cutoff checks every farm plot behind a shipment against EU deforestation rules and the EU's own 2020 forest map, inside Jira, before you file the due diligence statement.
+
+## About the project
+
+### Inspiration
+
+From 30 December 2026 the EU Deforestation Regulation asks whoever places cocoa, coffee, palm oil, rubber, soya, wood or cattle
+products on the EU market for the location of every plot they came from. The Commission estimates about 275,000 companies import
+these goods, and that a business handles 42 shipments a year on average. Six of the seven commodities alone came to about
+EUR 60 billion of imports a year.
+
+The coordinates come from many suppliers, and the mistakes look small: a single point for a 6 ha farm, latitude and longitude
+swapped, an outline that crosses itself, coordinates rounded to five digits. Some of these the EU Information System refuses.
+Others pass and describe the wrong land. Either way someone finds out late, when the shipment should already be moving. In most
+teams that shipment is already a Jira work item with an owner and a date, so that is where the check belongs.
+
+### What it does
+
+1. **Checks the file.** Paste or upload GeoJSON. Thirteen geometry checks run, each with a reason, a fix and the rule it comes
+   from, quoted.
+2. **Looks at the forest map.** For each plot with usable geometry, Cutoff reads the JRC Global Forest Cover 2020 map at about
+   10 m per pixel and counts the forest pixels inside the outline.
+3. **Decides on the work item.** The Cutoff panel shows one decision for the shipment (`Evidence complete`, `Needs review` or
+   `Blocked`), every reason behind it, and who has to act: the supplier or your own team.
+4. **Turns reasons into work.** *Create follow-up tasks* lists the sub-tasks first and creates them after you confirm. Each
+   sub-task says who acts and how to fix it.
+5. **Exports clean files.** One GeoJSON file per country of production and an evidence summary to print. Blocked plots stay out.
+
+Around that core: a Rovo agent that answers *Which shipments are blocked and why?* from the same stored decisions, the same four
+reading actions served as a Forge MCP server, a Teamwork Graph connector with one document per plot set, a *Related work* list
+read from the Teamwork Graph API, and two workflow rules that can stop a transition while a shipment is `Blocked`. The app works
+in English and Bahasa Melayu, in the light or dark theme Jira is using.
+
+### How we built it
+
+- `engine/` is plain TypeScript with no Forge or browser code and no third-party dependency. Geodesic area on WGS 84, the thirteen
+  checks, the shipment decision and the export all live there. The Jira app, the demo site and the tests share it.
+- Every threshold, outcome and quoted rule sits in `config/rules.json` and `config/sources.json`, not in code. A test checks each
+  quote against a stored copy of the official page it comes from.
+- Forest screening runs in a Forge resolver: it asks the JRC map service for an image of the plot's surroundings, decodes the PNG
+  in plain JavaScript and counts the forest pixels inside the outline. Screening a 5 ha plot took 1.2 s (p95 of 20 plots, run
+  inside Forge), and 40 ms from the cache. The map service is the only outside address the app calls.
+- Plot sets, decisions and evidence notes are stored in Forge SQL on the customer's own site.
+- The screens are Custom UI in React with Atlassian Design System tokens: a global page, a work item panel and an admin page.
+- Modules: `jira:globalPage`, `jira:issuePanel`, `jira:adminPage`, `rovo:agent` with five actions, `rovo:mcp`, `graph:connector`
+  and two `jira:workflowValidator` rules.
+
+### Challenges we ran into
+
+- A Forge resolver has 25 seconds; the slowest case for the map service with retries is longer. The page now screens one plot per
+  call and shows progress, with the time budget in config.
+- The Teamwork Graph endpoint refuses API tokens, so the *Related work* query cannot be tried from a script. We checked it against
+  the live schema with graphql-js, with a negative control, and it runs as the signed-in user inside the app.
+- Jira answers 404 to a bulk read for a moment after a project comes back from the trash, which broke *Load sample* after
+  *Remove sample*. A short retry, set in config, fixed it.
+- Jira does not open app panels by itself. Every step in the judges' guide now says where the *View app actions* icon is.
+
+### Accomplishments that we're proud of
+
+- On seeded synthetic plot files in 20 producing countries, 31 / 32 ways to fail were caught in every file they were planted in
+  (2 155 / 2 156 files), and 0 / 541 valid files were wrongly Blocked.
+- One file for each way a plot file can fail, with the expected answer beside it, kept as golden tests.
+- Each decision has a word and a shape, never colour alone, and reads the same in both Jira themes.
+
+### What we learned
+
+The rules are precise once you read the Information System's own file description and validation rules, and most real failures
+are dull: rounding, swapped axes, a point where a polygon is required. The forest map is the part people ask about, but the
+geometry checks are what stop a statement from being refused.
+
+### What's next
+
+- **Look past 2020:** a second map for clearing after 31 December 2020, shown beside the forest map for the same reviewer.
+- **Suppliers send their own files:** a request form in Jira Service Management, so the plot file arrives checked instead of by
+  email.
+- **Check plots from other agents:** the geometry checks as a tool other agents can call, with the same answers as the panel.
+
+### Limits
+
+- Cutoff does not make a compliance decision. The forest result is a screening signal from one official map: forest in 2020 means
+  a person should look at the evidence, not that the plot breaks the rule.
+- It does not submit to the EU Information System. You upload the exported files yourself.
+- Country outlines are simplified, so a plot close to a border can be sent to review when it is fine.
+- The sample plots are synthetic shapes with fictional suppliers. They do not represent real farms or companies.
+
+Forest data: JRC Global Forest Cover 2020 v4, European Commission, Joint Research Centre. Country outlines: made with Natural
+Earth. Cutoff is not affiliated with or endorsed by the European Commission.
+
+## Built with
+
+atlassian-forge, jira, rovo, teamwork-graph, custom-ui, typescript, react, geojson, forge-sql, mcp, node.js, vitest, playwright, next.js
+
+## Try it out
+
+- https://cutoff.sasateguh.com
+- https://cutoff.sasateguh.com/try
+- https://cutoff.sasateguh.com/judges
+
+## Image gallery
+
+1. The Cutoff page in Jira after a pasted plot file: 29 % of the plot was forest on 31 December 2020, drawn over the forest pixels.
+2. The Cutoff panel on a palm oil shipment: Blocked, because a point declares 6 ha and another outline crosses itself.
+3. The panel on the cocoa shipment that needs review, with the forest plot first and a named reviewer.
+4. Create follow-up tasks: the sub-tasks are listed before anything is created.
+5. Export: one clean GeoJSON file per country of production and an evidence summary.
+6. The Rovo agent answering which shipments are blocked and why.
+7. The same result in the dark theme.
+8. The slides, one per judging criterion.
+
+## Demo video
+
+https://youtu.be/nt3F-qoWxM8
+
+## Submitter
+
+- Submitter type: Individual
+- Country of residence: Malaysia
+- Canada: N/A
+- Organization: N/A
+
+## Start date
+
+- Start date: 11 December 2026
+- New or existing project: New
+
+## Installation link
+
+https://developer.atlassian.com/console/install/53d66154-57cb-447f-8878-432a2ab10fe3?signature=AYABeDc6lLNVKyQe8SEaqt1pjYwAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBZKtG%2FCJK8trXBYcpyvcONgAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDOQe89SFd2J4OYdrcwIBEIA7zBpL52Vpt%2FY%2FOp%2BQ0jBvNtoY0iBHvJ5raCR5jJQCcC1h%2BrnzSUAJe88luadOhrBiXrdL2XszK%2FapRGEAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgEwWCVaDMiTzA4BTExzP2dCAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMIEn61o6hGU6b%2BV72AgEQgDugyetk9vv0Kcp6jPD%2FzlzmpjVPg6iis1VjA5l0hFIdn89hpfJYeWMucOiWDkkVScj%2FXazOSrCSl4OZqQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAdZELzKlCuPUzaHU5Jy2UXcAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwdMg1rTragh0IIM3YCARCAOyCIAwIBhMoDajV2bX%2Bejqvxwa5JxHRqzX5nenwMsrkB48nTmZ3k0V0YQe44JtGxHN6zRxUx7ahbyK%2FzAgAAAAAMAAAQAAAAAAAAAAAAAAAAANLII%2FjbIECZa7oJtFYoZGn%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADIB2YXDkd1OUMYLkmOE268hHBOE%2BNEtelyhDvC6uVsfxYdOO6p4TCcjnoXfHM%2Bo20nN8BbJt8W9c1qHO4Ty2DbDCb8%3D&product=jira
+
+## Testing instructions
+
+Needs: a Jira Cloud site where you are a Jira admin. Rovo is optional. The Teamwork Graph step needs an org admin. Nothing else to
+set up: no account, no key, no outside service to configure.
+
+About 10 minutes. The full guide with the numbers you should see is at https://cutoff.sasateguh.com/judges
+
+1. Open the installation link above and install Cutoff on your Jira site.
+2. In Jira, open *Apps → Cutoff* and select **Load sample**. Cutoff creates the project `CUT` (*Cutoff sample*) with five shipment
+   work items and six plot sets from fictional suppliers. If you may not create projects, it asks you to pick an existing one.
+3. Open the palm oil shipment. Jira does not open app panels by itself: select the app icon beside the work item title
+   (*View app actions*) and choose **Cutoff**, here and on each shipment below. The panel says `Blocked` and names each plot: a
+   point given for a 6 ha plot, and a polygon whose outline crosses itself.
+4. Open the 61 t cocoa shipment. The panel says `Needs review` and leads with the plot that was forest on 31 December 2020,
+   drawn over the forest pixels. Select **Create follow-up tasks**: the sub-tasks are listed first and created after you confirm.
+5. Open the soya shipment (`Evidence complete`) and select **Export**: one clean GeoJSON file per country of production and an
+   evidence summary.
+6. Back on the Cutoff page, paste any GeoJSON polygon (or select *Use an example plot*) and select **Check plots**.
+
+Optional: ask the Rovo agent *Cutoff* «Which shipments are blocked and why?». An org admin can connect the Teamwork Graph
+connector under Atlassian Administration → Apps → Sites → your site → Connected apps → Cutoff → View app details → Connections →
+Connect (nothing to fill in), then search Rovo Search for `Goldleaf Farmers Group`. **Remove sample** on the Cutoff page says
+exactly what it removes before it does.
+
+## App ID
+
+53d66154-57cb-447f-8878-432a2ab10fe3
+
+## Main technology requirement
+
+- **Forge:** resolvers in Node 22, Forge SQL for plot sets and decisions, Custom UI for the page, panel and admin screens, and one
+  allowed outside address (the JRC map service).
+- **Jira:** a global page to check plot files, a work item panel with the shipment decision, follow-up sub-tasks, an admin page,
+  and two workflow rules that can hold a transition while a shipment is `Blocked`.
+- **Rovo:** the *Cutoff* agent with five actions (four reading, one that creates sub-tasks after asking), and the four reading
+  actions served as a Forge MCP server.
+- **Teamwork Graph:** a connector that writes one document per plot set into the graph, and a *Related work* list in the panel
+  read from the Teamwork Graph API as the signed-in user.
+
+## Category
+
+Apps for Specialized Industries
+
+## Why this track
+
+I am in Malaysia, where palm oil and rubber exporters now have to hand EU buyers the coordinates of every plot. That is specialist work for compliance teams, and it arrives as messy files from many suppliers. Cutoff puts that check where the shipment is already tracked.
+
+## Bonus prize
+
+Best apps with Teamwork Graph integration
+
+## Bonus prize write-up
+
+Cutoff both connects data into the graph and consumes data from the Teamwork Graph API.
+
+- **Into the graph:** the `graph:connector` *Cutoff* writes one `atlassian:document` per finished plot set: supplier, country,
+  commodity, number of plots, total area, decision and date, with a link back to the app. It holds no coordinates, plot names or
+  people. It mirrors the app, so removing a plot set removes its document. An org admin connects it under Connected apps, with no
+  outside configuration, so a plot set can be found in Rovo Search by its supplier name.
+- **From the graph:** the shipment panel shows *Related work*: the sub-tasks Cutoff created and the parent, blocking, blocked and
+  linked work items around the shipment, read through the curated query `jiraWorkItemHierarchy` as the signed-in user, so it only
+  lists what that person can see. The follow-up tasks a decision creates come back through the graph, which closes the loop from
+  reason to work.
+
+Data scope, permissions, sync and deletion are written down in `docs/CONNECTOR.md` in the repository.
+
+## Forge experience
+
+What went smoothly: Forge SQL kept data on the customer's site with plain numbered migrations; the manual bundler let one TypeScript engine
+serve the app, the demo site and the tests; `forge lint` caught every manifest mistake in the Rovo and MCP modules before deploy;
+the Atlassian Design System tokens gave light and dark themes for free.
+
+What was hard: the 25 second resolver limit next to a slow public map service; issue panels that do not open on their own; a
+Teamwork Graph endpoint that refuses API tokens, so queries can only be tried from inside a running app; and a scope change that
+forces a major version and a fresh consent screen on every site.
+
+One suggestion: a way to run a Teamwork Graph query from the CLI as the developer, against a development site, so a query can be
+tested before it is deployed.
+
+## AI tools
+
+Claude Code (code and tests). ElevenLabs (voice-over).
+
+## Survey
+
+- Forge skill level: A lot
+- Likelihood of building on Forge again: Likely
