@@ -12,5 +12,3 @@
   --muted: #5f5e5a;
   --line: #e3e1db;
 }
-/* Next steps are not a sequence: no 01/02/03 ornament above them. */
-body .seterusnya .langkah3 .kotak::before { content: none; display: none; }
