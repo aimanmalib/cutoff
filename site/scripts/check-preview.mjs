@@ -1,11 +1,12 @@
 // The deployed site behind its preview link: walks the judge path on the live host and keeps the pictures (PELAN C13h).
-//   node scripts/check-preview.mjs <base-url> <out-dir>
+//   node scripts/check-preview.mjs <base-url> <out-dir> [waiting]   ("waiting" = only the public scan, no browser)
 // The token is read from deploy/preview.token and is never printed. Exits 1 when any check fails.
 // Desktop 1440 (Chromium), iPhone 13 and 320 px (WebKit), EN + BM: no horizontal overflow (also with every checker answer
 // open and after scrolling), no broken image, no page error, the demo video frame present, every example answered as expected.
 import { chromium, webkit, devices } from "@playwright/test";
 import { mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { closedTexts, scanWaiting } from "../tests/e2e/waiting-scan.ts";
 import { youtubeId, embedUrl } from "../lib/video.ts";
 
 const [base, out] = process.argv.slice(2);
@@ -33,6 +34,20 @@ const check = (ok, what) => {
   checks += 1;
   if (!ok) problems.push(what);
 };
+
+// Until the reveal, a visitor without the cookie must not be able to read the closed site, scripts included.
+if (Date.now() < Date.parse(config.site.publicAt)) {
+  const closed = closedTexts({ messages: Object.values(texts), checker: json("data/try.json"), open: json("data/world.json"), video: config.video });
+  const get = async (url, headers) => {
+    const response = await fetch(url, { headers });
+    return { status: response.status, body: await response.text() };
+  };
+  const { leaks, scripts } = await scanWaiting(base, get, closed);
+  check(scripts > 0, "waiting page: no script found to scan");
+  check(leaks.length === 0, `waiting page: ${leaks.join("; ")}`);
+  console.log(`waiting page: ${closed.length} closed texts looked for in 3 pages, their page data and ${scripts} scripts; ${leaks.length} leaks`);
+}
+if (process.argv[4] === "waiting") targets.length = 0; // only the scan above
 
 for (const target of targets) {
   const browser = await target.engine.launch();

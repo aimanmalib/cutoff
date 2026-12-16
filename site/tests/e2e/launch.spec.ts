@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
-import { config, en, expectFloor, fill, ms, watch } from "./helpers";
+import { config, en, expectFloor, fill, ms, tryData, watch, world } from "./helpers";
 import { E2E_PREVIEW_TOKEN, waitingUrl } from "./launch-env";
+import { closedTexts, scanWaiting } from "./waiting-scan";
 
 // Late reveal, both modes, through the real build (playwright.config.ts serves it twice with an injected clock).
 // Waiting mode: every path is the waiting page, noindex, and it passes the visual floor on its own (RT-P4).
@@ -38,15 +39,15 @@ test.describe("waiting mode (before site.publicAt)", () => {
     expect(robots).not.toMatch(/Disallow:\s*\/\s*$/m);
   });
 
-  test("the response holds nothing of the site that is still closed, in HTML or in page data", async ({ request }) => {
-    const closed = [en.home.title, en.home.videoLead, en.check.title, en.judges.title, "Numbers you should see", "data-video-player", config.video].filter(Boolean);
-    for (const path of ["/", "/try", "/judges"]) {
-      for (const headers of [{}, { RSC: "1" }] as Record<string, string>[]) {
-        const body = await (await request.get(W + path, { headers })).text();
-        expect(body, path).toContain(en.launch.title.slice(0, 20));
-        expect(closed.filter((text) => body.includes(text)), `${path} ${JSON.stringify(headers)}`).toEqual([]);
-      }
-    }
+  test("the response holds nothing of the site that is still closed, in HTML, page data or any script they name", async ({ request }) => {
+    const closed = closedTexts({ messages: [en, ms], checker: tryData, open: world, video: config.video });
+    expect(closed.length).toBeGreaterThan(50);
+    const { leaks, scripts } = await scanWaiting(W, async (url, headers) => {
+      const response = await request.get(url, { headers });
+      return { status: response.status(), body: await response.text() };
+    }, [...closed, "Numbers you should see", "data-video-player"]);
+    expect(scripts).toBeGreaterThan(3);
+    expect(leaks).toEqual([]);
   });
 
   test("visual floor: brand mark, a real image, four sections, no overflow at 320 px, both languages", async ({ page }) => {

@@ -6,7 +6,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
-import { join, relative } from "node:path";
+import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "../scripts/tokens.mjs";
 
@@ -117,4 +117,31 @@ test("deploy checks only pages that exist: a removed page in ALIVE_PATHS rolls b
   for (const path of line[1].split(" ").filter(Boolean)) {
     assert.ok(existsSync(join(root, "app/(site)", path, "page.tsx")), `${path} has no page`);
   }
+});
+
+test("late reveal: no client component reaches kit.config.json, messages/ or data/try.json (its script is public before the reveal)", () => {
+  const CLOSED = /^(kit\.config\.json|messages\/.*|data\/try\.json)$/;
+  const resolve = (from, spec) => {
+    const path = spec.startsWith("@/") ? spec.slice(2) : spec.startsWith(".") ? join(dirname(from), spec) : null;
+    return path && ["", ".ts", ".tsx", "/index.ts", "/index.tsx"].map((end) => path + end).find((p) => existsSync(join(root, p)) && statSync(join(root, p)).isFile());
+  };
+  // Type-only imports are erased by the compiler and bring nothing along.
+  const importsOf = (file) =>
+    [...readFileSync(join(root, file), "utf8").matchAll(/(?:^|\n)\s*(?:import|export)\s+(?!type\b)(?:[^;"']*?\sfrom\s+)?["']([^"']+)["']|\bimport\(\s*["']([^"']+)["']/g)]
+      .map((m) => resolve(file, m[1] ?? m[2]))
+      .filter(Boolean);
+  const clients = sources.filter((f) => /^\s*["']use client["']/.test(readFileSync(join(root, f), "utf8")));
+  assert.ok(clients.length > 0);
+  const found = [];
+  for (const client of clients) {
+    const seen = new Set();
+    const visit = (file, trail) => {
+      if (seen.has(file)) return;
+      seen.add(file);
+      if (CLOSED.test(file)) return void found.push([...trail, file].join(" > "));
+      if (/\.tsx?$/.test(file)) for (const next of importsOf(file)) visit(next, [...trail, file]);
+    };
+    visit(client, []);
+  }
+  assert.deepEqual(found, []);
 });

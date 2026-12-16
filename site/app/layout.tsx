@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 import { config, siteUrl } from "@/lib/config";
+import { sharedVars } from "@/lib/i18n";
 import { getT } from "@/lib/i18n-server";
 import { Providers } from "@/components/kit/providers";
 import { Toaster } from "@/components/ui/sonner";
@@ -41,9 +42,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
       </head>
       <body>
-        <Providers locale={locale} messages={clientMessages}>
+        <Providers locale={locale} locales={config.locales} messages={clientMessages} shared={sharedVars}>
           {children}
-          <Toaster />
+          <Toaster theme={config.theme} />
         </Providers>
       </body>
     </html>

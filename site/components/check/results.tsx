@@ -2,10 +2,11 @@
 
 import { useT } from "@/components/kit/providers";
 import { Stamp } from "@/components/kit/stamp";
-import { tryData, type CheckResult, type Kit, type Reason, type Result } from "@/lib/engine";
+import type { CheckResult, Kit, Reason, Result } from "@/lib/engine";
+import { useTryData } from "./data";
 import { VerdictMark } from "./verdict-mark";
 import { PlotMap, PlotShape } from "./plot-map";
-import { appTexts, checkTitle, citeDoc, citeShort, reasonText } from "./texts";
+import { checkTitle, citeDoc, citeShort, reasonText } from "./texts";
 
 const pct = (share: number) => (share * 100 < 1 && share > 0 ? (Math.round(share * 1000) / 10).toString() : Math.round(share * 100).toString());
 
@@ -34,8 +35,8 @@ function resultFor(result: Result, r: Reason): CheckResult | undefined {
 }
 
 function ReasonRow({ result, reason }: { result: Result; reason: Reason }) {
-  const { t, locale } = useT();
-  const texts = appTexts(locale);
+  const { t } = useT();
+  const { texts, documents } = useTryData();
   const said = reasonText(texts, reason);
   const source = reason.code === "check" ? resultFor(result, reason) : undefined;
   return (
@@ -59,14 +60,14 @@ function ReasonRow({ result, reason }: { result: Result; reason: Reason }) {
       {source && source.cite.length > 0 && (
         <details className="mt-1 text-sm">
           <summary className="inline-flex min-h-touch cursor-pointer items-center text-muted-foreground">
-            {t("check.source")}: {source.cite.map(citeShort).join("; ")}
+            {t("check.source")}: {source.cite.map((c) => citeShort(documents, c)).join("; ")}
           </summary>
           {source.cite.map((c) => (
             <blockquote key={c.doc + c.at} className="mt-2 max-w-prose border-l-2 pl-3">
               <p>«{c.quote}»</p>
               <footer className="mt-1 text-muted-foreground">
-                <a href={citeDoc(c)?.url} className="underline underline-offset-4">
-                  {citeDoc(c)?.title ?? c.doc}
+                <a href={citeDoc(documents, c)?.url} className="underline underline-offset-4">
+                  {citeDoc(documents, c)?.title ?? c.doc}
                 </a>
                 , {c.at}
               </footer>
@@ -79,8 +80,8 @@ function ReasonRow({ result, reason }: { result: Result; reason: Reason }) {
 }
 
 export function Results({ kit, result, text, run }: { kit: Kit; result: Result; text: string; run: number }) {
-  const { t, locale } = useT();
-  const texts = appTexts(locale);
+  const { t } = useT();
+  const { texts, notice, attribution } = useTryData();
   const { decision, report, screening } = result;
   const outlines = outlinesOf(text);
   return (
@@ -131,13 +132,13 @@ export function Results({ kit, result, text, run }: { kit: Kit; result: Result; 
                 ) : (
                   <p className="mt-3 max-w-prose text-muted-foreground">{blocked ? t("check.notScreened") : t("check.outsideWindow")}</p>
                 )}
-                {s && <p className="mt-2 max-w-prose text-sm text-muted-foreground">{tryData.notice}</p>}
+                {s && <p className="mt-2 max-w-prose text-sm text-muted-foreground">{notice}</p>}
               </div>
             </li>
           );
         })}
       </ul>
-      <p className="mt-8 max-w-prose text-sm text-muted-foreground">{tryData.attribution}</p>
+      <p className="mt-8 max-w-prose text-sm text-muted-foreground">{attribution}</p>
     </section>
   );
 }

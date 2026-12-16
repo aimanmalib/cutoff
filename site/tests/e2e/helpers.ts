@@ -7,6 +7,7 @@ export const en = read("messages/en.json");
 export const ms = read("messages/ms.json");
 export const config = read("kit.config.json");
 export const tryData = read("data/try.json");
+export const world = read("data/world.json");
 
 /** Fill `{name}`-style placeholders the way lib/i18n.ts does. */
 export const fill = (text: string, vars: Record<string, string | number> = {}) => {

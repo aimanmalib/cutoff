@@ -3,15 +3,14 @@
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { cn } from "cn";
-import { config } from "@/lib/config";
-import { LOCALE_COOKIE } from "@/lib/i18n";
+import { LOCALE_COOKIE } from "@/lib/i18n-client";
 import { useT } from "@/components/kit/providers";
 
 const SHORT: Record<string, string> = { en: "EN", ms: "BM" };
 const YEAR_SECONDS = 60 * 60 * 24 * 365;
 
 export function LangToggle() {
-  const { locale, t } = useT();
+  const { locale, locales, t } = useT();
   const router = useRouter();
   const choose = (next: string) => {
     document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=${YEAR_SECONDS}; samesite=lax`;
@@ -21,7 +20,7 @@ export function LangToggle() {
   };
   return (
     <div role="group" aria-label={t("nav.language")} className="flex rounded-lg border border-input p-0.5">
-      {config.locales.map((code) => (
+      {locales.map((code) => (
         <button
           key={code}
           type="button"

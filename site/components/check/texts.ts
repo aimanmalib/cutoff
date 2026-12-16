@@ -1,18 +1,7 @@
-import { tryData, type Citation, type Params, type Reason } from "@/lib/engine";
-import type { Locale } from "@/lib/i18n";
+import type { AppTexts, Citation, Params, Reason, TryData } from "@/lib/engine";
 
 // The app's own texts (locales/ at the repo root, copied into data/try.json), so a reason reads the same on this site
 // as in the Jira panel.
-type CheckTexts = Record<string, Record<string, unknown> & { title: string }>;
-export type AppTexts = {
-  checks: CheckTexts;
-  reason: Record<string, string>;
-  actor: Record<string, string>;
-  decision: Record<string, string>;
-};
-
-export const appTexts = (locale: Locale): AppTexts => (tryData.texts as unknown as Record<string, AppTexts>)[locale] ?? (tryData.texts.en as unknown as AppTexts);
-
 export const fillIn = (text: string, params: Params = {}) => text.replace(/\{(\w+)\}/g, (whole, k: string) => (k in params ? String(params[k]) : whole));
 
 export function checkTitle(texts: AppTexts, check: string): string {
@@ -30,6 +19,6 @@ export function reasonText(texts: AppTexts, r: Reason): { text: string | null; f
   return { text: sentence ? fillIn(sentence, r.params) : r.code };
 }
 
-const documents = tryData.documents as Record<string, { title: string; short: string; url: string }>;
-export const citeShort = (c: Citation) => `${documents[c.doc]?.short ?? c.doc} ${c.at}`;
-export const citeDoc = (c: Citation) => documents[c.doc];
+type Documents = TryData["documents"];
+export const citeDoc = (documents: Documents, c: Citation) => (documents as Record<string, { title: string; short: string; url: string }>)[c.doc];
+export const citeShort = (documents: Documents, c: Citation) => `${citeDoc(documents, c)?.short ?? c.doc} ${c.at}`;

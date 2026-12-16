@@ -1,14 +1,12 @@
 "use client"
 
-// shadcn/ui (MIT). Changed for this kit: one theme from kit.config.json, so next-themes is not needed.
+// shadcn/ui (MIT). Changed for this kit: one theme, passed in by the root layout, so next-themes is not needed.
 import { CircleCheckIcon, InfoIcon, Loader2Icon, OctagonXIcon, TriangleAlertIcon } from "lucide-react"
 import { Toaster as Sonner, type ToasterProps } from "sonner"
-import { config } from "@/lib/config"
 
 const Toaster = ({ ...props }: ToasterProps) => {
   return (
     <Sonner
-      theme={config.theme}
       position="bottom-center" // the answer scrolls to the top of a phone screen: a toast there would cover it
       className="toaster group"
       icons={{

@@ -6,18 +6,19 @@ import { useT } from "@/components/kit/providers";
 import { Segmented } from "@/components/kit/segmented";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { loadKit, tryData, type Kit, type Result } from "@/lib/engine";
+import { loadKit, type Kit, type Result, type TryData } from "@/lib/engine";
+import { TryDataProvider } from "./data";
 import { Results } from "./results";
 
-const examples = tryData.examples;
 const MB = 1024 * 1024;
 
 /**
  * The /try page: paste or open GeoJSON (or pick an example), then «Check plots». The app's own engine runs here in the
  * browser (lib/engine.ts); nothing leaves the page. One answer for the shipment, then each plot on the 2020 forest map.
  */
-export function Checker() {
+export function Checker({ data }: { data: TryData }) {
   const { t } = useT();
+  const { examples } = data;
   const [pick, setPick] = useState(examples[0]!.id);
   const [text, setText] = useState(examples[0]!.text);
   const [kit, setKit] = useState<Kit | null>(null);
@@ -29,8 +30,8 @@ export function Checker() {
 
   // Start loading at once so the first click is instant; a failure is shown when the visitor asks for a check.
   useEffect(() => {
-    loadKit().then(setKit, () => undefined);
-  }, []);
+    loadKit(data).then(setKit, () => undefined);
+  }, [data]);
 
   const choose = (id: string) => {
     const ex = examples.find((e) => e.id === id);
@@ -44,8 +45,8 @@ export function Checker() {
     const file = event.target.files?.[0];
     event.target.value = "";
     if (!file) return;
-    if (file.size > tryData.maxBytes) {
-      setError(t("check.errorSize", { mb: Math.round(tryData.maxBytes / MB) }));
+    if (file.size > data.maxBytes) {
+      setError(t("check.errorSize", { mb: Math.round(data.maxBytes / MB) }));
       return;
     }
     setText(await file.text());
@@ -62,10 +63,10 @@ export function Checker() {
     setBusy(true);
     setError(null);
     try {
-      const ready = kit ?? (await loadKit());
+      const ready = kit ?? (await loadKit(data));
       setKit(ready);
-      const label = examples.find((e) => e.id === pick)?.label ?? tryData.context.supplier;
-      const result = ready.check(text, tryData.context, label);
+      const label = examples.find((e) => e.id === pick)?.label ?? data.context.supplier;
+      const result = ready.check(text, data.context, label);
       setDone((prev) => ({ result, text, run: (prev?.run ?? 0) + 1 }));
       toast(t("check.toast", { count: result.report.plots.length }));
       requestAnimationFrame(() => answer.current?.focus({ preventScroll: true }));
@@ -80,7 +81,7 @@ export function Checker() {
     }
   };
 
-  const { bbox } = tryData.tile;
+  const { bbox } = data.tile;
   return (
     <div className="grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
       <div className="min-w-0">
@@ -103,7 +104,7 @@ export function Checker() {
           <div className="flex min-w-0 flex-col gap-2">
             <Label htmlFor="geojson">{t("check.file")}</Label>
             <p id="geojson-help" className="text-sm text-muted-foreground">
-              {t("check.fileHelp", { country: tryData.context.country, commodity: tryData.context.commodity })}
+              {t("check.fileHelp", { country: data.context.country, commodity: data.context.commodity })}
             </p>
             <textarea
               id="geojson"
@@ -143,7 +144,9 @@ export function Checker() {
       </div>
       <div ref={answer} tabIndex={-1} className="min-w-0 scroll-mt-6 outline-none" aria-live="polite">
         {done && kit ? (
-          <Results kit={kit} result={done.result} text={done.text} run={done.run} />
+          <TryDataProvider data={data}>
+            <Results kit={kit} result={done.result} text={done.text} run={done.run} />
+          </TryDataProvider>
         ) : (
           <p className="rounded-xl border border-dashed p-6 text-muted-foreground lg:mt-24">{kit || error ? t("check.empty") : t("check.loading")}</p>
         )}

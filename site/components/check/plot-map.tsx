@@ -1,11 +1,9 @@
 "use client";
 
 import { useMemo } from "react";
-import { tryData, type Area, type Kit } from "@/lib/engine";
+import type { Area, Kit } from "@/lib/engine";
+import { useTryData } from "./data";
 
-const [fr, fg, fb] = tryData.forestRgba;
-// The one place the forest colour appears: the JRC layer's own colour (config/rules.json screening.forestRgba), data only.
-const FOREST = `rgb(${fr},${fg},${fb})`;
 const PAD = 0.45; // share of the plot's size shown around it
 
 type Box = { c0: number; r0: number; w: number; h: number };
@@ -16,13 +14,12 @@ function toPx(kit: Kit, lon: number, lat: number): [number, number] {
   return [((lon - bbox.minLon) / (bbox.maxLon - bbox.minLon)) * size, ((bbox.maxLat - lat) / (bbox.maxLat - bbox.minLat)) * size];
 }
 
-function frame(kit: Kit, area: Area): Box {
+function frame(kit: Kit, area: Area, pxPerM: number): Box {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   const take = ([x, y]: [number, number]) => {
     x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y);
   };
   for (const poly of area.polygons) for (const ring of poly) for (const [lon, lat] of ring) take(toPx(kit, lon, lat));
-  const pxPerM = kit.tile.size / ((kit.tile.bbox.maxLat - kit.tile.bbox.minLat) * tryData.metresPerDegree);
   for (const c of area.circles) {
     const [x, y] = toPx(kit, c.lon, c.lat);
     const r = c.radiusM * pxPerM;
@@ -36,9 +33,8 @@ function frame(kit: Kit, area: Area): Box {
 }
 
 /** Pixel centre inside the area (even-odd for polygons, distance for circles): the rule the count itself uses. */
-function insideTest(kit: Kit, area: Area) {
+function insideTest(kit: Kit, area: Area, pxPerM: number) {
   const rings = area.polygons.flatMap((poly) => poly.map((ring) => ring.map(([lon, lat]) => toPx(kit, lon, lat))));
-  const pxPerM = kit.tile.size / ((kit.tile.bbox.maxLat - kit.tile.bbox.minLat) * tryData.metresPerDegree);
   const circles = area.circles.map((c) => ({ at: toPx(kit, c.lon, c.lat), r: c.radiusM * pxPerM }));
   return (x: number, y: number) => {
     let hit = false;
@@ -56,9 +52,14 @@ function insideTest(kit: Kit, area: Area) {
  * plot at full strength (forest) or as faint ink (cleared land), lighting up row by row once. The outline is ink.
  */
 export function PlotMap({ kit, area, label }: { kit: Kit; area: Area; label: string }) {
+  const { forestRgba, metresPerDegree } = useTryData();
+  const [fr, fg, fb] = forestRgba;
+  // The one place the forest colour appears: the JRC layer's own colour (config/rules.json screening.forestRgba), data only.
+  const forestColour = `rgb(${fr},${fg},${fb})`;
   const drawn = useMemo(() => {
-    const box = frame(kit, area);
-    const inside = insideTest(kit, area);
+    const pxPerM = kit.tile.size / ((kit.tile.bbox.maxLat - kit.tile.bbox.minLat) * metresPerDegree);
+    const box = frame(kit, area, pxPerM);
+    const inside = insideTest(kit, area, pxPerM);
     const around: string[] = [];
     const rows: { y: number; cells: { x: number; forest: boolean }[] }[] = [];
     for (let r = 0; r < box.h; r++) {
@@ -72,23 +73,22 @@ export function PlotMap({ kit, area, label }: { kit: Kit; area: Area; label: str
     }
     const shift = ([x, y]: [number, number]) => `${(x - box.c0).toFixed(2)},${(y - box.r0).toFixed(2)}`;
     const outlines = area.polygons.flatMap((poly) => poly.map((ring) => ring.map(([lon, lat]) => shift(toPx(kit, lon, lat))).join(" ")));
-    const pxPerM = kit.tile.size / ((kit.tile.bbox.maxLat - kit.tile.bbox.minLat) * tryData.metresPerDegree);
     const circles = area.circles.map((c) => {
       const [x, y] = toPx(kit, c.lon, c.lat);
       return { x: x - box.c0, y: y - box.r0, r: c.radiusM * pxPerM };
     });
     return { box, around: around.join(""), rows, outlines, circles };
-  }, [kit, area]);
+  }, [kit, area, metresPerDegree]);
   const { box } = drawn;
   const step = drawn.rows.length > 1 ? 900 / drawn.rows.length : 0;
 
   return (
     <svg viewBox={`0 0 ${box.w} ${box.h}`} role="img" aria-label={label} className="block aspect-square w-full rounded-lg border bg-background" shapeRendering="crispEdges">
-      <path d={drawn.around} fill={FOREST} fillOpacity={0.34} />
+      <path d={drawn.around} fill={forestColour} fillOpacity={0.34} />
       {drawn.rows.map((row, k) => (
         <g key={row.y} className="px-row" style={{ animationDelay: `${Math.round(k * step)}ms` }}>
           {row.cells.map((cell) => (
-            <rect key={cell.x} x={cell.x} y={row.y} width={1} height={1} fill={cell.forest ? FOREST : "currentColor"} fillOpacity={cell.forest ? 1 : 0.1} />
+            <rect key={cell.x} x={cell.x} y={row.y} width={1} height={1} fill={cell.forest ? forestColour : "currentColor"} fillOpacity={cell.forest ? 1 : 0.1} />
           ))}
         </g>
       ))}

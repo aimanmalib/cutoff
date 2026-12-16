@@ -1,7 +1,9 @@
-import data from "@/data/try.json";
+import type data from "@/data/try.json";
 
 // The browser half of /try. public/engine/cutoff-engine.js is src/site/bundle.ts at the repo root (the app's own engine,
 // shipment decision and pixel count), built by scripts/jana-laman.mjs; it defines the global `CutoffEngine`.
+// The data itself arrives as a prop from the page (lib/try-data.ts): Next names this page's scripts even while the late
+// reveal keeps it closed, so a script must hold code only. `import type` brings no data along.
 // Types below mirror the parts of engine/ the page reads; tests/site-try.test.ts keeps the bundle and try.json fresh.
 
 export type Outcome = "pass" | "note" | "warn" | "review" | "blocked";
@@ -25,15 +27,24 @@ export type Reason = {
   params?: Params;
 };
 export type Result = { report: Report; screening: (Screening | null)[]; decision: { outcome: ShipmentOutcome; reasons: Reason[]; plots: number } };
+type CheckTexts = Record<string, Record<string, unknown> & { title: string }>;
+/** The app's own texts (locales/ at the repo root), one language. */
+export type AppTexts = {
+  checks: CheckTexts;
+  reason: Record<string, string>;
+  actor: Record<string, string>;
+  decision: Record<string, string>;
+};
+export type TryData = Omit<typeof data, "_note" | "texts"> & { texts: AppTexts };
 export type Kit = {
-  check(text: string, context: typeof data.context, label: string): Result;
+  check(text: string, context: TryData["context"], label: string): Result;
   isForest(col: number, row: number): boolean;
-  tile: typeof data.tile;
+  tile: TryData["tile"];
 };
 
 declare global {
   interface Window {
-    CutoffEngine?: { createSiteKit(borders: unknown, bits: Uint8Array, tile: typeof data.tile): Kit };
+    CutoffEngine?: { createSiteKit(borders: unknown, bits: Uint8Array, tile: TryData["tile"]): Kit };
   }
 }
 
@@ -57,7 +68,7 @@ async function fetchOk(url: string): Promise<Response> {
 }
 
 /** Loads the engine, the country outlines and the recorded forest window once per page. */
-export function loadKit(): Promise<Kit> {
+export function loadKit(data: Pick<TryData, "assets" | "tile">): Promise<Kit> {
   loading ??= (async () => {
     const [, borders, bits] = await Promise.all([
       window.CutoffEngine ? Promise.resolve() : script(data.assets.script),
@@ -72,5 +83,3 @@ export function loadKit(): Promise<Kit> {
   });
   return loading;
 }
-
-export const tryData = data;
