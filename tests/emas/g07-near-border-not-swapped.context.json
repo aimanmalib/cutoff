@@ -1,0 +1,9 @@
+{
+  "commodity": "cocoa",
+  "country": "NG",
+  "productionPeriod": {
+    "start": "2026-03-01",
+    "end": "2026-06-30"
+  },
+  "supplier": "Supplier A (fictional)"
+}

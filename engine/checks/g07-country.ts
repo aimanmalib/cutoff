@@ -1,6 +1,6 @@
 // G7 — the plot lies in its declared country of production (EUDR Annex II point 3), judged against simplified Natural Earth
 // outlines: within the data's tolerance = pass, up to nearKm outside = review, further = blocked. When the same plot with
-// latitude and longitude exchanged would be in the country, the reason says so.
+// latitude and longitude exchanged would be in the country, the reason says so (only beyond nearKm: closer is near the border).
 import type { Position } from '../types.js';
 import { countryOf, fails, passes, round, vertices, type Env, type PlotCheck } from './common.js';
 
@@ -15,12 +15,15 @@ export const G7: PlotCheck = {
     const km = furthestKm(probes, country, env);
     const { toleranceKm, nearKm } = env.rules.border;
     if (km <= toleranceKm) return [passes('G7', 'ok', { country })];
+    const params = { country, km: round(km, 1) };
+    // Near the border comes first: where latitude and longitude ranges overlap (Nigeria, Cameroon) a plot just outside
+    // the coarse outline would otherwise read as swapped and be Blocked (PELAN J6a, D61).
+    if (km <= nearKm) return [fails(env, 'G7', 'nearBorder', params)];
     const swapped = probes.map((p) => [p[1], p[0]] as Position);
     if (swapped.every((p) => Math.abs(p[1]) <= 90) && furthestKm(swapped, country, env) <= toleranceKm) {
       return [fails(env, 'G7', 'swapped', { country })];
     }
-    const params = { country, km: round(km, 1) };
-    return [fails(env, 'G7', km <= nearKm ? 'nearBorder' : 'outside', params)];
+    return [fails(env, 'G7', 'outside', params)];
   },
 };
 

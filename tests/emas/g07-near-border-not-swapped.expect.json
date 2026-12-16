@@ -1,0 +1,28 @@
+{
+  "outcome": "review",
+  "file": [
+    "G1 pass fileOk {\"features\":1}",
+    "G8 pass ok {\"country\":\"NG\"}",
+    "G11 pass ok {\"places\":1,\"mb\":0}",
+    "G13 pass ok {\"start\":\"2026-03-01\",\"end\":\"2026-06-30\"}"
+  ],
+  "plots": [
+    {
+      "label": "DEMO-NG-LAKE",
+      "outcome": "review",
+      "areaHa": 0.6366,
+      "results": [
+        "G1 pass ok {\"type\":\"Polygon\"}",
+        "G2 pass ok {}",
+        "G3 pass ok {\"decimals\":6}",
+        "G4 pass ok {}",
+        "G5 pass polygonArea {\"ha\":0.6366}",
+        "G6 pass notApplicable {}",
+        "G7 review nearBorder {\"country\":\"NG\",\"km\":15.6}",
+        "G9 pass ok {}",
+        "G10 pass ok {}",
+        "G12 pass ok {\"vertices\":4}"
+      ]
+    }
+  ]
+}
