@@ -47,6 +47,15 @@ sets. If plot sets on your site should not be visible to every user, do not conn
 - The limits above live in `config/rules.json` → `graph`; the document text lives in `locales/<language>.json` →
   `graph`.
 
+## Reading from the graph
+
+The connector writes. Separately, the shipment panel's **Related work** reads: one call to the Teamwork Graph API
+curated query `jiraWorkItemHierarchy` for the work item, one aliased group per entry in `config/rules.json` →
+`graph.related` (sub-tasks; linked, blocking and parent work items). It runs as the signed-in user
+(`api.asUser().requestTeamworkGraph`), so every row is one that user can already see, and it reads only Jira work
+items and their status: scopes `read:graph:issue:jira` and `read:graph:issue-status:jira`. Nothing is stored. If the
+graph does not answer, that section says so and the rest of the panel is unchanged. Code: `src/graph/related.ts`.
+
 ## Code
 
 `src/graph/document.ts` (document shape), `src/graph/sync.ts` (send, remove, connection events), wiring in

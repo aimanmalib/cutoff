@@ -88,6 +88,11 @@ commodity, country, plot count, area and the set's verdict. It never sends coord
 **Remove sample** also removes the sample documents from the graph. Disconnecting removes every Cutoff document.
 Details: [CONNECTOR.md](CONNECTOR.md).
 
+Cutoff also reads from the graph, with no admin step: on CUT-3, after **Create follow-up tasks**, the panel's
+**Related work** lists the new sub-tasks with their Jira status, and any linked, blocking or parent work items. It
+asks the Teamwork Graph API as you, so it shows only work items you can see, and new sub-tasks appear once Jira has
+indexed them (select **Refresh**).
+
 ## Optional: hold the transition (3 minutes, Jira admin)
 
 Cutoff adds two workflow rules. Neither does anything until an admin puts it on a transition.

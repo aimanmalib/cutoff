@@ -66,6 +66,8 @@ read. Thresholds live in [`config/rules.json`](config/rules.json), not in code.
   decisions as the panel, and only about work items you can see.
 - **Teamwork Graph connector:** one searchable document per plot set, without coordinates, plot names or people. An org admin switches
   it on ([`docs/CONNECTOR.md`](docs/CONNECTOR.md)).
+- **Related work from Teamwork Graph:** the panel lists the sub-tasks and the linked, blocking or parent work items around a shipment,
+  read from the Teamwork Graph API as you, so it only shows what you can see.
 - **Workflow rules:** an admin can stop a transition, for example to *Done*, while a shipment is `Blocked`, or until it is
   `Evidence complete`. Jira shows which problem holds it. Sub-tasks always pass.
 - **Admin page:** the forest threshold, the map layer and the activity list.
@@ -113,7 +115,7 @@ npx forge install -e development # choose your Jira site
 
 ## Tests and results
 
-- `npx vitest run`: 411 tests in 29 files pass on 16 December 2026. They cover the engine, the forest pixel count, storage, decisions,
+- `npx vitest run`: 427 tests in 31 files pass on 16 December 2026. They cover the engine, the forest pixel count, storage, decisions,
   the sample data, the Rovo answers, the connector and the workflow rules.
 - `tests/emas/` holds one plot file for each way a file can fail, with the expected answer beside it.
 - `bash scripts/gerbang-ujian.sh` is the full gate: types, unit tests, language files, manifest, then browser tests of the app and the
