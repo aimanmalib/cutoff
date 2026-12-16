@@ -1,9 +1,13 @@
 # NEXT — Cutoff
 
 ## MULA DI SINI
-- **Potongan seterusnya:** **J3b** — skrip suara + filem 182 s ikut babak `video/shots.json`, gambar pratonton sementara (nama fail = SHOTS). Wakil
-  terbuka: **J3** tangkapan (k-dbd25869, had Jum 18 Dis 20:00), **R2h** (k-c7224b2d), **R3h** (k-b4fce3e2), **J2h** (k-0d3e0943 / k-bbda87af /
-  k-8e775d55), **H5r** selepas J2h (1). Banding juri rumah = `docs/juri/banding-1.md` (keluar repo dalam J5).
+- **Potongan seterusnya:** **H1p** — empat dapatan larian juri pertama (PELAN; bukti `~/hackathon/entri/2026-codegeist-2026/bukti/cutoff-h1/`).
+  Kemudian **J2h (2)–(3)** + **R3h**: k-bbda87af, k-8e775d55, k-b4fce3e2 sudah ditutup. Wakil terbuka: **J3** tangkapan (k-dbd25869, had Jum 18 Dis
+  20:00), **R2h** (k-c7224b2d), **J2h (1)** (k-0d3e0943). **Contoh di `one-atlas-asus` tiada set plot** (bukti R3): tangkapan dan soalan Rovo
+  salah sehingga «Load sample» dijalankan semula. Banding juri rumah = `docs/juri/banding-1.md` (keluar repo dalam J5).
+- **Filem J3b (D65):** cara kerja = `video/SKRIP.md`. Gambar sementara = `tests/pakej/draf-syot.spec.ts` + `video/drafts.json`; `node scripts/semak-syot.mjs
+  --final` mesti rc 0 sebelum muat naik. Enjin `pakej video` kini perlu `--arahan video` (pilihan `rakam --arahan` menindih nama sublangkah; pepijat
+  di `~/hackathon/pakej`, di luar skop). Jangan dakwa dalam suara: sub-tugas membawa cara membaiki; klien MCP luar sudah diuji.
 - **Syot video J3a (D64):** sumber `video/shots.json`; ubah = `node scripts/semak-syot.mjs` (tulis SHOTS.md) + komit; ubah teks app / contoh = ujian
   `tests/pakej/syot.test.ts` merah jika SHOTS basi. Tangkapan tiba: `node scripts/semak-syot.mjs <folder>` rc 0. **Sebelum `forge uninstall` di
   `one-atlas-asus` (J2h 1):** `node scripts/ukur-peraturan.mjs one-atlas-asus.atlassian.net CUT --release` rc 0 (`atlassian.env`), jika tidak Jira

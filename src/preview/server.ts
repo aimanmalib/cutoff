@@ -40,7 +40,7 @@ export async function startPreview(opts: { root: string; uiDir: string; port: nu
   const siteOf = (name: string) => {
     let site = sites.get(name);
     if (!site) {
-      let taskNo = 100;
+      let taskNo = 200;
       const twg = fakeTwg(relatedConfig(rules.graph.related));
       site = {
         ship: {

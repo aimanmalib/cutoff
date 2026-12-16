@@ -2,6 +2,8 @@
 //   node scripts/semak-syot.mjs            write video/SHOTS.md
 //   node scripts/semak-syot.mjs --semak    exit 1 when video/SHOTS.md is stale
 //   node scripts/semak-syot.mjs <folder>   check delivered captures: every file, its size, and the note beside them
+//   node scripts/semak-syot.mjs --final    exit 1 while a stand-in picture (video/drafts.json) is still in video/assets
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -72,11 +74,22 @@ export function problemsIn(folder, list) {
   return out;
 }
 
+/** Shots whose picture is still the stand-in drawn by tests/pakej/draf-syot.spec.ts (video/drafts.json: file → sha256). */
+export function draftsIn(folder, drafts) {
+  return Object.entries(drafts)
+    .filter(([file, sha]) => existsSync(join(folder, file)) && createHash('sha256').update(readFileSync(join(folder, file))).digest('hex') === sha)
+    .map(([file]) => file);
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [arg] = process.argv.slice(2);
   const list = json('video/shots.json');
   const target = new URL('video/SHOTS.md', root);
-  if (arg && arg !== '--semak') {
+  if (arg === '--final') {
+    const drafts = draftsIn(fileURLToPath(new URL('video/assets', root)), json('video/drafts.json'));
+    console.log(drafts.length ? `not final, still a stand-in: ${drafts.join(', ')}` : 'every picture is a delivered capture');
+    process.exitCode = drafts.length ? 1 : 0;
+  } else if (arg && arg !== '--semak') {
     const problems = problemsIn(arg, list);
     console.log(problems.join('\n') || `${list.shots.length} captures ready`);
     process.exitCode = problems.length ? 1 : 0;

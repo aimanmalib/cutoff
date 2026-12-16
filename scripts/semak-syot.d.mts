@@ -13,3 +13,4 @@ export interface ShotList {
 export function wordsOf(item: ShotWords, strings: unknown): string;
 export function shotsDoc(list: ShotList, strings: unknown): string;
 export function problemsIn(folder: string, list: ShotList): string[];
+export function draftsIn(folder: string, drafts: Record<string, string>): string[];

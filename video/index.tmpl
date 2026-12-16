@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- SOURCE for the Cutoff judge video (judge-package engine, method v2). index.html is GENERATED:
-     python3 -P -E ~/hackathon/pakej video bina ~/cutoff. Look = deck tokens (deck/tema.css). Scene times match filem.json. -->
+     python3 -P -E ~/hackathon/pakej video bina ~/cutoff. Look = deck tokens (deck/tema.css). Scene times follow video/shots.json (tests/pakej/filem.test.ts). -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -12,77 +12,123 @@
       html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--latar); }
       #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--latar); color: var(--dakwat); font-family: var(--fon-teks); }
       .scene { position: absolute; inset: 0; overflow: hidden; background: var(--latar); }
-      /* text column + product frame */
-      .kiri { position: absolute; left: 120px; top: 150px; width: 520px; }
-      .h { font: 800 64px/1.06 var(--fon-paparan); letter-spacing: -0.015em; }
-      .nota { font: 500 30px/1.35 var(--fon-teks); color: var(--lembut); margin-top: 28px; }
-      .data { font: 500 28px/1.4 var(--fon-mono); color: var(--dakwat); margin-top: 28px; }
-      .tanda { display: inline-flex; align-items: center; gap: 14px; font: 700 30px/1 var(--fon-teks); margin-top: 36px; padding: 12px 18px; border: 3px solid var(--dakwat); border-radius: 10px; }
+      /* product scene: one heading line, the capture under it, captions below the frame */
+      .kepala { position: absolute; left: 240px; top: 52px; width: 1440px; height: 72px; display: flex; align-items: center; justify-content: space-between; }
+      .h { font: 800 54px/1 var(--fon-paparan); letter-spacing: -0.015em; }
+      .tanda { display: inline-flex; align-items: center; gap: 14px; font: 700 32px/1 var(--fon-teks); padding: 12px 18px; border: 3px solid var(--dakwat); border-radius: 10px; }
       .tanda.sekat { border-color: var(--aksen); }
       .tanda svg { width: 30px; height: 30px; }
-      .bingkai { position: absolute; top: 80px; right: 120px; border: 3px solid var(--dakwat); border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 32px 64px -32px rgba(24,24,24,.45); }
-      .bingkai .bar { height: 48px; border-bottom: 2px solid var(--garis); display: flex; align-items: center; padding: 0 20px; gap: 10px; background: var(--latar); font: 500 22px/1 var(--fon-mono); color: var(--lembut); }
-      .bingkai .bar i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--garis); }
-      .bingkai .bar b { font-weight: 500; margin-left: 12px; }
-      .bingkai .skrin { position: relative; overflow: hidden; }
-      .bingkai img { display: block; width: 100%; }
-      .lebar { width: 1120px; } .lebar .skrin { height: 630px; }
-      .sempit { width: 760px; } .sempit .skrin { height: 800px; }
-      /* frame 0 */
-      .buka-tarikh { position: absolute; left: 120px; top: 120px; font: 600 44px/1 var(--fon-mono); color: var(--aksen); }
-      .buka-h { position: absolute; left: 120px; top: 210px; width: 1000px; font: 800 104px/1.0 var(--fon-paparan); letter-spacing: -0.02em; }
-      .geo { position: absolute; right: 120px; top: 150px; width: 600px; padding: 32px 36px; border: 3px solid var(--dakwat); border-radius: 18px; font: 500 26px/1.6 var(--fon-mono); white-space: pre; }
-      .geo .x { text-decoration: line-through; text-decoration-color: var(--aksen); text-decoration-thickness: 4px; }
-      .geo .why { display: block; font: 600 24px/1.3 var(--fon-teks); color: var(--lembut); white-space: normal; margin-top: 18px; }
+      .bingkai { position: absolute; left: 240px; top: 144px; width: 1440px; height: 810px; border-radius: 14px; overflow: hidden; background: #fff; outline: 3px solid var(--dakwat); }
+      .syot { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; transform-origin: 0 0; }
+      .syot img { display: block; width: 1440px; height: 810px; }
+      .tekan { position: absolute; width: 56px; height: 56px; margin: -28px 0 0 -28px; border: 5px solid var(--aksen); border-radius: 50%; opacity: 0; }
+      /* frame 0: the date and the file that is already wrong */
+      .buka-tarikh { position: absolute; left: 120px; top: 172px; font: 600 64px/1 var(--fon-mono); color: var(--aksen-teks, #b32100); }
+      .buka-h { position: absolute; left: 120px; top: 280px; width: 820px; font: 800 96px/1.02 var(--fon-paparan); letter-spacing: -0.02em; }
+      .geo { position: absolute; left: 1000px; top: 172px; width: 800px; padding: 44px 48px; border: 3px solid var(--dakwat); border-radius: 14px; background: #fff; }
+      .geo pre { font: 500 34px/1.55 var(--fon-mono); }
+      .salah { position: absolute; left: 1000px; top: 600px; width: 800px; }
+      .salah li { list-style: none; display: flex; align-items: center; gap: 22px; font: 600 38px/1.25 var(--fon-teks); padding: 14px 0; }
+      .salah svg { flex: none; width: 32px; height: 32px; color: var(--aksen); }
       /* limits card + end card */
-      .had { position: absolute; left: 120px; top: 170px; width: 1300px; }
-      .had li { list-style: none; font: 700 56px/1.15 var(--fon-paparan); padding: 26px 0; border-top: 3px solid var(--garis); }
-      .tutup-h { position: absolute; left: 120px; top: 250px; font: 900 180px/1 var(--fon-paparan); letter-spacing: -0.03em; }
-      .tutup-s { position: absolute; left: 120px; top: 470px; width: 1300px; font: 600 48px/1.2 var(--fon-teks); color: var(--lembut); }
-      .tutup-u { position: absolute; left: 120px; top: 620px; font: 600 48px/1 var(--fon-mono); color: var(--aksen); }
-      .halus { position: absolute; left: 120px; bottom: 80px; width: 1500px; font: 500 24px/1.4 var(--fon-mono); color: var(--lembut); }
-      .cap { position: absolute; left: 0; right: 0; bottom: 48px; text-align: center; z-index: 50; }
-      .cap span { display: inline-block; font: 600 38px/1.25 var(--fon-teks); color: #fff; background: rgba(24,24,24,.86); padding: 8px 22px 10px; border-radius: 10px; max-width: 1600px; }
+      .had { position: absolute; left: 240px; top: 150px; width: 1440px; }
+      .had li { list-style: none; font: 800 76px/1.1 var(--fon-paparan); letter-spacing: -0.015em; padding: 44px 0; border-bottom: 3px solid var(--garis); }
+      .had li:last-child { border-bottom: 0; }
+      .tutup-h { position: absolute; left: 240px; top: 130px; font: 900 180px/1 var(--fon-paparan); letter-spacing: -0.03em; }
+      .tutup-s { position: absolute; left: 240px; top: 340px; width: 1440px; font: 700 52px/1.2 var(--fon-teks); }
+      .tutup-u { position: absolute; left: 240px; top: 450px; font: 600 52px/1 var(--fon-mono); color: var(--aksen-teks, #b32100); }
+      .tutup-f { position: absolute; left: 240px; top: 570px; width: 1300px; font: 500 38px/1.4 var(--fon-teks); }
+      .halus { position: absolute; left: 240px; top: 770px; width: 1440px; font: 500 26px/1.45 var(--fon-teks); color: var(--lembut); }
+      .cap { position: absolute; left: 0; right: 0; bottom: 34px; text-align: center; z-index: 50; }
+      .cap span { display: inline-block; font: 600 38px/1.25 var(--fon-teks); color: #fff; background: #181818; padding: 8px 22px 10px; border-radius: 10px; max-width: 1600px; }
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{{tempoh}}" data-width="1920" data-height="1080">
-      <div id="s-buka" class="clip scene" data-start="0" data-duration="11.4" data-track-index="1" data-track-kind="graphics">
-        <div class="buka-tarikh">30 Dec 2026</div>
-        <div id="buka-h" class="buka-h">Every plot behind the shipment, located.</div>
-        <div id="buka-geo" class="geo">"ProducerCountry": "CI",
+      <div id="s-problem" class="clip scene" data-start="0" data-duration="12" data-track-index="1" data-track-kind="graphics">
+        <div class="buka-tarikh">30 December 2026</div>
+        <div class="buka-h">Every plot needs a location. This one is wrong.</div>
+        <div class="geo"><pre>"ProducerCountry": "CI",
 "Area": 6,
 "type": "Point",
 "coordinates":
-  <span class="x">[6.84, -5.12]</span><span class="why">Latitude and longitude swapped, two decimals, and a single point for a 6 ha plot.</span></div>
+  [6.84, -5.12]</pre></div>
+        <ul id="salah" class="salah"><li><svg viewBox="0 0 30 30"><path d="M7 7l16 16M23 7L7 23" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/></svg>Latitude and longitude swapped</li><li><svg viewBox="0 0 30 30"><path d="M7 7l16 16M23 7L7 23" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/></svg>Two decimals instead of six</li><li><svg viewBox="0 0 30 30"><path d="M7 7l16 16M23 7L7 23" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/></svg>One point for a 6 ha plot</li></ul>
       </div>
-      <div id="s-contoh" class="clip scene" data-start="11.4" data-duration="9.1" data-track-index="1" data-track-kind="graphics">
-        <div class="kiri"><div class="h">One click loads the sample</div><div class="nota">Project CUT, five shipment work items, 40 synthetic plots.</div></div>
-        <div id="f-contoh" class="bingkai lebar"><div class="bar"><i></i><i></i><i></i><b>Apps → Cutoff</b></div><div class="skrin"><img src="assets/contoh-dimuat.png" alt="" /></div></div>
+      <div id="s-paste" class="clip scene" data-start="12" data-duration="12" data-track-index="1" data-track-kind="graphics">
+        <div class="kepala"><div class="h">Paste the supplier's plot file</div></div>
+        <div class="bingkai">
+          <div class="syot" data-shot="01-paste.png"><img src="assets/01-paste.png" alt="" /><i class="tekan"></i></div>
+        </div>
       </div>
-      <div id="s-sekat" class="clip scene" data-start="20.5" data-duration="11.3" data-track-index="1" data-track-kind="graphics">
-        <div class="kiri"><div class="h">Palm oil, 120 t</div><div class="tanda sekat"><svg viewBox="0 0 30 30"><path d="M7 7l16 16M23 7L7 23" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/></svg>Blocked</div><div class="nota">A point for a 6 ha plot. An outline that crosses itself. Supplier acts.</div></div>
-        <div id="f-sekat" class="bingkai sempit"><div class="bar"><i></i><i></i><i></i><b>CUT-104 · Cutoff panel</b></div><div class="skrin"><img id="i-sekat" src="assets/panel-disekat.png" alt="" /></div></div>
+      <div id="s-forest" class="clip scene" data-start="24" data-duration="18" data-track-index="1" data-track-kind="graphics">
+        <div class="kepala"><div class="h">The 2020 forest map, for this exact outline</div></div>
+        <div class="bingkai">
+          <div class="syot" data-shot="02-forest-map.png"><img src="assets/02-forest-map.png" alt="" /></div>
+        </div>
       </div>
-      <div id="s-semak" class="clip scene" data-start="31.8" data-duration="7.8" data-track-index="1" data-track-kind="graphics">
-        <div class="kiri"><div class="h">Cocoa beans, 61 t</div><div class="tanda"><svg viewBox="0 0 30 30"><path d="M15 4L27 26H3z" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Needs review</div><div class="nota">Two suppliers claim the same land. Five decimal digits where six are expected.</div></div>
-        <div id="f-semak" class="bingkai sempit"><div class="bar"><i></i><i></i><i></i><b>CUT-103 · Cutoff panel</b></div><div class="skrin"><img id="i-semak" src="assets/panel-semakan.png" alt="" /></div></div>
+      <div id="s-decisions" class="clip scene" data-start="42" data-duration="10" data-track-index="1" data-track-kind="graphics">
+        <div class="kepala"><div class="h">Five shipments, one decision each</div></div>
+        <div class="bingkai">
+          <div class="syot" data-shot="03-sample-loaded.png"><img src="assets/03-sample-loaded.png" alt="" /></div>
+        </div>
       </div>
-      <div id="s-hutan" class="clip scene" data-start="39.6" data-duration="13.4" data-track-index="1" data-track-kind="graphics">
-        <div class="kiri"><div class="h">The 2020 forest map, for this outline</div><div class="data">JRC GFC2020 v4<br />≈ 10 m per pixel</div><div class="nota">A screening signal, not a compliance decision.</div></div>
-        <div id="f-hutan" class="bingkai lebar"><div class="bar"><i></i><i></i><i></i><b>Apps → Cutoff · Check a plot file</b></div><div class="skrin"><img id="i-hutan" src="assets/semakan-terang.png" alt="" /></div></div>
+      <div id="s-blocked" class="clip scene" data-start="52" data-duration="18" data-track-index="1" data-track-kind="graphics">
+        <div class="kepala"><div class="h">Palm oil, 120 t</div><div class="tanda sekat"><svg viewBox="0 0 30 30"><path d="M7 7l16 16M23 7L7 23" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/></svg>Blocked</div></div>
+        <div class="bingkai">
+          <div class="syot" data-shot="04-blocked.png"><img src="assets/04-blocked.png" alt="" /></div>
+          <div class="syot" data-shot="05-blocked-source.png"><img src="assets/05-blocked-source.png" alt="" /></div>
+          <div class="syot" data-shot="16-blocked-dark.png"><img src="assets/16-blocked-dark.png" alt="" /></div>
+        </div>
       </div>
-      <div id="s-eksport" class="clip scene" data-start="53.0" data-duration="8.2" data-track-index="1" data-track-kind="graphics">
-        <div class="kiri"><div class="h">Soya beans, 240 t</div><div class="tanda"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="11" fill="currentColor"/></svg>Evidence complete</div><div class="nota">One clean GeoJSON per country, and a printable evidence summary.</div></div>
-        <div id="f-eksport" class="bingkai sempit"><div class="bar"><i></i><i></i><i></i><b>CUT-101 · Cutoff panel</b></div><div class="skrin"><img src="assets/panel-eksport.png" alt="" /></div></div>
+      <div id="s-review" class="clip scene" data-start="70" data-duration="16" data-track-index="1" data-track-kind="graphics">
+        <div class="kepala"><div class="h">Cocoa beans, 61 t</div><div class="tanda"><svg viewBox="0 0 30 30"><path d="M15 4L27 26H3z" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Needs review</div></div>
+        <div class="bingkai">
+          <div class="syot" data-shot="06-review-forest.png"><img src="assets/06-review-forest.png" alt="" /></div>
+          <div class="syot" data-shot="07-review-reasons.png"><img src="assets/07-review-reasons.png" alt="" /></div>
+        </div>
       </div>
-      <div id="s-had" class="clip scene" data-start="61.2" data-duration="7.4" data-track-index="1" data-track-kind="graphics">
-        <ul id="had" class="had"><li>It does not decide compliance.</li><li>It does not file anything with the EU.</li><li>Sample plots are synthetic.</li></ul>
+      <div id="s-follow-up" class="clip scene" data-start="86" data-duration="12" data-track-index="1" data-track-kind="graphics">
+        <div class="kepala"><div class="h">Each problem becomes a sub-task</div></div>
+        <div class="bingkai">
+          <div class="syot" data-shot="08-follow-up.png"><img src="assets/08-follow-up.png" alt="" /><i class="tekan"></i></div>
+        </div>
       </div>
-      <div id="s-tutup" class="clip scene" data-start="68.6" data-duration="7.4" data-track-index="1" data-track-kind="graphics">
-        <div id="tutup-h" class="tutup-h">{{tajuk}}</div>
-        <div class="tutup-s">{{slogan}} Built on Atlassian Forge for Jira.</div>
-        <div id="tutup-u" class="tutup-u">{{url}}</div>
+      <div id="s-held" class="clip scene" data-start="98" data-duration="14" data-track-index="1" data-track-kind="graphics">
+        <div class="kepala"><div class="h">Jira holds the blocked shipment</div></div>
+        <div class="bingkai">
+          <div class="syot" data-shot="10-held.png"><img src="assets/10-held.png" alt="" /></div>
+        </div>
+      </div>
+      <div id="s-rovo" class="clip scene" data-start="112" data-duration="18" data-track-index="1" data-track-kind="graphics">
+        <div class="kepala"><div class="h">Ask the Cutoff agent in Rovo</div></div>
+        <div class="bingkai">
+          <div class="syot" data-shot="11-rovo-blocked.png"><img src="assets/11-rovo-blocked.png" alt="" /></div>
+          <div class="syot" data-shot="12-rovo-ready.png"><img src="assets/12-rovo-ready.png" alt="" /></div>
+        </div>
+      </div>
+      <div id="s-graph" class="clip scene" data-start="130" data-duration="20" data-track-index="1" data-track-kind="graphics">
+        <div class="kepala"><div class="h">Teamwork Graph, read and written</div></div>
+        <div class="bingkai">
+          <div class="syot" data-shot="09-related-work.png"><img src="assets/09-related-work.png" alt="" /></div>
+          <div class="syot" data-shot="13-graph-search.png"><img src="assets/13-graph-search.png" alt="" /></div>
+        </div>
+      </div>
+      <div id="s-export" class="clip scene" data-start="150" data-duration="12" data-track-index="1" data-track-kind="graphics">
+        <div class="kepala"><div class="h">Soya beans, 240 t</div><div class="tanda"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="11" fill="currentColor"/></svg>Evidence complete</div></div>
+        <div class="bingkai">
+          <div class="syot" data-shot="15-complete.png"><img src="assets/15-complete.png" alt="" /></div>
+          <div class="syot" data-shot="14-export.png"><img src="assets/14-export.png" alt="" /></div>
+        </div>
+      </div>
+      <div id="s-limits" class="clip scene" data-start="162" data-duration="10" data-track-index="1" data-track-kind="graphics">
+        <ul id="had" class="had"><li>It does not decide compliance.</li><li>It does not file anything with the EU.</li><li>Your reviewers decide.</li><li>The sample plots are synthetic.</li></ul>
+      </div>
+      <div id="s-install" class="clip scene" data-start="172" data-duration="10" data-track-index="1" data-track-kind="graphics">
+        <div class="tutup-h">{{tajuk}}</div>
+        <div class="tutup-s">{{slogan}}</div>
+        <div class="tutup-u">{{url}}</div>
+        <div class="tutup-f">{{forge}}</div>
         <div class="halus">{{atribusi}}</div>
       </div>
       <div id="captions" data-track-kind="captions">
@@ -90,21 +136,54 @@
       </div>
       <!--SUARA-->
     </div>
+    <!-- Camera: for each capture, when it comes up (film seconds) and where it looks: x, y = the point of the picture to
+         centre (0 to 1), z = zoom. Tune these when a capture in Jira replaces a stand-in (PELAN J3). -->
+    <script type="application/json" id="camera">
+      {
+        "01-paste.png": [{ "at": 12, "x": 0.35, "y": 0.5, "z": 1 }, { "at": 14.2, "x": 0.27, "y": 0.6, "z": 2.1 }, { "at": 18.4, "x": 0.27, "y": 0.9, "z": 2.1 }],
+        "02-forest-map.png": [{ "at": 24, "x": 0.5, "y": 0.5, "z": 1 }, { "at": 27.5, "x": 0.61, "y": 0.45, "z": 1.7 }, { "at": 33.5, "x": 0.53, "y": 0.45, "z": 2.6 }],
+        "03-sample-loaded.png": [{ "at": 42, "x": 0.3, "y": 0.4, "z": 1.1 }, { "at": 44, "x": 0.27, "y": 0.42, "z": 1.8 }],
+        "04-blocked.png": [{ "at": 52, "x": 0, "y": 0, "z": 1 }, { "at": 54, "x": 0.3, "y": 0.2, "z": 1.45 }],
+        "05-blocked-source.png": [{ "at": 60.2, "x": 0.3, "y": 0.4, "z": 1.45 }],
+        "16-blocked-dark.png": [{ "at": 65.2, "x": 0.3, "y": 0.2, "z": 1.45 }],
+        "06-review-forest.png": [{ "at": 70, "x": 0, "y": 0.3, "z": 1 }, { "at": 72.5, "x": 0.3, "y": 0.4, "z": 1.6 }],
+        "07-review-reasons.png": [{ "at": 79.8, "x": 0.3, "y": 0.45, "z": 1.4 }],
+        "08-follow-up.png": [{ "at": 86, "x": 0, "y": 0.1, "z": 1 }, { "at": 88, "x": 0.25, "y": 0.35, "z": 1.7 }],
+        "10-held.png": [{ "at": 98, "x": 0.5, "y": 0.5, "z": 1 }],
+        "11-rovo-blocked.png": [{ "at": 112, "x": 0.5, "y": 0.5, "z": 1 }],
+        "12-rovo-ready.png": [{ "at": 119, "x": 0.5, "y": 0.5, "z": 1 }],
+        "09-related-work.png": [{ "at": 130, "x": 0, "y": 0.2, "z": 1 }, { "at": 132.5, "x": 0.3, "y": 0.3, "z": 1.5 }],
+        "13-graph-search.png": [{ "at": 137.5, "x": 0.5, "y": 0.5, "z": 1 }],
+        "15-complete.png": [{ "at": 150, "x": 0.3, "y": 0.1, "z": 1.3 }],
+        "14-export.png": [{ "at": 153, "x": 0.3, "y": 0.9, "z": 1.5 }]
+      }
+    </script>
+    <!-- Clicks shown on a capture: film second and the point of the picture that is pressed. -->
+    <script type="application/json" id="clicks">
+      { "01-paste.png": { "at": 20.4, "x": 0.27, "y": 0.94 }, "08-follow-up.png": { "at": 92.4, "x": 0.1, "y": 0.385 } }
+    </script>
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-      // frame 0 already shows the content; motion = transform/opacity only
-      tl.fromTo("#buka-h", { y: 20 }, { y: 0, duration: 0.6, ease: "expo.out" }, 0);
-      tl.fromTo("#buka-geo", { opacity: 0.35 }, { opacity: 1, duration: 0.5 }, 0.2);
-      [["#f-contoh", 11.4], ["#f-sekat", 20.5], ["#f-semak", 31.8], ["#f-hutan", 39.6], ["#f-eksport", 53.0]].forEach(([s, t]) => {
-        tl.fromTo(s, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, t);
+      const W = 1440, H = 810, MOVE = 1.1, CUT = 0.35;
+      const clamp = (v, z, size) => Math.min(0, Math.max(size - size * z, size / 2 - v * size * z));
+      const look = (k) => ({ x: clamp(k.x, k.z, W), y: clamp(k.y, k.z, H), scale: k.z });
+      const camera = JSON.parse(document.getElementById("camera").textContent);
+      // frame 0 already shows the date, the file and its mistakes; the crosses answer the voice («already wrong»)
+      tl.fromTo("#salah svg", { scale: 1 }, { scale: 1.7, duration: 0.25, stagger: 0.5, repeat: 1, yoyo: true, ease: "power2.out", transformOrigin: "50% 50%" }, 8);
+      document.querySelectorAll(".syot").forEach((el) => {
+        const keys = camera[el.dataset.shot];
+        const first = el.previousElementSibling === null;
+        tl.set(el, look(keys[0]), 0);
+        if (!first) tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: CUT, ease: "none" }, keys[0].at);
+        keys.slice(1).forEach((k, i) => tl.fromTo(el, look(keys[i]), { ...look(k), duration: MOVE, ease: "power3.inOut", immediateRender: false }, k.at));
       });
-      tl.fromTo("#i-sekat", { y: 0 }, { y: -100, duration: 6, ease: "power1.inOut" }, 24.5);
-      tl.fromTo("#i-semak", { y: 0 }, { y: -100, duration: 4.5, ease: "power1.inOut" }, 34.0);
-      tl.fromTo("#i-hutan", { scale: 1 }, { scale: 1.9, transformOrigin: "66% 92%", duration: 2.5, ease: "power2.inOut" }, 44.0);
-      tl.fromTo("#had li", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, stagger: 1.6 }, 61.4);
-      tl.fromTo("#tutup-h", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out" }, 68.7);
-      tl.fromTo("#tutup-u", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 69.4);
+      document.querySelectorAll(".tekan").forEach((el) => {
+        const { at, x, y } = JSON.parse(document.getElementById("clicks").textContent)[el.parentElement.dataset.shot];
+        tl.set(el, { left: x * W, top: y * H }, 0);
+        tl.fromTo(el, { opacity: 1, scale: 0.4 }, { opacity: 0, scale: 1.3, duration: 0.8, ease: "expo.out", immediateRender: false }, at);
+      });
+      tl.fromTo("#had li", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, stagger: 1.9, ease: "expo.out" }, 162.2);
       document.querySelectorAll(".cap span").forEach((s) => {
         const c = s.parentElement, st = +c.dataset.start, du = +c.dataset.duration;
         tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, st);

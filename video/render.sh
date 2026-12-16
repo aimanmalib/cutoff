@@ -2,6 +2,7 @@
 # Cutoff judge video: render video/index.html away from the shared host (`berat`), then loudness + video/JANA.json on the
 # host inside a memory cap. Run after `pakej video suara` and `pakej video bina --semak-sahaja`:
 #   bash video/render.sh            (HF_VERSI overrides the Hyperframes version pinned by the judge-package engine)
+# `--arahan video` below: the engine's `rakam` option of that name hides its sub-command (engine bug, seen 16 Dec 2026).
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 repo="$(dirname "$here")"
@@ -36,5 +37,5 @@ IN
 hasil="$HOME/kolam-hasil/cutoff-video-$(date -u +%Y%m%d-%H%M%S)"
 berat --resepi playwright --rangkaian --jam 1 --dari "$bahan" --ke "$hasil" -- 'bash jalan.sh'
 test -s "$hasil/mentah.mp4"
-berat --hanya hos --mem-gb 3 --cpu 2 -- "python3 -P -E $HOME/hackathon/pakej video akhir $repo --masuk $hasil/mentah.mp4 && python3 -P -E $HOME/hackathon/pakej video ukur $repo"
+berat --hanya hos --mem-gb 3 --cpu 2 -- "python3 -P -E $HOME/hackathon/pakej video akhir $repo --arahan video --masuk $hasil/mentah.mp4 && python3 -P -E $HOME/hackathon/pakej video ukur $repo --arahan video"
 echo "raw render: $hasil/mentah.mp4"

@@ -1,16 +1,16 @@
 {
  "enjin": "pakej-juri",
- "versi": "3cb5045e2ae4",
- "masa": "2026-12-13T14:13:20Z",
+ "versi": "ba6a00c5dc6a",
+ "masa": "2026-12-16T18:26:06Z",
  "mp4": "video/demo.mp4",
- "sha256_mp4": "e082a5336d4c4ca558560a043a09ab3a337faafebe3b39b774194ed2f8fa2631",
- "bait_mp4": 11727704,
+ "sha256_mp4": "234e857a0fe8e955b68e753594eb84293f5eed78cc171a929a366272a11f9044",
+ "bait_mp4": 15895293,
  "ukur": {
   "fail": "video/demo.mp4",
-  "tempoh_video": 76.0,
-  "tempoh_audio": 75.989,
+  "tempoh_video": 182.0,
+  "tempoh_audio": 181.994,
   "lufs": -16.5,
-  "puncak_dbtp": -3.2,
+  "puncak_dbtp": -3.3,
   "lebar": 1920,
   "tinggi": 1080,
   "semak": {
@@ -21,8 +21,8 @@
   "lulus": true
  },
  "sebelum": {
-  "lufs": -14.2,
-  "puncak_dbtp": -1.0
+  "lufs": -14.4,
+  "puncak_dbtp": -1.4
  },
  "suara": {
   "penjana": "vp",
@@ -31,43 +31,63 @@
   "bahasa": "en",
   "baris": [
    {
-    "id": "buka",
-    "sha256": "bc0c7140f226aac77a2158b377f9c642cb9b1593330c41fa27791f354f5a4415"
+    "id": "problem",
+    "sha256": "641cbebdcdca2679ce177bb7de7a25aaa23b5de6caca0009c6522b1c7ebcf35b"
    },
    {
-    "id": "contoh",
-    "sha256": "750e640429ac5bb0d6b9438a0750e7b78ed73f1357076c4b404120c788265144"
+    "id": "paste",
+    "sha256": "2a9f2b65bcd9b9eee630410acfff9b609c7076754f426ae5bc4e0548126b2754"
    },
    {
-    "id": "sekat",
-    "sha256": "0396c271788fb7a609978ae58eed0e81c988c58ac9075e8e685a32e77f3ddab3"
+    "id": "forest",
+    "sha256": "ec33c96168193f6d4a656b1258236cdacb413b33603a51d9407b238dd4f1633e"
    },
    {
-    "id": "semak",
-    "sha256": "304cc8478931dd77aac93e18a54a9f7170dc094c9ab1d7021e98ba780a3809a9"
+    "id": "decisions",
+    "sha256": "90e03c0df41a5c2d176542fde5e95466ad0699312ff7691d091879dcae4c2a1d"
    },
    {
-    "id": "hutan",
-    "sha256": "690e0b5e5e54bc6e9736a83ae5b251b8f074dff9b8366400bb0e733478a17610"
+    "id": "blocked",
+    "sha256": "ea89a39aef93be1a63aa903d2bcbf40070df59e97ffd9384ad82d6e257ad252e"
    },
    {
-    "id": "eksport",
-    "sha256": "5cab583a6a8f7a6911cd116472e41962bd868ac61a78c58bf894460a58652fb8"
+    "id": "review",
+    "sha256": "eb21c9b6c8046bc755cdcac1c4abb080eef0a9bcfe2dfc0ac832f34ae1f3b5fa"
    },
    {
-    "id": "had",
-    "sha256": "bd6914d86509d9be12c62d6eb4e379b7f12ab01aeef3506ac68da18660d215bd"
+    "id": "follow-up",
+    "sha256": "f88bdcce2190f3314ea0afd133c08d21df96d5c0340c6505a53e6a61ad94b977"
    },
    {
-    "id": "tutup",
-    "sha256": "a81e15cd96e64e023db066c00e474b81c7580dc6d411a0ec79d85ef4624e615b"
+    "id": "held",
+    "sha256": "f75dee47c92f2e261f723a6378b674b3e4fbd357aca56af3254fe2655fd910f7"
+   },
+   {
+    "id": "rovo",
+    "sha256": "c6835d0e79638c407df967cb3ef6ef72b495a631d77a3354636b5a77f691c455"
+   },
+   {
+    "id": "graph",
+    "sha256": "79bd5f5095d9dc5161689c97d2eb1b9d5998bb4a66a52d33692cc279fea527d7"
+   },
+   {
+    "id": "export",
+    "sha256": "5afae9056cea0825e338ed3f9a728cc24080c9ee77185aeb54f8f2ae804044e3"
+   },
+   {
+    "id": "limits",
+    "sha256": "facfc52ad8b77afd9017a3eeb923dec38da08c4324385cbccd5304cbc40b036b"
+   },
+   {
+    "id": "install",
+    "sha256": "f1df38c847038e4b6e62e09a4e03f66bc32252f983ba0fac14cc2fa34b08a541"
    }
   ]
  },
  "hyperframes": "0.9.52",
  "filem": {
   "fail": "video/filem.json",
-  "sha256": "65280c21b552598f2aadd268f8d8a827fb6a848a4c9b556ffae606f79956006c"
+  "sha256": "c28410b646b6423c94e165ac1bf9cb565578f066a1cb930c189f50bd040fa5cb"
  },
  "tema": {
   "fail": [

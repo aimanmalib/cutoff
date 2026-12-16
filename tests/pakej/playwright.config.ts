@@ -7,7 +7,7 @@ const PORT = Number(process.env.PRATONTON_PORT ?? 4336);
 
 export default defineConfig({
   testDir: '.',
-  testMatch: 'tangkap.spec.ts',
+  testMatch: ['tangkap.spec.ts', 'draf-syot.spec.ts'],
   outputDir: '../../test-results/pakej',
   timeout: 180_000,
   workers: 1,

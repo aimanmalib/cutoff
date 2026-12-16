@@ -1,21 +1,27 @@
 {
- "_nota": "Filem rangka J1 (kaedah v2). Masa mula suara (s) ikut tempoh mp3 vp; babak dalam index.tmpl memakai masa yang sama. Lepas ubah: python3 -P -E ~/hackathon/pakej video bina ~/cutoff",
- "tempoh": 76,
- "sari": {"maks_perkataan": 7, "tanpa": ["tutup"]},
+ "_nota": "Filem J3b (kaedah v2). Suara bermula 0.6 s selepas babaknya; babak + saat = video/shots.json (tests/pakej/filem.test.ts menguji kedua-duanya dan index.tmpl). Gerak kamera = blok #camera dalam index.tmpl.",
+ "tempoh": 182,
+ "sari": {"maks_perkataan": 7, "tanpa": []},
  "suara": [
-  {"id": "buka", "mula": 0.6},
-  {"id": "contoh", "mula": 12.0},
-  {"id": "sekat", "mula": 21.0},
-  {"id": "semak", "mula": 32.2},
-  {"id": "hutan", "mula": 40.0},
-  {"id": "eksport", "mula": 53.4},
-  {"id": "had", "mula": 61.6},
-  {"id": "tutup", "mula": 69.0}
+  {"id": "problem", "mula": 0.6},
+  {"id": "paste", "mula": 12.6},
+  {"id": "forest", "mula": 24.6},
+  {"id": "decisions", "mula": 42.6},
+  {"id": "blocked", "mula": 52.6},
+  {"id": "review", "mula": 70.6},
+  {"id": "follow-up", "mula": 86.6},
+  {"id": "held", "mula": 98.6},
+  {"id": "rovo", "mula": 112.6},
+  {"id": "graph", "mula": 130.6},
+  {"id": "export", "mula": 150.6},
+  {"id": "limits", "mula": 162.6},
+  {"id": "install", "mula": 172.6}
  ],
  "teks": {
-  "tajuk": "Cutoff",
-  "slogan": "Every plot behind the shipment, checked before it ships.",
-  "url": "cutoff.sasateguh.com",
-  "atribusi": "Forest layer: European Commission, Joint Research Centre, GFC2020 v4 (EUPL 1.2). Borders: Natural Earth. Sample plots are synthetic."
+   "tajuk": "Cutoff",
+   "slogan": "Every plot behind the shipment, checked before it ships.",
+   "url": "cutoff.sasateguh.com",
+   "forge": "Runs on Atlassian Forge: pages and panel in Jira, Forge SQL, workflow rules, a Rovo agent with an MCP server, and a Teamwork Graph connector.",
+   "atribusi": "Forest layer: European Commission, Joint Research Centre, GFC2020 v4 (EUPL 1.2). Borders: Natural Earth. Sample plots are synthetic."
  }
 }
