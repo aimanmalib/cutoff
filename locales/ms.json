@@ -128,6 +128,13 @@
       "who": "Siapa bertindak: {actor}",
       "plots": "Plot:",
       "more": "dan {count} lagi",
+      "howTo": "Cara membaiki: {fix}",
+      "fix": {
+        "noLink": "Buka Cutoff pada penghantaran ini dan pautkan set plot pembekal yang menghantarnya.",
+        "screeningMissing": "Saring set plot dengan peta hutan 2020 dari halaman Cutoff.",
+        "screeningUnavailable": "Saring semula set plot dari halaman Cutoff apabila peta hutan menjawab.",
+        "forestNoEvidence": "Kumpul bukti bahawa tanah itu bukan hutan pada 31 Dis 2020 atau tidak ditebang sejak itu, seperti geran tanah, imej satelit kemudian atau laporan lawatan ladang, dan rekodkannya dengan nama anda pada panel penghantaran (Rekod bukti)."
+      },
       "footer": "Dicipta oleh Cutoff daripada keputusan penghantaran pada work item induk. Isyarat saringan daripada peta JRC Global Forest Cover 2020. Bukan keputusan pematuhan."
     },
     "history": {
@@ -527,7 +534,7 @@
     "loaded": "Contoh dimuat dalam projek {project}.",
     "partial": "Contoh dalam projek {project} belum lengkap.",
     "partialLead": "Work item sudah ada, set plot contoh tiada. Muat contoh sekali lagi untuk melengkapkannya, atau buang yang tinggal.",
-    "open": "Buka satu penghantaran dan lihat panel Cutoff:",
+    "open": "Buka satu penghantaran, kemudian buka panel Cutoff dengan ikon app di sebelah tajuk (View app actions → Cutoff):",
     "screenedAt": "Jawapan peta hutan dibaca pada {date}.",
     "rescreen": "Jalankan semula secara langsung",
     "rescreening": "Menyaring plot {done} daripada {total} dengan peta langsung…",

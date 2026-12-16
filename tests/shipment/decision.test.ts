@@ -98,6 +98,19 @@ describe('decision §5.5', () => {
     expect(d.reasons.map((r) => r.code)).toEqual(['check', 'screeningMissing']);
   });
 
+  it('within one outcome, forest without evidence leads a check finding on an earlier plot (H1p: headline and map plot)', () => {
+    const d = decide([set([plot({ findings: [f('G3', 'warn', 'fewDecimals')] }, 0), plot({ screening: done(1) }, 1)])], R);
+    expect(d.outcome).toBe('review');
+    expect(d.reasons.map((r) => r.code)).toEqual(['forestNoEvidence', 'check']);
+    expect(d.reasons[0]!.plotLabel).toBe('Plot 2');
+  });
+
+  it('the order of reason kinds comes from config', () => {
+    const checkFirst = decisionRules({ ...rules.decision, reasonOrder: ['noLink', 'check', 'forestNoEvidence', 'screeningUnavailable', 'screeningMissing'] }, rules.screening.evidenceSharePct);
+    const d = decide([set([plot({ findings: [f('G3', 'warn', 'fewDecimals')] }, 0), plot({ screening: done(1) }, 1)])], checkFirst);
+    expect(d.reasons.map((r) => r.code)).toEqual(['check', 'forestNoEvidence']);
+  });
+
   it('an admin threshold changes the decision', () => {
     const strict = decisionRules(rules.decision, 50);
     const p = [set([plot({ screening: done(0.4) })])];
@@ -114,6 +127,8 @@ describe('decision §5.5', () => {
     expect(() => decisionRules({ ...rules.decision, blockedOutcomes: ['nope'] }, 1)).toThrow();
     expect(() => decisionRules({ ...rules.decision, actors: { G1: 'anyone' } }, 1)).toThrow();
     expect(() => decisionRules(rules.decision, -1)).toThrow();
+    expect(() => decisionRules({ ...rules.decision, reasonOrder: ['check'] }, 1)).toThrow(/reasonOrder/);
+    expect(() => decisionRules({ ...rules.decision, reasonOrder: undefined }, 1)).toThrow(/reasonOrder/);
   });
 });
 

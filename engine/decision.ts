@@ -7,7 +7,8 @@ export const SHIPMENT_OUTCOMES = ['complete', 'review', 'blocked'] as const;
 /** `complete` = Evidence complete, `review` = Needs review, `blocked` = Blocked. */
 export type ShipmentOutcome = (typeof SHIPMENT_OUTCOMES)[number];
 export type Actor = 'supplier' | 'compliance';
-export type ReasonCode = 'noLink' | 'check' | 'screeningMissing' | 'screeningUnavailable' | 'forestNoEvidence';
+export const REASON_CODES = ['noLink', 'check', 'screeningMissing', 'screeningUnavailable', 'forestNoEvidence'] as const;
+export type ReasonCode = (typeof REASON_CODES)[number];
 
 export interface DecisionScreening {
   status: 'done' | 'unavailable';
@@ -45,6 +46,8 @@ export interface DecisionRules {
   actors: Readonly<Record<string, Actor>>;
   /** Forest share in per cent at or above which a plot needs reviewed evidence. */
   evidenceSharePct: number;
+  /** Within one outcome, reasons of an earlier code come first (the panel headline, the map's plot, the first sub-task). */
+  reasonOrder: readonly ReasonCode[];
 }
 
 export interface DecisionReason {
@@ -64,7 +67,7 @@ export interface DecisionReason {
 
 export interface Decision {
   outcome: ShipmentOutcome;
-  /** Blocked reasons first, then by set and plot order. */
+  /** Blocked reasons first, then by rules.reasonOrder, then by set and plot order. */
   reasons: DecisionReason[];
   plots: number;
   /** Plots that were forest in 2020 and carry reviewed evidence. */
@@ -83,7 +86,11 @@ export function decisionRules(block: unknown, evidenceSharePct: number): Decisio
   const actors = (b.actors ?? {}) as Record<string, unknown>;
   for (const [k, v] of Object.entries(actors)) if (v !== 'supplier' && v !== 'compliance') throw new Error(`decision.actors.${k} must be supplier or compliance`);
   if (!Number.isFinite(evidenceSharePct) || evidenceSharePct < 0) throw new Error('evidenceSharePct must be a non-negative number');
+  const order = b.reasonOrder;
+  if (!Array.isArray(order) || order.length !== REASON_CODES.length || !REASON_CODES.every((c) => order.includes(c)))
+    throw new Error(`decision.reasonOrder must list each of ${REASON_CODES.join(', ')} once`);
   return {
+    reasonOrder: order as ReasonCode[],
     blockedOutcomes: outcomes(b.blockedOutcomes, 'blockedOutcomes'),
     reviewOutcomes: outcomes(b.reviewOutcomes, 'reviewOutcomes'),
     actors: actors as Record<string, Actor>,
@@ -149,13 +156,15 @@ export function decide(sets: readonly DecisionSet[], rules: DecisionRules): Deci
     }
   }
 
-  reasons.sort(byWeight);
+  const rank = (r: DecisionReason) => rules.reasonOrder.indexOf(r.code);
+  reasons.sort((a, b) => byWeight(a, b, rank));
   const outcome: ShipmentOutcome = reasons.some((r) => r.outcome === 'blocked') ? 'blocked' : reasons.length > 0 ? 'review' : 'complete';
   return { outcome, reasons, plots, evidenced };
 }
 
-function byWeight(a: DecisionReason, b: DecisionReason): number {
+function byWeight(a: DecisionReason, b: DecisionReason, rank: (r: DecisionReason) => number): number {
   if (a.outcome !== b.outcome) return a.outcome === 'blocked' ? -1 : 1;
+  if (rank(a) !== rank(b)) return rank(a) - rank(b);
   if ((a.setLabel ?? '') !== (b.setLabel ?? '')) return (a.setLabel ?? '') < (b.setLabel ?? '') ? -1 : 1;
   const ai = a.plotIndex ?? -1;
   const bi = b.plotIndex ?? -1;

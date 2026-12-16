@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import rules from '../../config/rules.json' with { type: 'json' };
 import * as api from '../../src/shipment-api.js';
 import { taskText } from '../../src/follow-up-text.js';
+import en from '../../locales/en.json' with { type: 'json' };
+import ms from '../../locales/ms.json' with { type: 'json' };
 import { memoryShipmentStore } from '../../src/storage/memory-store.js';
 import type { TaskText } from '../../src/shipment-api.js';
 
@@ -175,6 +177,16 @@ describe('shipment panel', () => {
     const t = taskText({ actor: 'supplier', code: 'check', check: 'G4', reason: 'open', plots: ['P1'], more: 2 }, 'ms-MY');
     expect(t.summary).toMatch(/^Baiki G4 /);
     expect(t.lines).toContain('dan 2 lagi');
+  });
+
+  it('task text says how to fix it, in both languages (H1p: «Follow-up tasks carry the fix»)', () => {
+    const g3 = { actor: 'supplier' as const, code: 'check' as const, check: 'G3' as const, reason: 'fewDecimals', params: { decimals: 5, want: 6, metres: 1 }, plots: ['P1'], more: 0 };
+    for (const [lang, cat] of [['en', en], ['ms', ms]] as const) {
+      const lines = taskText(g3, lang).lines;
+      expect(lines).toContain(cat.panel.task.howTo.replace('{fix}', cat.checks.G3.fewDecimals.fix));
+      for (const code of ['noLink', 'screeningMissing', 'screeningUnavailable', 'forestNoEvidence'] as const)
+        expect(taskText({ actor: 'compliance', code, plots: [], more: 0 }, lang).lines).toContain(cat.panel.task.howTo.replace('{fix}', cat.panel.task.fix[code]));
+    }
   });
 
   it('unlink removes the set and blocks again', async () => {

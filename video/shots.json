@@ -73,7 +73,7 @@
       "open": "/browse/CUT-3, Cutoff panel",
       "shipment": "CUT-3",
       "decision": "review",
-      "steps": ["Find the reason about 2020 forest (plot SCU-007), select «Show on map» on it, wait for the map, then scroll to the map."],
+      "steps": ["The first reason is the 2020 forest one (plot SCU-007) and the map opens on that plot: wait for the map, then scroll to it."],
       "visible": [{ "key": "panel.map.heading" }, { "text": "SCU-007" }, { "key": "page.headline", "with": { "share": "100" } }]
     },
     {

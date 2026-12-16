@@ -3,6 +3,7 @@ import en from '../locales/en.json' with { type: 'json' };
 import ms from '../locales/ms.json' with { type: 'json' };
 import type { FollowUp } from '../engine/index.js';
 import type { TaskText } from './shipment-api.js';
+import { reasonText } from './rovo/text.js';
 
 type Strings = typeof en;
 const catalogues: Record<string, Strings> = { en, ms };
@@ -25,6 +26,8 @@ export function taskText(task: FollowUp, locale: string | null): TaskText {
     lines.push(t.plots, ...task.plots.map((p) => `- ${p}`));
     if (task.more > 0) lines.push(fill(t.more, { count: task.more }));
   }
+  const fix = task.code === 'check' ? reasonText(s, task).fix : t.fix[task.code];
+  if (fix) lines.push(fill(t.howTo, { fix }));
   lines.push(t.footer);
   return { summary: summary.replace(/\s+/g, ' ').trim().slice(0, 250), lines };
 }

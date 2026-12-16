@@ -160,7 +160,14 @@
     }
   },
   "decision": {
-    "_note": "Shipment decision on a work item (PRD §5.5, engine/decision.ts). A plot finding whose outcome is in blockedOutcomes blocks the shipment; one in reviewOutcomes needs review. Forest at or above screening.evidenceSharePct (admin may override) needs evidence with a named reviewer. actors = who acts on each reason (supplier fixes the file, compliance reviews). followUp caps the sub-tasks one click creates and the plots listed in each. auditShown = history rows shown; setsOffered = most recent plot sets offered for linking. Edit here, not in code.",
+    "_note": "Shipment decision on a work item (PRD §5.5, engine/decision.ts). A plot finding whose outcome is in blockedOutcomes blocks the shipment; one in reviewOutcomes needs review. Forest at or above screening.evidenceSharePct (admin may override) needs evidence with a named reviewer. actors = who acts on each reason (supplier fixes the file, compliance reviews). followUp caps the sub-tasks one click creates and the plots listed in each. auditShown = history rows shown; setsOffered = most recent plot sets offered for linking. reasonOrder = within one outcome (blocked, then review), which kind of reason comes first: it decides the panel headline, the plot the map opens on and the order of sub-tasks; list each code once. Edit here, not in code.",
+    "reasonOrder": [
+      "noLink",
+      "forestNoEvidence",
+      "check",
+      "screeningUnavailable",
+      "screeningMissing"
+    ],
     "blockedOutcomes": [
       "blocked"
     ],

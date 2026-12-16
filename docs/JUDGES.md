@@ -14,13 +14,16 @@ Install it on a Jira Cloud site where you are a Jira admin (the app asks for per
 2. **Load the sample.** Select **Load sample**. Cutoff creates the project `CUT` (*Cutoff sample*) and five shipment work
    items, and saves six plot sets from fictional suppliers. If you may not create projects, it asks you to pick an
    existing project instead. The strip then lists the five shipments with their decisions.
-3. **Open a blocked shipment.** Select the palm oil shipment. The Cutoff panel on the work item says `Blocked` and names
-   each plot: a point given for a 6 ha plot, and a polygon whose outline crosses itself. Each reason shows the check, the
-   quoted source, and who acts (the supplier).
-4. **Open the shipment that needs review.** Select the 61 t cocoa shipment. One plot sits inside a protected forest that was
-   forest on 31 December 2020 (JRC Global Forest Cover 2020, 10 m): the panel draws the plot over the forest pixels and
-   asks a named reviewer for evidence. Two suppliers claim the same land, and one file has only five decimal digits.
-   Select **Create follow-up tasks**: Cutoff shows the sub-tasks first, then creates them after you confirm.
+3. **Open a blocked shipment.** Select the palm oil shipment. Jira does not open app panels by itself: select the app icon
+   beside the work item title (*View app actions*) and choose **Cutoff**, here and on each shipment below. The panel
+   says `Blocked` and names each plot: a point given for a 6 ha plot, and a polygon whose outline crosses itself. Each
+   reason shows the check, the quoted source, and who acts (the supplier).
+4. **Open the shipment that needs review.** Select the 61 t cocoa shipment. The panel leads with the plot that sits inside a
+   protected forest that was forest on 31 December 2020 (JRC Global Forest Cover 2020, 10 m): its map opens on that plot,
+   drawn over the forest pixels, and the panel asks a named reviewer for evidence. Two suppliers claim the same land, and
+   one file has only five decimal digits.
+   Select **Create follow-up tasks**: Cutoff shows the sub-tasks first, then creates them after you confirm; each sub-task
+   says who acts and how to fix it.
 5. **Export a clean shipment.** Open the soya shipment (`Evidence complete`) and select **Export**: one clean GeoJSON file
    per country of production and an evidence summary you can print. Cutoff never submits anything anywhere.
 6. **Try your own polygon.** Back on the Cutoff page, paste any GeoJSON polygon (or select *Use an example plot*) and
@@ -51,7 +54,7 @@ the 2020 forest answers were read from the JRC map once, dated, and **Re-run liv
 |---|---|---|---|---|---|
 | 1 | Soya beans, 240 t (NW-26-101) | Tamarind Plateau Growers (sample), BR | 8 | **Evidence complete** | — |
 | 2 | Green coffee, 38 t (NW-26-102) | Blue Hill Coffee Collective (sample), VN | 7 | **Evidence complete** | — |
-| 3 | Cocoa beans, 61 t (NW-26-103) | Sunfield Cocoa Union (sample), CI; Kestrel Cocoa Partners (sample), CI | 13 | **Needs review** | G3 Six decimal digits, G10 No overlap with other suppliers, forest in 2020, no evidence yet |
+| 3 | Cocoa beans, 61 t (NW-26-103) | Sunfield Cocoa Union (sample), CI; Kestrel Cocoa Partners (sample), CI | 13 | **Needs review** | forest in 2020, no evidence yet, G3 Six decimal digits, G10 No overlap with other suppliers |
 | 4 | Palm oil, 120 t (NW-26-104) | Riverbend Palm Smallholders (sample), ID | 6 | **Blocked** | G5 Points only for plots up to 4 ha, G4 Closed, simple rings without holes |
 | 5 | Cocoa beans, 22 t (NW-26-105) | Goldleaf Farmers Group (sample), GH | 6 | **Blocked** | G7 Inside the country of production |
 <!-- numbers:end -->

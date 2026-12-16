@@ -84,6 +84,12 @@ describe('docs/JUDGES.md numbers', () => {
     expect(block).toBe(judgesTable(d, n, checkTitles(en as never)));
   });
 
+  it('the shipment that needs review leads with its forest plot (JUDGES step 4, H1p)', () => {
+    const review = d.shipments.filter((x) => x.decision === 'review');
+    expect(review.length).toBeGreaterThan(0);
+    for (const x of review) expect(x.because[0]).toBe('forestNoEvidence');
+  });
+
   it('counts what the data holds', () => {
     expect(n.plots).toBe(plots.length);
     expect(n.byDecision.complete + n.byDecision.review + n.byDecision.blocked).toBe(5);

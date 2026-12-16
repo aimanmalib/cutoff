@@ -2920,9 +2920,9 @@
    "quantityKg": 61000,
    "decision": "review",
    "because": [
+    "forestNoEvidence",
     "G3",
-    "G10",
-    "forestNoEvidence"
+    "G10"
    ]
   },
   {

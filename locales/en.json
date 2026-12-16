@@ -128,6 +128,13 @@
       "who": "Who acts: {actor}",
       "plots": "Plots:",
       "more": "and {count} more",
+      "howTo": "How to fix: {fix}",
+      "fix": {
+        "noLink": "Open Cutoff on this shipment and link the plot sets of the suppliers who delivered it.",
+        "screeningMissing": "Screen the plot set against the 2020 forest map from the Cutoff page.",
+        "screeningUnavailable": "Screen the plot set again from the Cutoff page once the forest map answers.",
+        "forestNoEvidence": "Collect proof that the land was not forest on 31 Dec 2020 or has not been deforested since, such as a land title, a later satellite image or a field visit report, and record it with your name on the shipment panel (Record evidence)."
+      },
       "footer": "Created by Cutoff from the shipment decision on the parent work item. Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision."
     },
     "history": {
@@ -527,7 +534,7 @@
     "loaded": "Sample loaded in project {project}.",
     "partial": "The sample in project {project} is not complete.",
     "partialLead": "The work items are there, the sample plot sets are not. Load the sample again to complete it, or remove what is left.",
-    "open": "Open a shipment and look at the Cutoff panel:",
+    "open": "Open a shipment, then open the Cutoff panel with the app icon beside the title (View app actions → Cutoff):",
     "screenedAt": "Forest map answers were read on {date}.",
     "rescreen": "Re-run live",
     "rescreening": "Screening plot {done} of {total} against the live map…",

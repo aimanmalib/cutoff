@@ -78,7 +78,7 @@ Must be readable: «Points only for plots up to 4 ha» · «Source» · «more t
 
 Open: /browse/CUT-3, Cutoff panel. Browser zoom 150 %.
 
-1. Find the reason about 2020 forest (plot SCU-007), select «Show on map» on it, wait for the map, then scroll to the map.
+1. The first reason is the 2020 forest one (plot SCU-007) and the map opens on that plot: wait for the map, then scroll to it.
 
 Must be readable: «Plot on the 2020 forest map» · «SCU-007» · «100 % forest on 31 Dec 2020»
 
