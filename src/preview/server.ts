@@ -20,6 +20,8 @@ import sampleConfig from '../../config/sample.json' with { type: 'json' };
 import sampleData from '../../data/sample.json' with { type: 'json' };
 import { SAMPLE_FUNCTIONS, type SampleDeps } from '../sample-api.js';
 import { fakeJira } from './fake-jira.js';
+import { fakeTwg } from './fake-twg.js';
+import { relatedConfig } from '../graph/related.js';
 import type { SampleData } from '../sample/types.js';
 import { liveScreen, sampleIssueText } from '../sample-text.js';
 
@@ -39,12 +41,18 @@ export async function startPreview(opts: { root: string; uiDir: string; port: nu
     let site = sites.get(name);
     if (!site) {
       let taskNo = 100;
+      const twg = fakeTwg(relatedConfig(rules.graph.related));
       site = {
         ship: {
           store: memoryShipmentStore(),
           config: shipmentConfig(`${base}/wms`),
           taskText,
-          createSubtasks: async (_key, tasks) => tasks.map(() => `CUT-${++taskNo}`),
+          createSubtasks: async (key, tasks) => {
+            const made = tasks.map((t) => ({ key: `CUT-${++taskNo}`, summary: t.summary }));
+            twg.created(String(Number(key.split('-')[1]) + 10000), made);
+            return made.map((t) => t.key);
+          },
+          related: { config: relatedConfig(rules.graph.related), request: twg.request },
           // Jira gives display names; the preview has one signed-in user and no directory.
           people: async (ids) => Object.fromEntries(ids.filter((id) => id === PREVIEW_USER).map((id) => [id, 'Preview user'])),
         },
@@ -73,7 +81,7 @@ export async function startPreview(opts: { root: string; uiDir: string; port: nu
   const callerOf = (moduleKey: string, issue: string): shipment.Caller => {
     const id = /^\d{1,12}$/.test(issue) ? issue : '10001';
     const onPanel = moduleKey === 'cutoff-shipment-panel';
-    return { accountId: PREVIEW_USER, moduleKey, issueId: onPanel ? id : null, issueKey: onPanel ? `CUT-${Number(id) - 10000}` : null, locale: 'en_US' };
+    return { accountId: PREVIEW_USER, moduleKey, issueId: onPanel ? id : null, issueKey: onPanel ? `CUT-${Number(id) - 10000}` : null, locale: 'en_US', cloudId: 'preview' };
   };
   const png = (url: string) => {
     const req = readGetMap(url);

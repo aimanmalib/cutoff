@@ -1,0 +1,143 @@
+// «Related work» on the shipment panel (PELAN R2, PRD §4.3 e, §5.6): reads the Teamwork Graph API with the curated query
+// `jiraWorkItemHierarchy` (one aliased field per group in config/rules.json → graph.related) and lists the work items around
+// this shipment: the follow-up sub-tasks Cutoff created, and anything linked, blocking or blocked. Pure: no Forge import;
+// src/index.ts passes `request` = api.asUser().requestTeamworkGraph, so every row is what the signed-in user may see.
+// The connector (src/graph/sync.ts) writes into the graph; this module only reads from it.
+import type { Caller } from '../shipment-api.js';
+
+/** The kinds the curated query accepts (Teamwork Graph schema, enum JiraWorkItemHierarchyKind). */
+export const HIERARCHY_KINDS = ['CHILD', 'PARENT', 'BLOCKS', 'BLOCKED_BY', 'LINKED'] as const;
+export type HierarchyKind = (typeof HIERARCHY_KINDS)[number];
+
+/** config/rules.json → graph.related. */
+export interface RelatedConfig {
+  /** GraphQL operation name (Atlassian asks for an app prefix). */
+  operation: string;
+  /** Rows per group; the curated queries refuse more than 25. */
+  first: number;
+  /** One aliased query per group, shown in this order. */
+  groups: { key: string; kinds: HierarchyKind[] }[];
+}
+
+export interface GraphQlReply {
+  data?: Record<string, unknown> | null;
+  errors?: { message?: unknown }[];
+}
+export type TwgRequest = (query: string, variables: Record<string, unknown>, operation: string) => Promise<GraphQlReply>;
+
+export interface RelatedDeps {
+  config: RelatedConfig;
+  request: TwgRequest;
+}
+
+export type StatusCategory = 'new' | 'indeterminate' | 'done';
+export interface RelatedItem {
+  key: string;
+  summary: string;
+  status: string | null;
+  category: StatusCategory | null;
+}
+export interface RelatedGroup {
+  key: string;
+  items: RelatedItem[];
+  /** The graph holds more rows than `first`. */
+  more: boolean;
+}
+export type RelatedState =
+  | { state: 'ok'; issueKey: string | null; groups: RelatedGroup[] }
+  | { state: 'unavailable'; issueKey: string | null; error: string };
+
+const MAX_FIRST = 25;
+const MAX_ERROR = 200;
+const GROUP_KEY = /^[a-z][A-Za-z]{0,30}$/;
+const OPERATION = /^[A-Za-z_][A-Za-z0-9_]{0,60}$/;
+const ISSUE_KEY = /^[A-Z][A-Z0-9_]{0,30}-\d{1,12}$/;
+const CATEGORIES: readonly string[] = ['new', 'indeterminate', 'done'];
+
+/** Checks the config once; a bad value is a build mistake, so it throws. */
+export function relatedConfig(raw: unknown): RelatedConfig {
+  const r = (raw ?? {}) as Partial<RelatedConfig>;
+  const bad = (what: string): never => {
+    throw new Error(`config/rules.json graph.related: ${what}`);
+  };
+  if (typeof r.operation !== 'string' || !OPERATION.test(r.operation)) bad('operation must be a GraphQL name');
+  if (!Number.isInteger(r.first) || r.first! < 1 || r.first! > MAX_FIRST) bad(`first must be 1–${MAX_FIRST}`);
+  if (!Array.isArray(r.groups) || r.groups.length === 0) bad('groups must list at least one group');
+  const seen = new Set<string>();
+  for (const g of r.groups!) {
+    if (!g || typeof g.key !== 'string' || !GROUP_KEY.test(g.key) || seen.has(g.key)) bad(`group key ${JSON.stringify(g?.key)} must be a unique lower-camel word`);
+    seen.add(g.key);
+    if (!Array.isArray(g.kinds) || g.kinds.length === 0 || g.kinds.some((k) => !(HIERARCHY_KINDS as readonly string[]).includes(k))) bad(`group ${g.key}: kinds must be from ${HIERARCHY_KINDS.join(', ')}`);
+  }
+  return { operation: r.operation!, first: r.first!, groups: r.groups!.map((g) => ({ key: g.key, kinds: [...g.kinds] })) };
+}
+
+/** Jira work item ARI (the curated queries take an ARI, not a key). */
+export const workItemAri = (cloudId: string, issueId: string): string => `ari:cloud:jira:${cloudId}:issue/${issueId}`;
+
+/** One request: each group is an alias of `jiraWorkItemHierarchy` with its own kinds. */
+export function relatedQuery(config: RelatedConfig): string {
+  const fields = config.groups.map(
+    (g) =>
+      `  ${g.key}: jiraWorkItemHierarchy(id: $id, kinds: [${g.kinds.join(', ')}], first: $first) {\n` +
+      `    edges { node { ... on JiraWorkItem { id key summary status { name statusCategory { key } } } } }\n` +
+      `    pageInfo { hasNextPage }\n  }`,
+  );
+  return `query ${config.operation}($id: ID!, $first: Int) {\n${fields.join('\n')}\n}`;
+}
+
+const rec = (v: unknown): Record<string, unknown> => (v && typeof v === 'object' ? (v as Record<string, unknown>) : {});
+const str = (v: unknown, max: number): string | null => (typeof v === 'string' && v.trim() ? v.trim().slice(0, max) : null);
+const clip = (s: string): string => (s.length > MAX_ERROR ? `${s.slice(0, MAX_ERROR - 1)}…` : s);
+
+/** Reads one aliased connection; rows without a usable key are dropped, the work item itself and repeats too. */
+export function readGroup(raw: unknown, self: string | null): Omit<RelatedGroup, 'key'> {
+  const conn = rec(raw);
+  const items: RelatedItem[] = [];
+  const seen = new Set<string>();
+  for (const edge of Array.isArray(conn.edges) ? conn.edges : []) {
+    const node = rec(rec(edge).node);
+    const key = str(node.key, 40);
+    if (!key || !ISSUE_KEY.test(key) || key === self || seen.has(key)) continue;
+    seen.add(key);
+    const status = rec(node.status);
+    const category = str(rec(status.statusCategory).key, 20);
+    items.push({
+      key,
+      summary: str(node.summary, 255) ?? '',
+      status: str(status.name, 60),
+      category: category && CATEGORIES.includes(category) ? (category as StatusCategory) : null,
+    });
+  }
+  return { items, more: rec(conn.pageInfo).hasNextPage === true };
+}
+
+const errorText = (errors: GraphQlReply['errors']): string | null => {
+  const first = Array.isArray(errors) ? errors.find((e) => typeof e?.message === 'string') : undefined;
+  return first ? clip(String(first.message)) : null;
+};
+
+/** Resolver `shipment.related`. Never throws on a Teamwork Graph failure: the panel shows it and carries on. */
+export async function relatedWork(_payload: unknown, caller: Caller, related: RelatedDeps | undefined): Promise<RelatedState> {
+  const issueKey = caller.issueKey;
+  const off = (error: string): RelatedState => ({ state: 'unavailable', issueKey, error });
+  if (!caller.issueId) return off('no work item in the context');
+  if (!caller.cloudId) return off('no site in the context');
+  if (!related) return off('Teamwork Graph is not available here');
+  const { config, request } = related;
+  let reply: GraphQlReply;
+  try {
+    reply = await request(relatedQuery(config), { id: workItemAri(caller.cloudId, caller.issueId), first: config.first }, config.operation);
+  } catch (err) {
+    return off(clip(err instanceof Error ? err.message : String(err)));
+  }
+  const data = rec(reply?.data);
+  const answered = config.groups.some((g) => g.key in data);
+  if (!answered) return off(errorText(reply?.errors) ?? 'Teamwork Graph sent no data');
+  return { state: 'ok', issueKey, groups: config.groups.map((g) => ({ key: g.key, ...readGroup(data[g.key], issueKey) })) };
+}
+
+/** Rows across all groups of a reply, for the log line in src/index.ts. */
+export function rowCount(reply: GraphQlReply): number {
+  return Object.values(rec(reply?.data)).reduce<number>((n, conn) => n + (Array.isArray(rec(conn).edges) ? (rec(conn).edges as unknown[]).length : 0), 0);
+}

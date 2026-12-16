@@ -1,0 +1,164 @@
+// Teamwork Graph API read (PELAN R2, PRD §4.3 e, §5.6): the shipment panel's «Related work» asks the curated query
+// jiraWorkItemHierarchy, one aliased group per config entry, for the work item's ARI; reads the reply defensively; a
+// failure becomes a message in that section, never a broken panel.
+import { describe, expect, it } from 'vitest';
+import YAML from 'yaml';
+import { readFileSync } from 'node:fs';
+import rules from '../../config/rules.json' with { type: 'json' };
+import en from '../../locales/en.json' with { type: 'json' };
+import ms from '../../locales/ms.json' with { type: 'json' };
+import * as ship from '../../src/shipment-api.js';
+import { HIERARCHY_KINDS, readGroup, relatedConfig, relatedQuery, relatedWork, rowCount, workItemAri, type GraphQlReply, type RelatedConfig, type TwgRequest } from '../../src/graph/related.js';
+import { fakeTwg } from '../../src/preview/fake-twg.js';
+
+// Frozen test config: the tests do not lock the values in config/rules.json, only that they parse.
+const config: RelatedConfig = {
+  operation: 'cutoff_test',
+  first: 3,
+  groups: [
+    { key: 'children', kinds: ['CHILD'] },
+    { key: 'linked', kinds: ['PARENT', 'LINKED'] },
+  ],
+};
+const caller: ship.Caller = { accountId: 'u1', moduleKey: 'cutoff-shipment-panel', issueId: '10003', issueKey: 'CUT-3', locale: 'en_US', cloudId: 'c0ffee' };
+const node = (key: unknown, extra: Record<string, unknown> = {}) => ({ node: { id: `ari:x/${String(key)}`, key, summary: `Fix ${String(key)}`, status: { name: 'In Progress', statusCategory: { key: 'indeterminate' } }, ...extra } });
+const recorder = (reply: GraphQlReply | Error) => {
+  const calls: { query: string; variables: Record<string, unknown>; operation: string }[] = [];
+  const request: TwgRequest = async (query, variables, operation) => {
+    calls.push({ query, variables, operation });
+    if (reply instanceof Error) throw reply;
+    return reply;
+  };
+  return { calls, request };
+};
+
+describe('config/rules.json graph.related', () => {
+  it('parses, stays within the curated-query page limit, and every group has a label in both languages', () => {
+    const c = relatedConfig(rules.graph.related);
+    expect(c.first).toBeGreaterThanOrEqual(1);
+    expect(c.first).toBeLessThanOrEqual(25);
+    expect(c.groups.some((g) => g.kinds.includes('CHILD'))).toBe(true); // follow-up sub-tasks come back here
+    for (const g of c.groups) {
+      expect((en.panel.related.groups as Record<string, string>)[g.key]).toBeTruthy();
+      expect((ms.panel.related.groups as Record<string, string>)[g.key]).toBeTruthy();
+    }
+  });
+
+  it('refuses a config the API would reject or the panel could not label', () => {
+    expect(() => relatedConfig({ ...config, first: 26 })).toThrow(/first/);
+    expect(() => relatedConfig({ ...config, first: 0 })).toThrow(/first/);
+    expect(() => relatedConfig({ ...config, operation: 'has space' })).toThrow(/operation/);
+    expect(() => relatedConfig({ ...config, groups: [] })).toThrow(/groups/);
+    expect(() => relatedConfig({ ...config, groups: [{ key: 'a', kinds: ['SIBLING'] }] })).toThrow(/kinds/);
+    expect(() => relatedConfig({ ...config, groups: [{ key: 'a', kinds: ['CHILD'] }, { key: 'a', kinds: ['LINKED'] }] })).toThrow(/unique/);
+    expect(() => relatedConfig({ ...config, groups: [{ key: 'Bad-key', kinds: ['CHILD'] }] })).toThrow(/key/);
+  });
+
+  it('the manifest asks for the Teamwork Graph read scopes of every object type the query reads', () => {
+    const m = YAML.parse(readFileSync('manifest.yml', 'utf8'));
+    expect(m.permissions.scopes).toEqual(expect.arrayContaining(['read:graph:issue:jira', 'read:graph:issue-status:jira']));
+  });
+});
+
+describe('query', () => {
+  it('one operation, one aliased jiraWorkItemHierarchy per group with its kinds and the page size variable', () => {
+    const q = relatedQuery(config);
+    expect(q.startsWith('query cutoff_test($id: ID!, $first: Int) {')).toBe(true);
+    expect(q).toContain('children: jiraWorkItemHierarchy(id: $id, kinds: [CHILD], first: $first)');
+    expect(q).toContain('linked: jiraWorkItemHierarchy(id: $id, kinds: [PARENT, LINKED], first: $first)');
+    expect(q.match(/jiraWorkItemHierarchy/g)).toHaveLength(2);
+    expect(q).toContain('... on JiraWorkItem { id key summary status { name statusCategory { key } } }');
+    expect(q).toContain('pageInfo { hasNextPage }');
+  });
+
+  it('the work item ARI is the Jira issue ARI of the site', () => {
+    expect(workItemAri('c0ffee', '10003')).toBe('ari:cloud:jira:c0ffee:issue/10003');
+  });
+
+  it('knows exactly the five kinds of the Teamwork Graph schema', () => {
+    expect([...HIERARCHY_KINDS].sort()).toEqual(['BLOCKED_BY', 'BLOCKS', 'CHILD', 'LINKED', 'PARENT']);
+  });
+});
+
+describe('reading one group', () => {
+  it('keeps key, summary, status and category; drops the work item itself, repeats and rows without a Jira key', () => {
+    const g = readGroup({ edges: [node('CUT-7'), node('CUT-3'), node('CUT-7'), node('not a key'), node(null), {}, null, node('CUT-8', { status: null, summary: 42 })], pageInfo: { hasNextPage: true } }, 'CUT-3');
+    expect(g.items).toEqual([
+      { key: 'CUT-7', summary: 'Fix CUT-7', status: 'In Progress', category: 'indeterminate' },
+      { key: 'CUT-8', summary: '', status: null, category: null },
+    ]);
+    expect(g.more).toBe(true);
+  });
+
+  it('an unknown status category is shown without colour; a missing connection is an empty group', () => {
+    expect(readGroup({ edges: [node('CUT-9', { status: { name: 'Odd', statusCategory: { key: 'purple' } } })] }, null).items[0]).toMatchObject({ status: 'Odd', category: null });
+    expect(readGroup(undefined, 'CUT-3')).toEqual({ items: [], more: false });
+    expect(readGroup({ edges: 'nope', pageInfo: { hasNextPage: 'yes' } }, 'CUT-3')).toEqual({ items: [], more: false });
+  });
+});
+
+describe('resolver shipment.related', () => {
+  it('asks once as the user with the ARI and page size, and returns the groups in config order', async () => {
+    const r = recorder({ data: { linked: { edges: [node('CUT-1')] }, children: { edges: [node('CUT-101'), node('CUT-102')], pageInfo: { hasNextPage: false } } } });
+    const reply = await relatedWork(null, caller, { config, request: r.request });
+    expect(r.calls).toHaveLength(1);
+    expect(r.calls[0]!.variables).toEqual({ id: 'ari:cloud:jira:c0ffee:issue/10003', first: 3 });
+    expect(r.calls[0]!.operation).toBe('cutoff_test');
+    expect(reply.state).toBe('ok');
+    if (reply.state !== 'ok') return;
+    expect(reply.issueKey).toBe('CUT-3');
+    expect(reply.groups.map((g) => [g.key, g.items.map((i) => i.key)])).toEqual([
+      ['children', ['CUT-101', 'CUT-102']],
+      ['linked', ['CUT-1']],
+    ]);
+  });
+
+  it('partial data with field errors still lists what came back', async () => {
+    const r = recorder({ data: { children: { edges: [node('CUT-101')] }, linked: null }, errors: [{ message: 'linked failed' }] });
+    const reply = await relatedWork(null, caller, { config, request: r.request });
+    expect(reply.state === 'ok' && reply.groups[1]).toEqual({ key: 'linked', items: [], more: false });
+  });
+
+  it('turns every failure into a message instead of throwing', async () => {
+    const off = async (c: ship.Caller, deps: Parameters<typeof relatedWork>[2]) => {
+      const reply = await relatedWork(null, c, deps);
+      expect(reply.state).toBe('unavailable');
+      return reply.state === 'unavailable' ? reply.error : '';
+    };
+    const ok = recorder({ data: {} });
+    expect(await off({ ...caller, issueId: null }, { config, request: ok.request })).toMatch(/work item/);
+    expect(await off({ ...caller, cloudId: null }, { config, request: ok.request })).toMatch(/site/);
+    const { cloudId: _drop, ...noCloud } = caller;
+    expect(await off(noCloud, { config, request: ok.request })).toMatch(/site/);
+    expect(await off(caller, undefined)).toMatch(/not available/);
+    expect(ok.calls).toHaveLength(0);
+    expect(await off(caller, { config, request: recorder(new Error('network down')).request })).toBe('network down');
+    expect(await off(caller, { config, request: recorder({ data: null, errors: [{ message: 'Forbidden scope' }] }).request })).toBe('Forbidden scope');
+    expect(await off(caller, { config, request: recorder({ data: {} }).request })).toMatch(/no data/);
+    expect((await off(caller, { config, request: recorder(new Error('x'.repeat(500))).request })).length).toBeLessThanOrEqual(200);
+  });
+
+  it('is a panel resolver key wired to the deps of the shipment functions', async () => {
+    const r = recorder({ data: { children: { edges: [node('CUT-5')] }, linked: { edges: [] } } });
+    const fn = ship.SHIPMENT_FUNCTIONS['shipment.related']!;
+    const reply = (await fn(null, caller, { related: { config, request: r.request } } as unknown as ship.ShipmentDeps)) as { state: string };
+    expect(reply.state).toBe('ok');
+  });
+
+  it('counts rows across groups for the log line', () => {
+    expect(rowCount({ data: { a: { edges: [1, 2] }, b: { edges: [3] }, c: null } })).toBe(3);
+    expect(rowCount({})).toBe(0);
+  });
+});
+
+describe('preview stand-in', () => {
+  it('answers in the curated-query shape: created sub-tasks under CHILD, nothing for other kinds, paging flag', async () => {
+    const twg = fakeTwg(config);
+    twg.created('10003', ['CUT-101', 'CUT-102', 'CUT-103', 'CUT-104'].map((key) => ({ key, summary: `Task ${key}` })));
+    const reply = await relatedWork(null, caller, { config, request: twg.request });
+    expect(reply.state === 'ok' && reply.groups).toEqual([
+      { key: 'children', items: ['CUT-101', 'CUT-102', 'CUT-103'].map((key) => ({ key, summary: `Task ${key}`, status: 'To Do', category: 'new' })), more: true },
+      { key: 'linked', items: [], more: false },
+    ]);
+  });
+});

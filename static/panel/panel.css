@@ -34,6 +34,22 @@
 .cutoff-history summary { cursor: pointer; color: var(--ds-text-subtle, #44546f); font: var(--ds-font-body-small, normal 400 0.75rem/1rem system-ui, sans-serif); width: fit-content; }
 .cutoff-history ul { margin-top: var(--ds-space-100, 8px); color: var(--ds-text-subtle, #44546f); }
 
+/* Related work (Teamwork Graph, src/graph/related.ts): key · summary · Jira status, ruled like the other panel lists. */
+.cutoff-related { display: grid; gap: var(--ds-space-100, 8px); min-width: 0; }
+.cutoff-related-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--ds-space-100, 8px); }
+.cutoff-related-head .cutoff-subhead { margin-bottom: 0; }
+.cutoff-related-group { display: grid; gap: var(--ds-space-050, 4px); min-width: 0; }
+.cutoff-related-group + .cutoff-related-group { margin-top: var(--ds-space-100, 8px); }
+.cutoff-related-label { margin: 0; color: var(--ds-text-subtle, #44546f); font: var(--ds-font-body-small, normal 400 0.75rem/1rem system-ui, sans-serif); font-weight: var(--ds-font-weight-semibold, 600); }
+.cutoff-related-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; column-gap: var(--ds-space-150, 12px); row-gap: var(--ds-space-025, 2px); padding: var(--ds-space-100, 8px) 0; min-width: 0; }
+.cutoff-related-key { color: var(--ds-link, #0c66e4); text-underline-offset: 2px; white-space: nowrap; }
+.cutoff-related-key:hover { color: var(--ds-link-pressed, #0055cc); }
+.cutoff-related-summary { min-width: 0; overflow-wrap: anywhere; text-wrap: pretty; }
+@container (max-width: 359px) {
+  .cutoff-related-row { grid-template-columns: auto minmax(0, 1fr); }
+  .cutoff-related-summary { grid-column: 1 / -1; grid-row: 2; }
+}
+
 /* Admin page */
 .cutoff-admin { max-width: 48rem; margin: 0 auto; padding: var(--ds-space-300, 24px) var(--ds-space-200, 16px) var(--ds-space-600, 48px); display: grid; gap: var(--ds-space-400, 32px); }
 .cutoff-admin .cutoff-head { margin-bottom: 0; }

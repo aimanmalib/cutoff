@@ -82,6 +82,13 @@ test('save a set, link it to a shipment, create follow-ups, record evidence → 
   await noSideScroll(page);
   await confirm.getByRole('button', { name: /^Create \d+ sub-tasks$/ }).click();
   await expect(page.getByTestId('panel-status')).toContainText(/^Created CUT-\d+/);
+  // The new sub-tasks come back under «Related work» (Teamwork Graph curated query; the preview stands in for it).
+  const created = ((await page.getByTestId('panel-status').textContent()) ?? '').match(/CUT-\d+/g) ?? [];
+  const children = page.getByTestId('related-children');
+  for (const key of created) await expect(children.getByRole('link', { name: fillT(en.panel.related.open, { key }) })).toBeVisible();
+  await expect(children.locator('li')).toHaveCount(created.length);
+  await noSideScroll(page);
+  await shot(page, 'panel-related', info.project.name);
 
   // Evidence for every forest plot clears the review.
   while ((await page.getByRole('button', { name: en.panel.evidence.open }).count()) > 0) {
@@ -147,6 +154,8 @@ test('panel in Malay, dark, 320 px: blocked with no set, link form and history o
   await expect(reason.locator('.cutoff-actor')).toHaveText(ms.panel.actor.compliance);
   await expect(reason.locator('details.cutoff-cite > summary')).toContainText(`${ms.page.detail.source}: EUDR FAQ 1.3`);
   await everyReasonSourcedWithActor(page, ms as typeof en);
+  // Nothing created yet: «Related work» says where follow-up tasks will appear.
+  await expect(page.getByTestId('related-empty')).toContainText(ms.panel.related.empty.split(' {key}')[0]!);
   await page.locator('details.cutoff-history > summary').click();
   await noSideScroll(page);
   await shot(page, 'panel-ms-dark-320', info.project.name);

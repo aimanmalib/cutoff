@@ -204,6 +204,9 @@ permissions:
     - write:object:jira
     - read:object:jira
     - delete:object:jira
+    # Teamwork Graph API read (curated query) for «Related work» (src/graph/related.ts).
+    - read:graph:issue:jira
+    - read:graph:issue-status:jira
   external:
     fetch:
       backend:

@@ -219,7 +219,29 @@
     "batch": 100,
     "fullSyncSets": 200,
     "locale": "en",
-    "connectionSetting": "graph.connection"
+    "connectionSetting": "graph.connection",
+    "related": {
+      "_note": "Teamwork Graph API read for «Related work» on the shipment panel (src/graph/related.ts, PELAN R2). Curated query jiraWorkItemHierarchy, one aliased field per group, shown in this order; kinds from CHILD, PARENT, BLOCKS, BLOCKED_BY, LINKED. first = rows per group (the API refuses more than 25). Group key = locales/<lang>.json panel.related.groups.<key>. Needs scopes read:graph:issue:jira and read:graph:issue-status:jira (status name) in manifest.yml. Edit here, not in code.",
+      "operation": "cutoff_relatedWork",
+      "first": 10,
+      "groups": [
+        {
+          "key": "children",
+          "kinds": [
+            "CHILD"
+          ]
+        },
+        {
+          "key": "linked",
+          "kinds": [
+            "PARENT",
+            "BLOCKED_BY",
+            "BLOCKS",
+            "LINKED"
+          ]
+        }
+      ]
+    }
   },
   "rovo": {
     "_note": "Rovo agent «Cutoff» and its actions (PRD §5.6, src/rovo/, manifest rovo:agent + action). maxLinks = shipment links read per question (newest first). maxShipments / maxReasons / maxGaps / maxPlots / maxSuppliers bound each answer; the rest is counted as «more». plotsPerGap = plot labels named per gap. geojsonMaxBytes = largest file pasted into chat for check-geojson (the Cutoff page takes larger files). locale = language of the reason texts (locales/<locale>.json); the agent answers in the user's language. Edit here, not in code.",

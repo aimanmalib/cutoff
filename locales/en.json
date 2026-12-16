@@ -143,7 +143,22 @@
       "entry": "{action} by {who} on {at}",
       "unknown": "an unknown user"
     },
-    "errorAction": "That did not work: {error}"
+    "errorAction": "That did not work: {error}",
+    "related": {
+      "heading": "Related work",
+      "source": "From Teamwork Graph: work items around {key} that you can see.",
+      "loading": "Asking Teamwork Graph…",
+      "groups": {
+        "children": "Sub-tasks",
+        "linked": "Linked, blocking and parent work"
+      },
+      "empty": "Teamwork Graph has no work items around {key} yet. Follow-up tasks you create appear here once Jira has indexed them.",
+      "more": "Teamwork Graph has more; showing the first {count}.",
+      "unavailable": "Teamwork Graph did not answer: {error}. The rest of this panel is not affected.",
+      "refresh": "Refresh",
+      "noStatus": "No status",
+      "open": "Open {key}"
+    }
   },
   "checks": {
     "G1": {

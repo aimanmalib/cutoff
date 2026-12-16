@@ -5,6 +5,7 @@ import { decide, decisionRules, followUps, OUTCOMES, type Decision, type Decisio
 import { isLonLat, isPolygon } from './geometry-guard.js';
 import type { EvidenceRow, NewPlot, NewSet, PlotRow, SetSummary, ShipmentStore, StoredScreening } from './storage/shipment-store.js';
 import type { GraphNotifier } from './graph/sync.js';
+import { relatedWork, type RelatedDeps } from './graph/related.js';
 
 export interface Caller {
   accountId: string | null;
@@ -12,6 +13,8 @@ export interface Caller {
   issueId: string | null;
   issueKey: string | null;
   locale: string | null;
+  /** Site id from the Forge context; the Teamwork Graph work item ARI needs it (src/graph/related.ts). */
+  cloudId?: string | null;
 }
 
 export interface TaskText {
@@ -45,6 +48,8 @@ export interface ShipmentDeps {
   ready?: () => Promise<unknown>;
   /** Teamwork Graph connector (src/graph/sync.ts): told when a set's document changes; never throws. */
   graph?: GraphNotifier;
+  /** Teamwork Graph API reads as the user, for «Related work» (src/graph/related.ts). */
+  related?: RelatedDeps;
 }
 
 export class RequestError extends Error {}
@@ -409,6 +414,7 @@ export const SHIPMENT_FUNCTIONS: Readonly<Record<string, (payload: unknown, call
   'shipment.unlink': unlinkSet,
   'shipment.evidence': addEvidence,
   'shipment.tasks': createFollowUps,
+  'shipment.related': (payload, caller, deps) => relatedWork(payload, caller, deps.related),
   'admin.state': adminState,
   'admin.save': adminSave,
 };

@@ -1,6 +1,6 @@
 // Shipment panel on a Jira work item (PELAN C7, PRD §5.5). Top to bottom (docs/REKA.md): decision lozenge + the main
 // reason in one sentence → every reason (plot, check, source, who acts) → the plot on the 2020 forest map → one primary
-// button «Create follow-up tasks» → the linked plot sets → «Export» (files + evidence summary) → history. All state comes from resolver `shipment.panel`.
+// button «Create follow-up tasks» → related work from Teamwork Graph → the linked plot sets → «Export» (files + evidence summary) → history. All state comes from resolver `shipment.panel`.
 import { useCallback, useEffect, useState } from 'react';
 import { ShipmentLozenge } from '../../shared/src/ShipmentLozenge.js';
 import type { PanelState } from '../../../src/shipment-api.js';
@@ -13,6 +13,7 @@ import { PanelMap } from './PanelMap.js';
 import { FollowUps } from './FollowUps.js';
 import { PlotSets } from './PlotSets.js';
 import { ExportFiles } from './ExportFiles.js';
+import { RelatedWork } from './RelatedWork.js';
 
 export { ShipmentLozenge };
 
@@ -74,6 +75,7 @@ export function Panel({ s, lang, accountId }: { s: Strings; lang: string; accoun
       {decision.reasons.length > 0 && <ShipmentReasons s={s} lang={lang} state={state} accountId={accountId} selected={plotId} onSelect={setPlotId} act={act} />}
       {plotId && <PanelMap key={plotId} s={s} lang={lang} plot={state.plots.find((p) => p.id === plotId) ?? null} />}
       <FollowUps s={s} state={state} act={act} />
+      <RelatedWork s={s} lang={lang} state={state} />
       <PlotSets s={s} lang={lang} state={state} act={act} />
       <ExportFiles s={s} lang={lang} state={state} accountId={accountId} onDone={load} />
       <details className="cutoff-history">

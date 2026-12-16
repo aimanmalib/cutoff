@@ -26,6 +26,7 @@ import { sampleJira } from './jira-sample.js';
 import { liveScreen, sampleIssueText } from './sample-text.js';
 import { appPageUrl, type GraphConfig, type GraphStrings } from './graph/document.js';
 import { graphNotifier, onConnectionChange, type GraphClient, type GraphDeps } from './graph/sync.js';
+import { relatedConfig, rowCount, type GraphQlReply, type TwgRequest } from './graph/related.js';
 import { stringsFor } from './follow-up-text.js';
 import { defaultEngine } from '../engine/bundled.js';
 import { runAction, type RovoConfig, type RovoDeps } from './rovo/answers.js';
@@ -72,6 +73,17 @@ export async function graphConnection(event: unknown): Promise<{ success: boolea
   return { success: true };
 }
 
+// Teamwork Graph API (curated query) as the signed-in user: the panel's «Related work» (src/graph/related.ts, PELAN R2).
+const related = relatedConfig(rules.graph.related);
+const twgRequest: TwgRequest = async (query, variables, operation) => {
+  const started = Date.now();
+  const res = await asUser().requestTeamworkGraph(query, variables, operation);
+  const reply = (await res.json().catch(() => ({ errors: [{ message: `HTTP ${res.status}` }] }))) as GraphQlReply;
+  const errors = Array.isArray(reply.errors) ? reply.errors.length : 0;
+  console.log(JSON.stringify({ event: 'graph.related', status: res.status, rows: rowCount(reply), errors, ms: Date.now() - started }));
+  return res.ok || reply.data ? reply : { errors: reply.errors ?? [{ message: `HTTP ${res.status}` }] };
+};
+
 const shipmentDeps = (): shipment.ShipmentDeps => ({
   graph,
   store,
@@ -80,10 +92,12 @@ const shipmentDeps = (): shipment.ShipmentDeps => ({
   createSubtasks: (issueKey, tasks) => createSubtasks(asUserRequest, issueKey, tasks),
   people: (ids) => displayNames(asUserRequest, ids),
   ready: ensureSchema,
+  related: { config: related, request: twgRequest },
 });
 
 interface ForgeContext {
   accountId?: string;
+  cloudId?: string;
   moduleKey?: string;
   locale?: string;
   extension?: { issue?: { id?: string | number; key?: string } };
@@ -97,6 +111,7 @@ const callerOf = (context: unknown): shipment.Caller => {
     issueId: issue?.id === undefined ? null : String(issue.id),
     issueKey: issue?.key ?? null,
     locale: c.locale ?? null,
+    cloudId: c.cloudId ?? null,
   };
 };
 
