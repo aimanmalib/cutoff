@@ -1,10 +1,12 @@
 # NEXT — Cutoff
 
 ## MULA DI SINI
-- **Potongan seterusnya:** **H1p** — empat dapatan larian juri pertama (PELAN; bukti `~/hackathon/entri/2026-codegeist-2026/bukti/cutoff-h1/`).
-  Kemudian **J2h (2)–(3)** + **R3h**: k-bbda87af, k-8e775d55, k-b4fce3e2 sudah ditutup. Wakil terbuka: **J3** tangkapan (k-dbd25869, had Jum 18 Dis
-  20:00), **R2h** (k-c7224b2d), **J2h (1)** (k-0d3e0943). **Contoh di `one-atlas-asus` tiada set plot** (bukti R3): tangkapan dan soalan Rovo
-  salah sehingga «Load sample» dijalankan semula. Banding juri rumah = `docs/juri/banding-1.md` (keluar repo dalam J5).
+- **Potongan seterusnya:** **J2h (2)–(3)** + **R3h** (k-bbda87af, k-8e775d55, k-b4fce3e2 sudah ditutup). Wakil terbuka: **J3** tangkapan
+  (k-dbd25869, had Jum 18 Dis 20:00), **R2h** (k-c7224b2d), **J2h (1)** (k-0d3e0943). **Contoh di `one-atlas-asus` tiada set plot** (bukti R3):
+  tangkapan dan soalan Rovo salah sehingga «Load sample» dijalankan semula. Banding juri rumah = `docs/juri/banding-1.md` (keluar repo dalam J5).
+- **H1p ✅ (D66):** susunan sebab = `config/rules.json` → `decision.reasonOrder` (tajuk panel, plot peta lalai, susunan sub-tugas); ubah = jalankan
+  semula `jana-contoh.mjs`, `jana-laman.mjs`, `semak-syot.mjs` + `ukur-ketepatan.mjs --semak`. Teks pembaikan sub-tugas = `checks.*.fix` +
+  `panel.task.fix`. Panel isu tidak terbuka sendiri (Jira): setiap teks juri/syot mesti menyebut «View app actions» → Cutoff.
 - **Filem J3b (D65):** cara kerja = `video/SKRIP.md`. Gambar sementara = `tests/pakej/draf-syot.spec.ts` + `video/drafts.json`; `node scripts/semak-syot.mjs
   --final` mesti rc 0 sebelum muat naik. Enjin `pakej video` kini perlu `--arahan video` (pilihan `rakam --arahan` menindih nama sublangkah; pepijat
   di `~/hackathon/pakej`, di luar skop). Jangan dakwa dalam suara: sub-tugas membawa cara membaiki; klien MCP luar sudah diuji.
@@ -26,8 +28,8 @@
   POST TWG menolak token API: pertanyaan hanya hidup melalui pengguna Forge. Ubah pertanyaan = sahkan atas SDL
   `curl …/gateway/api/graphql/twg/schema` + `GRAPHQL_FROM=<package.json ber-graphql> node docs/bukti/r2/sahkan-skema.mjs <sdl> <query>`.
   Dev **6.0.0** di `one-atlas-asus` (skrin «Allow access» skop baharu dijangka semasa wakil k-0d3e0943).
-- **Production J2 (D56, D59, D62):** 3.1.0 = 4ed7fe6 (tag `forge-production-kini`; `-sebelum` = 3.0.0 5c372e6). Kod app berubah sebelum H1 = deploy semula. Satu tapak = satu persekitaran: `sasateguh-dev` kini TIADA Cutoff
-  (menunggu H1 melalui pautan), `one-atlas-asus` = dev 6 (D57). Webtrigger P0 tiada lagi (`tests/manifest-production.test.ts`); ukur semula
+- **Production J2 (D56, D59, D62, D66):** 3.2.0 = 1521aef (tag `forge-production-kini`; `-sebelum` = 3.1.0 4ed7fe6); dev 6.3.0. Kod app berubah sebelum juri = deploy semula. Satu tapak = satu persekitaran: `sasateguh-dev` = production
+  (dipasang H1 melalui pautan, contoh CUT-1..8 dimuat), `one-atlas-asus` = dev 6 (D57). Webtrigger P0 tiada lagi (`tests/manifest-production.test.ts`); ukur semula
   H4 = pulihkan blok dari `git show 41608fe:manifest.yml` dalam cawangan sementara, deploy dev sahaja.
 - **Peraturan aliran kerja R1 ✅ (D55):** `src/workflow/gate.ts` + `rules.json` → `workflow.gates` (kunci = kunci modul manifest) + teks
   `locales/*` → `workflow`. Ukur hidup: `node scripts/ukur-peraturan.mjs <tapak>` (projek sementara) atau `… CUT CUT-1=complete CUT-3=review

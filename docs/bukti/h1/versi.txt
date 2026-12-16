@@ -1,0 +1,8 @@
+H1p — pembaikan dapatan larian juri pertama (komit 1521aef)
+Deploy 2026-12-16T19:39:49Z:
+  dev: ℹ The version of your app [6.3.0] that was just deployed to [development] is not eligible for the Runs on Atlassian program. Run forge eligibility to know more.
+  dev: deployed 1521aeff45bb33456241180b4a600b0b52463ab0 to development
+  production: ℹ The version of your app [3.2.0] that was just deployed to [production] is not eligible for the Runs on Atlassian program. Run forge eligibility to know more.
+  production: deployed 1521aeff45bb33456241180b4a600b0b52463ab0 to production
+Production dipasang di sasateguh-dev (H1); versi minor = naik taraf automatik, tiada skrin persetujuan baharu (tiada skop baharu).
+Ujian: tests/shipment/decision.test.ts (susunan sebab, reasonOrder), tests/shipment/api.test.ts (teks pembaikan EN/BM), tests/sample/build.test.ts (CUT-3 bermula dengan hutan) — merah atas kod sebelum 1521aef.

@@ -1,0 +1,47 @@
+Cutoff H1 — pasang seperti juri, dari pautan Sharing, di sasateguh-dev.atlassian.net
+Sesi: sesi:tangan-2026-codegeist-2026-202612161708 · Rabu 16 Dis 2026 UTC (MYT = +8 j) · production 3.1.0 (deploy 16 Dis 16:43:27 UTC)
+Env production: 4657e942-e56c-445a-b16d-dae0a27c9c6a · tapak bermula tanpa Cutoff dan tanpa projek CUT (REST /project/search: DEMO sahaja; tong sampah kosong)
+
+MULA  17:17:38Z pautan pasang dibuka
+      17:17:45Z halaman pasang dimuat (langkah-1.png)
+ 1    17:17:51Z klik «Get app»
+ 2    17:18:05Z klik pemilih tapak (3 tapak tersenarai)
+ 3    17:18:07Z pilih sasateguh-dev.atlassian.net (langkah-2.png)
+ 4    17:18:09Z klik «Install»
+      17:19:13Z «Success, this app was installed!» = 64 s menunggu Atlassian (langkah-3.png)
+      17:19:2xZ buka Jira tapak itu dalam tab lain (halaman pasang tidak memberi pautan ke Jira)
+ 5    17:19:42Z klik «Apps» di bar sisi (langkah-4.png)
+ 6    17:19:46Z klik «Cutoff»
+      17:19:58Z halaman Cutoff sedia (langkah-5.png)
+ 7    17:20:13Z klik «Load sample»
+      17:20:25Z «Sample loaded in project CUT.» = 12 s (langkah-6.png)
+ 8    17:20:34Z klik CUT-1 dalam jalur
+      17:20:35Z /browse/CUT-1 (langkah-7.png): panel Cutoff TIDAK terbuka sendiri
+ 9    17:21:00Z klik ikon «View app actions» di sebelah tajuk
+10    17:21:05Z klik «Cutoff» dalam menu
+TAMAT 17:21:09Z panel CUT-1 memaparkan «Evidence complete» (langkah-8.png)
+
+JUMLAH: 3 min 31 s jam dinding, 10 klik (termasuk 2 klik pemilih tapak). Sasaran H1 (≤ 3 min, ≤ 6 klik) = TIDAK dicapai pada larian ini.
+  Masa menunggu sistem yang diukur: 64 s pasang + 12 s halaman + 12 s contoh + 4 s panel. Selebihnya termasuk jeda antara langkah ejen, jadi
+  jam dinding ini bukan masa manusia. Bilangan klik ialah bilangan sebenar.
+Ralat: tiada. Skrin persetujuan: tiada (tiada «Allow access» pada halaman app atau panel). Contoh 2 Evidence complete / 1 Needs review / 2 Blocked = JUDGES.md.
+
+TAMBAHAN selepas jam dihentikan (JUDGES langkah 3 dan 4, tapak yang sama, production):
+  CUT-4 Blocked: RPS-003 G5 (titik 6 ha) + RPS-005 G4 (poligon bersilang). Kad peta RPS-003 = «Not screened: fix the geometry first» (langkah-9-cut4.png).
+  CUT-3 Needs review: G3 (KCP-001..006), G10 (KCP-001 58% bertindih SCU-002), hutan SCU-007 100% (langkah-10-cut3.png).
+  CUT-3 «Create follow-up tasks» → sahkan «Create 3 sub-tasks» 17:22:45Z (langkah-11-sahkan.png) → «Created CUT-6, CUT-7, CUT-8» 17:22:50Z.
+  Related work (Teamwork Graph), «Refresh» 17:23:42Z, dibaca 17:23:52Z, SEPERTI DITULIS (langkah-12-related-work.png):
+    «From Teamwork Graph: work items around CUT-3 that you can see.» Sub-tasks: CUT-6 Fix G3 Six decimal digits in the plot file (To Do) ·
+    CUT-7 Fix G10 No overlap with other suppliers in the plot file (To Do) · CUT-8 Review forest evidence for plots that were forest in 2020 (To Do).
+    Sebelum sub-tugas wujud (17:22Z): «Teamwork Graph has no work items around CUT-3 yet. Follow-up tasks you create appear here once Jira has indexed them.»
+  «Show on map» pada SCU-007: peta hijau, «100 % forest on 31 Dec 2020» (langkah-13-hutan.png).
+  REST JQL project=CUT: CUT-1..5 (Task) + CUT-6..8 (Sub-task).
+
+DAPATAN UNTUK PEMBINA
+  1. JUDGES.md langkah 3 berkata «The Cutoff panel on the work item says Blocked» tetapi tidak memberitahu cara membukanya. Pada CUT-1, CUT-3 dan CUT-4
+     panel perlu dibuka dengan ikon «View app actions» → «Cutoff». Juri yang tidak tahu akan melihat work item kosong. Tambah ayat itu (dan pada jalur contoh).
+  2. CUT-3 membuka peta pada KCP-001 («No forest»), bukan plot hutan SCU-007 yang JUDGES langkah 4 janjikan. Juri perlu tatal ke sebab terakhir dan
+     klik «Show on map». Pilih plot berhutan dahulu sebagai plot lalai, atau tulis langkah itu.
+  3. Tajuk besar CUT-3 ialah «5 decimal digits», bukan isu hutan yang lebih kuat.
+
+KEADAAN DITINGGALKAN: app production dan contoh kekal dipasang; CUT-6..8 kekal (dibuang bersama «Remove sample» mengikut reka bentuk; tidak diuji di sini).
