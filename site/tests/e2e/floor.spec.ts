@@ -73,3 +73,15 @@ test("floor: the stamp landing never widens the page at 320 px (measured on ever
   }
   expect(await widest(), "checker").toBe(0);
 });
+
+test("floor: the toast never covers the answer stamp", async ({ page }) => {
+  await page.goto("/try");
+  await page.getByText(en.check.example.forest, { exact: true }).click();
+  await page.getByRole("button", { name: en.check.run }).click();
+  const toast = page.locator("[data-sonner-toast]").first();
+  await expect(toast).toBeVisible();
+  await page.waitForTimeout(1200); // the scroll to the answer and both entrances
+  const [a, b] = [await toast.boundingBox(), await page.locator("[data-decision] [data-stamp]").boundingBox()];
+  const apart = a!.y >= b!.y + b!.height || b!.y >= a!.y + a!.height || a!.x >= b!.x + b!.width || b!.x >= a!.x + a!.width;
+  expect(apart, `toast ${JSON.stringify(a)} over stamp ${JSON.stringify(b)}`).toBe(true);
+});

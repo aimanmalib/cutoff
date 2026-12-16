@@ -9,7 +9,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
   return (
     <Sonner
       theme={config.theme}
-      position="top-center"
+      position="bottom-center" // the answer scrolls to the top of a phone screen: a toast there would cover it
       className="toaster group"
       icons={{
         success: <CircleCheckIcon className="size-4" />,

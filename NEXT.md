@@ -3,7 +3,7 @@
 ## MULA DI SINI
 - **Potongan seterusnya: R1** (`jira:workflowValidator`, PELAN) hanya jika siap sebelum beku Kha 17 Dis 08:00 MYT; jika tidak = tandakan potong
   dengan angka dan buat **J2** (production + tapak kedua, sasaran Jum 18 Dis).
-- **Laman C13h ✅ (D53):** v0.2.2 hidup di belakang pratonton, video = `site/kit.config.json` `video` (J3 menukar URL + `public/video/poster.jpg`).
+- **Laman C13h ✅ (D53):** v0.2.3 hidup di belakang pratonton, video = `site/kit.config.json` `video` (J3 menukar URL + `public/video/poster.jpg`).
   Selepas SETIAP deploy laman: `~/ops/autopilot/bin/ujian-pelayar.sh node site/scripts/check-preview.mjs https://cutoff.sasateguh.com <folder>`
   (latar; hos sibuk ≤ 20 min). JANGAN `--rollback` ke v0.2.0 sebelum `publicAt` (membocorkan isi laman). Halaman baharu dalam `app/(site)`
   mesti bermula `if (await isWaiting()) return null;` (ujian statik).
