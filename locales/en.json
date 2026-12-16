@@ -579,5 +579,12 @@
       "review": "Needs review",
       "blocked": "Blocked"
     }
+  },
+  "workflow": {
+    "held": "Cutoff holds this transition: the shipment is «{verdict}».",
+    "more": "{count} more reasons.",
+    "open": "Open the Cutoff panel on the work item to see every reason and who acts.",
+    "unlinked": "Cutoff holds this transition: no plot set is linked to this work item. Link one in the Cutoff panel first.",
+    "unavailable": "Cutoff could not read the decision for this shipment, so the transition was stopped. Try again in a moment."
   }
 }

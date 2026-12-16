@@ -233,5 +233,25 @@
     "plotsPerGap": 5,
     "geojsonMaxBytes": 200000,
     "locale": "en"
+  },
+  "workflow": {
+    "_note": "Workflow rules (PRD §4.3 b, src/workflow/gate.ts, manifest jira:workflowValidator): an admin adds one to a transition. gates is keyed by the manifest module key: allow = decisions that may pass; unlinked = pass or stop a work item with no plot set linked (sub-tasks always pass). maxReasons = reasons named in the message, the rest is counted. locale = language of the message (locales/<locale>.json → workflow); Jira does not tell a rule the user's language. Edit here, not in code.",
+    "gates": {
+      "cutoff-not-blocked": {
+        "allow": [
+          "complete",
+          "review"
+        ],
+        "unlinked": "pass"
+      },
+      "cutoff-evidence-complete": {
+        "allow": [
+          "complete"
+        ],
+        "unlinked": "stop"
+      }
+    },
+    "maxReasons": 2,
+    "locale": "en"
   }
 }

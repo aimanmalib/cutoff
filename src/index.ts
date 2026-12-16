@@ -18,7 +18,7 @@ import { sqlProbe, type SqlLike } from './storage/probe.js';
 import { MIGRATIONS } from './storage/schema.js';
 import { sqlShipmentStore } from './storage/shipment-store.js';
 import { taskText } from './follow-up-text.js';
-import { createSubtasks, displayNames, type RequestJira } from './jira.js';
+import { createSubtasks, displayNames, isSubtask, type RequestJira } from './jira.js';
 import * as shipment from './shipment-api.js';
 import { shipmentConfig } from './shipment-config.js';
 import sampleConfig from '../config/sample.json' with { type: 'json' };
@@ -34,6 +34,7 @@ import { defaultEngine } from '../engine/bundled.js';
 import { runAction, type RovoConfig, type RovoDeps } from './rovo/answers.js';
 import { rovoCall } from './rovo/call.js';
 import { rovoJira } from './rovo/jira.js';
+import { checkTransition, type GateReply, type WorkflowConfig } from './workflow/gate.js';
 
 const screening = parseScreeningRules(rules.screening);
 const ensureSchema = schemaGuard(migrationRunner as unknown as RunnerLike, MIGRATIONS);
@@ -185,6 +186,23 @@ export const rovoExplainShipment = rovoAction('explain-shipment');
 export const rovoSupplierGaps = rovoAction('supplier-gaps');
 export const rovoCheckGeojson = rovoAction('check-geojson');
 export const rovoFollowUpTasks = rovoAction('create-follow-up-tasks');
+
+// Workflow rules (PELAN R1, PRD §4.3 b): Jira calls one of these before it moves a work item through a transition an admin guarded.
+const workflowConfig = rules.workflow as WorkflowConfig;
+const asAppRequest: RequestJira = async (path, init) => asApp().requestJira(assumeTrustedRoute(path), init);
+const workflowRule = (gate: string) => async (args: unknown): Promise<GateReply> => {
+  const started = Date.now();
+  const { reply, outcome, error } = await checkTransition(gate, args, {
+    shipment: shipmentDeps(),
+    config: workflowConfig,
+    strings: stringsFor(workflowConfig.locale),
+    isSubtask: (id) => isSubtask(asAppRequest, id),
+  });
+  console.log(JSON.stringify({ event: 'workflow.rule', gate, outcome, result: reply.result, error, ms: Date.now() - started }));
+  return reply;
+};
+export const workflowNotBlocked = workflowRule('cutoff-not-blocked');
+export const workflowEvidenceComplete = workflowRule('cutoff-evidence-complete');
 
 // Development-only webtrigger (docs/P0.md §3): one fixed public map tile, no input read from the request.
 // Removed from manifest.yml before any production deploy (J2).

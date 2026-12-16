@@ -1,4 +1,5 @@
-// Jira REST calls made AS THE USER (their permissions decide; the app never acts as itself on work items).
+// Jira REST calls made AS THE USER (their permissions decide; the app never writes to work items as itself). isSubtask is
+// the one read made as the app: a workflow rule runs without a user session.
 // Creates follow-up sub-tasks under the shipment work item with one bulk request (REST v3, ADF descriptions).
 import type { TaskText } from './shipment-api.js';
 
@@ -54,4 +55,11 @@ export async function displayNames(request: RequestJira, accountIds: readonly st
   if (!res.ok) throw new Error(`users: HTTP ${res.status}`);
   const out = (await res.json()) as { values?: { accountId?: string; displayName?: string }[] };
   return Object.fromEntries((out.values ?? []).filter((u) => u.accountId && u.displayName).map((u) => [u.accountId!, u.displayName!]));
+}
+
+/** Is the work item a sub-task? An unreadable work item counts as «no». */
+export async function isSubtask(request: RequestJira, issueId: string): Promise<boolean> {
+  const res = await request(`/rest/api/3/issue/${encodeURIComponent(issueId)}?fields=issuetype`);
+  if (!res.ok) return false;
+  return ((await res.json()) as { fields?: { issuetype?: { subtask?: boolean } } }).fields?.issuetype?.subtask === true;
 }

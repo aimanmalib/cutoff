@@ -23,6 +23,19 @@ modules:
       resolver:
         function: resolver
       title: Cutoff
+  # Workflow rules (PELAN R1, PRD §4.3 b): off until an admin adds one to a transition. Same decision as the panel
+  # (src/workflow/gate.ts); which decisions pass = config/rules.json → workflow.gates, keyed by the module key.
+  jira:workflowValidator:
+    - key: cutoff-not-blocked
+      name: "Cutoff: shipment is not blocked"
+      description: Stops the transition while the Cutoff decision on the work item is Blocked. Work items without a plot set pass.
+      function: workflow-not-blocked
+      projectTypes: [company-managed, team-managed]
+    - key: cutoff-evidence-complete
+      name: "Cutoff: evidence is complete"
+      description: Allows the transition only when the Cutoff decision on the work item is Evidence complete. A work item without a plot set is stopped; sub-tasks pass.
+      function: workflow-complete
+      projectTypes: [company-managed, team-managed]
   # Teamwork Graph connector (PELAN C12, PRD §5.6, docs/CONNECTOR.md): one atlassian:document per plot set, no coordinates,
   # no people. No outside configuration (D20): an org admin connects it; onConnectionChange stores the connection id.
   graph:connector:
@@ -192,6 +205,10 @@ modules:
       handler: index.rovoCheckGeojson
     - key: rovo-follow-up-tasks
       handler: index.rovoFollowUpTasks
+    - key: workflow-not-blocked
+      handler: index.workflowNotBlocked
+    - key: workflow-complete
+      handler: index.workflowEvidenceComplete
 resources:
   - key: panel
     path: static/panel/build
