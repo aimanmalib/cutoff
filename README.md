@@ -117,9 +117,12 @@ npx forge install -e development # choose your Jira site
 
 ## Tests and results
 
-- `npx vitest run`: 432 tests in 32 files pass on 16 December 2026. They cover the engine, the forest pixel count, storage, decisions,
+- `npx vitest run`: 439 tests in 33 files pass on 16 December 2026. They cover the engine, the forest pixel count, storage, decisions,
   the sample data, the Rovo answers and MCP tools, the connector and the workflow rules.
 - `tests/emas/` holds one plot file for each way a file can fail, with the expected answer beside it.
+- Engine accuracy, measured by `node scripts/ukur-ketepatan.mjs` on seeded synthetic plots in 20 producing countries: 31 / 32 ways
+  to fail caught in every file they were planted in (2 155 / 2 156 files), and 0 / 541 valid files wrongly Blocked. The one partial
+  miss and the method are in [`docs/TEST-RESULTS.md`](docs/TEST-RESULTS.md#engine-accuracy-pelan-j6a).
 - `bash scripts/gerbang-ujian.sh` is the full gate: types, unit tests, language files, manifest, then browser tests of the app and the
   site in WebKit (iPhone 13) and Chromium. CI runs it.
 - Forest screening from the Forge runtime, 13 December 2026, 20 plots of 5 ha: 20 of 20 answered. Method and figures:

@@ -1,0 +1,397 @@
+{
+ "seed": 20261216,
+ "countries": 20,
+ "valid": {
+  "files": 541,
+  "plots": 662,
+  "byOutcome": {
+   "pass": 542,
+   "note": 120,
+   "warn": 0,
+   "review": 0,
+   "blocked": 0
+  },
+  "byVariant": {
+   "polygon": {
+    "files": 60,
+    "blocked": 0
+   },
+   "polygon-cw": {
+    "files": 60,
+    "blocked": 0
+   },
+   "polygon-fine": {
+    "files": 60,
+    "blocked": 0
+   },
+   "multipolygon": {
+    "files": 60,
+    "blocked": 0
+   },
+   "point": {
+    "files": 60,
+    "blocked": 0
+   },
+   "point-no-area": {
+    "files": 60,
+    "blocked": 0
+   },
+   "cattle-point": {
+    "files": 60,
+    "blocked": 0
+   },
+   "neighbours": {
+    "files": 60,
+    "blocked": 0
+   },
+   "border-edge": {
+    "files": 60,
+    "blocked": 0
+   },
+   "golden": {
+    "files": 1,
+    "blocked": 0
+   }
+  },
+  "blocked": []
+ },
+ "classes": [
+  {
+   "reason": "G1.invalidJson",
+   "outcome": "blocked",
+   "planted": 60,
+   "caught": 60,
+   "overBlocked": 0,
+   "misses": [],
+   "golden": 1,
+   "goldenCaught": 1
+  },
+  {
+   "reason": "G1.notGeoJson",
+   "outcome": "blocked",
+   "planted": 60,
+   "caught": 60,
+   "overBlocked": 0,
+   "misses": [],
+   "golden": 1,
+   "goldenCaught": 1
+  },
+  {
+   "reason": "G1.badType",
+   "outcome": "blocked",
+   "planted": 60,
+   "caught": 60,
+   "overBlocked": 0,
+   "misses": [],
+   "golden": 1,
+   "goldenCaught": 1
+  },
+  {
+   "reason": "G1.noFeatures",
+   "outcome": "blocked",
+   "planted": 60,
+   "caught": 60,
+   "overBlocked": 0,
+   "misses": [],
+   "golden": 1,
+   "goldenCaught": 1
+  },
+  {
+   "reason": "G1.badCoordinates",
+   "outcome": "blocked",
+   "planted": 120,
+   "caught": 120,
+   "overBlocked": 0,
+   "misses": [],
+   "golden": 1,
+   "goldenCaught": 1
+  },
+  {
+   "reason": "G2.outOfRange",
+   "outcome": "blocked",
+   "planted": 60,
+   "caught": 60,
+   "overBlocked": 0,
+   "misses": [],
+   "golden": 1,
+   "goldenCaught": 1
+  },
+  {
+   "reason": "G2.projected",
+   "outcome": "blocked",
+   "planted": 120,
+   "caught": 120,
+   "overBlocked": 0,
+   "misses": [],
+   "golden": 1,
+   "goldenCaught": 1
+  },
+  {
+   "reason": "G2.swappedRange",
+   "outcome": "blocked",
+   "planted": 32,
+   "caught": 32,
+   "overBlocked": 0,
+   "misses": [],
+   "golden": 1,
+   "goldenCaught": 1
+  },
+  {
+   "reason": "G3.fewDecimals",
+   "outcome": "warn",
+   "planted": 120,
+   "caught": 120,
+   "overBlocked": 0,
+   "misses": [],
+   "golden": 1,
+   "goldenCaught": 1
+  },
+  {
+   "reason": "G4.hole",
+   "outcome": "blocked",
+   "planted": 60,
+   "caught": 60,
+   "overBlocked": 0,
+   "misses": [],
+   "golden": 1,
+   "goldenCaught": 1
+  },
+  {
+   "reason": "G4.tooFew",
+   "outcome": "blocked",
+   "planted": 60,
+   "caught": 60,
+   "overBlocked": 0,
+   "misses": [],
+   "golden": 1,
+   "goldenCaught": 1
+  },
+  {
+   "reason": "G4.open",
+   "outcome": "blocked",
+   "planted": 60,
+   "caught": 60,
+   "overBlocked": 0,
+   "misses": [],
+   "golden": 1,
+   "goldenCaught": 1
+  },
+  {
+   "reason": "G4.duplicateAfterTruncation",
+   "outcome": "blocked",
+   "planted": 60,
+   "caught": 60,
+   "overBlocked": 0,
+   "misses": [],
+   "golden": 1,
+   "goldenCaught": 1
+  },
+  {
+   "reason": "G4.selfCrossing",
+   "outcome": "blocked",
+   "planted": 60,
+   "caught": 60,
+   "overBlocked": 0,
+   "misses": [],
+   "golden": 2,
+   "goldenCaught": 2
+  },
+  {
+   "reason": "G4.zeroArea",
+   "outcome": "blocked",
+   "planted": 60,
+   "caught": 60,
+   "overBlocked": 0,
+   "misses": [],
+   "golden": 1,
+   "goldenCaught": 1
+  },
+  {
+   "reason": "G5.pointTooLarge",
+   "outcome": "blocked",
+   "planted": 60,
+   "caught": 60,
+   "overBlocked": 0,
+   "misses": [],
+   "golden": 1,
+   "goldenCaught": 1
+  },
+  {
+   "reason": "G5.pointTooSmall",
+   "outcome": "blocked",
+   "planted": 60,
+   "caught": 60,
+   "overBlocked": 0,
+   "misses": [],
+   "golden": 1,
+   "goldenCaught": 1
+  },
+  {
+   "reason": "G5.areaNotNumber",
+   "outcome": "blocked",
+   "planted": 60,
+   "caught": 60,
+   "overBlocked": 0,
+   "misses": [],
+   "golden": 1,
+   "goldenCaught": 1
+  },
+  {
+   "reason": "G6.assumedArea",
+   "outcome": "note",
+   "planted": 60,
+   "caught": 60,
+   "overBlocked": 0,
+   "misses": [],
+   "golden": 1,
+   "goldenCaught": 1
+  },
+  {
+   "reason": "G6.cattlePoint",
+   "outcome": "note",
+   "planted": 60,
+   "caught": 60,
+   "overBlocked": 0,
+   "misses": [],
+   "golden": 1,
+   "goldenCaught": 1
+  },
+  {
+   "reason": "G7.noCountry",
+   "outcome": "review",
+   "planted": 60,
+   "caught": 60,
+   "overBlocked": 0,
+   "misses": [],
+   "golden": 1,
+   "goldenCaught": 1
+  },
+  {
+   "reason": "G7.unknownCountry",
+   "outcome": "blocked",
+   "planted": 60,
+   "caught": 60,
+   "overBlocked": 0,
+   "misses": [],
+   "golden": 1,
+   "goldenCaught": 1
+  },
+  {
+   "reason": "G7.outside",
+   "outcome": "blocked",
+   "planted": 60,
+   "caught": 59,
+   "overBlocked": 0,
+   "misses": [
+    "CM-0-polygon:G7.outside"
+   ],
+   "golden": 1,
+   "goldenCaught": 1
+  },
+  {
+   "reason": "G7.nearBorder",
+   "outcome": "review",
+   "planted": 60,
+   "caught": 60,
+   "overBlocked": 0,
+   "misses": [],
+   "golden": 2,
+   "goldenCaught": 2
+  },
+  {
+   "reason": "G7.swapped",
+   "outcome": "blocked",
+   "planted": 84,
+   "caught": 84,
+   "overBlocked": 0,
+   "misses": [],
+   "golden": 1,
+   "goldenCaught": 1
+  },
+  {
+   "reason": "G8.mixedCountries",
+   "outcome": "blocked",
+   "planted": 20,
+   "caught": 20,
+   "overBlocked": 0,
+   "misses": [],
+   "golden": 1,
+   "goldenCaught": 1
+  },
+  {
+   "reason": "G9.duplicate",
+   "outcome": "warn",
+   "planted": 120,
+   "caught": 120,
+   "overBlocked": 0,
+   "misses": [],
+   "golden": 1,
+   "goldenCaught": 1
+  },
+  {
+   "reason": "G10.overlap",
+   "outcome": "review",
+   "planted": 60,
+   "caught": 60,
+   "overBlocked": 0,
+   "misses": [],
+   "golden": 1,
+   "goldenCaught": 1
+  },
+  {
+   "reason": "G11.nearLimit",
+   "outcome": "warn",
+   "planted": 80,
+   "caught": 80,
+   "overBlocked": 0,
+   "misses": [],
+   "golden": 1,
+   "goldenCaught": 1
+  },
+  {
+   "reason": "G11.overLimit",
+   "outcome": "blocked",
+   "planted": 80,
+   "caught": 80,
+   "overBlocked": 0,
+   "misses": [],
+   "golden": 1,
+   "goldenCaught": 1
+  },
+  {
+   "reason": "G12.dense",
+   "outcome": "note",
+   "planted": 60,
+   "caught": 60,
+   "overBlocked": 0,
+   "misses": [],
+   "golden": 1,
+   "goldenCaught": 1
+  },
+  {
+   "reason": "G13.noPeriod",
+   "outcome": "review",
+   "planted": 60,
+   "caught": 60,
+   "overBlocked": 0,
+   "misses": [],
+   "golden": 1,
+   "goldenCaught": 1
+  }
+ ],
+ "limits": {
+  "limit:swapInsideCountry": {
+   "files": 4,
+   "byOutcome": {
+    "pass": 4
+   }
+  }
+ },
+ "totals": {
+  "reasons": 32,
+  "reasonsCaught": 31,
+  "planted": 2156,
+  "caught": 2155,
+  "overBlocked": 0
+ }
+}

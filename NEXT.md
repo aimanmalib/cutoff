@@ -1,11 +1,13 @@
 # NEXT — Cutoff
 
 ## MULA DI SINI
-- **Potongan seterusnya:** **J6a** — skrip ketepatan enjin atas `tests/emas/` + contoh sintetik (kelas kegagalan ditangkap n / n, plot sah
-  tersalah `Blocked` 0 / n), ujian vitest mengunci skrip, angka ke `docs/TEST-RESULTS.md` + README EN/BM. Kemudian **J6b** (angka impak
-  bersumber), senarai syot J3 + butir wakil sebelum Jum 18 Dis. Banding juri rumah = `docs/juri/banding-1.md` (34/50, D60; keluar repo dalam J5).
-  Wakil terbuka: **R2h** (k-c7224b2d), **R3h** (k-b4fce3e2), **J2h** (k-0d3e0943 → uninstall dev + install production `one-atlas-asus`;
-  k-bbda87af → `site/kit.config.json` `install` + JUDGES → laman v0.2.6; k-8e775d55 → `docs/bukti/h1/`), **H5r** selepas J2h (1).
+- **Potongan seterusnya:** **J2h (0b)** — kod enjin berubah dalam J6a (D61: G7 «dekat sempadan» sebelum «tertukar»), jadi production 3.0.0
+  tidak membawanya: `CUTOFF_J2=1 scripts/forge-deploy.sh production` atas HEAD + dev `one-atlas-asus`, SEBELUM H1 (k-8e775d55). Kemudian **J6b**
+  (angka impak bersumber), senarai syot J3 + butir wakil sebelum Jum 18 Dis. Wakil terbuka: **R2h** (k-c7224b2d), **R3h** (k-b4fce3e2), **J2h**
+  (k-0d3e0943 / k-bbda87af / k-8e775d55), **H5r** selepas J2h (1). Banding juri rumah = `docs/juri/banding-1.md` (keluar repo dalam J5).
+- **Ketepatan enjin J6a (D61):** `node scripts/ukur-ketepatan.mjs` (`--semak` = basi?) → `docs/TEST-RESULTS.md` § Engine accuracy +
+  `docs/bukti/j6a/ketepatan.json`; README EN/BM memetik tiga angka (`tests/ketepatan.test.ts`). **Ubah enjin / `config/rules.json` geometry /
+  `tests/emas/` / `config/accuracy.json` = jalankan semula skrip + kemas angka README** (ujian merah jika lupa). Mutasi = `src/accuracy/mutations.ts`.
 - **Teks panduan juri dengan kod/URL panjang:** kod sebaris `wrap-anywhere` (guide.tsx); `floor /judges` di 320 px menangkapnya.
 - **Pelayan MCP R3 (D58):** `manifest.yml` `rovo:mcp` `cutoff-mcp` = senarai kunci tindakan GET (tambah alat = kunci `action` sedia ada; CREATE tidak
   didedah) + `app.rovo` (`tag` huruf kecil, `description` ≤ 100 aksara — `forge lint` menolak selain itu; `tests/rovo/mcp-manifest.test.ts`).

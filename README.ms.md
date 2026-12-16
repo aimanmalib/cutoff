@@ -52,6 +52,10 @@ npm run pratonton                # skrin app di http://127.0.0.1:4320/, tanpa ak
 
 Langkah memasang ke tapak Jira sendiri, seni bina dan keputusan ujian ada dalam [README Inggeris](README.md).
 
+Ketepatan enjin (`node scripts/ukur-ketepatan.mjs`, plot sintetik bertabur benih dalam 20 negara pengeluar): 31 / 32 cara fail gagal
+ditangkap dalam setiap fail yang ditanam (2 155 / 2 156 fail), dan 0 / 541 fail sah tersalah `Blocked`. Kaedah dan satu-satunya
+tangkapan separa: [`docs/TEST-RESULTS.md`](docs/TEST-RESULTS.md#engine-accuracy-pelan-j6a).
+
 ## Had
 
 - Cutoff tidak membuat keputusan pematuhan. Keputusan hutan ialah isyarat saringan dari satu peta rasmi, untuk disemak oleh manusia.

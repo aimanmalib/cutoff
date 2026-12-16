@@ -1,0 +1,22 @@
+{
+  "_note": "Engine accuracy measurement (PELAN J6a; scripts/ukur-ketepatan.mjs → docs/TEST-RESULTS.md «Engine accuracy»). A seeded set of SYNTHETIC valid plot files is drawn inside the producing countries of the boundary data (data/borders-ne50m.json); every failure reason of config/rules.json → geometry.outcomes is then planted into copies of them. Change the seed, countries or sizes here, then run the script again. Ground truth for «inside the country» is the same boundary outline the engine uses, so the numbers measure the checks, not the outline.",
+  "seed": 20261216,
+  "countries": ["CI", "GH", "CM", "NG", "BR", "CO", "PE", "EC", "HN", "GT", "ID", "MY", "VN", "TH", "PG", "IN", "UG", "ET", "KE", "TZ"],
+  "anchorsPerCountry": 3,
+  "interiorMarginKm": 15,
+  "polygonHa": [0.5, 60],
+  "pointHa": [0.1, 4],
+  "cattlePointHa": [5, 40],
+  "vertices": [5, 14],
+  "aspect": [1, 2.5],
+  "fineDecimals": 9,
+  "fewDecimals": 5,
+  "neighbourSideM": 180,
+  "multiGapM": 900,
+  "overlapShift": 0.2,
+  "denseSpacingM": 1.2,
+  "borderEdgeKm": [0.5, 2],
+  "nearBorderKm": [8, 18],
+  "pointGridDeg": 0.002,
+  "productionPeriod": { "start": "2026-03-01", "end": "2026-06-30" }
+}
