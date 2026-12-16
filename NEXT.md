@@ -7,7 +7,7 @@
 - **Teks hantar J7 ✅ (D70):** `docs/SUBMISSION.md` = satu `##` setiap medan borang (tertib borang; isi di bawah tajuk sahaja). Ubah pautan pasang /
   video (`site/kit.config.json`), App ID, angka impak atau ketepatan = kemas SUBMISSION juga (`tests/submission.test.ts`, `impact`, `ketepatan` merah).
   Teks baharu: `cd ~/gilap && python3 -m gilap sumbang --gaya ~/cutoff/docs/SUBMISSION.md` + `~/legasi/bin/legasi semak --ciptaan hk-2026-codegeist-2026
-  --kandidat ~/cutoff/docs/SUBMISSION.md` rc 0. Bonus Agents (J7b gagal) = tulis semula `## Bonus prize` + `## Bonus prize write-up`.
+  --kandidat ~/cutoff/docs/SUBMISSION.md` rc 0. Medan `## AI tools` diizin oleh syarat `pendedahan_ai` entri (D71); jangan sebut AI di tempat lain. Bonus Agents (J7b gagal) = tulis semula `## Bonus prize` + `## Bonus prize write-up`.
 - **J2h (3) ✅ (D69):** H2 = `scripts/ukur-h2.ts <tapak>` (baca sahaja; banding teks *Load sample* + lajur Plots JUDGES). H5 Jira = `ukur-contoh-jira.ts
   <tapak> --key=CUH` (projek sementara, padam kekal di hujung; jangan guna kunci projek yang wujud). Jira menjawab 404 kepada `issue/bulkfetch` < 1 s selepas
   projek dipulihkan dari tong sampah → `config/sample.json` → `readRetry`. Dev **6.4.0** + production **3.3.0** = 0337326. Jadual `docs/TEST-RESULTS.md` § H1/H2/H5.
