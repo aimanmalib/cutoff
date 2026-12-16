@@ -1,12 +1,11 @@
 # NEXT — Cutoff
 
 ## MULA DI SINI
-- **Potongan seterusnya:** tiada permukaan baharu selepas beku Kha 17 Dis 00:00 UTC (R3 ✅, D58). Wakil ditutup → **R2h** (k-c7224b2d:
-  `docs/bukti/r2/` + `forge logs -e development --since 2d -n 2000 | grep graph.related`), **R3h** (k-b4fce3e2: `docs/bukti/r3/` + `grep rovo.action`)
-  dan **J2h** (PELAN): (0) ✅ production **3.0.0** = 5c372e6 (D59; deploy semula hanya bila kod app berubah sebelum H1);
-  k-0d3e0943 → `forge uninstall` dev + `forge install -e production` di `one-atlas-asus`; k-bbda87af (pautan Sharing, baris `cutoff` dalam
-  `~/ops/codegeist/pautan-pasang.txt`) → `site/kit.config.json` `install` + `install-link` JUDGES → laman v0.2.6 (bawa juga JUDGES MCP, D58); k-8e775d55
-  (H1 di `sasateguh-dev`) → `docs/bukti/h1/` + H2/H5 dalam `docs/TEST-RESULTS.md`.
+- **Potongan seterusnya:** **J6a** — skrip ketepatan enjin atas `tests/emas/` + contoh sintetik (kelas kegagalan ditangkap n / n, plot sah
+  tersalah `Blocked` 0 / n), ujian vitest mengunci skrip, angka ke `docs/TEST-RESULTS.md` + README EN/BM. Kemudian **J6b** (angka impak
+  bersumber), senarai syot J3 + butir wakil sebelum Jum 18 Dis. Banding juri rumah = `docs/juri/banding-1.md` (34/50, D60; keluar repo dalam J5).
+  Wakil terbuka: **R2h** (k-c7224b2d), **R3h** (k-b4fce3e2), **J2h** (k-0d3e0943 → uninstall dev + install production `one-atlas-asus`;
+  k-bbda87af → `site/kit.config.json` `install` + JUDGES → laman v0.2.6; k-8e775d55 → `docs/bukti/h1/`), **H5r** selepas J2h (1).
 - **Teks panduan juri dengan kod/URL panjang:** kod sebaris `wrap-anywhere` (guide.tsx); `floor /judges` di 320 px menangkapnya.
 - **Pelayan MCP R3 (D58):** `manifest.yml` `rovo:mcp` `cutoff-mcp` = senarai kunci tindakan GET (tambah alat = kunci `action` sedia ada; CREATE tidak
   didedah) + `app.rovo` (`tag` huruf kecil, `description` ≤ 100 aksara — `forge lint` menolak selain itu; `tests/rovo/mcp-manifest.test.ts`).
