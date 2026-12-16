@@ -1,9 +1,13 @@
 # NEXT — Cutoff
 
 ## MULA DI SINI
-- **Potongan seterusnya:** **J3 langkah pertama** — senarai syot `video/SHOTS.md` (URL, keadaan, nama fail; termasuk Jira menahan CUT-4 ke
-  Done) + butir wakil, sebelum Jum 18 Dis. Wakil terbuka: **R2h** (k-c7224b2d), **R3h** (k-b4fce3e2), **J2h**
-  (k-0d3e0943 / k-bbda87af / k-8e775d55), **H5r** selepas J2h (1). Banding juri rumah = `docs/juri/banding-1.md` (keluar repo dalam J5).
+- **Potongan seterusnya:** **J3b** — skrip suara + filem 182 s ikut babak `video/shots.json`, gambar pratonton sementara (nama fail = SHOTS). Wakil
+  terbuka: **J3** tangkapan (k-dbd25869, had Jum 18 Dis 20:00), **R2h** (k-c7224b2d), **R3h** (k-b4fce3e2), **J2h** (k-0d3e0943 / k-bbda87af /
+  k-8e775d55), **H5r** selepas J2h (1). Banding juri rumah = `docs/juri/banding-1.md` (keluar repo dalam J5).
+- **Syot video J3a (D64):** sumber `video/shots.json`; ubah = `node scripts/semak-syot.mjs` (tulis SHOTS.md) + komit; ubah teks app / contoh = ujian
+  `tests/pakej/syot.test.ts` merah jika SHOTS basi. Tangkapan tiba: `node scripts/semak-syot.mjs <folder>` rc 0. **Sebelum `forge uninstall` di
+  `one-atlas-asus` (J2h 1):** `node scripts/ukur-peraturan.mjs one-atlas-asus.atlassian.net CUT --release` rc 0 (`atlassian.env`), jika tidak Jira
+  terus menahan peralihan yang peraturannya milik app yang sudah tiada.
 - **Angka impak J6b (D63):** sumber tunggal = jadual `docs/SOURCES.md` § Numbers on the size of the problem; README EN/BM, dek (dan video J3,
   teks hantar J7) memakai angka itu sahaja. Jangan darab 42 × 275,000; sebut «tanpa getah» bagi EUR 60 bilion. `tests/impact.test.ts` mengunci.
 - **Ketepatan enjin J6a (D61):** `node scripts/ukur-ketepatan.mjs` (`--semak` = basi?) → `docs/TEST-RESULTS.md` § Engine accuracy +

@@ -1,0 +1,9 @@
+# J3a: put the rule on CUT and take it off again (2026-12-16T17:16:35Z, real Jira, one-atlas-asus)
+## node scripts/ukur-peraturan.mjs one-atlas-asus.atlassian.net CUT --hold=cutoff-not-blocked
+one-atlas-asus.atlassian.net CUT: workflow «CUT: Task Management Workflow», transition «Done» (DIRECTED)
+«Done» (DIRECTED): cutoff-not-blocked
+rc 0
+## node scripts/ukur-peraturan.mjs one-atlas-asus.atlassian.net CUT --release
+one-atlas-asus.atlassian.net CUT: workflow «CUT: Task Management Workflow», transition «Done» (DIRECTED)
+«Done» (DIRECTED): no Cutoff rule
+rc 0

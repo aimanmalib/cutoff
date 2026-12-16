@@ -4,6 +4,9 @@
 //   node scripts/ukur-peraturan.mjs <site>.atlassian.net                    own temporary project, deleted for good at the end
 //   node scripts/ukur-peraturan.mjs <site>.atlassian.net CUT CUT-1=complete CUT-3=review CUT-4=blocked
 //                                                                           a loaded sample: the decisions JUDGES.md lists
+//   node scripts/ukur-peraturan.mjs <site>.atlassian.net CUT --hold=cutoff-not-blocked     leave one rule on every transition to «Done»
+//   node scripts/ukur-peraturan.mjs <site>.atlassian.net CUT --release                     take every Cutoff rule off again (video/SHOTS.md);
+//                                                                           always before the app is uninstalled, or Jira keeps holding them
 // One rule at a time sits on the transition to «Done», so each answer comes from one rule. Work items that moved are moved back.
 import { readFileSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
@@ -11,7 +14,12 @@ import { randomUUID } from 'node:crypto';
 const json = (f) => JSON.parse(readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
 const { gates } = json('config/rules.json').workflow;
 const TEMP = { key: 'CUTRULE', name: 'Cutoff rule check (temporary)' };
-const [site, given, ...pairs] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const [site, given, ...pairs] = args.filter((a) => !a.startsWith('--'));
+const hold = args.find((a) => a.startsWith('--hold='))?.slice('--hold='.length);
+const release = args.includes('--release');
+if ((hold || release) && !given) throw new Error('--hold and --release need a project key');
+if (hold && !gates[hold]) throw new Error(`no rule ${hold}; config/rules.json has ${Object.keys(gates).join(', ')}`);
 const { ATLASSIAN_EMAIL: email, ATLASSIAN_API_TOKEN: token } = process.env;
 if (!site || !email || !token) throw new Error('usage: ukur-peraturan <site>.atlassian.net [PROJECT KEY=decision …], with atlassian.env loaded');
 const auth = `Basic ${Buffer.from(`${email}:${token}`).toString('base64')}`;
@@ -45,17 +53,21 @@ const readWorkflow = async () => (await call('POST', '/workflows', { projectAndI
 const original = (await readWorkflow()).workflows[0];
 const statuses = (await readWorkflow()).statuses;
 const done = statuses.find((s) => s.statusCategory === 'DONE').statusReference;
-const guarded = original.transitions.find((t) => t.toStatusReference === done && t.type !== 'INITIAL');
+const toDone = original.transitions.filter((t) => t.toStatusReference === done && t.type !== 'INITIAL');
+const guarded = toDone[0];
 console.log(`${site} ${project.key}: workflow «${original.name}», transition «${guarded.name}» (${guarded.type})`);
 
-async function setValidators(validators) {
+/** Writes the transitions that `change` returns new validators for; the others stay as Jira has them now. */
+async function updateValidators(change) {
   const now = (await readWorkflow()).workflows[0];
-  const transitions = now.transitions.map((t) => (t.id === guarded.id ? { ...t, validators } : t));
+  const transitions = now.transitions.map((t) => ({ ...t, validators: change(t) ?? t.validators }));
   await call('POST', '/workflows/update', {
     statuses: statuses.map(({ id, name, statusCategory, statusReference, description }) => ({ id, name, statusCategory, statusReference, description })),
     workflows: [{ id: now.id, version: now.version, description: now.description, statuses: now.statuses, transitions, startPointLayout: now.startPointLayout }],
   });
 }
+
+const setValidators = (validators) => updateValidators((t) => (t.id === guarded.id ? validators : undefined));
 
 const capabilities = await get(`/workflows/capabilities?projectId=${project.id}&issueTypeId=${taskType.id}`);
 const ruleOf = (gate) => {
@@ -63,6 +75,16 @@ const ruleOf = (gate) => {
   if (!r) throw new Error(`Jira does not offer the rule ${gate}`);
   return { ruleKey: r.ruleKey, parameters: { key: r.id, config: '{}', id: randomUUID(), disabled: 'false' } };
 };
+
+// Both Forge environments end in the same module key, so a rule left by a development install is taken off too.
+const isOurs = (v) => Object.keys(gates).some((gate) => v.parameters?.key?.endsWith(`/static/${gate}`));
+if (hold || release) {
+  const others = (t) => (t.validators ?? []).filter((v) => !isOurs(v));
+  await updateValidators((t) => (toDone.some((d) => d.id === t.id) ? [...others(t), ...(hold ? [ruleOf(hold)] : [])] : undefined));
+  const now = (await readWorkflow()).workflows[0].transitions.filter((t) => toDone.some((d) => d.id === t.id));
+  for (const t of now) console.log(`«${t.name}» (${t.type}): ${(t.validators ?? []).filter(isOurs).map((v) => v.parameters.key.split('/').pop()).join(', ') || 'no Cutoff rule'}`);
+  process.exit(now.every((t) => (t.validators ?? []).filter(isOurs).length === (hold ? 1 : 0)) ? 0 : 1);
+}
 
 async function move(key, name) {
   const { transitions } = await get(`/issue/${key}/transitions`);

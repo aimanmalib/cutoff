@@ -1,0 +1,181 @@
+{
+  "_note": "Shot list of the final judge video (PRD §10 V1–V9). Source of video/SHOTS.md: edit here, then `node scripts/semak-syot.mjs`. visible = what must be readable in the capture: key = a text of locales/en.json (with = its values), text = wording of Jira or data/sample.json. shipment + decision are checked against data/sample.json. scenes = running order; a scene without shots is drawn in video/index.tmpl.",
+  "site": "one-atlas-asus.atlassian.net",
+  "size": { "width": 1920, "height": 1080 },
+  "length": { "min": 150, "max": 200 },
+  "scenes": [
+    { "id": "problem", "seconds": 12, "shows": "A broken plot file beside the date 30 December 2026" },
+    { "id": "paste", "seconds": 12, "shows": "A polygon pasted into the Cutoff page in Jira" },
+    { "id": "forest", "seconds": 18, "shows": "The plot over the 2020 forest map, with its share" },
+    { "id": "decisions", "seconds": 10, "shows": "Five shipments, one decision each" },
+    { "id": "blocked", "seconds": 18, "shows": "Why the palm oil shipment is blocked, with sources and who acts" },
+    { "id": "review", "seconds": 16, "shows": "The cocoa shipment and the plot that was forest in 2020" },
+    { "id": "follow-up", "seconds": 12, "shows": "Sub-tasks listed first, created only after a second click" },
+    { "id": "held", "seconds": 14, "shows": "Jira refusing to move the blocked shipment to Done" },
+    { "id": "rovo", "seconds": 18, "shows": "The Cutoff agent in Rovo answering two questions" },
+    { "id": "graph", "seconds": 20, "shows": "Teamwork Graph: related work on the panel, plot sets in Rovo Search" },
+    { "id": "export", "seconds": 12, "shows": "One clean file per country for the soya shipment" },
+    { "id": "limits", "seconds": 10, "shows": "What Cutoff does not do" },
+    { "id": "install", "seconds": 10, "shows": "How to install it, built on Atlassian Forge" }
+  ],
+  "shots": [
+    {
+      "file": "01-paste.png",
+      "scene": "paste",
+      "zoom": 100,
+      "open": "Apps → Cutoff",
+      "steps": [
+        "Type Supplier `Demo Cocoa Farms (sample)`, choose Commodity cocoa, type Country `CI`, Production from 2026-01-01 to 2026-06-30.",
+        "Select «Use an example plot». Do not select «Check plots» yet. Scroll so that the form and the button are both in view."
+      ],
+      "visible": [{ "key": "page.file.paste" }, { "text": "DEMO-PLOT-07" }, { "key": "page.run" }]
+    },
+    {
+      "file": "02-forest-map.png",
+      "scene": "forest",
+      "zoom": 125,
+      "open": "the same page, straight after shot 01",
+      "steps": ["Select «Check plots» and wait until both plots show a share.", "Scroll so that the map of DEMO-PLOT-07 and its headline are in view. Do not save the plot set."],
+      "visible": [{ "key": "page.headline", "with": { "share": "30" } }, { "key": "page.map.legendForest" }, { "key": "page.attribution" }]
+    },
+    {
+      "file": "03-sample-loaded.png",
+      "scene": "decisions",
+      "zoom": 125,
+      "open": "Apps → Cutoff, reloaded",
+      "steps": ["If the strip offers «Load sample», select it and wait. Scroll to the top."],
+      "visible": [{ "key": "sample.loaded", "with": { "project": "CUT" } }, { "key": "panel.outcome.complete" }, { "key": "panel.outcome.review" }, { "key": "panel.outcome.blocked" }, { "key": "sample.notice" }]
+    },
+    {
+      "file": "04-blocked.png",
+      "scene": "blocked",
+      "zoom": 150,
+      "open": "/browse/CUT-4, Cutoff panel",
+      "shipment": "CUT-4",
+      "decision": "blocked",
+      "steps": ["Scroll so that the decision is at the top and both reasons are in view."],
+      "visible": [{ "key": "panel.outcome.blocked" }, { "key": "checks.G5.title" }, { "key": "checks.G4.title" }, { "text": "RPS-003" }, { "text": "RPS-005" }, { "key": "panel.actor.supplier" }]
+    },
+    {
+      "file": "05-blocked-source.png",
+      "scene": "blocked",
+      "zoom": 150,
+      "open": "/browse/CUT-4, Cutoff panel",
+      "shipment": "CUT-4",
+      "decision": "blocked",
+      "steps": ["Open «Source» under the first reason (G5) so that the quoted text of the regulation shows."],
+      "visible": [{ "key": "checks.G5.title" }, { "key": "page.detail.source" }, { "text": "more than four hectares" }]
+    },
+    {
+      "file": "06-review-forest.png",
+      "scene": "review",
+      "zoom": 150,
+      "open": "/browse/CUT-3, Cutoff panel",
+      "shipment": "CUT-3",
+      "decision": "review",
+      "steps": ["Find the reason about 2020 forest (plot SCU-007), select «Show on map» on it, wait for the map, then scroll to the map."],
+      "visible": [{ "key": "panel.map.heading" }, { "text": "SCU-007" }, { "key": "page.headline", "with": { "share": "100" } }]
+    },
+    {
+      "file": "07-review-reasons.png",
+      "scene": "review",
+      "zoom": 150,
+      "open": "/browse/CUT-3, Cutoff panel",
+      "shipment": "CUT-3",
+      "decision": "review",
+      "steps": ["Scroll back up so that the decision and the first reasons are in view."],
+      "visible": [{ "key": "panel.outcome.review" }, { "key": "panel.reasonsHeading" }, { "key": "checks.G3.title" }]
+    },
+    {
+      "file": "08-follow-up.png",
+      "scene": "follow-up",
+      "zoom": 150,
+      "open": "/browse/CUT-3, Cutoff panel",
+      "shipment": "CUT-3",
+      "decision": "review",
+      "steps": [
+        "Select «Create follow-up tasks». Capture the list that asks for confirmation.",
+        "If CUT-3 already has sub-tasks, select «Cancel» (a second confirmation would create them twice). If it has none, confirm."
+      ],
+      "visible": [{ "key": "panel.tasks.confirm", "with": { "count": "3", "key": "CUT-3" } }, { "key": "panel.tasks.confirmYes", "with": { "count": "3" } }, { "key": "panel.task.summary.forestNoEvidence" }]
+    },
+    {
+      "file": "09-related-work.png",
+      "scene": "graph",
+      "zoom": 150,
+      "open": "/browse/CUT-3, Cutoff panel",
+      "shipment": "CUT-3",
+      "decision": "review",
+      "steps": ["Scroll to «Related work» and select «Refresh» until the sub-tasks are listed (Jira indexes new ones within minutes)."],
+      "visible": [{ "key": "panel.related.heading" }, { "key": "panel.related.source", "with": { "key": "CUT-3" } }, { "key": "panel.related.groups.children" }]
+    },
+    {
+      "file": "10-held.png",
+      "scene": "held",
+      "zoom": 125,
+      "open": "/browse/CUT-4",
+      "shipment": "CUT-4",
+      "decision": "blocked",
+      "steps": [
+        "Put the rule on the transition first: `node scripts/ukur-peraturan.mjs one-atlas-asus.atlassian.net CUT --hold=cutoff-not-blocked` (exit 0).",
+        "Change the status of CUT-4 to In Progress if Done is not offered, then to Done. Capture the refusal before it fades; CUT-4 must not be Done.",
+        "Take the rule off straight after the capture: the same command with `--release` (exit 0). Never leave it on."
+      ],
+      "visible": [{ "key": "workflow.held", "with": { "verdict": "Blocked" } }, { "text": "RPS-003" }]
+    },
+    {
+      "file": "11-rovo-blocked.png",
+      "scene": "rovo",
+      "zoom": 125,
+      "open": "Ask Rovo, agent Cutoff, full screen",
+      "steps": ["Start a new chat. Ask `Which shipments are blocked and why?` and wait for the whole answer. Copy the answer as text into the note."],
+      "visible": [{ "text": "Which shipments are blocked and why?" }, { "text": "CUT-4" }, { "text": "CUT-5" }]
+    },
+    {
+      "file": "12-rovo-ready.png",
+      "scene": "rovo",
+      "zoom": 125,
+      "open": "the same chat",
+      "steps": ["Ask `Is CUT-3 ready to declare?` and wait for the whole answer. Copy the answer as text into the note."],
+      "visible": [{ "text": "Is CUT-3 ready to declare?" }, { "key": "panel.outcome.review" }]
+    },
+    {
+      "file": "13-graph-search.png",
+      "scene": "graph",
+      "zoom": 125,
+      "open": "Rovo Search",
+      "steps": ["Search for `Goldleaf Farmers Group`. The Cutoff document must be in view; scroll to it if other results come first."],
+      "visible": [{ "key": "graph.title", "with": { "supplier": "Goldleaf Farmers Group (sample)", "commodity": "cocoa", "country": "GH", "outcome": "Blocked" } }]
+    },
+    {
+      "file": "14-export.png",
+      "scene": "export",
+      "zoom": 150,
+      "open": "/browse/CUT-1, Cutoff panel",
+      "shipment": "CUT-1",
+      "decision": "complete",
+      "steps": ["Scroll to «Export», select «Export» and wait for the file to be listed."],
+      "visible": [{ "key": "panel.export.doneOne" }, { "text": "CUT-1-BR-plots.geojson" }, { "key": "panel.export.print" }]
+    },
+    {
+      "file": "15-complete.png",
+      "scene": "export",
+      "zoom": 150,
+      "open": "/browse/CUT-1, Cutoff panel",
+      "shipment": "CUT-1",
+      "decision": "complete",
+      "steps": ["Scroll back up to the decision."],
+      "visible": [{ "key": "panel.outcome.complete" }, { "key": "panel.allClear" }]
+    },
+    {
+      "file": "16-blocked-dark.png",
+      "scene": "blocked",
+      "zoom": 150,
+      "open": "/browse/CUT-4, Cutoff panel",
+      "shipment": "CUT-4",
+      "decision": "blocked",
+      "steps": ["Switch Jira to the dark theme (profile picture → Theme → Dark), frame it like shot 04, capture, then switch back to the theme it had."],
+      "visible": [{ "key": "panel.outcome.blocked" }, { "key": "checks.G5.title" }]
+    }
+  ]
+}
