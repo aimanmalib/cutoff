@@ -56,6 +56,29 @@ different from what the plan assumed. Decisions D22 to D25 in [`02-DECISIONS.md`
 - **Six decimals.** The Information System truncates longer coordinates to six decimals and pads shorter ones with zeros.
   Two vertices that become equal after truncation are a known rejection cause, so G4 checks rings after truncation.
 
+## Numbers on the size of the problem
+
+The README and the deck use these figures and no others for impact. They come from two Commission documents, read on
+16 December 2026 in the Council's public register; the pages are stored under [`docs/bukti/j6b/`](bukti/j6b/) and
+`tests/impact.test.ts` fails if a quote is not in them or if the README, its Malay version or the deck drops a figure.
+
+| Figure | What it counts | Document and page | Quote | Stored copy |
+|---|---|---|---|---|
+| 275,000 | Companies importing goods covered by the regulation (Commission estimate) | [COM(2026) 191, *Simplification review*](https://data.consilium.europa.eu/doc/document/ST-8943-2026-INIT/en/pdf), 4 May 2026, PDF p. 24 | “reduces the number of unique importing operators to 275 thousand” | `com-2026-191-petikan.txt` |
+| 42 | Shipments per business per year, average without samples | [Same report](https://data.consilium.europa.eu/doc/document/ST-8943-2026-INIT/en/pdf), PDF p. 24 | “businesses handle an average of 42 shipments per year (excluding samples)” | `com-2026-191-petikan.txt` |
+| EUR 60 billion | Yearly imports of wood, beef, cocoa, coffee, palm oil and soy (EUR 60,457 million, average of 2015–2019) | [SWD(2021) 326 part 1, *Impact assessment*](https://data.consilium.europa.eu/doc/document/ST-14151-2021-ADD-3/en/pdf), Table 5, PDF pp. 71–72 | “Totals (including wood) 60,457” | `swd-2021-326-petikan.txt` |
+
+How far they go:
+
+- **275,000** rests on the product scope in the draft Delegated Act of May 2026, not a count of companies registered in the
+  Information System. It covers importers only.
+- **42** is an average the Commission used for its cost model. It may not be multiplied by 275,000: one annual statement can cover
+  many shipments, and the two numbers describe different populations.
+- **EUR 60 billion** leaves out rubber, which the table does not list, and is older than the other two.
+- No official document we found says how many plot files are refused. The README therefore names what the Information System
+  refuses, with its rule (“If the commodity is not cattle and the user provided a value higher than 4ha then the system will raise
+  an error.”, Validation Rules), and gives no rate.
+
 ## Dates the app may show
 
 - Articles 3 to 13, 16 to 24, 26, 31 and 32 apply from **30 December 2026** (Art. 38(2), as amended).

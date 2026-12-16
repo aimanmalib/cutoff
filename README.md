@@ -28,9 +28,13 @@ show. Rovo, Teamwork Graph and the workflow rules are optional steps at the end.
 ## The problem
 
 From 30 December 2026 the EU Deforestation Regulation asks whoever places these goods on the EU market for the location of every plot
-they came from (micro and small operators follow on 30 June 2027). The files arrive from many suppliers, and the mistakes look small: a single point for a 6 ha farm, latitude and
-longitude swapped, an outline that crosses itself, coordinates rounded to five digits. Some are refused by the EU's Information
-System, others pass and describe the wrong land. Either way somebody finds out late, when the shipment should already be moving.
+they came from (micro and small operators follow on 30 June 2027). The Commission estimates that about **275,000 companies** import
+them, and that a business handles **42 shipments a year** on average. Six of the seven commodities alone came to about
+**EUR 60 billion** of imports a year ([figures, pages and limits](docs/SOURCES.md#numbers-on-the-size-of-the-problem)).
+
+The files arrive from many suppliers, and the mistakes look small: a single point for a 6 ha farm, latitude and
+longitude swapped, an outline that crosses itself, coordinates rounded to five digits. The EU's Information System refuses some of
+them, such as a point above 4 ha for anything but cattle. Others pass and describe the wrong land. Either way somebody finds out late, when the shipment should already be moving.
 
 ## What Cutoff does
 
@@ -117,7 +121,7 @@ npx forge install -e development # choose your Jira site
 
 ## Tests and results
 
-- `npx vitest run`: 439 tests in 33 files pass on 16 December 2026. They cover the engine, the forest pixel count, storage, decisions,
+- `npx vitest run`: 446 tests in 34 files pass on 16 December 2026. They cover the engine, the forest pixel count, storage, decisions,
   the sample data, the Rovo answers and MCP tools, the connector and the workflow rules.
 - `tests/emas/` holds one plot file for each way a file can fail, with the expected answer beside it.
 - Engine accuracy, measured by `node scripts/ukur-ketepatan.mjs` on seeded synthetic plots in 20 producing countries: 31 / 32 ways

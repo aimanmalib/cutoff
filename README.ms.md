@@ -23,6 +23,18 @@ salah, dan meletakkan satu keputusan pada work item penghantaran: `Evidence comp
 - **Dalam Jira (kira-kira 10 minit):** ikut [`docs/JUDGES.md`](docs/JUDGES.md). **Load sample** memberi lima penghantaran dan 40 plot
   rekaan, bersama keputusan yang patut anda lihat.
 
+## Masalahnya
+
+Mulai 30 Disember 2026, peraturan penebangan hutan EU (EUDR) meminta sesiapa yang meletakkan barangan ini di pasaran EU memberi lokasi
+setiap plot asalnya (pengendali mikro dan kecil menyusul pada 30 Jun 2027). Suruhanjaya Eropah menganggarkan kira-kira **275,000
+syarikat** mengimportnya, dan satu perniagaan mengendalikan purata **42 penghantaran setahun**. Enam daripada tujuh komoditi itu
+sahaja bernilai kira-kira **EUR 60 bilion** import setahun
+([angka, muka surat dan hadnya](docs/SOURCES.md#numbers-on-the-size-of-the-problem)).
+
+Fail datang dari ramai pembekal dan silapnya nampak kecil: satu titik untuk ladang 6 ha, latitud dan longitud tertukar, sempadan
+yang bersilang. Sistem Maklumat EU menolak sebahagiannya, contohnya titik melebihi 4 ha bagi komoditi selain lembu. Yang lain lulus
+tetapi menggambarkan tanah yang salah. Silap itu selalunya ditemui lewat, ketika barang sepatutnya sudah bergerak.
+
 ## Apa yang Cutoff buat
 
 1. **Menyemak fail.** Tampal atau muat naik GeoJSON (hingga 25 MB). Tiga belas semakan geometri berjalan dalam pelayar, setiap satu

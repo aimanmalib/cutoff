@@ -1,0 +1,214 @@
+Pages read on 16 December 2026 from https://data.consilium.europa.eu/doc/document/ST-14151-2021-ADD-3/en/pdf
+sha256 of the PDF: bffc62fe8a9cd86c1e1a3826a14f500708f9e882b8f9282962ff2d0043ef7940
+=====PDFPAGE 1
+
+14151/21 ADD 3
+
+ML/mb
+LIFE.3
+
+EN
+
+Council of the
+European Union
+Brussels, 19 November 2021
+(OR. en)
+14151/21
+ADD 3
+FORETS 78
+AGRI 566
+ENV 914
+CLIMA 399
+PROCIV 149
+JUR 653
+DEVGEN 210
+RELEX 997
+UD 284
+PROBA 53
+FAO 42
+SUSTDEV 162
+IA 185
+CODEC 1507
+Interinstitutional File:
+2021/0366(COD)
+
+
+COVER NOTE
+From:
+Secretary-General of the European Commission, signed by Ms Martine
+DEPREZ, Director
+date of receipt:
+18 November 2021
+To:
+Mr Jeppe TRANHOLM-MIKKELSEN, Secretary-General of the Council
+of the European Union
+No. Cion doc.:
+SWD(2021) 326 final PART 1/2
+Subject:
+COMMISSION STAFF WORKING DOCUMENT IMPACT
+ASSESSMENT minimising the risk of deforestation and forest
+degradation associated with products placed on the EU market
+Accompanying the document Proposal for a REGULATION OF THE
+EUROPEAN PARLIAMENT AND OF THE COUNCIL on the making
+available on the Union market as well as export from the Union of
+certain commodities and products associated with deforestation and
+forest degradation and repealing Regulation (EU) No 995/2010
+
+
+Delegations will find attached document SWD(2021) 326 final PART 1/2.
+
+Encl.: SWD(2021) 326 final PART 1/2
+
+=====PDFPAGE 71
+
+69
+There are very few studies providing information on one-off costs of setting up the
+EUTR due diligence system. One of them196 provides a range between EUR 5 000 and 90
+000 per operator, which is comparable with the values given for other due diligence
+processes197. This range provides a reasonable estimate of the costs that companies could
+incur to set up the due diligence system. The level of costs for a particular company will
+depend on the specific factors mentioned above.
+As regards recurrent costs of the due diligence system, the overall costs for importers of
+EUTR products is estimated as a range between 0.29 and 4.3% of the value of the
+imports (see SWD Fitness Check EUTR/FLEGT Regulation)198. This same percentages
+were applied to the value of imports for the relevant commodities to derive an estimate of
+due diligence costs for those importers of those commodities:
+Table 5 Estimate of annual costs of due diligence based on EUTR and value of imports. Import values
+extracted from Comext, average of 5 years (2015-2019)
+Commodity Value of
+imports
+(EUR
+million)
+
+Costs of DD
+lower
+estimate
+(EUR
+million)
+Costs of DD
+higher
+estimate
+(EUR
+million)
+Comments (HS codes
+included in the value of
+imports)
+Wood
+24,525
+71
+(0.29% of
+imports)
+1,071
+(4.3% of
+imports)
+Comext data for all HS
+codes in scope of EUTR.
+The percentages derived
+for lower and higher
+estimates are used for the
+other commodities
+
+
+
+
+
+Beef
+ 4,304
+ 12.5
+ 185.1
+HS0102, 0201, 0202,
+020610, 020622,
+020629, 4101, 4104 and
+4107
+Cocoa
+ 7,421
+ 21.5
+ 319.1
+HS1801 to 1806
+Coffee
+8,061
+23.4
+346.6
+HS0901
+Palm oil
+ 5,013
+ 14.5
+ 215.6
+HS120710, 1511,
+151321, 151329 and
+230660
+Soy
+11,133
+32.3
+478.7
+HS1201, 120810,1507
+and 2304
+
+196 Indufor (2016). Review of the EUTR. Avaliable at https://ec.europa.eu/environment/forests/eutr_report.htm
+197 The OECD study ‘Quantifying the Costs, Benefits and Risks of Due Diligence for Responsible Business: Conduct, Framework and
+Assessment Tool for Companies’(2016) estimates the one-off costs between EUR 3 150 and 205 000 for staff time, consultant fees
+and training and between EUR 36 000 and 90 000 for IT systems. The draft Impact Assessment for the legislative initiative on
+Sustainable Corporate Governance estimates up to EUR 31 500 of direct one-off costs per company to set up the due diligence
+system.
+198 For the sake of comparison, the draft Impact Assessment for the legislative initiative on Sustainable Corporate Governance
+estimates in EUR 7.6 billion the recurrent direct costs of due diligence for 223 000 high impact SMEs and large companies.
+Comparing this value with the estimate of the imports for such subset companies (calculated with Eurostat 2017 data by
+proportionally reducing on the basis of the number of companies the total imports of all EU companies in the relevant NACE codes)
+provides a value of 1.7% of total recurrent costs of due diligence expressed as a percentage of the value of imports, which is within
+the range of the estimates for the EUTR.
+
+=====PDFPAGE 72
+
+70
+Totals
+(excluding
+wood)
+35,932
+104.2
+ 1.545
+
+Totals
+(including
+wood)
+60,457
+175
+ 2,616
+
+
+The approach taken to estimate the costs of due diligence for operators presents a number
+of uncertainties and limitations:
+-
+It is based on EUTR due diligence which includes only due diligence obligations
+related to the laws of the country of origin. The deforestation-free definition is
+expected to add a new layer of costs to due diligence systems. This new layer, as
+argued in section 4.4, is expected to be simpler and therefore less costly.
+-
+The same EUTR ratio is applied across the board to all commodities on the basis
+of import value but it is likely that exercising due diligence for some commodities
+would be either easier or more complex than for wood. There will also be
+significant differences depending on the levels of risk of deforestation in sourcing
+countries;
+Although these elements introduce uncertainty in the calculations, they are considered
+the best estimate. This results in recurrent costs of between €175 million and €2,616
+million per year. Other attempts to estimate the costs of due diligence based on the
+number of operators for each commodity showed a very high variability due to the lack
+of reliable data, and were therefore discarded199.
+The above costs represent the direct costs of setting up and operating a due diligence
+system. In addition to those, operators may incur additional costs as a consequence of the
+results of the due diligence for specific supply chains, i.e. by implementing mitigation
+measures where necessary. These may entail for example changing suppliers, if risks of
+specific supply chains cannot be mitigated in a different way. Given that the need for
+such mitigation measures and the type of action taken are very context specific, it is not
+possible to quantify such costs.
+In addition, option 1 will entail costs of implementation and enforcement for Member
+States authorities, who, as in the case of EUTR, would be tasked with inspecting and
+ensuring that the operators have appropriate due diligence systems in place. The costs for
+authorities of EUTR was estimated on the basis of the data reported by Member States.
+The recent analysis on EUTR implementation published in 2019 using information from
+Biennial Reports published by Member States in the period 2017-2019 compares the
+human resources available for the implementation of the EUTR. Implementation
+resources are uneven across member states. In the EUTR Fitness Check, interviewees
+
+199 See section 8.2.3 of the study supporting this impact assessment: Study on EU forest policy. Impact assessment on demand-side
+measures to address deforestation.
+

@@ -1,9 +1,11 @@
 # NEXT — Cutoff
 
 ## MULA DI SINI
-- **Potongan seterusnya:** **J6b** — dua atau tiga angka impak dari dokumen rasmi → `docs/SOURCES.md` + README «The problem» EN/BM (had
-  Jum 18 Dis). Kemudian senarai syot J3 (`video/SHOTS.md`) + butir wakil sebelum Jum 18 Dis. Wakil terbuka: **R2h** (k-c7224b2d), **R3h** (k-b4fce3e2), **J2h**
+- **Potongan seterusnya:** **J3 langkah pertama** — senarai syot `video/SHOTS.md` (URL, keadaan, nama fail; termasuk Jira menahan CUT-4 ke
+  Done) + butir wakil, sebelum Jum 18 Dis. Wakil terbuka: **R2h** (k-c7224b2d), **R3h** (k-b4fce3e2), **J2h**
   (k-0d3e0943 / k-bbda87af / k-8e775d55), **H5r** selepas J2h (1). Banding juri rumah = `docs/juri/banding-1.md` (keluar repo dalam J5).
+- **Angka impak J6b (D63):** sumber tunggal = jadual `docs/SOURCES.md` § Numbers on the size of the problem; README EN/BM, dek (dan video J3,
+  teks hantar J7) memakai angka itu sahaja. Jangan darab 42 × 275,000; sebut «tanpa getah» bagi EUR 60 bilion. `tests/impact.test.ts` mengunci.
 - **Ketepatan enjin J6a (D61):** `node scripts/ukur-ketepatan.mjs` (`--semak` = basi?) → `docs/TEST-RESULTS.md` § Engine accuracy +
   `docs/bukti/j6a/ketepatan.json`; README EN/BM memetik tiga angka (`tests/ketepatan.test.ts`). **Ubah enjin / `config/rules.json` geometry /
   `tests/emas/` / `config/accuracy.json` = jalankan semula skrip + kemas angka README** (ujian merah jika lupa). Mutasi = `src/accuracy/mutations.ts`.

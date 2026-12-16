@@ -26,9 +26,9 @@
       "tajuk": "Every plot, from 30 December 2026",
       "kriteria": "Potential Impact",
       "poin": [
-        "Cocoa, coffee, palm oil, rubber, soya, wood and cattle entering the EU need the location of every plot they came from.",
-        "Those files come from many suppliers, and many are wrong: a point for a large plot, latitude and longitude swapped, outlines that cross, rounded digits.",
-        "Today someone finds out at declaration time. Cutoff finds out on the shipment's work item."
+        "About 275,000 companies import these goods; a business handles 42 shipments a year on average (European Commission, 2026).",
+        "Six of the seven commodities: about EUR 60 billion of EU imports a year (Commission, 2015–2019 average, without rubber).",
+        "The EU system refuses a 6 ha palm plot sent as a single point. Cutoff finds it first, on the shipment's work item."
       ],
       "gambar": "../video/assets/panel-disekat.png",
       "kapsyen": "A blocked palm oil shipment in the Cutoff panel"

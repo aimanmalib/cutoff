@@ -1,0 +1,180 @@
+Pages read on 16 December 2026 from https://data.consilium.europa.eu/doc/document/ST-8943-2026-INIT/en/pdf
+sha256 of the PDF: 99968804ef3012741457bdf2f1f8e88a1b4c946a261caccc234dfa98c0903810
+=====PDFPAGE 1
+8943/26
+TREE.1.A
+EN
+Council of the
+European Union
+Brussels, 6 May 2026
+(OR. en)
+8943/26
+ENV 459
+CLIMA 241
+FORETS 72
+AGRI 340
+RELEX 603
+Interinstitutional File:
+2025/0329 (COD)
+COVER NOTE
+From:
+Secretary-General of the European Commission, signed by Ms Martine
+DEPREZ, Director
+date of receipt:
+4 May 2026
+To:
+Ms Thérèse BLANCHET, Secretary-General of the Council of the
+European Union
+No. Cion doc.:
+COM(2026) 191 final
+Subject:
+REPORT FROM THE COMMISSION TO THE EUROPEAN
+PARLIAMENT AND THE COUNCIL Simplification review on the
+Regulation (EU) 2023/1115 on the making available on the Union
+market and the export from the Union of certain commodities and
+products associated with deforestation and forest degradation (EUDR)
+Delegations will find attached document COM(2026) 191 final.
+Encl.: COM(2026) 191 final
+
+=====PDFPAGE 22
+
+20
+5. Quantitative evaluation of simplification efforts
+Building upon the simplifications explained in Chapter 2 and 4, this chapter presents an
+economic quantification of the recurrent annual compliance costs for operators and traders
+(Section 5.1) and the associated annual environmental benefits (Section 5.2) of the EUDR.
+This provides a consistent basis for comparison on an annual basis.
+5.1 Economic quantification of administrative burden
+Taken together, the legislative and non-legislative simplification measures described in the
+preceding chapters are estimated to reduce annual compliance costs for companies subject
+to EUDR obligations by approximately 75% - from estimated EUR 8.1 billion per year
+under the Regulation as it entered into force in 2023 to EUR 2.0 billion per year once all
+simplification measures are accounted for (40).
+This significant decrease is driven by a combination of targeted adjustments that
+collectively simplify the regulatory framework. Quantified past cost-saving measures
+include the risk classification exercise (May 2025), under which more countries are
+classified as “low-risk” than anticipated in the initial impact assessment, the possibility of
+annual submission of due diligence statements (clarification in FAQs and Guidance
+documents of April 2025) and the simplified regime for micro or small primary operators
+(2025 EUDR revision).
+The quantification also captures the latest simplifications published together with this
+Report. The proposed changes in the draft Delegated Act published for public feedback,
+such as the inclusion of downstream palm oil products and the removal of leather, and
+horizontal exemptions are considered. In addition, further cost reductions arise from a
+clearer interpretation of how due diligence is verified, as well as from interpreting the
+collection of identifiers or reference numbers as a passive obligation for downstream
+actors.
+An overview of the savings at each step is presented in Figure 2. In total, the largest cost
+reductions are driven by the introduction of the simplified regime and EUDR scope
+changes. The former is particularly impactful due to the large number of micro and small
+primary producers. While cost savings for large downstream operators are significant at
+individual operator level, their contribution to total EUDR compliance cost reductions
+remains more limited due to their relatively small share in the overall operator population.
+
+(40) This quantification captures recurring annual operational compliance costs but does not include capital
+expenditures related to system development.
+
+=====PDFPAGE 23
+
+21
+Figure 21: Breakdown of cost savings since entry into force in June 2023, by simplification
+packages introduced between April 2025 and April 2026, in billion per year
+
+
+Methodology for the economic quantification
+The methodology (41) applied the standard cost estimation approach, calculating annual
+recurrent costs by multiplying the number of operators and traders subject to the EUDR
+with a fixed average cost per actor.
+The recurrent costs include, in line with the definition in the initial impact assessment, the
+costs of employees dedicated for the task, maintenance of systems, and costs related to the
+collation, aggregation and analysis of the data, including in some cases professional
+services for third party audit costs and surveys.
+The computations build on the economic quantifications from the initial impact
+assessment, but the baseline has been extended to capture actor segments previously
+omitted. Compliance cost calculations now cover all importing operators, replacing the
+initial assumption that only half of them incur additional due diligence costs. Downstream
+operators, traders, and domestic producers are also included, reflecting recurring
+compliance costs that were previously excluded due to data gaps or assumptions of
+negligible impact.
+For importing and downstream operators, medium and large domestic primary producers
+and traders, the same unitary due diligence cost estimates from the initial impact
+assessment are applied. That assessment assumed a compliance cost per company of EUR
+1,000 for the low range, EUR 10,000 for the central range, and EUR 15,000 for the high
+range when sourcing from standard or high-risk countries. This analysis focuses on the
+central value of EUR 10,000 per company. An operator sourcing from low-risk countries
+is assumed to incur half of the standard cost. For micro or small primary operators, due
+
+(41) This methodology builds upon the “Assessment of environmental reporting and the potential for
+simplification” study commissioned by the Commission and expected to be published in late 2026. The
+computational steps are updated to include the simplifications presented in the Delegated Act, FAQ and
+Guidance published together with this Report.
+0
+2
+4
+6
+8
+10
+June '23
+Annual submission of DDS
+Benchmarking
+Simplified regime for MSPOs
+Downstream obligations
+Horizontal exemptions Annex I
+Modified products scope
+Other
+Post April '26
+Billions
+
+=====PDFPAGE 24
+
+22
+diligence costs are assumed at EUR 500 per operator per year, reflecting their lower
+expenses for supply chain tracing and compliance documentation.
+A 10.7% reduction in per-operator cost is introduced following the simplifications outlined
+in the April 2025 FAQs and Guidance documents, most notably the possibility to cover
+multiple shipments or batches under a single annual due diligence statement. This estimate
+is based on the assumption that reporting costs account for approximately 11% of total due
+diligence costs (42), combined with data on shipment frequency indicating that businesses
+handle an average of 42 shipments per year (excluding samples).
+To capture the effect of the risk classification exercise in May 2025, where more countries
+are classified as “low-risk”, a larger portion, 51% instead of 20% previously, of the
+importing operator base is assigned half of the standard compliance cost.
+To quantify the simplifications introduced by the December 2025 amendment, the per-
+operator cost for micro or small primary operators is significantly reduced, as the
+obligation to regularly submit due diligence statements is replaced by a one-off declaration
+that may be updated in the event of major changes. For these calculations, it is assumed
+that the statement is updated on average once every 20 years, reducing the annual recurring
+cost by 95%. Similarly, downstream operators and traders, who no longer need to pass on
+reference numbers, are assumed to incur only 5% of their initial compliance costs to
+passively collect and store the reference numbers received from upstream operator.
+Changes in product scope, both from the 2025 amendment and the 2026 draft Delegated
+Act, are incorporated by adjusting the size of the importing operator population based on
+the number of unique operators for all EUDR-relevant products, as derived from the
+Directorate-General for Taxation and Customs Union’s Surveillance database. Starting
+from an estimated 352 thousand operators, excluding books, leather, and retreaded tyres,
+and including derived palm oil products, coffee, and frozen cattle tongues, reduces the
+number of unique importing operators to 275 thousand. fFollowing the updated Guidance
+and FAQ documents, further reductions in costs for downstream operators and traders are
+applied, reflecting the pragmatic approach on how due diligence is verified, as well as from
+the collection of identifiers or reference numbers clearly being a passive obligation for
+downstream actors. Additionally, a 6.8% reduction in costs is applied to reflect horizontal
+simplifications introduced in the draft Delegated Act. This reduction is primarily driven
+by exemptions for waste and used products (4.6%), followed by packaging materials
+(1.95%), while bamboo-related products account for a smaller share (0.25%) and samples
+have a negligible impact (0.004%). The share of waste and used products was estimated
+using proxy indicators, typically inferred from other product categories for which data was
+available via import values associated with specific CN codes. The value of samples was
+derived from customs trade data by applying a €150 threshold to identify low-value
+shipments as samples. Bamboo-related exemptions were calculated using CN codes that
+enabled a clear distinction between bamboo and wood products. Lastly, savings related to
+packaging materials were estimated based on relevant CN codes covering items such as
+wooden packing cases, crates, pallets, casks, barrels, cartons, and boxes. The analysis does
+not cover broader enforcement or implementation costs annually incurred by public
+authorities in EU Member States in relation to the Regulation as a whole. These costs,
+estimated in the original impact assessment at around EUR 18 million per year, are
+expected to vary only marginally and, given that they are approximately two orders of
+magnitude smaller than the estimated recurrent compliance costs for operators and traders,
+are not expected to affect the overall proportionality of the Regulation. The same applies
+
+(42) European Commission (2020) Study on due diligence requirements through the supply chain
+
