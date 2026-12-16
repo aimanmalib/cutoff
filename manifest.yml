@@ -152,24 +152,6 @@ modules:
           type: boolean
           required: false
           description: True only after the user has seen the task list and agreed to create it.
-  # Development only (docs/P0.md §3–5, PELAN C5h): JRC tile probe, SQL spike, payload-size probe, H4 screening timer. Removed before any production deploy (J2).
-  webtrigger:
-    - key: cutoff-p0-probe
-      function: p0-probe
-      response:
-        type: dynamic
-    - key: cutoff-p0-sql
-      function: p0-sql
-      response:
-        type: dynamic
-    - key: cutoff-p0-payload
-      function: p0-payload
-      response:
-        type: dynamic
-    - key: cutoff-p0-screen
-      function: p0-screen
-      response:
-        type: dynamic
   # Forge SQL schema (src/storage/schema.ts) on install and upgrade (docs/02-DECISIONS.md D18).
   trigger:
     - key: cutoff-sql-migrate
@@ -183,14 +165,6 @@ modules:
   function:
     - key: resolver
       handler: index.resolver
-    - key: p0-probe
-      handler: index.p0Probe
-    - key: p0-sql
-      handler: index.p0Sql
-    - key: p0-payload
-      handler: index.p0Payload
-    - key: p0-screen
-      handler: index.p0Screen
     - key: sql-migrate
       handler: index.migrateOnLifecycle
     - key: graph-connection
