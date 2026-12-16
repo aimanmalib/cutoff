@@ -84,7 +84,8 @@ export function Results({ kit, result, text, run }: { kit: Kit; result: Result; 
   const { decision, report, screening } = result;
   const outlines = outlinesOf(text);
   return (
-    <section aria-labelledby="answer" data-decision={decision.outcome}>
+    // The stamp lands from a larger size: clipped at the screen edge on a narrow screen, so the page never widens.
+    <section aria-labelledby="answer" data-decision={decision.outcome} className="max-lg:-mx-5 max-lg:overflow-x-clip max-lg:px-5">
       <h2 id="answer" className="text-sm font-semibold text-muted-foreground">
         {t("check.answer")}
       </h2>

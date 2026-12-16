@@ -17,6 +17,7 @@ const config = json("kit.config.json");
 const examples = json("data/try.json").examples;
 const settle = json("data/world.json").motion.totalMs + 800; // the count and the stamp
 const PLAYER_MS = 30_000;
+const SHOT_MS = 120_000; // a full page with the player in it is slow on a busy machine
 const token = file("deploy/preview.token").trim();
 const texts = Object.fromEntries(config.locales.map((lang) => [lang, json(`messages/${lang}.json`)]));
 
@@ -45,7 +46,7 @@ for (const target of targets) {
       const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       check(wide <= 0, at(`${what}: ${wide} px wider than the screen`));
     };
-    const shot = (name, fullPage = false) => page.screenshot({ path: join(out, `${name}-${target.name}-${lang}.png`), fullPage });
+    const shot = (name, fullPage = false) => page.screenshot({ timeout: SHOT_MS, path: join(out, `${name}-${target.name}-${lang}.png`), fullPage });
 
     // Failure text must not carry the token, so this first visit reports without the URL.
     await page.goto(`${base}/?${config.site.previewParam}=${token}`, { waitUntil: "load" }).catch(() => {

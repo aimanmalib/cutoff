@@ -1,10 +1,12 @@
 # NEXT — Cutoff
 
 ## MULA DI SINI
-- **Potongan seterusnya: C13h** — deploy laman `v0.2.0` (pratonton; `df -h /` dahulu; `cd site && bash deploy/deploy.sh v0.2.0`),
-  WebKit iPhone 13 pratonton tanpa limpahan, `~/bin/meta-awam https://cutoff.sasateguh.com/` rc 0. R1 hanya bila muat sebelum
-  beku Kha 17 Dis 08:00 MYT. Video `/` (D50): URL YouTube SUDAH ADA (`docs/bukti/youtube.txt`, Unlisted) → isi `site/kit.config.json` `video` (pemain
-  `components/kit/video.tsx`, `lib/video.ts`); kosong = poster `public/video/poster.jpg` + nota.
+- **Potongan seterusnya: R1** (`jira:workflowValidator`, PELAN) hanya jika siap sebelum beku Kha 17 Dis 08:00 MYT; jika tidak = tandakan potong
+  dengan angka dan buat **J2** (production + tapak kedua, sasaran Jum 18 Dis).
+- **Laman C13h ✅ (D53):** v0.2.2 hidup di belakang pratonton, video = `site/kit.config.json` `video` (J3 menukar URL + `public/video/poster.jpg`).
+  Selepas SETIAP deploy laman: `~/ops/autopilot/bin/ujian-pelayar.sh node site/scripts/check-preview.mjs https://cutoff.sasateguh.com <folder>`
+  (latar; hos sibuk ≤ 20 min). JANGAN `--rollback` ke v0.2.0 sebelum `publicAt` (membocorkan isi laman). Halaman baharu dalam `app/(site)`
+  mesti bermula `if (await isWaiting()) return null;` (ujian statik).
 - **Laman C13 ✅ (D49):** `/` (`app/(site)/page.tsx`), `/try` (`components/check/{checker,results,plot-map,texts,verdict-mark}`,
   `lib/engine.ts`), `/judges` (`components/judges/guide.tsx` atas `site/content/judges.md`), `/deck` (`app/deck/route.ts`, 404
   semasa menunggu). Enjin laman = `src/site/bundle.ts` → `node scripts/jana-laman.mjs` (bundle, `forest-tile.bin`, borders,
@@ -59,8 +61,8 @@
 - **Halaman C6 (D38):** `static/page/` (React + ADS, + «Save plot set» C7) · resolver `screen` = `src/page-api.ts` · `npm run pratonton` →
   `http://127.0.0.1:4320/?lang=ms&theme=dark&wms=down` · e2e `npm run e2e` (melalui `~/ops/autopilot/bin/ujian-pelayar.sh`;
   `C6_BUKTI_DIR=<folder>` menyimpan tangkapan). Belum di-deploy ke Forge: `bash scripts/forge-deploy.sh development` bila perlu.
-- **Laman HIDUP (W1h, D37):** `https://cutoff.sasateguh.com` v0.1.0, mod menunggu sehingga `site.publicAt`. Deploy seterusnya
-  `cd site && bash deploy/deploy.sh v0.1.1` (`df -h /` dahulu; tree bersih). Pautan pratonton = `?preview=$(cat site/deploy/preview.token)`
+- **Laman HIDUP (W1h, D37):** `https://cutoff.sasateguh.com` mod menunggu sehingga `site.publicAt`. Deploy seterusnya
+  `cd site && bash deploy/deploy.sh vX.Y.Z` (`df -h /` dahulu; tree bersih). Pautan pratonton = `?preview=$(cat site/deploy/preview.token)`
   — jangan cetak/salin token. Semakan selepas suis = kerja barisan **#7553** (`scripts/semak-selepas-suis.sh`); J8 membaca hasilnya.
 - Langkah pertama: `date -u`; `python3 ~/kit-pemenang/alat/cari.py giliran 2026-codegeist-2026 --fasa bina`; `df -h /`.
 - **Laman = dedah lewat (D35):** `site.publicAt` dalam `site/kit.config.json`; proksi menanda `x-cutoff-gate`, susun atur memaparkan

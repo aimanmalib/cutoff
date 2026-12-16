@@ -46,3 +46,30 @@ test("floor: end states of the checker at 320 px (answer, opened source, error)"
   await expectFloor(page);
   log.expectClean();
 });
+
+test("floor: the stamp landing never widens the page at 320 px (measured on every frame)", async ({ page }) => {
+  await page.setViewportSize(NARROW);
+  await page.addInitScript(() => {
+    const w = window as unknown as { widest: number };
+    w.widest = 0;
+    const look = () => {
+      const root = document.documentElement;
+      if (root) w.widest = Math.max(w.widest, root.scrollWidth - root.clientWidth);
+      requestAnimationFrame(look);
+    };
+    look();
+  });
+  const widest = () => page.evaluate(() => (window as unknown as { widest: number }).widest);
+  await page.goto("/");
+  await expect(page.locator("[data-testid=world] [data-stamp]")).toBeVisible();
+  await page.waitForTimeout(1000);
+  expect(await widest(), "home").toBe(0);
+  await page.goto("/try");
+  for (const id of Object.keys(en.check.example)) {
+    await page.getByText(en.check.example[id], { exact: true }).click();
+    await page.getByRole("button", { name: en.check.run }).click();
+    await expect(page.locator("[data-decision] [data-stamp]")).toBeVisible();
+    await page.waitForTimeout(700);
+  }
+  expect(await widest(), "checker").toBe(0);
+});

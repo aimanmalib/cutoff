@@ -1,0 +1,17 @@
+# C13h — cutoff.sasateguh.com v0.2.1, 16 Dec 2026 09:40 UTC
+site     : https://cutoff.sasateguh.com
+recorded : v0.2.1   previous: v0.2.0
+running  : cutoff-web:v0.2.1 (healthy)
+answers  : 200
+## meta-awam
+LULUS https://cutoff.sasateguh.com/  (og:image 64 KB)
+rc=0
+## Public (waiting) responses: matches of closed-site text in HTML and in RSC data, must be 0
+/ [X-A: 1] 200 closed=0
+/ [RSC: 1] 200 closed=0
+/try [X-A: 1] 200 closed=0
+/try [RSC: 1] 200 closed=0
+/judges [X-A: 1] 200 closed=0
+/judges [RSC: 1] 200 closed=0
+/deck 404
+## scripts/check-preview.mjs (Chromium 1440, WebKit iPhone 13 + 320 px, EN + BM)

@@ -33,7 +33,7 @@ export function WorldFigure() {
   }, []);
 
   return (
-    <figure data-testid="world" data-done={done}>
+    <figure data-testid="world" data-done={done} className="max-lg:-mx-5 max-lg:overflow-x-clip max-lg:px-5">
       {/* eslint-disable-next-line @next/next/no-img-element -- a generated SVG with its own animation; next/image would rasterise nothing and add a loader */}
       <img
         src={world.asset}
