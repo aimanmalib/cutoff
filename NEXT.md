@@ -1,7 +1,7 @@
 # NEXT — Cutoff
 
 ## MULA DI SINI
-- **Potongan seterusnya:** deploy laman **v0.2.7** (JUDGES «Enable tools» belum hidup di v0.2.6). **J7b** tangga bonus = Isn 21 Dis 12:00 MYT.
+- **Potongan seterusnya:** baris wakil yang tiba (laman **v0.2.7** hidup, D72). **J7b** tangga bonus = Isn 21 Dis 12:00 MYT.
   Wakil terbuka: **J3** tangkapan (k-dbd25869), **R2h** (k-c7224b2d), **J2h (1)** + **H5r** (k-0d3e0943), **R3k** klien MCP luar (k-040caed7),
   **H1r** larian juri kedua (k-c9dca685, had Jum 18 Dis 20:00 MYT). **Contoh di `one-atlas-asus` tiada set plot** sehingga k-0d3e0943 langkah 1.
 - **Teks hantar J7 ✅ (D70):** `docs/SUBMISSION.md` = satu `##` setiap medan borang (tertib borang; isi di bawah tajuk sahaja). Ubah pautan pasang /
@@ -43,7 +43,7 @@
   CUT-4=blocked` sebaik contoh dimuat (PELAN C9h a2; `atlassian.env`).
 - **Forge CLI perlu Node ≥ 22.23.4:** `nvm use 22.23.5` (`nvm use 22` boleh memilih 22.23.1 → «Unsupported Node.js version»).
   `forge-deploy.sh` menuntut tree bersih: tulis log bukti ke luar repo dahulu.
-- **Laman C13h ✅ (D53, D54):** v0.2.6 (J2h 2, D67) hidup di belakang pratonton, video = `site/kit.config.json` `video` (J3 menukar URL + `public/video/poster.jpg`).
+- **Laman C13h ✅ (D53, D54):** v0.2.7 (J2h 2b, D72) hidup di belakang pratonton, video = `site/kit.config.json` `video` (J3 menukar URL + `public/video/poster.jpg`).
   Selepas SETIAP deploy laman: `~/ops/autopilot/bin/ujian-pelayar.sh node site/scripts/check-preview.mjs https://cutoff.sasateguh.com <folder>`
   (latar; hos sibuk ≤ 20 min). (imbasan awam sahaja, 2 s: tambah `waiting`). JANGAN undur ke v0.2.0–v0.2.3 sebelum `publicAt`
   (skripnya membocorkan isi laman). Komponen klien tidak boleh mengimport `kit.config.json` / `messages/` / `data/try.json`: hantar sebagai prop. Halaman baharu dalam `app/(site)`
