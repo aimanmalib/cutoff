@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 
 // A small renderer for docs/JUDGES.md (copied to content/judges.md by scripts/jana-laman.mjs): headings, paragraphs,
 // ordered and unordered lists, tables, **bold**, *italic*, `code`, [links](url). HTML comments are dropped, except the
-// install-link marker, which becomes `install`.
+// install-link region (`<!-- install-link -->[link](url)<!-- /install-link -->`, or the bare opening marker), which becomes
+// `install`, so the site shows the link from kit.config.json while the repository copy stays readable on its own.
 
 type Block =
   | { kind: "h"; level: number; text: string }
@@ -10,7 +11,7 @@ type Block =
   | { kind: "ol" | "ul"; items: string[] }
   | { kind: "table"; head: string[]; rows: string[][] };
 
-const INSTALL = /<!--\s*install-link[^>]*-->/;
+const INSTALL = /<!--\s*install-link\b[^>]*-->(?:[^<]*?<!--\s*\/install-link\s*-->)?/;
 const COMMENT = /<!--[\s\S]*?-->/g;
 
 export function parseGuide(md: string): Block[] {
