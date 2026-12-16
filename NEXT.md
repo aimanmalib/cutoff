@@ -1,12 +1,19 @@
 # NEXT — Cutoff
 
 ## MULA DI SINI
-- **Potongan seterusnya:** R2 HANYA jika siap sebelum beku Kha 17 Dis 00:00 UTC; jika tidak = R2, R3 potong dengan angka (PRD §13).
-  Wakil ditutup → **J2h** (PELAN): k-0d3e0943 → `forge uninstall` dev + `forge install -e production` di `one-atlas-asus`; k-bbda87af (pautan
-  Sharing, baris `cutoff` dalam `~/ops/codegeist/pautan-pasang.txt`) → `site/kit.config.json` `install` + `install-link` JUDGES → laman v0.2.6;
-  k-8e775d55 (H1 di `sasateguh-dev`) → `docs/bukti/h1/` + H2/H5 dalam `docs/TEST-RESULTS.md`.
+- **Potongan seterusnya:** R3 HANYA jika siap sebelum beku Kha 17 Dis 00:00 UTC; jika tidak = R3 potong dengan angka (PRD §13).
+  Wakil ditutup → **R2h** (k-c7224b2d: `docs/bukti/r2/` + `forge logs -e development --since 2d -n 2000 | grep graph.related`) dan **J2h** (PELAN):
+  (0) `CUTOFF_J2=1 bash scripts/forge-deploy.sh production --approve MAJOR_VERSION_RULE` SEBELUM H1 (production 2.0.0 tiada R2);
+  k-0d3e0943 → `forge uninstall` dev + `forge install -e production` di `one-atlas-asus`; k-bbda87af (pautan Sharing, baris `cutoff` dalam
+  `~/ops/codegeist/pautan-pasang.txt`) → `site/kit.config.json` `install` + `install-link` JUDGES → laman v0.2.6; k-8e775d55 (H1 di `sasateguh-dev`)
+  → `docs/bukti/h1/` + H2/H5 dalam `docs/TEST-RESULTS.md`.
+- **Related work R2 (D57):** `src/graph/related.ts` (curated query `jiraWorkItemHierarchy`, satu alias setiap kumpulan) + `static/panel/src/RelatedWork.tsx`;
+  config `rules.json` → `graph.related`; teks `locales/*` → `panel.related`; resolver `shipment.related`; pratonton `src/preview/fake-twg.ts`.
+  POST TWG menolak token API: pertanyaan hanya hidup melalui pengguna Forge. Ubah pertanyaan = sahkan atas SDL
+  `curl …/gateway/api/graphql/twg/schema` + `GRAPHQL_FROM=<package.json ber-graphql> node docs/bukti/r2/sahkan-skema.mjs <sdl> <query>`.
+  Dev **6.0.0** di `one-atlas-asus` (skrin «Allow access» skop baharu dijangka semasa wakil k-0d3e0943).
 - **Production J2 (D56):** 2.0.0 = 7b6ddf8 (tag `forge-production-kini`). Satu tapak = satu persekitaran: `sasateguh-dev` kini TIADA Cutoff
-  (menunggu H1 melalui pautan), `one-atlas-asus` = dev 5. Webtrigger P0 tiada lagi (`tests/manifest-production.test.ts`); ukur semula
+  (menunggu H1 melalui pautan), `one-atlas-asus` = dev 6 (D57). Webtrigger P0 tiada lagi (`tests/manifest-production.test.ts`); ukur semula
   H4 = pulihkan blok dari `git show 41608fe:manifest.yml` dalam cawangan sementara, deploy dev sahaja.
 - **Peraturan aliran kerja R1 ✅ (D55):** `src/workflow/gate.ts` + `rules.json` → `workflow.gates` (kunci = kunci modul manifest) + teks
   `locales/*` → `workflow`. Ukur hidup: `node scripts/ukur-peraturan.mjs <tapak>` (projek sementara) atau `… CUT CUT-1=complete CUT-3=review
