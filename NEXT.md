@@ -30,8 +30,11 @@
 - **Gerbang teras C10 ✅ (13 Dis, D44):** Forge dev **versi 4** (skop major) di `one-atlas-asus` + `sasateguh-dev`, migrasi 9/9,
   bukti `docs/bukti/c10/`. Entri `masuk` + repo `~/cutoff`, tiga trek Cutoff, legasi tiga ciptaan, `hantar.json` `repo` = `~/cutoff`.
   H3 ✅. H2 hidup = wakil k-0d3e0943.
-- **`semak_hantar.py 2026-codegeist-2026 --repo ~/cutoff` (13 Dis 14:37 UTC):** GAGAL 3 — `video:youtube` (URL kini ada: semak semula) + `repo:readme` / `repo:gilap readme` (README = J5). AMARAN `P13-luput` atas `periodEnd` contoh =
-  positif palsu (D44 f). `entri.py status` menjana semula `SYARAT.md` entri — semak diff dan pulihkan bila menjalankannya lagi.
+- **README + gerbang hantar (16 Dis, D52):** `README.md` (EN) + `README.ms.md`, fail komuniti, `docs/readme/*.png` (potongan `video/assets/`).
+  Setiap potongan kini melalui `semak_hantar`: jalankan `bash ~/hackathon/scripts/gerbang-hantar.sh 2026-codegeist-2026` dari `~/cutoff`
+  SEBELUM SIAP. GAGAL dek Linkproof = kerja #8241. Ubah bilangan ujian / video akhir (J3: URL + tempoh) / R1 siap = kemas kedua-dua README
+  + langkah pertama slaid «What's next» (`deck/kandungan.json`). AMARAN `P13-luput` atas `periodEnd` contoh = positif palsu (D44 f).
+  `entri.py status` menjana semula `SYARAT.md` entri — semak diff dan pulihkan.
 - **Pakej juri J1 (D43):** dek `deck/kandungan.json` + `deck/tema.css` → `python3 -P -E ~/hackathon/pakej dek ~/cutoff` →
   `docs/deck.pdf` + `deck/JANA.json` (semak: `python3 -P -E ~/hackathon/pakej/dek/semak.py ~/cutoff deck/kandungan.json`).
   Video: `video/skrip.json` (suara) + `video/filem.json` (masa) + `video/index.tmpl` (babak) → `pakej video suara|bina --semak-sahaja`

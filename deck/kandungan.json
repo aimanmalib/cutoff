@@ -84,7 +84,7 @@
       "tajuk": "How it is built",
       "kriteria": "Technological Implementation",
       "poin": [
-        "Forge Custom UI in React with the Atlassian Design System: a project page, a work item panel and an admin page.",
+        "Forge Custom UI in React with the Atlassian Design System: a Cutoff page, a work item panel and an admin page.",
         "One engine in plain TypeScript runs in the app and on the demo site. Every threshold lives in config, not in code.",
         "Plot sets in Forge SQL. The only outside call is the JRC map service; nothing else leaves Atlassian."
       ]
@@ -151,6 +151,30 @@
       ],
       "gambar": "../video/assets/contoh-dimuat.png",
       "kapsyen": "The sample loaded in project CUT"
+    },
+    {
+      "jenis": "seterusnya",
+      "tajuk": "What's next",
+      "kriteria": "Potential Impact",
+      "langkah": [
+        {
+          "nama": "Hold the transition",
+          "buka": "A workflow rule an admin can switch on: a shipment with a Blocked decision cannot move to Done."
+        },
+        {
+          "nama": "Suppliers send their own files",
+          "buka": "A request form in Jira Service Management, so the plot file arrives checked instead of by email."
+        },
+        {
+          "nama": "Check plots from other agents",
+          "buka": "The geometry checks as a tool other agents can call, with the same answers as the panel."
+        }
+      ],
+      "had_tajuk": "What stays the same",
+      "had": [
+        "The user uploads the files to the EU Information System; Cutoff never does.",
+        "The forest map stays a signal for a named reviewer, not a compliance decision."
+      ]
     }
   ]
 }

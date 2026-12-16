@@ -1,0 +1,25 @@
+name: Wrong result or broken screen
+description: A check, a decision or a forest share looks wrong, or a screen does not work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please use made-up coordinates. Do not post a real farm's plot file here.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did you see it?
+      options: [Cutoff page, Work item panel, Export, Admin page, Rovo agent, Teamwork Graph, Demo site]
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did Cutoff say, and what should it say?
+    validations:
+      required: true
+  - type: textarea
+    id: geojson
+    attributes:
+      label: A small GeoJSON that shows it
+      render: json

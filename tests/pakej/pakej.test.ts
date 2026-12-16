@@ -23,6 +23,14 @@ describe('judge package records', () => {
     for (const s of k.slaid.filter((x) => x.gambar)) expect(s.gambar).toMatch(/^\.\.\/video\/assets\/[\w-]+\.png$/);
   });
 
+  it('the deck says what comes next: at least three steps, each with what it opens', () => {
+    const { slaid } = json<{ slaid: { jenis: string; langkah?: { nama: string; buka: string }[] }[] }>('deck/kandungan.json');
+    const next = slaid.filter((s) => s.jenis === 'seterusnya');
+    expect(next).toHaveLength(1);
+    expect(next[0]!.langkah!.length).toBeGreaterThanOrEqual(3);
+    for (const step of next[0]!.langkah!) expect(step.nama && step.buka).toBeTruthy();
+  });
+
   it('video/JANA.json passed its own measurement with the owner voice, under the event limit', () => {
     const v = json<{ enjin: string; ukur: { tempoh_video: number; lulus: boolean }; suara: { penjana: string; baris: { id: string }[] } }>('video/JANA.json');
     expect(v.enjin).toBe('pakej-juri');

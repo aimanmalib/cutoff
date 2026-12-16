@@ -13,7 +13,7 @@ const at = (f: string) => new URL(`../${f}`, import.meta.url);
 describe('demo site /try (site/data/try.json)', () => {
   it('is not stale: the generator reproduces every committed file byte for byte', () => {
     for (const [file, bytes] of buildSite()) expect(readFileSync(at(file)).equals(bytes), file).toBe(true);
-  });
+  }, 60_000); // regenerates every site file; 5 s is too short on a busy machine
 
   it('prints the numbers the source modules give for each example', () => {
     const bits = new Uint8Array(readFileSync(at('site/public/engine/forest-tile.bin')));

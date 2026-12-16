@@ -1,0 +1,66 @@
+<p align="center"><img src="docs/readme/logo.png" width="112" height="112" alt="Logo Cutoff: empat piksel peta, satu daripadanya jingga"></p>
+
+<h1 align="center">Cutoff</h1>
+
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-181818" alt="Lesen: MIT"></a> <img src="https://img.shields.io/badge/Atlassian%20Forge-Jira%20app-181818" alt="App Jira Atlassian Forge"> <img src="https://img.shields.io/badge/Codegeist%202026-Apps%20for%20Specialized%20Industries-ff2f00" alt="Codegeist 2026: Apps for Specialized Industries"></p>
+
+<p align="center"><b>Check the plot files behind an EU-bound commodity shipment, in Jira.</b> · <i>Semak fail plot di sebalik penghantaran komoditi ke EU, dalam Jira.</i><br>
+<a href="https://cutoff.sasateguh.com"><b>demo hidup</b></a> · <a href="https://youtu.be/nt3F-qoWxM8">▶︎ video, 76 s</a> · <a href="docs/JUDGES.md">panduan juri (EN)</a> · <a href="docs/deck.pdf">slaid (PDF)</a> · <a href="README.md">English</a><br>
+Dibina di Malaysia oleh <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
+
+Saringan satu plot 5 ha dengan peta hutan 2020 mengambil 1.2 s (p95 bagi 20 plot, dijalankan dalam Forge), dan 40 ms dari cache.
+
+<p align="center"><img src="docs/readme/forest-check.png" width="860" alt="Keputusan Cutoff bagi fail plot yang ditampal: 29 % plot itu hutan pada 31 Disember 2020, dilukis di atas piksel hutan, dengan keputusan Needs review"></p>
+
+Cutoff ialah app Jira untuk pasukan yang menghantar koko, kopi, minyak sawit, getah, soya, kayu atau produk lembu ke EU, dibina untuk
+**Codegeist 2026** (kategori Apps for Specialized Industries). Ia membaca koordinat plot yang dihantar pembekal, memberitahu apa yang
+salah, dan meletakkan satu keputusan pada work item penghantaran: `Evidence complete`, `Needs review` atau `Blocked`.
+
+## Cuba sendiri
+
+- **Dalam pelayar (2 minit):** buka [cutoff.sasateguh.com/try](https://cutoff.sasateguh.com/try), tukar bahasa ke BM, pilih satu contoh dan semak.
+  Enjinnya sama dengan app. Tiada log masuk, tiada fail dimuat naik.
+- **Dalam Jira (kira-kira 10 minit):** ikut [`docs/JUDGES.md`](docs/JUDGES.md). **Load sample** memberi lima penghantaran dan 40 plot
+  rekaan, bersama keputusan yang patut anda lihat.
+
+## Apa yang Cutoff buat
+
+1. **Menyemak fail.** Tampal atau muat naik GeoJSON (hingga 25 MB). Tiga belas semakan geometri berjalan dalam pelayar, setiap satu
+   dengan sebab, cara membaiki dan petikan peraturannya.
+2. **Melihat peta hutan.** Bagi setiap plot yang geometrinya boleh dipakai, Cutoff membaca peta JRC Global Forest Cover 2020 pada kira-kira
+   10 m setiap piksel dan mengira piksel hutan di dalam sempadan plot.
+3. **Memberi keputusan pada work item.** Panel Cutoff menunjukkan satu keputusan, setiap sebabnya, dan siapa perlu bertindak.
+4. **Menukar sebab menjadi kerja.** **Create follow-up tasks** menyenaraikan sub-tugasan dahulu dan menciptanya selepas anda sahkan.
+5. **Mengeksport fail bersih.** Satu fail GeoJSON bagi setiap negara pengeluaran dan satu ringkasan bukti untuk dicetak.
+
+Ada juga ejen Rovo, penyambung Teamwork Graph yang dihidupkan oleh admin organisasi, dan halaman tetapan. Semua skrin ada dalam
+Bahasa Inggeris dan Bahasa Melayu.
+
+<p align="center"><img src="docs/readme/panel-blocked.png" width="560" alt="Panel Cutoff pada penghantaran minyak sawit: Blocked, kerana satu titik mengisytihar 6 ha dan sempadan satu plot lain bersilang"></p>
+
+## Jalankan dari kod sumber
+
+Perlu Node 22.
+
+```bash
+git clone https://github.com/aimanmalib/cutoff.git && cd cutoff
+npm ci
+npm run pratonton                # skrin app di http://127.0.0.1:4320/, tanpa akaun Atlassian
+```
+
+Langkah memasang ke tapak Jira sendiri, seni bina dan keputusan ujian ada dalam [README Inggeris](README.md).
+
+## Had
+
+- Cutoff tidak membuat keputusan pematuhan. Keputusan hutan ialah isyarat saringan dari satu peta rasmi, untuk disemak oleh manusia.
+- Ia tidak menghantar apa-apa ke Sistem Maklumat EU. Anda memuat naik fail yang dieksport sendiri.
+- Peta menunjukkan hutan pada 31 Disember 2020 sahaja; pembukaan tanah selepas tarikh itu tidak dicari.
+- Plot contoh ialah bentuk rekaan dengan pembekal fiksyen, bukan ladang atau syarikat sebenar.
+
+Data hutan: JRC Global Forest Cover 2020 v4
+([doi:10.2905/JRC.3KATEH8](https://data.jrc.ec.europa.eu/dataset/cf7c49ea-8f00-4c5a-bd40-6f25dc341580)). Sempadan negara: Natural Earth.
+Petikan penuh: [`docs/DATA-SOURCES.md`](docs/DATA-SOURCES.md).
+
+## Lesen
+
+[MIT](LICENSE).
