@@ -16,9 +16,22 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const fail = [];
 
 const result = await validate(false, path.join(root, 'manifest.yml'));
-for (const e of result.errors ?? []) if (e.level === 'error') fail.push(`schema: ${e.message} (line ${e.line})`);
+// app.rovo (required with rovo:mcp, D58) is missing from the published offline schema (@forge/manifest 13.10.0 and 13.11.0)
+// while the online `forge lint` and `forge deploy` accept it; only that one message is skipped, and the block is checked
+// below against the limits the online lint enforced (docs/bukti/r3/forge-lint.txt).
+const APP_ROVO_OFFLINE_GAP = "app should NOT have additional property 'rovo'";
+for (const e of result.errors ?? []) {
+  if (e.level === 'error' && e.message !== APP_ROVO_OFFLINE_GAP) fail.push(`schema: ${e.message} (line ${e.line})`);
+}
 
 const manifest = YAML.parse(await readFile(path.join(root, 'manifest.yml'), 'utf8'));
+if (manifest.app?.rovo !== undefined) {
+  const { tag, description, keywords, ...rest } = manifest.app.rovo ?? {};
+  if (typeof tag !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(tag)) fail.push('app.rovo.tag: lowercase words joined by hyphens');
+  if (typeof description !== 'string' || !description || description.length > 100) fail.push('app.rovo.description: 1-100 characters');
+  if (!Array.isArray(keywords) || !keywords.length || keywords.some((k) => typeof k !== 'string' || !k)) fail.push('app.rovo.keywords: non-empty list of words');
+  for (const k of Object.keys(rest)) fail.push(`app.rovo: unknown property ${k}`);
+}
 const distDir = path.join(root, manifest.app?.package?.path ?? 'dist');
 const require = createRequire(import.meta.url);
 for (const fn of manifest.modules?.function ?? []) {

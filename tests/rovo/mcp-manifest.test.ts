@@ -20,7 +20,7 @@ describe('rovo:mcp server', () => {
     const m = await load();
     const servers = m.modules['rovo:mcp'] ?? [];
     expect(servers).toHaveLength(1);
-    const [server] = servers;
+    const server = servers[0]!;
     expect(server.name.length).toBeLessThanOrEqual(30);
     const actions = new Map(m.modules.action.map((a) => [a.key, a]));
     expect(server.tools.length).toBeGreaterThan(0);
@@ -31,7 +31,7 @@ describe('rovo:mcp server', () => {
   it('exposes read actions only; the writing action stays behind the agent confirmation', async () => {
     const m = await load();
     const actions = new Map(m.modules.action.map((a) => [a.key, a]));
-    const tools = m.modules['rovo:mcp']![0].tools;
+    const tools = m.modules['rovo:mcp']![0]!.tools;
     for (const tool of tools) expect(actions.get(tool)!.actionVerb, tool).toBe('GET');
     const writers = m.modules.action.filter((a) => a.actionVerb !== 'GET').map((a) => a.key);
     expect(writers.length).toBeGreaterThan(0);
@@ -41,7 +41,7 @@ describe('rovo:mcp server', () => {
   it('every tool is also an agent action, so both surfaces answer from the same handler', async () => {
     const m = await load();
     const agentActions = new Set(m.modules['rovo:agent'].flatMap((a) => a.actions));
-    for (const tool of m.modules['rovo:mcp']![0].tools) expect(agentActions.has(tool), tool).toBe(true);
+    for (const tool of m.modules['rovo:mcp']![0]!.tools) expect(agentActions.has(tool), tool).toBe(true);
   });
 
   it('declares app.rovo (tag, description, keywords) required by rovo:mcp', async () => {

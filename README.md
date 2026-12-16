@@ -117,8 +117,8 @@ npx forge install -e development # choose your Jira site
 
 ## Tests and results
 
-- `npx vitest run`: 427 tests in 31 files pass on 16 December 2026. They cover the engine, the forest pixel count, storage, decisions,
-  the sample data, the Rovo answers, the connector and the workflow rules.
+- `npx vitest run`: 432 tests in 32 files pass on 16 December 2026. They cover the engine, the forest pixel count, storage, decisions,
+  the sample data, the Rovo answers and MCP tools, the connector and the workflow rules.
 - `tests/emas/` holds one plot file for each way a file can fail, with the expected answer beside it.
 - `bash scripts/gerbang-ujian.sh` is the full gate: types, unit tests, language files, manifest, then browser tests of the app and the
   site in WebKit (iPhone 13) and Chromium. CI runs it.
