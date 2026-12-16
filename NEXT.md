@@ -5,7 +5,7 @@
   dengan angka dan buat **J2** (production + tapak kedua, sasaran Jum 18 Dis).
 - **Laman C13h ✅ (D53):** v0.2.3 hidup di belakang pratonton, video = `site/kit.config.json` `video` (J3 menukar URL + `public/video/poster.jpg`).
   Selepas SETIAP deploy laman: `~/ops/autopilot/bin/ujian-pelayar.sh node site/scripts/check-preview.mjs https://cutoff.sasateguh.com <folder>`
-  (latar; hos sibuk ≤ 20 min). JANGAN `--rollback` ke v0.2.0 sebelum `publicAt` (membocorkan isi laman). Halaman baharu dalam `app/(site)`
+  (latar; hos sibuk ≤ 20 min). JANGAN deploy semula imej v0.2.0 sebelum `publicAt` (membocorkan isi laman). Halaman baharu dalam `app/(site)`
   mesti bermula `if (await isWaiting()) return null;` (ujian statik).
 - **Laman C13 ✅ (D49):** `/` (`app/(site)/page.tsx`), `/try` (`components/check/{checker,results,plot-map,texts,verdict-mark}`,
   `lib/engine.ts`), `/judges` (`components/judges/guide.tsx` atas `site/content/judges.md`), `/deck` (`app/deck/route.ts`, 404
