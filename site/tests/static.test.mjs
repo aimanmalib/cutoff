@@ -5,7 +5,7 @@
 //  4. Animation only moves transform and opacity (animated blur / backdrop-filter crashes WebKit).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "../scripts/tokens.mjs";
@@ -103,4 +103,12 @@ test("robots.txt does not hide the share card or the icons from preview bots", (
 
 test("generated files are listed and reproducible", () => {
   for (const file of GENERATED) assert.ok(statSync(join(root, file)).size > 0, relative(root, file));
+});
+
+test("deploy checks only pages that exist: a removed page in ALIVE_PATHS rolls back a good release", () => {
+  const line = readFileSync(join(root, "deploy/site.env.example"), "utf8").match(/^ALIVE_PATHS="([^"]*)"$/m);
+  assert.ok(line, "ALIVE_PATHS is set");
+  for (const path of line[1].split(" ").filter(Boolean)) {
+    assert.ok(existsSync(join(root, "app/(site)", path, "page.tsx")), `${path} has no page`);
+  }
 });
