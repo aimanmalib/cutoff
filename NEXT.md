@@ -1,9 +1,8 @@
 # NEXT — Cutoff
 
 ## MULA DI SINI
-- **Potongan seterusnya:** **J2h (0b)** — kod enjin berubah dalam J6a (D61: G7 «dekat sempadan» sebelum «tertukar»), jadi production 3.0.0
-  tidak membawanya: `CUTOFF_J2=1 scripts/forge-deploy.sh production` atas HEAD + dev `one-atlas-asus`, SEBELUM H1 (k-8e775d55). Kemudian **J6b**
-  (angka impak bersumber), senarai syot J3 + butir wakil sebelum Jum 18 Dis. Wakil terbuka: **R2h** (k-c7224b2d), **R3h** (k-b4fce3e2), **J2h**
+- **Potongan seterusnya:** **J6b** — dua atau tiga angka impak dari dokumen rasmi → `docs/SOURCES.md` + README «The problem» EN/BM (had
+  Jum 18 Dis). Kemudian senarai syot J3 (`video/SHOTS.md`) + butir wakil sebelum Jum 18 Dis. Wakil terbuka: **R2h** (k-c7224b2d), **R3h** (k-b4fce3e2), **J2h**
   (k-0d3e0943 / k-bbda87af / k-8e775d55), **H5r** selepas J2h (1). Banding juri rumah = `docs/juri/banding-1.md` (keluar repo dalam J5).
 - **Ketepatan enjin J6a (D61):** `node scripts/ukur-ketepatan.mjs` (`--semak` = basi?) → `docs/TEST-RESULTS.md` § Engine accuracy +
   `docs/bukti/j6a/ketepatan.json`; README EN/BM memetik tiga angka (`tests/ketepatan.test.ts`). **Ubah enjin / `config/rules.json` geometry /
@@ -11,13 +10,13 @@
 - **Teks panduan juri dengan kod/URL panjang:** kod sebaris `wrap-anywhere` (guide.tsx); `floor /judges` di 320 px menangkapnya.
 - **Pelayan MCP R3 (D58):** `manifest.yml` `rovo:mcp` `cutoff-mcp` = senarai kunci tindakan GET (tambah alat = kunci `action` sedia ada; CREATE tidak
   didedah) + `app.rovo` (`tag` huruf kecil, `description` ≤ 100 aksara — `forge lint` menolak selain itu; `tests/rovo/mcp-manifest.test.ts`).
-  Alat luar mati secara lalai: admin → Connected apps → Cutoff. Titik klien `https://mcp.atlassian.com/forge/<uuid app.id>`. Dev **6.1.0**.
+  Alat luar mati secara lalai: admin → Connected apps → Cutoff. Titik klien `https://mcp.atlassian.com/forge/<uuid app.id>`. Dev **6.2.0**.
 - **Related work R2 (D57):** `src/graph/related.ts` (curated query `jiraWorkItemHierarchy`, satu alias setiap kumpulan) + `static/panel/src/RelatedWork.tsx`;
   config `rules.json` → `graph.related`; teks `locales/*` → `panel.related`; resolver `shipment.related`; pratonton `src/preview/fake-twg.ts`.
   POST TWG menolak token API: pertanyaan hanya hidup melalui pengguna Forge. Ubah pertanyaan = sahkan atas SDL
   `curl …/gateway/api/graphql/twg/schema` + `GRAPHQL_FROM=<package.json ber-graphql> node docs/bukti/r2/sahkan-skema.mjs <sdl> <query>`.
   Dev **6.0.0** di `one-atlas-asus` (skrin «Allow access» skop baharu dijangka semasa wakil k-0d3e0943).
-- **Production J2 (D56, D59):** 3.0.0 = 5c372e6 (tag `forge-production-kini`; `-sebelum` = 2.0.0 7b6ddf8). Satu tapak = satu persekitaran: `sasateguh-dev` kini TIADA Cutoff
+- **Production J2 (D56, D59, D62):** 3.1.0 = 4ed7fe6 (tag `forge-production-kini`; `-sebelum` = 3.0.0 5c372e6). Kod app berubah sebelum H1 = deploy semula. Satu tapak = satu persekitaran: `sasateguh-dev` kini TIADA Cutoff
   (menunggu H1 melalui pautan), `one-atlas-asus` = dev 6 (D57). Webtrigger P0 tiada lagi (`tests/manifest-production.test.ts`); ukur semula
   H4 = pulihkan blok dari `git show 41608fe:manifest.yml` dalam cawangan sementara, deploy dev sahaja.
 - **Peraturan aliran kerja R1 ✅ (D55):** `src/workflow/gate.ts` + `rules.json` → `workflow.gates` (kunci = kunci modul manifest) + teks

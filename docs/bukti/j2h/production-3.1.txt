@@ -1,0 +1,39 @@
+# J2h (0b) — production + dev semula dengan pembaikan G7 (D61), SEBELUM H1, 16 Dec 2026 16:42–16:45 UTC, HEAD kod 4ed7fe6
+
+## CUTOFF_J2=1 bash scripts/forge-deploy.sh production (rc 0, tiada skop / egress baharu = minor)
+Warning: Your version of Forge CLI is out of date. We recommend you update to the latest version to get the latest features and bug fixes.
+Run npm install -g @forge/cli@latest to update from version 16.1.0 to 16.2.0.
+Deploying your app to the production environment.
+Deploying Cutoff to production...
+ℹ Deploying to environment
+✔ Deployed
+Deployed Cutoff to the production environment.
+ℹ The version of your app [3.1.0] that was just deployed to [production] is not eligible for the Runs on Atlassian program. Run forge eligibility to know more.
+deployed 4ed7fe6d34d6848e6e2058e0d2348640406a75a6 to production
+
+## bash scripts/forge-deploy.sh development (rc 0)
+Warning: Your version of Forge CLI is out of date. We recommend you update to the latest version to get the latest features and bug fixes.
+Run npm install -g @forge/cli@latest to update from version 16.1.0 to 16.2.0.
+Deploying your app to the development environment.
+Deploying Cutoff to development...
+ℹ Deploying to environment
+✔ Deployed
+Deployed Cutoff to the development environment.
+ℹ The version of your app [6.2.0] that was just deployed to [development] is not eligible for the Runs on Atlassian program. Run forge eligibility to know more.
+deployed 4ed7fe6d34d6848e6e2058e0d2348640406a75a6 to development
+
+## forge install list selepasnya
+development · one-atlas-asus.atlassian.net: Jira · 6 · Up-to-date (minor dibawa tanpa persetujuan semula)
+production · tiada pemasangan lagi (H1 juri = pautan Sharing k-bbda87af → k-8e775d55 di sasateguh-dev)
+
+## Pembaikan ada dalam bundle yang dibungkus (dist/index.cjs, dibina oleh skrip deploy dari HEAD)
+    if (km <= nearKm) return [fails(env, "G7", "nearBorder", params)];
+    const swapped = probes.map((p) => [p[1], p[0]]);
+    if (swapped.every((p) => Math.abs(p[1]) <= 90) && furthestKm(swapped, country, env) <= toleranceKm) {
+      return [fails(env, "G7", "swapped", { country })];
+    }
+Urutan nearBorder sebelum swapped = engine/checks/g07-country.ts; kelakuan dikunci tests/emas/g07-near-border-not-swapped (hijau dalam gerbang pantas sebelum deploy).
+
+## Kandungan 3.1.0 lawan 3.0.0 (5c372e6..4ed7fe6)
+Kod app: engine/checks/g07-country.ts sahaja (src/accuracy/ = alat ukur, tidak diimport src/index.ts).
+Tag forge-production-kini = 4ed7fe6, forge-production-sebelum = 5c372e6.
