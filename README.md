@@ -23,7 +23,7 @@ them, and puts one decision on the shipment's work item: `Evidence complete`, `N
 
 **In Jira (about 10 minutes):** follow [`docs/JUDGES.md`](docs/JUDGES.md). Open the install link on the submission page, go to
 *Apps → Cutoff* and select **Load sample**. You get five shipments and 40 made-up plots; the guide lists the decision each one should
-show. Rovo and Teamwork Graph are optional steps at the end.
+show. Rovo, Teamwork Graph and the workflow rules are optional steps at the end.
 
 ## The problem
 
@@ -66,6 +66,8 @@ read. Thresholds live in [`config/rules.json`](config/rules.json), not in code.
   decisions as the panel, and only about work items you can see.
 - **Teamwork Graph connector:** one searchable document per plot set, without coordinates, plot names or people. An org admin switches
   it on ([`docs/CONNECTOR.md`](docs/CONNECTOR.md)).
+- **Workflow rules:** an admin can stop a transition, for example to *Done*, while a shipment is `Blocked`, or until it is
+  `Evidence complete`. Jira shows which problem holds it. Sub-tasks always pass.
 - **Admin page:** the forest threshold, the map layer and the activity list.
 - **English and Bahasa Melayu**, and the light or dark theme Jira is using.
 
@@ -93,7 +95,7 @@ npx forge install -e development # choose your Jira site
 ## How it is built
 
 - `engine/` is plain TypeScript with no Forge and no browser code. The app, the demo site and the tests all use it.
-- `src/` holds the Forge resolvers: forest screening, shipment decisions, sample data, the Rovo actions and the graph connector.
+- `src/` holds the Forge resolvers: forest screening, shipment decisions, sample data, the Rovo actions, the graph connector and the workflow rules.
 - `static/` holds the Jira page, the work item panel and the admin page (React with Atlassian Design System tokens).
 - Plot sets, decisions and evidence notes are stored in Forge SQL on your own site. The one outside address the app may call is the JRC
   map service.
@@ -103,7 +105,7 @@ npx forge install -e development # choose your Jira site
 
 | Criterion | Where to see it |
 |---|---|
-| Technological Implementation | `engine/` and its golden files in `tests/emas/`, the forest pixel count in `src/screening/`, Forge SQL, five Rovo actions, the graph connector |
+| Technological Implementation | `engine/` and its golden files in `tests/emas/`, the forest pixel count in `src/screening/`, Forge SQL, five Rovo actions, the graph connector, two workflow rules |
 | Design | One decision first, then the reasons; a word and a shape for each decision, never colour alone; both Jira themes |
 | Potential Impact | The regulation applies from 30 December 2026, and plot locations are part of what it asks for |
 | Innovation/Idea | The official forest map under each plot, inside the work item where the shipment is already tracked |
@@ -111,8 +113,8 @@ npx forge install -e development # choose your Jira site
 
 ## Tests and results
 
-- `npx vitest run`: 399 tests in 28 files pass on 16 December 2026. They cover the engine, the forest pixel count, storage, decisions,
-  the sample data, the Rovo answers and the connector.
+- `npx vitest run`: 411 tests in 29 files pass on 16 December 2026. They cover the engine, the forest pixel count, storage, decisions,
+  the sample data, the Rovo answers, the connector and the workflow rules.
 - `tests/emas/` holds one plot file for each way a file can fail, with the expected answer beside it.
 - `bash scripts/gerbang-ujian.sh` is the full gate: types, unit tests, language files, manifest, then browser tests of the app and the
   site in WebKit (iPhone 13) and Chromium. CI runs it.

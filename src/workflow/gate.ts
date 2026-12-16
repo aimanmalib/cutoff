@@ -2,8 +2,8 @@
 // Cutoff before it moves the work item. The answer is the same decision the shipment panel shows (evaluate), read now.
 // Pure: src/index.ts wires Forge. Any failure stops the transition with a message (a rule that lets a shipment through
 // because storage did not answer would be worse than one that asks the user to try again).
-import type { ShipmentOutcome } from '../../engine/index.js';
-import { reasonText, type Strings } from '../rovo/text.js';
+import type { DecisionReason, ShipmentOutcome } from '../../engine/index.js';
+import type { Strings } from '../rovo/text.js';
 import { evaluate, type ShipmentDeps } from '../shipment-api.js';
 
 export interface Gate {
@@ -48,6 +48,22 @@ function issueIdOf(args: unknown): string | null {
   return typeof id === 'string' || typeof id === 'number' ? String(id) : null;
 }
 
+/** One short entry per kind of problem: «G5 Points only for plots up to 4 ha (RPS-003)», «… (6 plots)», «2 more». Jira shows
+ *  the message in an error box on the board, so the full sentences and the fixes stay in the panel. */
+function problems(reasons: readonly DecisionReason[], deps: GateDeps): string {
+  const t = deps.strings.workflow;
+  const kinds = new Map<string, Set<string>>();
+  for (const r of reasons) {
+    const name = r.code === 'check' && r.check ? `${r.check} ${deps.strings.checks[r.check].title}` : t.reason[r.code as keyof typeof t.reason];
+    const plots = kinds.get(name) ?? new Set<string>();
+    if (r.plotLabel) plots.add(r.plotLabel);
+    kinds.set(name, plots);
+  }
+  const all = [...kinds].map(([name, plots]) => (plots.size === 0 ? name : `${name} (${plots.size === 1 ? [...plots][0] : fill(t.plots, { count: plots.size })})`));
+  const shown = all.slice(0, deps.config.maxReasons);
+  return [...shown, ...(all.length > shown.length ? [fill(t.more, { count: all.length - shown.length })] : [])].join('; ');
+}
+
 export async function checkTransition(gateKey: string, args: unknown, deps: GateDeps): Promise<GateAnswer> {
   const t = deps.strings.workflow;
   try {
@@ -56,7 +72,7 @@ export async function checkTransition(gateKey: string, args: unknown, deps: Gate
     const issueId = issueIdOf(args);
     await deps.shipment.ready?.();
     const state = issueId ? await evaluate(issueId, deps.config.locale, deps.shipment) : null;
-    if (!state || state.links.length === 0) {
+    if (!state || state.sets.length === 0) {
       if (gate.unlinked === 'pass') return { reply: { result: true }, outcome: 'unlinked', error: null };
       if (issueId && (await deps.isSubtask(issueId))) return { reply: { result: true }, outcome: 'subtask', error: null };
       return { reply: { result: false, errorMessage: t.unlinked }, outcome: 'unlinked', error: null };
@@ -64,14 +80,7 @@ export async function checkTransition(gateKey: string, args: unknown, deps: Gate
     const { outcome, reasons } = state.decision;
     if (gate.allow.includes(outcome)) return { reply: { result: true }, outcome, error: null };
     const holding = reasons.filter((r) => !gate.allow.includes(r.outcome));
-    const shown = holding.slice(0, deps.config.maxReasons).map((r) => reasonText(deps.strings, r).what);
-    const left = holding.length - shown.length;
-    const errorMessage = [
-      fill(t.held, { verdict: deps.strings.panel.outcome[outcome] }),
-      ...shown,
-      ...(left > 0 ? [fill(t.more, { count: left })] : []),
-      t.open,
-    ].join(' ');
+    const errorMessage = [fill(t.held, { verdict: deps.strings.panel.outcome[outcome] }), fill(t.open, { reasons: problems(holding, deps) }), t.where].join(' ');
     return { reply: { result: false, errorMessage }, outcome, error: null };
   } catch (err) {
     return { reply: { result: false, errorMessage: t.unavailable }, outcome: 'error', error: err instanceof Error ? err.message : String(err) };

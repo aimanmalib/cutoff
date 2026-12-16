@@ -40,7 +40,7 @@
       "poin": [
         "Evidence complete, Needs review or Blocked, on the work item where the shipment is already tracked.",
         "Each reason names the plot, the check, the quoted rule and who must act: supplier or compliance.",
-        "Create follow-up tasks turns the reasons into sub-tasks with the fix written in."
+        "Follow-up tasks carry the fix, and an admin can stop a Blocked shipment from moving to Done."
       ],
       "gambar": "../video/assets/panel-semakan.png",
       "kapsyen": "The cocoa shipment that needs review"
@@ -158,8 +158,8 @@
       "kriteria": "Potential Impact",
       "langkah": [
         {
-          "nama": "Hold the transition",
-          "buka": "A workflow rule an admin can switch on: a shipment with a Blocked decision cannot move to Done."
+          "nama": "Look past 2020",
+          "buka": "A second map for clearing after 31 December 2020, shown beside the forest map for the same reviewer."
         },
         {
           "nama": "Suppliers send their own files",

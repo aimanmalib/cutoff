@@ -33,7 +33,8 @@ salah, dan meletakkan satu keputusan pada work item penghantaran: `Evidence comp
 4. **Menukar sebab menjadi kerja.** **Create follow-up tasks** menyenaraikan sub-tugasan dahulu dan menciptanya selepas anda sahkan.
 5. **Mengeksport fail bersih.** Satu fail GeoJSON bagi setiap negara pengeluaran dan satu ringkasan bukti untuk dicetak.
 
-Ada juga ejen Rovo, penyambung Teamwork Graph yang dihidupkan oleh admin organisasi, dan halaman tetapan. Semua skrin ada dalam
+Ada juga ejen Rovo, penyambung Teamwork Graph yang dihidupkan oleh admin organisasi, dan halaman tetapan. Admin Jira boleh memasang
+peraturan aliran kerja yang menahan peralihan, contohnya ke *Done*, selagi penghantaran berstatus `Blocked`. Semua skrin ada dalam
 Bahasa Inggeris dan Bahasa Melayu.
 
 <p align="center"><img src="docs/readme/panel-blocked.png" width="560" alt="Panel Cutoff pada penghantaran minyak sawit: Blocked, kerana satu titik mengisytihar 6 ha dan sempadan satu plot lain bersilang"></p>

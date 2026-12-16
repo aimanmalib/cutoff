@@ -63,27 +63,36 @@ describe('the two rules over the sample shipments', () => {
     }
   });
 
-  it('a held shipment says the decision, the first reasons, how many are left and where to look', async () => {
-    const t = await setup({ config: { maxReasons: 1 } });
+  it('a held shipment says the decision, one entry per problem with its plot or plot count, and where to look', async () => {
+    const t = await setup();
     const en = stringsFor('en');
-    const blocked = t.ids[d.shipments.findIndex((s) => s.decision === 'blocked')]!;
-    const { errorMessage } = (await t.ask(NOT_BLOCKED, blocked)).reply;
-    expect(errorMessage).toContain(`«${en.panel.outcome.blocked}»`);
-    expect(errorMessage).toMatch(/G\d+ /);
-    expect(errorMessage).toMatch(/\d+ more reasons\./);
-    expect(errorMessage).toContain(en.workflow.open);
-    expect(errorMessage).not.toMatch(/\{\w+\}/);
+    for (const [n, s] of d.shipments.entries()) {
+      if (s.decision === 'complete') continue;
+      const message = (await t.ask(COMPLETE, t.ids[n]!)).reply.errorMessage!;
+      expect(message).toContain(`«${en.panel.outcome[s.decision as 'review' | 'blocked']}»`);
+      const kinds = [...message.matchAll(/G\d+ /g)].map((x) => x[0]);
+      expect(new Set(kinds).size).toBe(kinds.length);
+      expect(message).toMatch(/\((\d+ plots|[A-Z]+-\d+)\)/);
+      expect(message).toContain(en.workflow.where);
+      expect(message).not.toMatch(/\{\w+\}|undefined/);
+      expect(message.length).toBeLessThan(320);
+    }
   });
 
-  it('«not blocked» names only the reasons that block, not those that ask for review', async () => {
+  it('problems past maxReasons are counted', async () => {
+    const t = await setup({ config: { maxReasons: 1 } });
+    const review = t.ids[d.shipments.findIndex((s) => s.decision === 'review')]!;
+    expect((await t.ask(COMPLETE, review)).reply.errorMessage).toMatch(/; \d+ more\./);
+  });
+
+  it('«not blocked» names only the problems that block, not those that ask for review', async () => {
     const t = await setup({ config: { maxReasons: 100 } });
-    for (const [n, s] of d.shipments.entries()) {
-      if (s.decision !== 'blocked') continue;
-      const { errorMessage } = (await t.ask(NOT_BLOCKED, t.ids[n]!)).reply;
-      const all = (await t.ask(COMPLETE, t.ids[n]!)).reply.errorMessage!;
-      expect(all.length).toBeGreaterThanOrEqual(errorMessage!.length);
-      expect(errorMessage).not.toContain('more reasons');
-    }
+    const n = d.shipments.findIndex((s) => s.decision === 'blocked');
+    const set = (await t.store.links(t.ids[n]!))[0]!.setId;
+    const findings = t.store.setFindings.bind(t.store);
+    t.store.setFindings = async (ids) => new Map(await findings(ids)).set(set, [{ check: 'G13', outcome: 'review', reason: 'noPeriod', params: {} }]);
+    expect((await t.ask(COMPLETE, t.ids[n]!)).reply.errorMessage).toContain('G13 ');
+    expect((await t.ask(NOT_BLOCKED, t.ids[n]!)).reply.errorMessage).not.toContain('G13 ');
   });
 
   it('answers in Malay when the configured language is Malay', async () => {

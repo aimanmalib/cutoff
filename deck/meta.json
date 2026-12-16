@@ -16,7 +16,7 @@
   "links": []
  },
  {
-  "text": "CODEGEIST 2026 · APPS FOR SPECIALIZED INDUSTRIES\nINNOVATION/IDEA\nONE DECISION, EVERY REASON, WHO ACTS\nEvidence complete, Needs review or Blocked, on the work item where the shipment is already tracked.\nEach reason names the plot, the check, the quoted rule and who must act: supplier or compliance.\nCreate follow-up tasks turns the reasons into sub-tasks with the fix written in.\nThe cocoa shipment that needs review",
+  "text": "CODEGEIST 2026 · APPS FOR SPECIALIZED INDUSTRIES\nINNOVATION/IDEA\nONE DECISION, EVERY REASON, WHO ACTS\nEvidence complete, Needs review or Blocked, on the work item where the shipment is already tracked.\nEach reason names the plot, the check, the quoted rule and who must act: supplier or compliance.\nFollow-up tasks carry the fix, and an admin can stop a Blocked shipment from moving to Done.\nThe cocoa shipment that needs review",
   "links": []
  },
  {
@@ -56,7 +56,7 @@
   "links": []
  },
  {
-  "text": "CODEGEIST 2026 · APPS FOR SPECIALIZED INDUSTRIES\nPOTENTIAL IMPACT\nWHAT'S NEXT\nHold the transition\nA workflow rule an admin can switch on: a shipment with a Blocked decision cannot move to Done.\nSuppliers send their own files\nA request form in Jira Service Management, so the plot file arrives checked instead of by email.\nCheck plots from other agents\nThe geometry checks as a tool other agents can call, with the same answers as the panel.\nWHAT STAYS THE SAME\nThe user uploads the files to the EU Information System; Cutoff never does.\nThe forest map stays a signal for a named reviewer, not a compliance decision.",
+  "text": "CODEGEIST 2026 · APPS FOR SPECIALIZED INDUSTRIES\nPOTENTIAL IMPACT\nWHAT'S NEXT\nLook past 2020\nA second map for clearing after 31 December 2020, shown beside the forest map for the same reviewer.\nSuppliers send their own files\nA request form in Jira Service Management, so the plot file arrives checked instead of by email.\nCheck plots from other agents\nThe geometry checks as a tool other agents can call, with the same answers as the panel.\nWHAT STAYS THE SAME\nThe user uploads the files to the EU Information System; Cutoff never does.\nThe forest map stays a signal for a named reviewer, not a compliance decision.",
   "links": []
  }
 ]

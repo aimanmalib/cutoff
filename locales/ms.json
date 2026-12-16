@@ -582,8 +582,15 @@
   },
   "workflow": {
     "held": "Cutoff menahan peralihan ini: penghantaran berstatus «{verdict}».",
-    "more": "{count} sebab lagi.",
-    "open": "Buka panel Cutoff pada work item untuk melihat setiap sebab dan siapa yang perlu bertindak.",
+    "open": "Belum selesai: {reasons}.",
+    "more": "{count} lagi",
+    "plots": "{count} plot",
+    "reason": {
+      "screeningMissing": "saringan hutan belum dijalankan",
+      "screeningUnavailable": "peta hutan tidak menjawab",
+      "forestNoEvidence": "hutan pada 2020, belum ada bukti yang disemak"
+    },
+    "where": "Panel Cutoff pada work item menunjukkan setiap sebab dan siapa yang perlu bertindak.",
     "unlinked": "Cutoff menahan peralihan ini: tiada set plot dipautkan pada work item ini. Pautkan satu dalam panel Cutoff dahulu.",
     "unavailable": "Cutoff tidak dapat membaca keputusan penghantaran ini, jadi peralihan dihentikan. Cuba lagi sebentar lagi."
   }

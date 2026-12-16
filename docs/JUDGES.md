@@ -88,6 +88,18 @@ commodity, country, plot count, area and the set's verdict. It never sends coord
 **Remove sample** also removes the sample documents from the graph. Disconnecting removes every Cutoff document.
 Details: [CONNECTOR.md](CONNECTOR.md).
 
+## Optional: hold the transition (3 minutes, Jira admin)
+
+Cutoff adds two workflow rules. Neither does anything until an admin puts it on a transition.
+
+1. In the `CUT` project, open the workflow editor from the project settings, select a transition to *Done*, add a rule,
+   choose *Cutoff: shipment is not blocked*, and update the workflow.
+2. Move CUT-4 (palm oil) through that transition. Expected: Jira refuses and says *Cutoff holds this transition: the
+   shipment is «Blocked»*, with the two problems and their plots. CUT-1 (soya) moves.
+3. The second rule, *Cutoff: evidence is complete*, also holds CUT-3, which still needs a review.
+
+Follow-up sub-tasks always pass, so your team can close them.
+
 ## Remove the sample
 
 On the Cutoff page select **Remove sample**. One confirmation says exactly what goes; after it, Cutoff lists what it
