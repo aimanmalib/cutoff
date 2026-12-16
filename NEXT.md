@@ -1,8 +1,13 @@
 # NEXT — Cutoff
 
 ## MULA DI SINI
-- **Potongan seterusnya: R1** (`jira:workflowValidator`, PELAN) hanya jika siap sebelum beku Kha 17 Dis 08:00 MYT; jika tidak = tandakan potong
-  dengan angka dan buat **J2** (production + tapak kedua, sasaran Jum 18 Dis).
+- **Potongan seterusnya: J2** (production + tapak kedua, sasaran Jum 18 Dis; deploy semula laman sekali kerana JUDGES/dek/bundle berubah
+  sejak v0.2.4). R2 hanya jika siap sebelum beku Kha 17 Dis 08:00 MYT; jika tidak = tandakan R2, R3 potong dengan angka.
+- **Peraturan aliran kerja R1 ✅ (D55):** `src/workflow/gate.ts` + `rules.json` → `workflow.gates` (kunci = kunci modul manifest) + teks
+  `locales/*` → `workflow`. Ukur hidup: `node scripts/ukur-peraturan.mjs <tapak>` (projek sementara) atau `… CUT CUT-1=complete CUT-3=review
+  CUT-4=blocked` sebaik contoh dimuat (PELAN C9h a2; `atlassian.env`).
+- **Forge CLI perlu Node ≥ 22.23.4:** `nvm use 22.23.5` (`nvm use 22` boleh memilih 22.23.1 → «Unsupported Node.js version»).
+  `forge-deploy.sh` menuntut tree bersih: tulis log bukti ke luar repo dahulu.
 - **Laman C13h ✅ (D53, D54):** v0.2.4 hidup di belakang pratonton, video = `site/kit.config.json` `video` (J3 menukar URL + `public/video/poster.jpg`).
   Selepas SETIAP deploy laman: `~/ops/autopilot/bin/ujian-pelayar.sh node site/scripts/check-preview.mjs https://cutoff.sasateguh.com <folder>`
   (latar; hos sibuk ≤ 20 min). (imbasan awam sahaja, 2 s: tambah `waiting`). JANGAN undur ke v0.2.0–v0.2.3 sebelum `publicAt`
@@ -35,8 +40,7 @@
   H3 ✅. H2 hidup = wakil k-0d3e0943.
 - **README + gerbang hantar (16 Dis, D52):** `README.md` (EN) + `README.ms.md`, fail komuniti, `docs/readme/*.png` (potongan `video/assets/`).
   Setiap potongan kini melalui `semak_hantar`: jalankan `bash ~/hackathon/scripts/gerbang-hantar.sh 2026-codegeist-2026` dari `~/cutoff`
-  SEBELUM SIAP. GAGAL dek Linkproof = kerja #8241. Ubah bilangan ujian / video akhir (J3: URL + tempoh) / R1 siap = kemas kedua-dua README
-  + langkah pertama slaid «What's next» (`deck/kandungan.json`). AMARAN `P13-luput` atas `periodEnd` contoh = positif palsu (D44 f).
+  SEBELUM SIAP. GAGAL dek Linkproof = kerja #8241. Ubah bilangan ujian / video akhir (J3: URL + tempoh) = kemas kedua-dua README. AMARAN `P13-luput` atas `periodEnd` contoh = positif palsu (D44 f).
   `entri.py status` menjana semula `SYARAT.md` entri — semak diff dan pulihkan.
 - **Pakej juri J1 (D43):** dek `deck/kandungan.json` + `deck/tema.css` → `python3 -P -E ~/hackathon/pakej dek ~/cutoff` →
   `docs/deck.pdf` + `deck/JANA.json` (semak: `python3 -P -E ~/hackathon/pakej/dek/semak.py ~/cutoff deck/kandungan.json`).

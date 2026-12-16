@@ -98,7 +98,8 @@ Cutoff adds two workflow rules. Neither does anything until an admin puts it on 
    shipment is «Blocked»*, with the two problems and their plots. CUT-1 (soya) moves.
 3. The second rule, *Cutoff: evidence is complete*, also holds CUT-3, which still needs a review.
 
-Follow-up sub-tasks always pass, so your team can close them.
+Follow-up sub-tasks always pass, so your team can close them. Take the rule off the transition before you uninstall
+Cutoff: Jira keeps holding a transition whose rule belongs to a missing app.
 
 ## Remove the sample
 

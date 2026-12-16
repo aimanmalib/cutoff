@@ -1,0 +1,26 @@
+# R1 workflow rules: deploy + live transitions (2026-12-16T11:50:11Z, HEAD 31fe5a2)
+## npx forge lint
+No issues found.
+## scripts/forge-deploy.sh development
+Warning: Your version of Forge CLI is out of date. We recommend you update to the latest version to get the latest features and bug fixes.
+Run npm install -g @forge/cli@latest to update from version 16.1.0 to 16.2.0.
+✔ Deployed
+Deployed Cutoff to the development environment.
+ℹ The version of your app [5.3.0] that was just deployed to [development] is not eligible for the Runs on Atlassian program. Run forge eligibility to know more.
+deployed 31fe5a28678cc3f131427f046e5af953928acca3 to development
+## node scripts/ukur-peraturan.mjs sasateguh-dev.atlassian.net
+sasateguh-dev.atlassian.net CUTRULE: workflow «CUTRULE: Task Management Workflow», transition «Done» (DIRECTED)
+ok   cutoff-not-blocked · CUTRULE-2 (subtask) → HTTP 204 in 3180 ms
+ok   cutoff-not-blocked · CUTRULE-1 (unlinked) → HTTP 204 in 989 ms
+ok   cutoff-evidence-complete · CUTRULE-2 (subtask) → HTTP 204 in 3272 ms
+ok   cutoff-evidence-complete · CUTRULE-1 (unlinked) → HTTP 400 in 724 ms: [["Cutoff holds this transition: no plot set is linked to this work item. Link one in the Cutoff panel first."],{}]
+workflow put back: true
+temporary project, scheme and workflow deleted
+## forge logs (workflow.rule)
+INFO    2026-12-16T11:52:24.944Z 5788ed7f-c495-4987-bd8e-a02cec4d22e1 {"event":"workflow.rule","gate":"cutoff-not-blocked","outcome":"unlinked","result":true,"error":null,"ms":701}
+INFO    2026-12-16T11:52:27.005Z 0603e474-40a7-48ca-8005-58e64bd60ffd {"event":"workflow.rule","gate":"cutoff-not-blocked","outcome":"unlinked","result":true,"error":null,"ms":45}
+INFO    2026-12-16T11:52:32.550Z 19704fa1-e239-4027-9a66-6685204ba887 {"event":"workflow.rule","gate":"cutoff-evidence-complete","outcome":"subtask","result":true,"error":null,"ms":920}
+INFO    2026-12-16T11:52:34.798Z eb9ce799-dadf-4256-8289-b6e060a4e303 {"event":"workflow.rule","gate":"cutoff-evidence-complete","outcome":"unlinked","result":false,"error":null,"ms":207}
+## forge install list
+│ 4e55e25f-4759-4343-9c37-06b0db1e96a3 │ development │ Site         │ sasateguh-dev.atlassian.net: Jira  │ 5       │ Up-to-date │
+│ 99e62971-6d9f-4c64-9f98-ae9d3edf3faf │ development │ Site         │ one-atlas-asus.atlassian.net: Jira │ 5       │ Up-to-date │
