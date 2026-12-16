@@ -1,14 +1,19 @@
 # NEXT — Cutoff
 
 ## MULA DI SINI
-- **Potongan seterusnya: J2** (production + tapak kedua, sasaran Jum 18 Dis; deploy semula laman sekali kerana JUDGES/dek/bundle berubah
-  sejak v0.2.4). R2 hanya jika siap sebelum beku Kha 17 Dis 08:00 MYT; jika tidak = tandakan R2, R3 potong dengan angka.
+- **Potongan seterusnya:** R2 HANYA jika siap sebelum beku Kha 17 Dis 00:00 UTC; jika tidak = R2, R3 potong dengan angka (PRD §13).
+  Wakil ditutup → **J2h** (PELAN): k-0d3e0943 → `forge uninstall` dev + `forge install -e production` di `one-atlas-asus`; k-bbda87af (pautan
+  Sharing, baris `cutoff` dalam `~/ops/codegeist/pautan-pasang.txt`) → `site/kit.config.json` `install` + `install-link` JUDGES → laman v0.2.6;
+  k-8e775d55 (H1 di `sasateguh-dev`) → `docs/bukti/h1/` + H2/H5 dalam `docs/TEST-RESULTS.md`.
+- **Production J2 (D56):** 2.0.0 = 7b6ddf8 (tag `forge-production-kini`). Satu tapak = satu persekitaran: `sasateguh-dev` kini TIADA Cutoff
+  (menunggu H1 melalui pautan), `one-atlas-asus` = dev 5. Webtrigger P0 tiada lagi (`tests/manifest-production.test.ts`); ukur semula
+  H4 = pulihkan blok dari `git show 41608fe:manifest.yml` dalam cawangan sementara, deploy dev sahaja.
 - **Peraturan aliran kerja R1 ✅ (D55):** `src/workflow/gate.ts` + `rules.json` → `workflow.gates` (kunci = kunci modul manifest) + teks
   `locales/*` → `workflow`. Ukur hidup: `node scripts/ukur-peraturan.mjs <tapak>` (projek sementara) atau `… CUT CUT-1=complete CUT-3=review
   CUT-4=blocked` sebaik contoh dimuat (PELAN C9h a2; `atlassian.env`).
 - **Forge CLI perlu Node ≥ 22.23.4:** `nvm use 22.23.5` (`nvm use 22` boleh memilih 22.23.1 → «Unsupported Node.js version»).
   `forge-deploy.sh` menuntut tree bersih: tulis log bukti ke luar repo dahulu.
-- **Laman C13h ✅ (D53, D54):** v0.2.4 hidup di belakang pratonton, video = `site/kit.config.json` `video` (J3 menukar URL + `public/video/poster.jpg`).
+- **Laman C13h ✅ (D53, D54):** v0.2.5 (J2) hidup di belakang pratonton, video = `site/kit.config.json` `video` (J3 menukar URL + `public/video/poster.jpg`).
   Selepas SETIAP deploy laman: `~/ops/autopilot/bin/ujian-pelayar.sh node site/scripts/check-preview.mjs https://cutoff.sasateguh.com <folder>`
   (latar; hos sibuk ≤ 20 min). (imbasan awam sahaja, 2 s: tambah `waiting`). JANGAN undur ke v0.2.0–v0.2.3 sebelum `publicAt`
   (skripnya membocorkan isi laman). Komponen klien tidak boleh mengimport `kit.config.json` / `messages/` / `data/try.json`: hantar sebagai prop. Halaman baharu dalam `app/(site)`
@@ -22,7 +27,7 @@
   produk `site/public/product/` = pratonton C9; ganti dengan tangkapan Jira sebenar bila wakil `k-0d3e0943` tiba.
   E2e laman: `berat --resepi node --rangkaian --hanya sandbox --dari <salinan site/ tanpa deploy/site.env> -- '<npm ci; build; e2e>'`
   (kolam tiada pustaka pelayar).
-- **Contoh dibaiki C9p ✅ (D51):** dev **5.1.0** di kedua tapak. Wakil **k-0d3e0943** (H2 + H6 + H7 sekali gus, had Kha 17 Dis 20:00 MYT) →
+- **Contoh dibaiki C9p ✅ (D51):** dev **5.1.0** (kini `one-atlas-asus` sahaja, D56). Wakil **k-0d3e0943** (H2 + H6 + H7 sekali gus, had Kha 17 Dis 20:00 MYT) →
   `~/hackathon/entri/2026-codegeist-2026/bukti/cutoff-ulang/catatan.txt`. Bila wujud: salin teks (tanpa e-mel) ke `docs/bukti/{c9h,h6,h7}/`,
   banding dengan JUDGES, `forge logs -e development --since 1d -n 2000 | grep -E 'sample.call|rovo.action|graph'` (medan `ms` `sample.load`
   mesti jauh di bawah 25 000), tanda C9h (a). Ralat = potongan pembaikan. Ukur semula Jira sebenar: `scripts/ukur-contoh-jira.ts`.
@@ -79,7 +84,7 @@
 - Enjin C4: `defaultEngine().check(text, context)` (`engine/bundled.ts`); jadual `docs/CHECKS.md` (`node scripts/jana-checks.mjs`).
   Saringan C5: `screenPlot(plot, {rules, point, metresPerDegree, notice, fetch, cache, budgetMs})` — pendawaian: `pageDeps` dalam `src/index.ts`.
 - Alat: `bash scripts/forge-deploy.sh development` (tree bersih), `scripts/forge-undur.sh development`.
-  Webtrigger dev `cutoff-p0-*` (probe, sql, payload, screen) SEMUA dibuang dari manifest sebelum J2.
+  Webtrigger dev `cutoff-p0-*` dibuang 16 Dis (D56).
 
 ## Jurang dibawa
 - Had invoke front-end 500 KB = dokumen, belum diukur dalam pelayar (set besar sebenar).

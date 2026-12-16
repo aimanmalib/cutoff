@@ -1,0 +1,27 @@
+# J2 bukti hidup — 16 Dis 2026 (UTC), HEAD kod 7b6ddf8
+
+## forge deploy -e production (scripts/forge-deploy.sh, CUTOFF_J2=1)
+Deploying your app to the production environment.
+Deploying Cutoff to production...
+✔ Deployed
+Deployed Cutoff to the production environment.
+We've detected new scopes or egress URLs in your app.
+ℹ The version of your app [2.0.0] that was just deployed to [production] is not eligible for the Runs on Atlassian program. Run forge eligibility to know more.
+deployed 7b6ddf8fe8fd553a4b7380bfe696decff330fdb6 to production
+
+## forge eligibility -e production
+ - App is egressing data (dijangka: PRD §5.1 egress JRC)
+
+## forge uninstall development @ sasateguh-dev (pemasangan 4e55e25f…)
+✔ Uninstalled from the development environment in Jira on sasateguh-dev.atlassian.net.
+
+## forge install list selepasnya
+development · one-atlas-asus.atlassian.net: Jira · 5 · Up-to-date (wakil k-0d3e0943 masih memakainya)
+REST sasateguh-dev: /rest/api/3/project/CUT = 404; projek = [DEMO]
+
+## Laman v0.2.5 (site/deploy/deploy.sh)
+LULUS https://cutoff.sasateguh.com/  (og:image 64 KB)
+> v0.2.5 is live at https://cutoff.sasateguh.com
+meta-awam rc 0: LULUS https://cutoff.sasateguh.com/  (og:image 64 KB)
+check-preview: waiting page: 317 closed texts looked for in 3 pages, their page data and 11 scripts; 0 leaks
+check-preview: 140 checks, 0 problems
