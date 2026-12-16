@@ -1,9 +1,13 @@
 # NEXT — Cutoff
 
 ## MULA DI SINI
-- **Potongan seterusnya:** **J7** teks hantar (`docs/SUBMISSION.md`, PELAN baris J7), kemudian deploy laman (JUDGES «Enable tools» belum hidup di v0.2.6).
+- **Potongan seterusnya:** deploy laman **v0.2.7** (JUDGES «Enable tools» belum hidup di v0.2.6). **J7b** tangga bonus = Isn 21 Dis 12:00 MYT.
   Wakil terbuka: **J3** tangkapan (k-dbd25869), **R2h** (k-c7224b2d), **J2h (1)** + **H5r** (k-0d3e0943), **R3k** klien MCP luar (k-040caed7),
   **H1r** larian juri kedua (k-c9dca685, had Jum 18 Dis 20:00 MYT). **Contoh di `one-atlas-asus` tiada set plot** sehingga k-0d3e0943 langkah 1.
+- **Teks hantar J7 ✅ (D70):** `docs/SUBMISSION.md` = satu `##` setiap medan borang (tertib borang; isi di bawah tajuk sahaja). Ubah pautan pasang /
+  video (`site/kit.config.json`), App ID, angka impak atau ketepatan = kemas SUBMISSION juga (`tests/submission.test.ts`, `impact`, `ketepatan` merah).
+  Teks baharu: `cd ~/gilap && python3 -m gilap sumbang --gaya ~/cutoff/docs/SUBMISSION.md` + `~/legasi/bin/legasi semak --ciptaan hk-2026-codegeist-2026
+  --kandidat ~/cutoff/docs/SUBMISSION.md` rc 0. Bonus Agents (J7b gagal) = tulis semula `## Bonus prize` + `## Bonus prize write-up`.
 - **J2h (3) ✅ (D69):** H2 = `scripts/ukur-h2.ts <tapak>` (baca sahaja; banding teks *Load sample* + lajur Plots JUDGES). H5 Jira = `ukur-contoh-jira.ts
   <tapak> --key=CUH` (projek sementara, padam kekal di hujung; jangan guna kunci projek yang wujud). Jira menjawab 404 kepada `issue/bulkfetch` < 1 s selepas
   projek dipulihkan dari tong sampah → `config/sample.json` → `readRetry`. Dev **6.4.0** + production **3.3.0** = 0337326. Jadual `docs/TEST-RESULTS.md` § H1/H2/H5.
