@@ -58,4 +58,17 @@ test('judge package stills', async ({ page }) => {
   await expect(page.getByTestId('export-status')).toBeVisible({ timeout: 30_000 });
   await exporter.scrollIntoViewIfNeeded();
   await snap(page, 'panel-eksport');
+
+  // Bonus slide: the sub-tasks a decision creates, read back through Teamwork Graph on the shipment that needs review.
+  await panel(2, WORD.review!, 'panel-semakan');
+  await page.getByRole('button', { name: en.panel.tasks.create }).click();
+  await page.getByTestId('tasks-confirm').getByRole('button').first().click();
+  await expect(page.getByTestId('tasks-confirm')).toHaveCount(0, { timeout: 30_000 });
+  const related = page.getByTestId('related-work');
+  await expect(async () => {
+    await related.getByRole('button').first().click();
+    await expect(page.getByTestId('related-children').locator('li')).toHaveCount(3, { timeout: 2_000 });
+  }).toPass({ timeout: 30_000 });
+  await related.evaluate((el) => { el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -24); });
+  await snap(page, 'panel-related');
 });

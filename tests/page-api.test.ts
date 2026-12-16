@@ -122,7 +122,7 @@ describe('preview map (fake-wms)', () => {
     const req = { bbox: box, width: probe.width, height: probe.height };
     const out = decode(renderGetMap(tile, req));
     expect(Buffer.from(out.data as Uint8Array).equals(Buffer.from(tile.data))).toBe(true);
-  });
+  }, 30_000); // PNG encode + decode of the full tile: 5 s timed out on a shared host under load (16 Dis, load 44)
 
   it('reads BBOX in WMS 1.3.0 lat,lon order and refuses junk', () => {
     expect(readGetMap('/wms?BBOX=5.5,-7.3,5.6,-7.2&WIDTH=10&HEIGHT=12')).toEqual({

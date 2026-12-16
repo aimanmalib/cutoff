@@ -114,6 +114,18 @@
       "kapsyen": "Export on the soya shipment"
     },
     {
+      "jenis": "biasa",
+      "tajuk": "Teamwork Graph, both ways",
+      "kriteria": "Bonus: Best apps with Teamwork Graph integration",
+      "poin": [
+        "Into the graph: one document per finished plot set, with supplier, country, commodity, plots, area and decision, so Rovo Search finds it by supplier.",
+        "No coordinates, plot names or people go in, and removing a plot set removes its document.",
+        "From the graph: Related work on the shipment lists the sub-tasks and linked work items that the signed-in user can see."
+      ],
+      "gambar": "../video/assets/panel-related.png",
+      "kapsyen": "Related work on the cocoa shipment"
+    },
+    {
       "jenis": "angka",
       "tajuk": "Try it with sample data",
       "kriteria": "Presentation",
@@ -166,8 +178,8 @@
           "buka": "A request form in Jira Service Management, so the plot file arrives checked instead of by email."
         },
         {
-          "nama": "Check plots from other agents",
-          "buka": "The geometry checks as a tool other agents can call, with the same answers as the panel."
+          "nama": "Re-check when the map changes",
+          "buka": "When a new forest map version comes out, stored plot sets are screened again and any decision that moves is flagged."
         }
       ],
       "had_tajuk": "What stays the same",

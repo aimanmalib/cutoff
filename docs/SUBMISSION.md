@@ -85,7 +85,8 @@ geometry checks are what stop a statement from being refused.
 - **Look past 2020:** a second map for clearing after 31 December 2020, shown beside the forest map for the same reviewer.
 - **Suppliers send their own files:** a request form in Jira Service Management, so the plot file arrives checked instead of by
   email.
-- **Check plots from other agents:** the geometry checks as a tool other agents can call, with the same answers as the panel.
+- **Re-check when the map changes:** when a new forest map version comes out, stored plot sets are screened again and any decision
+  that moves is flagged.
 
 ### Limits
 

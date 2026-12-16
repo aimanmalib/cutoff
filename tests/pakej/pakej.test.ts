@@ -31,6 +31,16 @@ describe('judge package records', () => {
     for (const step of next[0]!.langkah!) expect(step.nama && step.buka).toBeTruthy();
   });
 
+  it('the deck has exactly one bonus slide and it names the bonus prize chosen in docs/SUBMISSION.md', () => {
+    const { slaid } = json<{ slaid: { kriteria?: string; gambar?: string }[] }>('deck/kandungan.json');
+    const bonus = slaid.filter((s) => s.kriteria?.startsWith('Bonus: '));
+    expect(bonus).toHaveLength(1);
+    const prize = /^## Bonus prize\n\n(.+)$/m.exec(read('docs/SUBMISSION.md').toString('utf8'))?.[1]?.trim();
+    expect(prize).toBeTruthy();
+    expect(bonus[0]!.kriteria).toBe(`Bonus: ${prize}`);
+    expect(bonus[0]!.gambar).toBeTruthy();
+  });
+
   it('video/JANA.json passed its own measurement with the owner voice, under the event limit', () => {
     const v = json<{ enjin: string; ukur: { tempoh_video: number; lulus: boolean }; suara: { penjana: string; baris: { id: string }[] } }>('video/JANA.json');
     expect(v.enjin).toBe('pakej-juri');
