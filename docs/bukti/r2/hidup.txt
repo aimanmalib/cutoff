@@ -1,0 +1,32 @@
+R2 — Teamwork Graph API curated query (jiraWorkItemHierarchy), 2026-12-16 14:09 UTC
+
+1. Live schema: GET https://one-atlas-asus.atlassian.net/gateway/api/graphql/twg/schema → HTTP 200, 173347 bytes, sha256 ebc0c80d2de082e3…
+   (the POST endpoint refuses API tokens: "API tokens are not supported for TWG endpoint" → queries only run as a Forge user, asUser())
+
+2. Query sent by src/graph/related.ts with config/rules.json graph.related:
+   query cutoff_relatedWork($id: ID!, $first: Int) {
+     children: jiraWorkItemHierarchy(id: $id, kinds: [CHILD], first: $first) {
+       edges { node { ... on JiraWorkItem { id key summary status { name statusCategory { key } } } } }
+       pageInfo { hasNextPage }
+     }
+     linked: jiraWorkItemHierarchy(id: $id, kinds: [PARENT, BLOCKED_BY, BLOCKS, LINKED], first: $first) {
+       edges { node { ... on JiraWorkItem { id key summary status { name statusCategory { key } } } } }
+       pageInfo { hasNextPage }
+     }
+   }
+
+3. Validated against the live schema (graphql-js 16, docs/bukti/r2/sahkan-skema.mjs <sdl> <query>):
+   graphql 16.14.2; errors: 0
+   control (bad enum value + unknown field):
+   graphql 16.14.2; errors: 2
+    - Value "SIBLING" does not exist in "JiraWorkItemHierarchyKind" enum.
+    - Cannot query field "nope" on type "JiraWorkItem".
+
+4. Forge dev 6.0.0 (commit 1dd1a0c, major: new scopes read:graph:issue:jira, read:graph:issue-status:jira) deployed;
+   forge install --upgrade one-atlas-asus → Up-to-date, version 6.
+
+5. Preview e2e tests/e2e/panel.spec.ts 8/8 (WebKit iPhone 13 + Chromium 1440): created sub-tasks listed under Related work;
+   Malay dark 320 px shows the empty state; no side scroll. Screenshots in this folder.
+
+6. Live log line {event:'graph.related', status, rows, errors, ms} appears only when a signed-in user opens the panel
+   (asUser). Waiting on the browser lane: see PELAN R2h.
