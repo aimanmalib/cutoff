@@ -1,0 +1,27 @@
+R3h — host reading of the live MCP / Rovo Studio run (wakil k-b4fce3e2, 16 Dec 2026 17:25–17:32 UTC, dev 6.2.0 at one-atlas-asus)
+Read 2026-12-16T20:39:51Z. Wakil notes as written: catatan-wakil-16dis.txt (no e-mail address; screenshots kept outside the repo: their sidebars name other apps).
+
+1. forge logs -e development --since 2d -n 3000 | grep rovo.action  (Forge CLI, Node 22.23.5)
+INFO    2026-12-16T17:30:56.240Z fc5a68e6-dd36-4b60-acfb-7a712731be0e {"event":"rovo.action","key":"list-shipments-by-verdict","error":null}
+INFO    2026-12-16T17:30:58.129Z 50864fa3-6a65-4c27-86b9-9585bc32cddd {"event":"rovo.action","key":"list-shipments-by-verdict","error":null}
+INFO    2026-12-16T17:31:08.670Z 4d509851-e897-432c-bbb4-1124accc1277 {"event":"rovo.action","key":"explain-shipment","error":null}
+INFO    2026-12-16T17:31:11.108Z f54094db-facd-4268-9047-81b63a5fe04b {"event":"rovo.action","key":"explain-shipment","error":null}
+INFO    2026-12-16T17:31:13.689Z b9184c14-64f0-4cc5-b155-2ef2e7d88494 {"event":"rovo.action","key":"explain-shipment","error":null}
+INFO    2026-12-16T17:31:15.702Z 092cf60f-161a-4d1e-96ed-a52a75dcb966 {"event":"rovo.action","key":"explain-shipment","error":null}
+INFO    2026-12-16T17:31:17.620Z 8b0a0e3c-73e7-4cc5-a2f7-51f56405d181 {"event":"rovo.action","key":"explain-shipment","error":null}
+   = 7 calls (list-shipments-by-verdict x2, explain-shipment x5, one per CUT-1..CUT-5), all error:null, inside the wakil's 17:30:50Z question.
+   Lines with level ERROR in the same window: 0
+
+2. External MCP endpoint, probed from the host (JSON-RPC initialize, protocol 2025-06-18):
+   POST https://mcp.atlassian.com/forge/53d66154-57cb-447f-8878-432a2ab10fe3 without auth      → HTTP 401, WWW-Authenticate: Bearer resource_metadata=…/.well-known/oauth-protected-resource/forge/<appId>
+   same with Basic (account e-mail + API token)                                               → HTTP 401 {"error":"invalid_token"}
+   POST …/forge/00000000-0000-4000-8000-000000000000 (no such app)                             → HTTP 401, same header
+   Reading: the endpoint only takes an OAuth bearer token (authorization server auth.atlassian.com); an API token does not
+   open it, and a 401 does not tell an existing app from a missing one. A client test therefore needs an interactive
+   Atlassian sign-in = wakil lane (row R3k in the plan).
+
+3. What the run proves and does not:
+   - proven: Rovo Studio lists exactly the four reading tools under Tools → Connected apps → Cutoff; a custom agent calls them; no errors.
+   - not proven: the answer content (sample at one-atlas-asus has no plot sets: all five CUT 'No plot set is linked'). Reload = step 1 of
+     wakil k-0d3e0943 (open, Thu 17 Dec 20:00 MYT); J3 shots k-dbd25869 come after it.
+   - not proven: an external MCP client (row R3k).

@@ -1,0 +1,60 @@
+Cutoff R3 — pelayan MCP «Cutoff plot checks» (app Cutoff DEV 6.2.0, tapak one-atlas-asus)
+Sesi: sesi:tangan-2026-codegeist-2026-202612161708 · Rabu 16 Dis 2026 UTC (MYT = +8 j). Hos dikendali: admin.atlassian.com, studio.atlassian.com.
+
+(1) ADMIN: Connected apps → Cutoff (lencana Development, versi 6.2.0) → TOOLS «Expose tools to MCP-compatible apps»
+    Sebelum: Disabled. 17:25:43Z «Enable tools» → dialog «Are you sure you want to enable tools?» → 17:26:19Z «Enable» → 17:26:21Z «Enabled» (1-admin-tools.png).
+    Undur: butang «Disable tools» di tempat sama.
+    Halaman admin TIDAK menyenaraikan alat satu per satu dan tidak menyebut nama «Cutoff plot checks»; SATU suis untuk semua alat.
+(2) SENARAI ALAT: Rovo Studio → Tools → Connected apps → Cutoff, 17:27:45Z (2-studio-alat-cutoff.png): TEPAT EMPAT, sama seperti dijangka:
+    Check GeoJSON (development) · Explain shipment (development) · List shipments by verdict (development) · Supplier gaps (development).
+    «Create follow-up tasks» tidak tersenarai.
+(3) EJEN SEMENTARA: draf ejen Studio, 4 alat di atas ditambah, 17:28–17:30Z. Nama kekal «Untitled Agent»: simpan nama memerlukan butang «Confirm» yang ditahan
+    pengawal butang akhir. TIDAK diterbitkan; diuji dengan panel «Test» pada draf.
+(4) SOALAN 17:30:50Z «Which shipments are blocked and why?»
+    Langkah yang dipaparkan semasa berfikir (dibaca 17:31:19Z): Invoking tool: List shipments by verdict (development) · Executing JQL "summary ~ "shipment" OR summary ~ "blocked"" ·
+    Searching for "shipment blocked Cutoff" · Invoking tool: Explain shipment (development).
+    JAWAPAN SEPERTI DITULIS (3-jawapan.png):
+---8<---
+Which shipments are blocked and why?
+Sent by Rovo
+Based on the current shipment data, the following shipments are Blocked:
+Shipment Key
+Summary
+Reason for Block
+CUT-1: Soya beans, 240 t · NW-26-101
+To Do
+Soya beans, 240 t · NW-26-101
+No plot set is linked to this shipment.
+CUT-2: Green coffee, 38 t · NW-26-102
+To Do
+Green coffee, 38 t · NW-26-102
+No plot set is linked to this shipment.
+CUT-3: Cocoa beans, 61 t · NW-26-103
+To Do
+Cocoa beans, 61 t · NW-26-103
+No plot set is linked to this shipment.
+CUT-4: Palm oil, 120 t · NW-26-104
+To Do
+Palm oil, 120 t · NW-26-104
+No plot set is linked to this shipment.
+CUT-5: Cocoa beans, 22 t · NW-26-105
+To Do
+Cocoa beans, 22 t · NW-26-105
+No plot set is linked to this shipment.
+Why are they blocked?
+All these shipments share the same blocking reason: "No plot set is linked to this shipment."
+To resolve these blocks, compliance needs to link the appropriate plot sets to each shipment. Once linked, the system can perform the necessary screening (such as checking against the JRC Global Forest Cover 2020 map) to determine compliance.
+Note: The screening signals mentioned in the records are from the JRC Global Forest Cover 2020 map and do not constitute a final compliance decision on their own.
+--->8---
+
+BACAAN JUJUR
+  - Alat Cutoff dipanggil oleh ejen tersuai tanpa ralat dan tanpa skrin persetujuan. Itu yang terbukti.
+  - Jawapan ini BUKAN demo yang betul: contoh di one-atlas-asus tidak lengkap (set plot belum dimuat semula, langkah 1 k-0d3e0943), jadi kelima-lima CUT dilaporkan
+    tanpa set plot. Dengan contoh penuh, JUDGES.md menjanjikan hanya CUT-4 dan CUT-5 Blocked. Jangan guna tangkapan ini dalam video atau halaman hantaran.
+  - Laluan MCP sendiri TIDAK terbukti di sini. Studio meletakkan alat di bawah «Connected apps», bukan di bawah «MCP (Model Context Protocol)», dan pemilih menunjukkan
+    «4 tools, 0 MCP servers selected». Keadaan senarai SEBELUM suis admin dihidupkan tidak diukur, jadi tidak diketahui sama ada suis itu yang memunculkannya.
+    Sambungan klien MCP luar ke https://mcp.atlassian.com/forge/53d66154-57cb-447f-8878-432a2ab10fe3 tidak diuji.
+
+KEADAAN DITINGGALKAN
+  - Alat MCP app DEV di one-atlas-asus: Enabled.
+  - Draf «Untitled Agent» MASIH ADA di Rovo Studio (Agents). Butir minta ia dipadam; padam dilarang kepada sesi ini, jadi tidak dibuat. Draf tidak diterbitkan.
