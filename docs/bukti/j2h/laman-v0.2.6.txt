@@ -1,0 +1,10 @@
+# J2h (2) — laman v0.2.6 (16 Dis 2026, 20:26 UTC)
+Komit: 9416885 (pautan pasang production dalam site/kit.config.json + docs/JUDGES.md antara penanda install-link)
+Bina: Depot (~/bin/bina-imej.sh), cutoff-web:v0.2.6; v0.2.5 dipegang untuk undur.
+deploy.sh: LULUS https://cutoff.sasateguh.com/  (og:image 64 KB) — v0.2.6 is live
+meta-awam rc 0: LULUS https://cutoff.sasateguh.com/  (og:image 64 KB)
+check-preview cubaan 1 (beban hos 39 / 16 teras): 140 checks, 2 problems — w320 en / dan w320 ms /: pemain YouTube tidak dimuat dalam 30 s
+  (bingkai hitam; desktop + iPhone dimuat). Tiada perubahan kod antara cubaan.
+check-preview cubaan 2 (beban 10): waiting page: 317 closed texts looked for in 3 pages, their page data and 11 scripts; 0 leaks
+check-preview cubaan 2: 140 checks, 0 problems
+Laman kini membawa: JUDGES H1p (View app actions), teks MCP R3, enjin G7 (J6a), butang «Install in Jira» (/ dan /judges).

@@ -1,7 +1,8 @@
 # NEXT — Cutoff
 
 ## MULA DI SINI
-- **Potongan seterusnya:** **J2h (2)–(3)** + **R3h** (k-bbda87af, k-8e775d55, k-b4fce3e2 sudah ditutup). Wakil terbuka: **J3** tangkapan
+- **Potongan seterusnya:** **R3h**, kemudian **J2h (3)** (J2h 2 ✅ D67: laman v0.2.6 + pautan pasang; k-bbda87af, k-8e775d55, k-b4fce3e2 ditutup).
+  Pautan pasang = `site/kit.config.json` `install` + `docs/JUDGES.md` antara penanda `install-link` (sama; `site/tests/judges.test.mjs`). Wakil terbuka: **J3** tangkapan
   (k-dbd25869, had Jum 18 Dis 20:00), **R2h** (k-c7224b2d), **J2h (1)** (k-0d3e0943). **Contoh di `one-atlas-asus` tiada set plot** (bukti R3):
   tangkapan dan soalan Rovo salah sehingga «Load sample» dijalankan semula. Banding juri rumah = `docs/juri/banding-1.md` (keluar repo dalam J5).
 - **H1p ✅ (D66):** susunan sebab = `config/rules.json` → `decision.reasonOrder` (tajuk panel, plot peta lalai, susunan sub-tugas); ubah = jalankan
@@ -36,7 +37,7 @@
   CUT-4=blocked` sebaik contoh dimuat (PELAN C9h a2; `atlassian.env`).
 - **Forge CLI perlu Node ≥ 22.23.4:** `nvm use 22.23.5` (`nvm use 22` boleh memilih 22.23.1 → «Unsupported Node.js version»).
   `forge-deploy.sh` menuntut tree bersih: tulis log bukti ke luar repo dahulu.
-- **Laman C13h ✅ (D53, D54):** v0.2.5 (J2) hidup di belakang pratonton, video = `site/kit.config.json` `video` (J3 menukar URL + `public/video/poster.jpg`).
+- **Laman C13h ✅ (D53, D54):** v0.2.6 (J2h 2, D67) hidup di belakang pratonton, video = `site/kit.config.json` `video` (J3 menukar URL + `public/video/poster.jpg`).
   Selepas SETIAP deploy laman: `~/ops/autopilot/bin/ujian-pelayar.sh node site/scripts/check-preview.mjs https://cutoff.sasateguh.com <folder>`
   (latar; hos sibuk ≤ 20 min). (imbasan awam sahaja, 2 s: tambah `waiting`). JANGAN undur ke v0.2.0–v0.2.3 sebelum `publicAt`
   (skripnya membocorkan isi laman). Komponen klien tidak boleh mengimport `kit.config.json` / `messages/` / `data/try.json`: hantar sebagai prop. Halaman baharu dalam `app/(site)`
@@ -46,7 +47,7 @@
   semasa menunggu). Enjin laman = `src/site/bundle.ts` → `node scripts/jana-laman.mjs` (bundle, `forest-tile.bin`, borders,
   `content/`, `site/data/try.json`; `--semak` = basi?). **Ubah `docs/JUDGES.md` / `docs/deck.pdf` / `locales/` / `config/` =
   jalankan semula `node scripts/jana-laman.mjs` dan komit** (`tests/site-try.test.ts` merah jika lupa). Contoh = `site/data/try-input.json`.
-  Pautan pasang = `site/kit.config.json` `install` (J2 mengisi; kosong = «published with the production build»). Tangkapan
+  Pautan pasang = `site/kit.config.json` `install` (diisi D67; kosong = «published with the production build»). Tangkapan
   produk `site/public/product/` = pratonton C9; ganti dengan tangkapan Jira sebenar bila wakil `k-0d3e0943` tiba.
   E2e laman: `berat --resepi node --rangkaian --hanya sandbox --dari <salinan site/ tanpa deploy/site.env> -- '<npm ci; build; e2e>'`
   (kolam tiada pustaka pelayar).
