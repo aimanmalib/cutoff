@@ -1,0 +1,3 @@
+forge logs -e development --since 1d, read 17 Dec 2026 04:52 UTC
+INFO    2026-12-17T04:33:21.433Z 46386979-5c02-4e8f-902e-8a28b658768a {"event":"graph.related","status":200,"rows":3,"errors":0,"ms":395}
+INFO    2026-12-17T04:33:39.419Z c3695bff-bf9d-4804-a884-0635b8d0395a {"event":"graph.related","status":200,"rows":3,"errors":0,"ms":454}

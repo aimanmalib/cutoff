@@ -164,3 +164,20 @@ sasateguh-dev (production install), asks Jira to move each work item, and puts t
 8 / 8 as `config/rules.json` → `workflow.gates` says. Jira's message names the decision and the open reasons with their
 plots (CUT-4: G5 RPS-003, G4 RPS-005). Production log: 8 `workflow.rule` lines, all `error:null`, 57–1 018 ms. Workflow put
 back, moved work items moved back. Log: `docs/bukti/r1/contoh.txt`.
+
+## Live run on one-atlas-asus (development 6.4.0, 17 Dec 2026, browser session)
+
+| Step | Seen | Result |
+|---|---|---|
+| *Load sample* after the stored plot sets were lost | 2 Evidence complete, 1 Needs review, 2 Blocked | PASS |
+| Rovo agent, the three questions in `docs/JUDGES.md` | answers as documented | PASS |
+| Rovo agent, «Create the follow-up tasks for CUT-3» | asks for confirmation first; not confirmed in this run | PASS (card only) |
+| Rovo Search «Goldleaf Farmers Group», 8 minutes after loading | *Plot set Goldleaf Farmers Group (sample): cocoa, GH (Blocked)* is the first result | PASS |
+| *Related work* on CUT-3 | three sub-tasks; log `graph.related` status 200, 3 rows, 0 errors | PASS |
+| MCP Inspector on the app's MCP server, OAuth sign-in | four read-only tools; *List shipments by verdict* returns the five decisions | PASS |
+| *Re-run live* | «32 of 32 plots», but dated 14 December: answers kept from an earlier read | FAIL, fixed |
+| *Remove sample*, then *Load sample* | project to the Jira trash, then the same five work items back | PASS |
+
+The fix makes *Re-run live* skip kept answers (`src/sample-text.ts`, test `tests/page-api.test.ts`). The app's code over
+the 32 screened sample plots against the real JRC map: 32 map reads per pass, dated that minute, every forest share equal
+to the stored sample. Notes and logs: `docs/bukti/c9r/`, `docs/bukti/r2/`, `docs/bukti/r3/`.

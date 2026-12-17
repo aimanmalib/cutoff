@@ -11,7 +11,7 @@ Install it on a Jira Cloud site where you are a Jira admin (the app asks for per
 ## Six steps
 
 1. **Open Cutoff.** In Jira, open *Apps → Cutoff*. The page has a plot file form on the left and a strip *Try it with sample data*.
-2. **Load the sample.** Select **Load sample**. Cutoff creates the project `CUT` (*Cutoff sample*) and five shipment work
+2. **Load the sample.** Close any Jira tip that covers the page, then select **Load sample**. Cutoff creates the project `CUT` (*Cutoff sample*) and five shipment work
    items, and saves six plot sets from fictional suppliers. If you may not create projects, it asks you to pick an
    existing project instead. The strip then lists the five shipments with their decisions.
 3. **Open a blocked shipment.** Select the palm oil shipment. Jira does not open app panels by itself: select the app icon

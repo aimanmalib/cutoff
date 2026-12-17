@@ -20,14 +20,22 @@ export function sampleIssueText(sh: SampleData['shipments'][number], data: Sampl
   return { summary: fill(t.summary, { summary: sh.summary, ref: sh.ref }).slice(0, 250), lines };
 }
 
-/** Screens a stored plot with the page's resolver code; the stored form carries the GetMap URL for the panel map. */
+/**
+ * Screens a stored plot with the page's resolver code; the stored form carries the GetMap URL for the panel map.
+ * «Live» means the map is read now: an answer kept from an earlier read is never returned, the new one replaces it.
+ */
 export function liveScreen(deps: () => Promise<PageDeps>): (g: PlotGeometry) => Promise<StoredScreening | null> {
   return async (g) => {
     if (g.kind === 'other') return null;
-    const reply = await screenOne({ index: 0, kind: g.kind, points: g.points, polygons: g.polygons, areaHa: g.areaHa }, await deps());
+    const reply = await screenOne({ index: 0, kind: g.kind, points: g.points, polygons: g.polygons, areaHa: g.areaHa }, liveOnly(await deps()));
     const r = reply.result;
     if (!r) return null;
     const { status, signal, forestShare, layer, at, bbox, width, height, metresPerPixel, assumedHa, centrePixel, notice } = r;
     return { status, signal, forestShare, layer, at, bbox, width, height, metresPerPixel, assumedHa, centrePixel, notice, imageUrl: reply.imageUrl };
   };
 }
+
+const liveOnly = (deps: PageDeps): PageDeps => {
+  const { cache } = deps;
+  return cache ? { ...deps, cache: { get: async () => null, put: (fp, result) => cache.put(fp, result) } } : deps;
+};

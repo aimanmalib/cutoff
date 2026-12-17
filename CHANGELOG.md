@@ -9,6 +9,10 @@ Forge production versions judges install; the site versions are the images behin
 
 ## 2026-12-17
 
+### Fixed
+- **Re-run live** on the sample reads the JRC map again for every plot and dates the answers with that read. It could
+  return an answer kept from an earlier read (app 3.4.0).
+
 ### Added
 - The test gate script is checked under bash 3.2, the shell macOS ships, on every change to it.
 

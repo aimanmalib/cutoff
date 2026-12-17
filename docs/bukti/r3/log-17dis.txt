@@ -1,0 +1,5 @@
+forge logs -e development --since 1d, read 17 Dec 2026 04:52 UTC
+INFO    2026-12-17T04:21:29.673Z 4356c091-d0ca-46b4-9ac2-6f34f13cef70 {"event":"rovo.action","key":"list-shipments-by-verdict","error":null}
+INFO    2026-12-17T04:23:01.160Z 4fc77b73-6ac4-40d4-8e3f-d6e351583d92 {"event":"rovo.action","key":"supplier-gaps","error":null}
+INFO    2026-12-17T04:24:23.917Z dc79147c-7d22-4119-a7ea-e1e20a3987f4 {"event":"rovo.action","key":"explain-shipment","error":null}
+INFO    2026-12-17T04:41:07.213Z 6e28c80a-8718-4254-aa86-08fe579bdbe4 {"event":"rovo.action","key":"list-shipments-by-verdict","error":null}

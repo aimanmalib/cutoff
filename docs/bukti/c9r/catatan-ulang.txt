@@ -1,0 +1,62 @@
+Cutoff C9p ulangan H2 + H6 + H7 — one-atlas-asus.atlassian.net, app Cutoff DEV (env fc884711-b1b1-4556-9ec1-e6873520a215)
+Sesi: sesi:tangan-2026-codegeist-2026-202612170408 · Khamis 17 Dis 2026, masa dalam UTC (MYT = +8 j) · satu sesi pelayar, susunan butir 1→6
+Bukti dalam folder ini: langkah-1-sebelum.png, langkah-1.png, langkah-2a…2d (soalan Rovo), langkah-3a-carian.png, langkah-3b-dokumen.png,
+langkah-4.png, langkah-5a-pengesahan.png, langkah-5.png, langkah-6.png, transkrip.txt (Rovo penuh), log-mentah.txt.
+
+(1) Load sample — LULUS (selepas satu halangan UI Jira)
+  04:16Z jalur sebelum: «The sample in project CUT is not complete. The work items are there, the sample plot sets are not. Load the sample again
+         to complete it, or remove what is left.» [Load sample] [Remove sample] (langkah-1-sebelum.png)
+  04:17:13Z klik «Load sample» = tiada kesan. Sebab: spotlight onboarding Jira «Hardware has moved to Inventory» (dialog, butang Dismiss / Got it)
+         terletak DI ATAS iframe app pada kedudukan butang. Ditutup dengan «Got it». Ini halangan Jira, bukan ralat Cutoff.
+  ≈04:19:00Z klik «Load sample» semula → 04:19:35Z «Sample loaded in project CUT.» CUT-1 Evidence complete · CUT-2 Evidence complete ·
+         CUT-3 Needs review · CUT-4 Blocked · CUT-5 Blocked = 2 / 1 / 2 seperti dijangka. «Forest map answers were read on December 13, 2026.» (langkah-1.png)
+
+(2) Rovo Chat ejen «Cutoff (Jira)» — LULUS bagi S1–S3; S4 = kad pengesahan, TIDAK disahkan
+  Pemilih ejen → carian «Cutoff» → SATU ejen sahaja. Starter dipapar: «Is CUT-3 ready to declare?» · «What is missing from Riverbend Palm
+  Smallholders?» · «Which shipments are blocked and why?»
+  S1 04:21:23Z «Which shipments are blocked and why?» → CUT-4 (RPS-003 titik 6 ha perlu poligon; RPS-005 poligon bersilang tepi 1 dan 3) dan CUT-5
+     (GFG-001..003 di luar Ghana, latitud/longitud bertukar) + notis saringan JRC 2020 = JUDGES.md soalan 1.
+  S2 04:22:54Z «What is missing from Riverbend Palm Smallholders?» → dua jurang yang sama, plot RPS-003 / RPS-005, «Who acts: Supplier» + pembaikan
+     setiap satu = JUDGES.md soalan 2.
+  S3 04:24:18Z «Is CUT-3 ready to declare?» → «No … Needs review»: SCU-007 100 % hutan 2020 bukti belum disemak (Compliance), KCP-001..006 5 digit
+     perpuluhan (Supplier), KCP-001 58 % bertindih SCU-002 (Compliance) + notis «screening signal, not a compliance decision» = JUDGES.md soalan 3.
+  S4 04:25:42Z «Create the follow-up tasks for CUT-3» → kad «Please review / Create follow-up tasks / Work item key: CUT-3 / Confirmed by the user:
+     false / [Confirm selected] [Cancel]». «Confirm selected» TIDAK diklik: pengawal butang akhir pelayar menahan «confirm», dan tindakan ini di
+     luar skop pengecualian bernama sesi tangan. Kad ditangkap (langkah-2d-soalan-4-kad.png) dan dibiarkan. (CUT-3 sudah ada sub-tugas
+     CUT-6..8 dari 14 Dis; lihat langkah 6.)
+  Jawapan penuh: transkrip.txt.
+
+(3) Rovo Search «Goldleaf Farmers Group» — LULUS (dengan satu dapatan)
+  04:27:21Z (±8 min selepas Load sample) carian bar atas → /jira/rovo-search. Kotak «Answer» AI: jadual CUT-5. Hasil pertama:
+  «Plot set Goldleaf Farmers Group (sample): cocoa, GH (Blocked)» · Document · Updated 8 minutes ago · «...Cutoff plot set from Goldleaf Farmers Group
+  (sample) · Commodity: cocoa. Country of production: GH. Plots: 6. Declared or measured area: 13.37 ha...». Penapis: All 16 · Jira 1 · Confluence 14 ·
+  Cutoff 1. (langkah-3a-carian.png)
+  04:27:52Z klik dokumen → tab BAHARU (target _blank) ke halaman app Cutoff UMUM; bukan paparan set plot Goldleaf. (langkah-3b-dokumen.png)
+
+(4) Re-run live — SEPARA: bacaan langsung berjalan, tarikh TIDAK bertukar ke hari ini
+  04:28:38Z klik «Re-run live» → «Live map read for 32 of 32 plots.» Baris tarikh bertukar December 13 → «December 14, 2026», BUKAN 17 Dis
+  (jam pelayar: Thu Dec 17 2026 12:29 MYT; UTC 17 Dis 04:29). Dibaca semula 04:29:29Z: sama. (langkah-4.png)
+
+(5) Remove sample — LULUS
+  Pengesahan dalam app: «Remove the sample? This deletes the 5 sample work items (with any sub-tasks under them), the 6 sample plot sets and the evidence
+  recorded on them. Plot sets you saved yourself stay. The project CUT was created for the sample, so it goes to the Jira trash with everything in it.
+  Loading the sample again brings it back.» (langkah-5a-pengesahan.png)
+  04:30:23Z klik «Remove sample» → 04:30:49Z «Sample removed: 5 work items, 6 plot sets, 40 plots, 6 links, 0 evidence notes. Project CUT moved to the
+  Jira trash.» Tiada ralat merah. REST project/search status=deleted: CUT «Cutoff sample» deletedDate 04:30:24Z; status=live: tiada CUT. (langkah-5.png)
+
+(6) Load sample sekali lagi — LULUS
+  04:31:22Z klik «Load sample» → ≤ 30 s «Sample loaded in project CUT.», lencana 2 / 1 / 2 sama. «Forest map answers were read on December 13, 2026.»
+  REST JQL project=CUT: CUT-1 Soya beans, 240 t · NW-26-101 · CUT-2 Green coffee, 38 t · NW-26-102 · CUT-3 Cocoa beans, 61 t · NW-26-103 ·
+  CUT-4 Palm oil, 120 t · NW-26-104 · CUT-5 Cocoa beans, 22 t · NW-26-105 (semua Task, «created» asal 14 Dis 12:41Z) = item SAMA dipulihkan dari tong
+  sampah, ditambah sub-tugas CUT-6, CUT-7, CUT-8 (14 Dis 12:45Z) yang turut kembali. Tong sampah: kosong selepasnya. (langkah-6.png)
+  Contoh DIBIARKAN dimuat.
+
+DAPATAN UNTUK PEMBINA
+  D1 (langkah 4) Selepas «Re-run live» tarikh jawapan peta = 14 Dis, bukan hari ini, walaupun «Live map read for 32 of 32 plots». Sama ada tarikh
+     diambil dari cache / jawapan peta tersimpan, bukan masa bacaan. Selepas langkah 6 tarikh kembali ke 13 Dis (jawapan tersimpan contoh).
+  D2 (langkah 3) Dokumen Teamwork Graph «Plot set Goldleaf …» membuka halaman app umum dalam tab baharu, bukan set plot itu.
+  D3 (langkah 6) «Remove sample» berkata ia memadam 5 work items, tetapi «Load sample» memulihkan projek dari tong sampah dengan sub-tugas lama
+     (CUT-6..8). Bagi juri: selepas muat semula, CUT-3 sudah mempunyai sub-tugas, jadi «Create follow-up tasks» mungkin tidak ditawarkan lagi.
+  D4 (langkah 1) Spotlight onboarding Jira boleh menutup butang dalam iframe app pada tapak juri — sebut dalam JUDGES.md jika perlu («close any
+     Jira tip first»).
+Tiada alamat e-mel dalam fail ini.

@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import rules from '../config/rules.json' with { type: 'json' };
 import sources from '../config/sources.json' with { type: 'json' };
 import probe from '../config/p0-probe.json' with { type: 'json' };
+import { liveScreen } from '../src/sample-text.js';
 import { readScreenRequest, screenOne, type PageDeps } from '../src/page-api.js';
 import { parseScreeningRules } from '../src/screening/rules.js';
 import type { FetchLike } from '../src/screening/tile.js';
@@ -100,6 +101,23 @@ describe('screenOne', () => {
     const again = await screenOne({ index: 0, kind: 'polygon', polygons: [[ring]] }, d);
     expect(order.slice(0, 2)).toEqual(['ready', 'get']);
     expect(again.result?.cached).toBe(true);
+  });
+
+  it('«Re-run live» reads the map again although an earlier answer is kept, and replaces that answer', async () => {
+    const cache = memoryScreeningCache();
+    let clock = Date.parse('2026-12-14T12:00:00.000Z');
+    let reads = 0;
+    const base = deps({ cache, now: () => clock });
+    const d: PageDeps = { ...base, fetch: async (...args) => (reads++, base.fetch(...args)) };
+    const request = { index: 0, kind: 'polygon' as const, polygons: [[ring]] };
+    await screenOne(request, d);
+    clock = Date.parse('2026-12-17T04:28:40.000Z');
+    const again = await liveScreen(async () => d)({ kind: 'polygon', points: [], polygons: [[ring as [number, number][]]], areaHa: null });
+    expect(again).toMatchObject({ status: 'done', at: '2026-12-17T04:28:40.000Z' });
+    expect(reads).toBe(2);
+    // The page now answers from the new read.
+    expect((await screenOne(request, d)).result).toMatchObject({ cached: true, at: '2026-12-17T04:28:40.000Z' });
+    expect(reads).toBe(2);
   });
 
   it('stops inside the invoke budget: a map that keeps failing is «unavailable», never blocked', async () => {

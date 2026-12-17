@@ -1,0 +1,18 @@
+Cutoff R2 «Related work» (Teamwork Graph) — one-atlas-asus.atlassian.net, work item CUT-3, panel Cutoff DEV
+Sesi: sesi:tangan-2026-codegeist-2026-202612170408 · Khamis 17 Dis 2026 (UTC; MYT = +8 j) · sesi pelayar sama dengan k-0d3e0943
+
+04:32Z  /browse/CUT-3 dibuka; panel «Cutoff DEV» sudah terbuka pada work item (tiada klik View app actions diperlukan).
+        Tiada skrin «Allow access» / kebenaran baharu pada halaman atau panel (innerText halaman tiada «Allow access»).
+        CUT-3 SUDAH mempunyai sub-tugas CUT-6, CUT-7, CUT-8 (dicipta 14 Dis 12:45Z, dipulihkan bersama projek CUT oleh «Load sample» 04:31Z,
+        lihat bukti/cutoff-ulang/catatan.txt langkah 6) → «Create follow-up tasks» TIDAK ditekan (syarat butir: hanya jika belum ada sub-tugas).
+        Butang «Create follow-up tasks» masih dipapar walaupun sub-tugas sudah wujud.
+04:33:38Z klik «Refresh» pada «Related work» (±2 min selepas projek CUT dipulihkan).
+04:33:54Z dibaca, SEPERTI DITULIS:
+  Related work
+  From Teamwork Graph: work items around CUT-3 that you can see.
+  Sub-tasks
+  CUT-6  Fix G3 Six decimal digits in the plot file  To Do
+  CUT-7  Fix G10 No overlap with other suppliers in the plot file  To Do
+  CUT-8  Review forest evidence for plots that were forest in 2020  To Do
+Tangkapan: related-work.png (1920x1080). Teks mentah: related-work.txt. Ralat: tiada.
+Tiada alamat e-mel dalam fail ini.

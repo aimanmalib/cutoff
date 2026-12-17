@@ -1,0 +1,42 @@
+Cutoff R3k — klien MCP luar ke pelayan MCP app Cutoff (DEV) di one-atlas-asus
+Sesi: sesi:tangan-2026-codegeist-2026-202612170408 · Khamis 17 Dis 2026, masa UTC (MYT = +8 j)
+Prasyarat: contoh CUT dimuat semula 04:19Z dan sekali lagi 04:31Z (bukti/cutoff-ulang/catatan.txt langkah 1 dan 6).
+
+Klien: MCP Inspector 2.19.0 (npx @modelcontextprotocol/inspector@2.19.0, kontena node:22-bookworm-slim berkongsi rangkaian pelayar wakil,
+       dihentikan selepas ujian). Transport: Streamable HTTP. URL: https://mcp.atlassian.com/forge/53d66154-57cb-447f-8878-432a2ab10fe3
+
+(c) SAMBUNGAN + PERSETUJUAN, SEPERTI DITULIS
+  04:38:50Z suis «Connect» pelayan «cutoff-plot-checks» → auth.atlassian.com/consent:
+    «MCP Inspector is requesting access to Cutoff»
+    «Name: MCP Inspector · Domains: http://127.0.0.1:6274/oauth/callback»
+    «Site (For Jira, Confluence and other tools): One-atlas-asus | one-atlas-asus.atlassian.net» (sudah dipilih)
+    «Permissions: Cutoff will have these permissions on your behalf in Atlassian products: Read, Write and Search»
+    «By accepting, you agree to Atlassian's privacy policy and terms of use for the MCP Server, and the applicable developer's privacy policy and terms of
+     use for Cutoff.» [Cancel] [Accept]   (1-persetujuan.png; nama akaun disorok)
+  04:39:21Z «Accept» → kembali ke Inspector.
+  04:39:24Z INITIALIZE OK (1321 ms) · 04:39:25Z notifications/initialized · 04:39:26Z TOOLS/LIST OK (1074 ms).
+  Status «Connected», protokol «MCP 2025-03-26», nama pelayan dilapor «integrations-service». (2-tersambung.png)
+  Ralat: tiada. Log masuk dengan token API tidak dicuba (OAuth sahaja, seperti butir).
+
+(a) tools/list SEPERTI DITULIS — Tools (4):
+    check-geojson_development        «Check GeoJSON (development)»
+    explain-shipment_development     «Explain shipment (development)»
+    list-shipments-by-verdict_development  «List shipments by verdict (development)»
+    supplier-gaps_development        «Supplier gaps (development)»
+  Semua beranotasi readOnlyHint true, destructiveHint false, idempotentHint true, openWorldHint false. TIADA «Create follow-up tasks».
+  Respons JSON penuh (panel Messages): tools-list-mesej.txt. (3-tools-list.png)
+  Catatan: nama alat MCP membawa akhiran «_development» dan tajuk «(development)» kerana ini persekitaran DEV.
+
+(b) tools/call «List shipments by verdict», Verdict kosong (= semua), 04:41:03Z → OK 3.82 s (3810 ms). Jawapan penuh: list-shipments-jawapan.json
+    (teks panel mentah: list-shipments-panel-mentah.txt; panel menunjukkan kandungan teks + «Structured Output» yang sama). Ringkasan:
+    counts: Evidence complete 2 · Needs review 1 · Blocked 2
+    CUT-4 Palm oil, 120 t · NW-26-104 — Blocked — Riverbend Palm Smallholders (sample) — RPS-003 G5 (titik 6 ha), RPS-005 G4 (poligon bersilang)
+    CUT-5 Cocoa beans, 22 t · NW-26-105 — Blocked — Goldleaf Farmers Group (sample) — GFG-001..003 G7 (lat/long bertukar)
+    CUT-3 Cocoa beans, 61 t · NW-26-103 — Needs review — Sunfield Cocoa Union + Kestrel Cocoa Partners (13 plot, 8 sebab) — SCU-007 hutan 100 %, KCP-001 G3, KCP-001 G10
+    CUT-1 Soya beans, 240 t · NW-26-101 — Evidence complete
+    CUT-2 Green coffee, 38 t · NW-26-102 — Evidence complete
+    = seperti dijangka (CUT-1/CUT-2 Evidence complete, CUT-3 Needs review, CUT-4/CUT-5 Blocked). (4-list-shipments.png)
+
+Tiada apa diterbitkan, tiada tetapan tapak diubah. Kebenaran OAuth «MCP Inspector» kini wujud pada akaun (undur: Atlassian account →
+Connected apps / «Clear OAuth» dalam Inspector; rahsia Inspector disimpan dalam memori kontena sahaja dan hilang bila kontena dihentikan).
+Tiada alamat e-mel dan tiada token dalam fail ini.

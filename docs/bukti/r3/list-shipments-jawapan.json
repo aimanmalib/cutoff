@@ -1,0 +1,77 @@
+{
+  "counts": {
+    "Evidence complete": 2,
+    "Needs review": 1,
+    "Blocked": 2
+  },
+  "shipments": [
+    {
+      "key": "CUT-4",
+      "summary": "Palm oil, 120 t · NW-26-104",
+      "verdict": "Blocked",
+      "plotSets": [
+        "Riverbend Palm Smallholders (sample), oil palm, ID"
+      ],
+      "plots": 6,
+      "openReasons": 2,
+      "mainReasons": [
+        "RPS-003: G5 Points only for plots up to 4 ha: This point declares 6 ha; above 4 ha a polygon is required for this commodity.",
+        "RPS-005: G4 Closed, simple rings without holes: Polygon 1 crosses or folds over itself (edges 1 and 3)."
+      ]
+    },
+    {
+      "key": "CUT-5",
+      "summary": "Cocoa beans, 22 t · NW-26-105",
+      "verdict": "Blocked",
+      "plotSets": [
+        "Goldleaf Farmers Group (sample), cocoa, GH"
+      ],
+      "plots": 6,
+      "openReasons": 6,
+      "mainReasons": [
+        "GFG-001: G7 Inside the country of production: The plot is outside GH, but with latitude and longitude exchanged it would be inside: they look swapped.",
+        "GFG-002: G7 Inside the country of production: The plot is outside GH, but with latitude and longitude exchanged it would be inside: they look swapped.",
+        "GFG-003: G7 Inside the country of production: The plot is outside GH, but with latitude and longitude exchanged it would be inside: they look swapped."
+      ]
+    },
+    {
+      "key": "CUT-3",
+      "summary": "Cocoa beans, 61 t · NW-26-103",
+      "verdict": "Needs review",
+      "plotSets": [
+        "Sunfield Cocoa Union (sample), cocoa, CI",
+        "Kestrel Cocoa Partners (sample), cocoa, CI"
+      ],
+      "plots": 13,
+      "openReasons": 8,
+      "mainReasons": [
+        "SCU-007: 100 % of this plot was forest on 31 Dec 2020 and nobody has reviewed evidence for it yet.",
+        "KCP-001: G3 Six decimal digits: Some coordinates have only 5 decimal digits; 6 are expected. The Information System pads missing digits with zeros, so your real precision is about 1.1 m.",
+        "KCP-001: G10 No overlap with other suppliers: 58% of this plot is also claimed by plot SCU-002 of Sunfield Cocoa Union (sample)."
+      ]
+    },
+    {
+      "key": "CUT-1",
+      "summary": "Soya beans, 240 t · NW-26-101",
+      "verdict": "Evidence complete",
+      "plotSets": [
+        "Tamarind Plateau Growers (sample), soya, BR"
+      ],
+      "plots": 8,
+      "openReasons": 0,
+      "mainReasons": []
+    },
+    {
+      "key": "CUT-2",
+      "summary": "Green coffee, 38 t · NW-26-102",
+      "verdict": "Evidence complete",
+      "plotSets": [
+        "Blue Hill Coffee Collective (sample), coffee, VN"
+      ],
+      "plots": 7,
+      "openReasons": 0,
+      "mainReasons": []
+    }
+  ],
+  "notice": "Screening signal from the JRC Global Forest Cover 2020 map. Not a compliance decision."
+}
