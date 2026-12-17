@@ -27,4 +27,15 @@ describe('README and repo contents', () => {
   it('keeps the house comparison of other entries out of the repo', () => {
     expect(existsSync(join(root, 'docs/juri'))).toBe(false);
   });
+
+  // J5 takes the agent notes (CLAUDE.md, NEXT.md) out of the tree before the repo goes public (PL-72): no public page
+  // may point a reader at them.
+  it('public pages do not point at the internal notes', () => {
+    const pages = ['README.md', 'README.ms.md', 'site/README.md', 'CONTRIBUTING.md', 'SECURITY.md', 'THIRD_PARTY.md',
+      'docs/JUDGES.md', 'docs/SUBMISSION.md'];
+    for (const page of pages) {
+      const text = readFileSync(join(root, page), 'utf8');
+      expect(text, page).not.toMatch(/\b(CLAUDE|NEXT)(\.local)?\.md\b/);
+    }
+  });
 });

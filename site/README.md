@@ -40,7 +40,8 @@ npm run build
 npm run start        # http://localhost:3000 (waiting page until site.publicAt; KIT_NOW=<later ISO time> to see the site)
 ```
 
-Node 22 or newer. Build the site on Depot, not on the shared host (see the repository `CLAUDE.md`).
+Node 22 or newer. From the repository root, `bash scripts/gerbang-ujian.sh` runs the site's unit tests, production build and
+browser tests (WebKit and Chromium) together with the app's checks.
 
 ## Change it without touching code
 
