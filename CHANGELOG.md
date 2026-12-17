@@ -9,6 +9,10 @@ Forge production versions judges install; the site versions are the images behin
 
 ## 2026-12-17
 
+### Changed
+- **Load sample** opens the Cutoff panel on each sample work item, so a shipment shows its decision when it is
+  opened. A panel the user already added or collapsed is left as it is (app 3.x after 3.5.0, deployed 17 December).
+
 ### Fixed
 - **Create follow-up tasks** no longer creates the same sub-tasks twice. Follow-ups that are already sub-tasks of the
   work item are named in the panel instead of offered again, and the Rovo agent says so too (app 3.5.0).
