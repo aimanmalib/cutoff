@@ -115,7 +115,8 @@
       "creating": "Mencipta sub-tugas…",
       "created": "Dicipta {keys}",
       "none": "Tiada susulan: bukti sudah lengkap.",
-      "failed": "Sub-tugas tidak dicipta: {error}"
+      "failed": "Sub-tugas tidak dicipta: {error}",
+      "existing": "Sudah menjadi sub-tugas {key}: {keys}"
     },
     "task": {
       "summary": {
@@ -600,7 +601,8 @@
       "warn": "Amaran",
       "review": "Perlu semakan",
       "blocked": "Disekat"
-    }
+    },
+    "alreadyCreated": "Susulan ini sudah menjadi sub-tugas {key}: {keys}. Tiada yang baharu dicipta."
   },
   "workflow": {
     "held": "Cutoff menahan peralihan ini: penghantaran berstatus «{verdict}».",

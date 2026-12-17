@@ -14,7 +14,7 @@ import type { FetchLike } from '../screening/tile.js';
 import { readGetMap, recordedTile, renderGetMap } from './fake-wms.js';
 import * as shipment from '../shipment-api.js';
 import { shipmentConfig } from '../shipment-config.js';
-import { taskText } from '../follow-up-text.js';
+import { TASK_LOCALES, taskText } from '../follow-up-text.js';
 import { memoryShipmentStore } from '../storage/memory-store.js';
 import sampleConfig from '../../config/sample.json' with { type: 'json' };
 import sampleData from '../../data/sample.json' with { type: 'json' };
@@ -41,14 +41,18 @@ export async function startPreview(opts: { root: string; uiDir: string; port: nu
     let site = sites.get(name);
     if (!site) {
       let taskNo = 200;
+      const subtasks = new Map<string, { key: string; summary: string }[]>();
       const twg = fakeTwg(relatedConfig(rules.graph.related));
       site = {
         ship: {
           store: memoryShipmentStore(),
           config: shipmentConfig(`${base}/wms`),
           taskText,
+          existingSubtasks: async (key) => subtasks.get(key) ?? [],
+          taskLocales: TASK_LOCALES,
           createSubtasks: async (key, tasks) => {
             const made = tasks.map((t) => ({ key: `CUT-${++taskNo}`, summary: t.summary }));
+            subtasks.set(key, [...(subtasks.get(key) ?? []), ...made]);
             twg.created(String(Number(key.split('-')[1]) + 10000), made);
             return made.map((t) => t.key);
           },

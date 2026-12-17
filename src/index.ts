@@ -14,8 +14,8 @@ import { migrationRunner, sql } from '@forge/sql';
 import { migrate, schemaGuard, type RunnerLike } from './storage/migrate.js';
 import { MIGRATIONS } from './storage/schema.js';
 import { sqlShipmentStore } from './storage/shipment-store.js';
-import { taskText } from './follow-up-text.js';
-import { createSubtasks, displayNames, isSubtask, type RequestJira } from './jira.js';
+import { TASK_LOCALES, taskText } from './follow-up-text.js';
+import { createSubtasks, displayNames, isSubtask, subtasksOf, type RequestJira } from './jira.js';
 import * as shipment from './shipment-api.js';
 import { shipmentConfig } from './shipment-config.js';
 import sampleConfig from '../config/sample.json' with { type: 'json' };
@@ -90,6 +90,8 @@ const shipmentDeps = (): shipment.ShipmentDeps => ({
   config: shipmentConfig(),
   taskText,
   createSubtasks: (issueKey, tasks) => createSubtasks(asUserRequest, issueKey, tasks),
+  existingSubtasks: (issueKey) => subtasksOf(asUserRequest, issueKey),
+  taskLocales: TASK_LOCALES,
   people: (ids) => displayNames(asUserRequest, ids),
   ready: ensureSchema,
   related: { config: related, request: twgRequest },

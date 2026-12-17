@@ -121,7 +121,7 @@ npx forge install -e development # choose your Jira site
 
 ## Tests and results
 
-- `npx vitest run`: 482 tests in 40 files pass on 17 December 2026. They cover the engine, the forest pixel count, storage, decisions,
+- `npx vitest run`: 487 tests in 40 files pass on 17 December 2026. They cover the engine, the forest pixel count, storage, decisions,
   the sample data, the Rovo answers and MCP tools, the connector and the workflow rules.
 - `tests/emas/` holds one plot file for each way a file can fail, with the expected answer beside it.
 - Engine accuracy, measured by `node scripts/ukur-ketepatan.mjs` on seeded synthetic plots in 20 producing countries: 31 / 32 ways

@@ -84,6 +84,9 @@ test('save a set, link it to a shipment, create follow-ups, record evidence → 
   await expect(page.getByTestId('panel-status')).toContainText(/^Created CUT-\d+/);
   // The new sub-tasks come back under «Related work» (Teamwork Graph curated query; the preview stands in for it).
   const created = ((await page.getByTestId('panel-status').textContent()) ?? '').match(/CUT-\d+/g) ?? [];
+  // C9s: the same follow-ups are not offered again; the panel names the sub-tasks that already exist.
+  await expect(page.getByRole('button', { name: en.panel.tasks.create })).toHaveCount(0);
+  for (const key of created) await expect(page.getByTestId('tasks-existing')).toContainText(key);
   const children = page.getByTestId('related-children');
   for (const key of created) await expect(children.getByRole('link', { name: fillT(en.panel.related.open, { key }) })).toBeVisible();
   await expect(children.locator('li')).toHaveCount(created.length);

@@ -9,6 +9,9 @@ type Strings = typeof en;
 const catalogues: Record<string, Strings> = { en, ms };
 const fill = (t: string, p: Readonly<Record<string, string | number>>) => t.replace(/\{(\w+)\}/g, (m, k: string) => (k in p ? String(p[k]) : m));
 
+/** Every language a follow-up sub-task can be written in (an existing sub-task in any of them is not created again). */
+export const TASK_LOCALES: readonly string[] = Object.keys(catalogues);
+
 export function stringsFor(locale: string | null): Strings {
   return catalogues[(locale ?? 'en').slice(0, 2).toLowerCase()] ?? en;
 }

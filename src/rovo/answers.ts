@@ -3,7 +3,7 @@
 // returns structured facts the agent turns into a sentence. Reading is as the user: a work item the user cannot see in
 // Jira is never listed or explained. The only writing action (follow-up sub-tasks) does nothing until `confirm` is true.
 import { SHIPMENT_OUTCOMES, type Decision, type DecisionReason, type Engine, type ShipmentOutcome } from '../../engine/index.js';
-import { decideMany, evaluate, type ShipmentDeps, type TaskText } from '../shipment-api.js';
+import { decideMany, evaluate, markExisting, type ShipmentDeps, type TaskText } from '../shipment-api.js';
 import type { SetSummary } from '../storage/shipment-store.js';
 import { reasonText, type Strings } from './text.js';
 
@@ -223,18 +223,22 @@ export function checkGeojson(call: RovoCall, deps: RovoDeps) {
 }
 
 /** create-follow-up-tasks (actionVerb CREATE): preview until confirm is true, then the same sub-tasks as the panel button. */
-export async function followUpTasks(call: RovoCall, deps: RovoDeps): Promise<{ key: string; created: string[]; tasks: string[]; message: string }> {
+export async function followUpTasks(call: RovoCall, deps: RovoDeps): Promise<{ key: string; created: string[]; existing: string[]; tasks: string[]; message: string }> {
   const issue = await issueOf(call, deps);
   const s = deps.strings;
   await deps.shipment.ready?.();
-  const { tasks } = await evaluate(issue.id, deps.config.locale, deps.shipment);
+  const { tasks: fresh, raw } = await evaluate(issue.id, deps.config.locale, deps.shipment);
+  const marked = await markExisting(issue.key, raw, fresh, deps.shipment);
+  const existing = marked.flatMap((t) => (t.existing ? [t.existing] : []));
+  const tasks = marked.filter((t) => !t.existing);
   const titles = tasks.map((t: TaskText) => t.summary);
-  if (tasks.length === 0) return { key: issue.key, created: [], tasks: [], message: s.rovo.nothingToCreate };
-  if (call.inputs.confirm !== true && str(call.inputs.confirm).toLowerCase() !== 'true') return { key: issue.key, created: [], tasks: titles, message: s.rovo.confirmFirst };
+  if (fresh.length === 0) return { key: issue.key, created: [], existing, tasks: [], message: s.rovo.nothingToCreate };
+  if (tasks.length === 0) return { key: issue.key, created: [], existing, tasks: [], message: fill(s.rovo.alreadyCreated, { key: issue.key, keys: existing.join(', ') }) };
+  if (call.inputs.confirm !== true && str(call.inputs.confirm).toLowerCase() !== 'true') return { key: issue.key, created: [], existing, tasks: titles, message: s.rovo.confirmFirst };
   if (!deps.shipment.createSubtasks) fail('creating tasks is not available here');
   const created = await deps.shipment.createSubtasks!(issue.key, tasks);
   await deps.shipment.store.audit(call.accountId, 'tasks.create', `issue:${issue.id}`, { keys: created, via: deps.config.agentKey });
-  return { key: issue.key, created, tasks: titles, message: fill(s.rovo.created, { count: created.length, key: issue.key }) };
+  return { key: issue.key, created, existing, tasks: titles, message: fill(s.rovo.created, { count: created.length, key: issue.key }) };
 }
 
 type Answer = (call: RovoCall, deps: RovoDeps, catalogues: readonly Strings[]) => Promise<unknown>;

@@ -47,6 +47,14 @@ export async function createSubtasks(request: RequestJira, issueKey: string, tas
   return (out.issues ?? []).map((i) => i.key);
 }
 
+/** Sub-tasks already under the work item (key + summary), read as the user; follow-ups whose summary is here are not created again (C9s). */
+export async function subtasksOf(request: RequestJira, issueKey: string): Promise<{ key: string; summary: string }[]> {
+  const res = await request(`/rest/api/3/issue/${encodeURIComponent(issueKey)}?fields=subtasks`);
+  if (!res.ok) throw new Error(`sub-tasks of ${issueKey}: HTTP ${res.status}`);
+  const out = (await res.json()) as { fields?: { subtasks?: { key?: string; fields?: { summary?: string } }[] } };
+  return (out.fields?.subtasks ?? []).filter((t) => t.key && typeof t.fields?.summary === 'string').map((t) => ({ key: t.key!, summary: t.fields!.summary! }));
+}
+
 /** Display names for account ids (GET /rest/api/3/user/bulk, scope read:jira-user), as the signed-in user may see them. */
 export async function displayNames(request: RequestJira, accountIds: readonly string[]): Promise<Record<string, string>> {
   if (accountIds.length === 0) return {};

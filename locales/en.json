@@ -115,7 +115,8 @@
       "creating": "Creating sub-tasks…",
       "created": "Created {keys}",
       "none": "Nothing to follow up: the evidence is complete.",
-      "failed": "The sub-tasks were not created: {error}"
+      "failed": "The sub-tasks were not created: {error}",
+      "existing": "Already sub-tasks of {key}: {keys}"
     },
     "task": {
       "summary": {
@@ -600,7 +601,8 @@
       "warn": "Warning",
       "review": "Needs review",
       "blocked": "Blocked"
-    }
+    },
+    "alreadyCreated": "These follow-ups are already sub-tasks of {key}: {keys}. Nothing new was created."
   },
   "workflow": {
     "held": "Cutoff holds this transition: the shipment is «{verdict}».",

@@ -2,7 +2,8 @@
 import { describe, expect, it } from 'vitest';
 import rules from '../../config/rules.json' with { type: 'json' };
 import * as api from '../../src/shipment-api.js';
-import { taskText } from '../../src/follow-up-text.js';
+import { TASK_LOCALES, taskText } from '../../src/follow-up-text.js';
+import { subtasksOf } from '../../src/jira.js';
 import en from '../../locales/en.json' with { type: 'json' };
 import ms from '../../locales/ms.json' with { type: 'json' };
 import { memoryShipmentStore } from '../../src/storage/memory-store.js';
@@ -24,16 +25,23 @@ const config: api.ShipmentConfig = {
 function setup() {
   const store = memoryShipmentStore();
   const created: { key: string; tasks: TaskText[] }[] = [];
+  // Sub-tasks under each work item, as Jira would list them (C9s); createSubtasks adds to it.
+  const subtasks = new Map<string, { key: string; summary: string }[]>();
+  let next = 10;
   const deps: api.ShipmentDeps = {
     store,
     config,
     taskText,
+    taskLocales: TASK_LOCALES,
+    existingSubtasks: async (key) => subtasks.get(key) ?? [],
     createSubtasks: async (key, tasks) => {
       created.push({ key, tasks });
-      return tasks.map((_, i) => `CUT-${10 + i}`);
+      const made = tasks.map((t) => ({ key: `CUT-${next++}`, summary: t.summary }));
+      subtasks.set(key, [...(subtasks.get(key) ?? []), ...made]);
+      return made.map((m) => m.key);
     },
   };
-  return { store, deps, created };
+  return { store, deps, created, subtasks };
 }
 
 const panelCaller: api.Caller = { accountId: 'acc-1', moduleKey: 'cutoff-shipment-panel', issueId: '10001', issueKey: 'CUT-1', locale: 'en_US' };
@@ -171,6 +179,51 @@ describe('shipment panel', () => {
     expect(out.keys).toEqual(['CUT-10', 'CUT-11']);
     expect(created[0]!.key).toBe('CUT-1');
     expect((await api.panel(null, panelCaller, deps)).audit[0]!.action).toBe('tasks.create');
+  });
+
+  it('follow-ups already under the work item are not created twice (C9s)', async () => {
+    const { deps, created, subtasks } = setup();
+    const { setId } = await saveSet(deps, [plot(0, null, [{ check: 'G4', outcome: 'blocked', reason: 'open', params: {} }]), plot(1, null)]);
+    await api.linkSet({ setId }, panelCaller, deps);
+    expect((await api.createFollowUps(null, panelCaller, deps)).keys).toEqual(['CUT-10', 'CUT-11']);
+    // Second click (or a second user, or the restored sample project): nothing new, the panel names what is there.
+    expect(await api.createFollowUps(null, panelCaller, deps)).toEqual({ keys: [], existing: ['CUT-10', 'CUT-11'] });
+    expect(created).toHaveLength(1);
+    expect((await api.panel(null, panelCaller, deps)).tasks.map((t) => t.existing)).toEqual(['CUT-10', 'CUT-11']);
+    // One deleted in Jira = only that one is created again.
+    subtasks.set('CUT-1', subtasks.get('CUT-1')!.slice(1));
+    expect(await api.createFollowUps(null, panelCaller, deps)).toEqual({ keys: ['CUT-12'], existing: ['CUT-11'] });
+    expect(created[1]!.tasks.map((t) => t.summary)).toEqual([expect.stringContaining('G4')]);
+  });
+
+  it('a follow-up created in the other language, or with other spacing, counts as existing (C9s)', async () => {
+    const { deps, created, subtasks } = setup();
+    const { setId } = await saveSet(deps, [plot(0, null, [{ check: 'G4', outcome: 'blocked', reason: 'open', params: {} }])]);
+    await api.linkSet({ setId }, panelCaller, deps);
+    const msCaller = { ...panelCaller, locale: 'ms-MY' };
+    const ms = (await api.panel(null, msCaller, deps)).tasks.map((t) => t.summary);
+    subtasks.set('CUT-1', ms.map((summary, i) => ({ key: `CUT-${90 + i}`, summary: i === 0 ? `  ${summary.toUpperCase()} ` : summary })));
+    expect(await api.createFollowUps(null, panelCaller, deps)).toEqual({ keys: [], existing: ms.map((_, i) => `CUT-${90 + i}`) });
+    expect(created).toEqual([]);
+  });
+
+  it('an unreadable sub-task list does not stop the follow-ups (C9s)', async () => {
+    const { deps } = setup();
+    deps.existingSubtasks = async () => {
+      throw new Error('sub-tasks of CUT-1: HTTP 403');
+    };
+    const { setId } = await saveSet(deps, [plot(0, null, [{ check: 'G4', outcome: 'blocked', reason: 'open', params: {} }])]);
+    await api.linkSet({ setId }, panelCaller, deps);
+    expect((await api.createFollowUps(null, panelCaller, deps)).keys.length).toBeGreaterThan(0);
+  });
+
+  it('subtasksOf reads key + summary of the sub-tasks as Jira returns them (C9s)', async () => {
+    const paths: string[] = [];
+    const reply = { fields: { subtasks: [{ key: 'CUT-9', fields: { summary: 'Fix G4' } }, { key: 'CUT-10', fields: {} }] } };
+    const ok = async (path: string) => (paths.push(path), { ok: true, status: 200, json: async () => reply });
+    expect(await subtasksOf(ok, 'CUT-1')).toEqual([{ key: 'CUT-9', summary: 'Fix G4' }]);
+    expect(paths).toEqual(['/rest/api/3/issue/CUT-1?fields=subtasks']);
+    await expect(subtasksOf(async () => ({ ok: false, status: 404, json: async () => ({}) }), 'CUT-1')).rejects.toThrow('HTTP 404');
   });
 
   it('task text follows the caller language', async () => {

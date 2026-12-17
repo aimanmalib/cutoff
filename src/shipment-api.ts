@@ -20,6 +20,8 @@ export interface Caller {
 export interface TaskText {
   summary: string;
   lines: string[];
+  /** Key of a sub-task with the same summary already under the work item: this follow-up is not created again (C9s). */
+  existing?: string;
 }
 
 export interface ShipmentConfig {
@@ -43,6 +45,10 @@ export interface ShipmentDeps {
   taskText: (task: FollowUp, locale: string | null) => TaskText;
   /** Creates sub-tasks under the work item as the user; returns the new keys. */
   createSubtasks?: (issueKey: string, tasks: TaskText[]) => Promise<string[]>;
+  /** Sub-tasks already under the work item (key + summary), as the user may see them (C9s). */
+  existingSubtasks?: (issueKey: string) => Promise<{ key: string; summary: string }[]>;
+  /** Languages a follow-up may have been created in; a sub-task made in any of them counts as existing. */
+  taskLocales?: readonly string[];
   /** Display names for account ids, as the caller may see them; missing ids are shown as the id. */
   people?: (accountIds: string[]) => Promise<Record<string, string>>;
   ready?: () => Promise<unknown>;
@@ -243,14 +249,38 @@ export async function evaluate(issueId: string, locale: string | null, deps: Shi
   const rules = decisionRules(deps.config.decision, settings.evidenceSharePct);
   const decision = decide(toDecisionSets(sets, fileFindings, plots, ev), rules);
   const { maxTasks, maxPlotsListed } = deps.config.decision.followUp;
-  const tasks = followUps(decision, maxTasks, maxPlotsListed).map((t) => deps.taskText(t, locale));
-  return { links, sets, plots, ev, settings, decision, tasks };
+  const raw = followUps(decision, maxTasks, maxPlotsListed);
+  const tasks = raw.map((t) => deps.taskText(t, locale));
+  return { links, sets, plots, ev, settings, decision, tasks, raw };
+}
+
+const sameSummary = (s: string) => s.replace(/\s+/g, ' ').trim().toLowerCase();
+
+/**
+ * Marks each follow-up that already exists as a sub-task of the work item (same summary in any task language), so
+ * «Create follow-up tasks» and the Rovo action never create it twice (C9s). An unreadable list = nothing marked.
+ */
+export async function markExisting(issueKey: string | null, raw: readonly FollowUp[], tasks: readonly TaskText[], deps: ShipmentDeps): Promise<TaskText[]> {
+  if (!issueKey || !deps.existingSubtasks || tasks.length === 0) return [...tasks];
+  let have: { key: string; summary: string }[];
+  try {
+    have = await deps.existingSubtasks(issueKey);
+  } catch {
+    return [...tasks];
+  }
+  const byText = new Map(have.map((h) => [sameSummary(h.summary), h.key]));
+  return tasks.map((t, i) => {
+    const names = [t.summary, ...(deps.taskLocales ?? []).map((l) => deps.taskText(raw[i]!, l).summary)];
+    const key = names.map((n) => byText.get(sameSummary(n))).find(Boolean);
+    return key ? { ...t, existing: key } : t;
+  });
 }
 
 export async function panel(_payload: unknown, caller: Caller, deps: ShipmentDeps): Promise<PanelState> {
   const issueId = issueOf(caller);
   await deps.ready?.();
-  const { links, sets, plots, ev, settings, decision, tasks } = await evaluate(issueId, caller.locale, deps);
+  const { links, sets, plots, ev, settings, decision, tasks: fresh, raw } = await evaluate(issueId, caller.locale, deps);
+  const tasks = await markExisting(caller.issueKey, raw, fresh, deps);
   const linkedIds = new Set(links.map((l) => l.setId));
   const all = await deps.store.listSets(deps.config.decision.setsOffered);
   const audit = await deps.store.auditFor(`issue:${issueId}`, deps.config.decision.auditShown);
@@ -344,16 +374,19 @@ export async function addEvidence(payload: unknown, caller: Caller, deps: Shipme
   return row;
 }
 
-export async function createFollowUps(_payload: unknown, caller: Caller, deps: ShipmentDeps): Promise<{ keys: string[] }> {
+export async function createFollowUps(_payload: unknown, caller: Caller, deps: ShipmentDeps): Promise<{ keys: string[]; existing: string[] }> {
   const issueId = issueOf(caller);
   const issueKey = caller.issueKey ?? fail('no work item key in the context');
   if (!deps.createSubtasks) fail('creating tasks is not available here');
   await deps.ready?.();
-  const { tasks } = await evaluate(issueId, caller.locale, deps);
-  if (tasks.length === 0) return { keys: [] };
+  const { tasks: fresh, raw } = await evaluate(issueId, caller.locale, deps);
+  const marked = await markExisting(issueKey, raw, fresh, deps);
+  const existing = marked.flatMap((t) => (t.existing ? [t.existing] : []));
+  const tasks = marked.filter((t) => !t.existing);
+  if (tasks.length === 0) return { keys: [], existing };
   const keys = await deps.createSubtasks!(issueKey, tasks);
   await deps.store.audit(caller.accountId, 'tasks.create', `issue:${issueId}`, { keys });
-  return { keys };
+  return { keys, existing };
 }
 
 // ---- Admin page ----------------------------------------------------------------------------------------------------

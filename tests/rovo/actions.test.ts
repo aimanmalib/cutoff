@@ -11,7 +11,7 @@ import * as ship from '../../src/shipment-api.js';
 import sampleConfig from '../../config/sample.json' with { type: 'json' };
 import { fakeJira } from '../../src/preview/fake-jira.js';
 import * as sample from '../../src/sample-api.js';
-import { stringsFor, taskText } from '../../src/follow-up-text.js';
+import { stringsFor, TASK_LOCALES, taskText } from '../../src/follow-up-text.js';
 import { sampleIssueText } from '../../src/sample-text.js';
 import { memoryShipmentStore } from '../../src/storage/memory-store.js';
 import { shipmentConfig } from '../../src/shipment-config.js';
@@ -45,6 +45,8 @@ async function setup(opts: { hidden?: string[]; config?: Partial<RovoConfig> } =
     store,
     config: shipmentConfig(),
     taskText,
+    taskLocales: TASK_LOCALES,
+    existingSubtasks: async (key) => created.filter((c) => c.key === key).flatMap((c) => c.tasks.map((x, i) => ({ key: `CUT-${50 + i}`, summary: x.summary }))),
     createSubtasks: async (key, tasks) => (created.push({ key, tasks }), tasks.map((_, i) => `CUT-${50 + i}`)),
   };
   await sample.sampleLoad(null, caller, {
@@ -319,6 +321,15 @@ describe('create-follow-up-tasks (the only writing action)', () => {
     const audit = await t.store.auditFor(`issue:${t.issues[2]!.id}`, 5);
     expect(audit[0]).toMatchObject({ account: 'acc-rovo-user', action: 'tasks.create' });
     expect(audit[0]!.detail).toContain(cfg.agentKey);
+  });
+
+  it('asked twice, the second call creates nothing and names the existing sub-tasks (C9s)', async () => {
+    const t = await setup();
+    const first = await t.ask('create-follow-up-tasks', { confirm: true }, 'CUT-3');
+    const again = await t.ask('create-follow-up-tasks', { confirm: true }, 'CUT-3');
+    expect(t.created).toHaveLength(1);
+    expect(again).toMatchObject({ created: [], tasks: [], existing: first.created });
+    expect(again.message).toBe(en.rovo.alreadyCreated.replace('{key}', 'CUT-3').replace('{keys}', first.created.join(', ')));
   });
 
   it('a complete shipment has nothing to create', async () => {
