@@ -41,7 +41,7 @@ describe('judge package records', () => {
       // A retaken capture changes the source pixels: run node scripts/potong-dek.mjs and regenerate the deck.
       expect(Buffer.from(kept.data.buffer).equals(Buffer.from(fresh.data.buffer)), `${c.ke} is stale`).toBe(true);
     }
-  });
+  }, 60_000); // decodes full-size captures: 4 981 ms alone on the shared host (17 Dec), so 5 s timed out in the full suite
 
   it('every README product picture is cut from a real Jira capture and matches its source today', () => {
     const shots = new Set(json<{ shots: { file: string }[] }>('video/shots.json').shots.map((s) => s.file));
@@ -60,7 +60,7 @@ describe('judge package records', () => {
       expect([kept.width, kept.height], c.ke).toEqual([c.w, c.h]);
       expect(Buffer.from(kept.data.buffer).equals(Buffer.from(fresh.data.buffer)), `${c.ke} is stale`).toBe(true);
     }
-  });
+  }, 60_000);
 
   it('a cut outside the capture is refused instead of padded', () => {
     const png = { width: 4, height: 3, data: new Uint8Array(4 * 3 * 4), depth: 8, channels: 4 };
