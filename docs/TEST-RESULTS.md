@@ -161,7 +161,7 @@ The decisions on the panel (2 Evidence complete, 1 Needs review, 2 Blocked) were
 day (`forge logs -e production --since 1d`): 26 lines, all INFO, every call `error:null`, *Load sample* 7.6 s
 (`docs/bukti/j2h/h2/`). That *Remove sample* leaves the site as it was is measured in H5 below.
 
-## H5 — golden path five times (PELAN J2h 3; installed-app part = H5r)
+## H5 — golden path five times (PELAN J2h 3, H5r)
 
 `scripts/ukur-contoh-jira.ts --key=CUH` runs the app's own sample code (memory storage) against the real Jira: Load sample
 → Remove sample → Load sample (the SAME work items must come back with the decisions in `data/sample.json`) → Remove
@@ -172,6 +172,10 @@ sample → the temporary project is gone.
 | sasateguh-dev | 5 | 5 | Jira's post-restore 404 seen in 5 / 5, absorbed by one retry |
 | one-atlas-asus | 5 | 5 | post-restore 404 seen in 1 / 5 |
 | sasateguh-dev, again after the panel change (17 Dec 11:10 UTC) | 5 | 5 | first Load also opens the Cutoff panel on all five work items; Load after Remove writes nothing; post-restore 404 seen in 5 / 5, absorbed by one retry |
+| one-atlas-asus, again on the production code (17 Dec 13:42 UTC) | 5 | 5 | same result, panel property included; post-restore 404 seen in 3 / 5, absorbed by one retry; the sample project CUT on that site reads the same before and after |
+
+What this does not cover: the runs keep the app's own records in memory, so Forge SQL and the buttons in Jira are not
+exercised five times in a row. *Load sample* in the installed app is covered by the judge runs in H1.
 
 Before the fix the second *Load sample* failed 2 / 2 with `work items: HTTP 404`: for under a second after a project
 leaves the Jira trash, `issue/bulkfetch` answers 404. Fixed in `src/jira-sample.ts` (retry from `config/sample.json` →

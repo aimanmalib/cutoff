@@ -1,0 +1,21 @@
+CUT di one-atlas-asus (kunci, id, status, updated, kunci sifat): SEBELUM dan SELEPAS lima larian H5r, 17 Dis 2026 13:42 dan 13:43 UTC. cmp = sama.
+
+== sebelum
+CUT-1 66438 To Do 2026-12-14T07:41:10.446-0500 ['ari:cloud:ecosystem::extension/53d66154-57cb-447f-8878-432a2ab10fe3/fc884711-b1b1-4556-9ec1-e6873520a215/static/cutoff-shipment-panel', 'issue.content.panel.customised.flag']
+CUT-2 66439 To Do 2026-12-14T07:41:11.261-0500 []
+CUT-3 66440 To Do 2026-12-14T07:41:11.679-0500 ['ari:cloud:ecosystem::extension/53d66154-57cb-447f-8878-432a2ab10fe3/fc884711-b1b1-4556-9ec1-e6873520a215/static/cutoff-shipment-panel', 'issue.content.panel.customised.flag']
+CUT-4 66441 To Do 2026-12-14T07:41:12.469-0500 ['ari:cloud:ecosystem::extension/53d66154-57cb-447f-8878-432a2ab10fe3/fc884711-b1b1-4556-9ec1-e6873520a215/static/cutoff-shipment-panel', 'issue.content.panel.customised.flag']
+CUT-5 66442 To Do 2026-12-14T07:41:12.879-0500 []
+CUT-6 66443 To Do 2026-12-14T07:45:28.526-0500 []
+CUT-7 66444 To Do 2026-12-14T07:45:29.213-0500 []
+CUT-8 66445 To Do 2026-12-14T07:45:29.732-0500 []
+
+== selepas
+CUT-1 66438 To Do 2026-12-14T07:41:10.446-0500 ['ari:cloud:ecosystem::extension/53d66154-57cb-447f-8878-432a2ab10fe3/fc884711-b1b1-4556-9ec1-e6873520a215/static/cutoff-shipment-panel', 'issue.content.panel.customised.flag']
+CUT-2 66439 To Do 2026-12-14T07:41:11.261-0500 []
+CUT-3 66440 To Do 2026-12-14T07:41:11.679-0500 ['ari:cloud:ecosystem::extension/53d66154-57cb-447f-8878-432a2ab10fe3/fc884711-b1b1-4556-9ec1-e6873520a215/static/cutoff-shipment-panel', 'issue.content.panel.customised.flag']
+CUT-4 66441 To Do 2026-12-14T07:41:12.469-0500 ['ari:cloud:ecosystem::extension/53d66154-57cb-447f-8878-432a2ab10fe3/fc884711-b1b1-4556-9ec1-e6873520a215/static/cutoff-shipment-panel', 'issue.content.panel.customised.flag']
+CUT-5 66442 To Do 2026-12-14T07:41:12.879-0500 []
+CUT-6 66443 To Do 2026-12-14T07:45:28.526-0500 []
+CUT-7 66444 To Do 2026-12-14T07:45:29.213-0500 []
+CUT-8 66445 To Do 2026-12-14T07:45:29.732-0500 []

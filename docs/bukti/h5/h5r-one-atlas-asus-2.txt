@@ -1,0 +1,76 @@
+H5r — one-atlas-asus larian 2/5 (kod HEAD af26af5; kod app = 01bd911, build production), projek sementara CUH dipadam kekal di hujung
+Arahan: node ukur.mjs one-atlas-asus.atlassian.net --key=CUH --panel=4657e942-e56c-445a-b16d-dae0a27c9c6a
+Tamat: 2026-12-17T13:42:47Z
+
+  GET /rest/api/3/myself → 200 (608 ms)
+  GET /rest/api/3/project/CUH → 404 (331 ms)
+  GET /rest/api/3/project/CUH → 404 (465 ms)
+  POST /rest/api/3/project → 201 (2300 ms)
+  POST /rest/api/3/issue/bulkfetch → 200 (331 ms)
+  GET /rest/api/3/issuetype/project?projectId=10241 → 200 (329 ms)
+  POST /rest/api/3/issue/bulk → 201 (3535 ms)
+  GET /rest/api/3/issue/66478/properties/ari%3Acloud%3Aecosystem%3A%3Aextension%2F53d66154-57cb-447f-8878-432a2ab10fe3%2F4657e942-e56c-445a-b16d-dae0a27c9c6a%2Fstatic%2Fcutoff-shipment-panel → 404 (390 ms)
+  GET /rest/api/3/issue/66476/properties/ari%3Acloud%3Aecosystem%3A%3Aextension%2F53d66154-57cb-447f-8878-432a2ab10fe3%2F4657e942-e56c-445a-b16d-dae0a27c9c6a%2Fstatic%2Fcutoff-shipment-panel → 404 (402 ms)
+  GET /rest/api/3/issue/66477/properties/ari%3Acloud%3Aecosystem%3A%3Aextension%2F53d66154-57cb-447f-8878-432a2ab10fe3%2F4657e942-e56c-445a-b16d-dae0a27c9c6a%2Fstatic%2Fcutoff-shipment-panel → 404 (412 ms)
+  GET /rest/api/3/issue/66479/properties/ari%3Acloud%3Aecosystem%3A%3Aextension%2F53d66154-57cb-447f-8878-432a2ab10fe3%2F4657e942-e56c-445a-b16d-dae0a27c9c6a%2Fstatic%2Fcutoff-shipment-panel → 404 (400 ms)
+  GET /rest/api/3/issue/66480/properties/ari%3Acloud%3Aecosystem%3A%3Aextension%2F53d66154-57cb-447f-8878-432a2ab10fe3%2F4657e942-e56c-445a-b16d-dae0a27c9c6a%2Fstatic%2Fcutoff-shipment-panel → 404 (456 ms)
+  PUT /rest/api/3/issue/66477/properties/ari%3Acloud%3Aecosystem%3A%3Aextension%2F53d66154-57cb-447f-8878-432a2ab10fe3%2F4657e942-e56c-445a-b16d-dae0a27c9c6a%2Fstatic%2Fcutoff-shipment-panel → 201 (420 ms)
+  PUT /rest/api/3/issue/66476/properties/ari%3Acloud%3Aecosystem%3A%3Aextension%2F53d66154-57cb-447f-8878-432a2ab10fe3%2F4657e942-e56c-445a-b16d-dae0a27c9c6a%2Fstatic%2Fcutoff-shipment-panel → 201 (454 ms)
+  PUT /rest/api/3/issue/66478/properties/ari%3Acloud%3Aecosystem%3A%3Aextension%2F53d66154-57cb-447f-8878-432a2ab10fe3%2F4657e942-e56c-445a-b16d-dae0a27c9c6a%2Fstatic%2Fcutoff-shipment-panel → 201 (466 ms)
+  PUT /rest/api/3/issue/66479/properties/ari%3Acloud%3Aecosystem%3A%3Aextension%2F53d66154-57cb-447f-8878-432a2ab10fe3%2F4657e942-e56c-445a-b16d-dae0a27c9c6a%2Fstatic%2Fcutoff-shipment-panel → 201 (435 ms)
+  PUT /rest/api/3/issue/66480/properties/ari%3Acloud%3Aecosystem%3A%3Aextension%2F53d66154-57cb-447f-8878-432a2ab10fe3%2F4657e942-e56c-445a-b16d-dae0a27c9c6a%2Fstatic%2Fcutoff-shipment-panel → 201 (392 ms)
+  GET /rest/api/3/issue/66477/properties/issue.content.panel.customised.flag → 404 (343 ms)
+  GET /rest/api/3/issue/66478/properties/issue.content.panel.customised.flag → 404 (339 ms)
+  GET /rest/api/3/issue/66476/properties/issue.content.panel.customised.flag → 404 (401 ms)
+  GET /rest/api/3/issue/66480/properties/issue.content.panel.customised.flag → 404 (350 ms)
+  GET /rest/api/3/issue/66479/properties/issue.content.panel.customised.flag → 404 (373 ms)
+  PUT /rest/api/3/issue/66478/properties/issue.content.panel.customised.flag → 201 (364 ms)
+  PUT /rest/api/3/issue/66477/properties/issue.content.panel.customised.flag → 201 (458 ms)
+  PUT /rest/api/3/issue/66476/properties/issue.content.panel.customised.flag → 201 (411 ms)
+  PUT /rest/api/3/issue/66479/properties/issue.content.panel.customised.flag → 201 (406 ms)
+  PUT /rest/api/3/issue/66480/properties/issue.content.panel.customised.flag → 201 (412 ms)
+load 1: CUH created=true CUH-1=complete CUH-2=complete CUH-3=review CUH-4=blocked CUH-5=blocked
+  GET /rest/api/3/issue/66476/properties/ari%3Acloud%3Aecosystem%3A%3Aextension%2F53d66154-57cb-447f-8878-432a2ab10fe3%2F4657e942-e56c-445a-b16d-dae0a27c9c6a%2Fstatic%2Fcutoff-shipment-panel → 200 (376 ms)
+  GET /rest/api/3/issue/66476/properties/issue.content.panel.customised.flag → 200 (340 ms)
+panel 66476: 200 [{"added":1797514953996,"id":"3938a4ea","collapsed":false}] · flag 200
+  GET /rest/api/3/issue/66477/properties/ari%3Acloud%3Aecosystem%3A%3Aextension%2F53d66154-57cb-447f-8878-432a2ab10fe3%2F4657e942-e56c-445a-b16d-dae0a27c9c6a%2Fstatic%2Fcutoff-shipment-panel → 200 (313 ms)
+  GET /rest/api/3/issue/66477/properties/issue.content.panel.customised.flag → 200 (386 ms)
+panel 66477: 200 [{"added":1797514954008,"id":"c6b2e510","collapsed":false}] · flag 200
+  GET /rest/api/3/issue/66478/properties/ari%3Acloud%3Aecosystem%3A%3Aextension%2F53d66154-57cb-447f-8878-432a2ab10fe3%2F4657e942-e56c-445a-b16d-dae0a27c9c6a%2Fstatic%2Fcutoff-shipment-panel → 200 (360 ms)
+  GET /rest/api/3/issue/66478/properties/issue.content.panel.customised.flag → 200 (324 ms)
+panel 66478: 200 [{"added":1797514953990,"id":"c875de0a","collapsed":false}] · flag 200
+  GET /rest/api/3/issue/66479/properties/ari%3Acloud%3Aecosystem%3A%3Aextension%2F53d66154-57cb-447f-8878-432a2ab10fe3%2F4657e942-e56c-445a-b16d-dae0a27c9c6a%2Fstatic%2Fcutoff-shipment-panel → 200 (370 ms)
+  GET /rest/api/3/issue/66479/properties/issue.content.panel.customised.flag → 200 (319 ms)
+panel 66479: 200 [{"added":1797514954049,"id":"d536043d","collapsed":false}] · flag 200
+  GET /rest/api/3/issue/66480/properties/ari%3Acloud%3Aecosystem%3A%3Aextension%2F53d66154-57cb-447f-8878-432a2ab10fe3%2F4657e942-e56c-445a-b16d-dae0a27c9c6a%2Fstatic%2Fcutoff-shipment-panel → 200 (388 ms)
+  GET /rest/api/3/issue/66480/properties/issue.content.panel.customised.flag → 200 (324 ms)
+panel 66480: 200 [{"added":1797514954111,"id":"6e3966b7","collapsed":false}] · flag 200
+  DELETE /rest/api/3/project/CUH?enableUndo=true → 204 (672 ms)
+remove 1: {"suppliers":6,"sets":6,"plots":40,"links":6,"evidence":0,"issues":["CUH-1","CUH-2","CUH-3","CUH-4","CUH-5"],"project":"CUH","failed":[]}
+loaded after remove: null
+  GET /rest/api/3/project/CUH → 404 (287 ms)
+  POST /rest/api/3/project → 400 (350 ms)
+  GET /rest/api/3/project/search?status=deleted&keys=CUH → 200 (349 ms)
+  POST /rest/api/3/project/CUH/restore → 200 (912 ms)
+  POST /rest/api/3/issue/bulkfetch → 404 (387 ms)
+  POST /rest/api/3/issue/bulkfetch → 200 (398 ms)
+  GET /rest/api/3/issue/66477/properties/ari%3Acloud%3Aecosystem%3A%3Aextension%2F53d66154-57cb-447f-8878-432a2ab10fe3%2F4657e942-e56c-445a-b16d-dae0a27c9c6a%2Fstatic%2Fcutoff-shipment-panel → 200 (396 ms)
+  GET /rest/api/3/issue/66476/properties/ari%3Acloud%3Aecosystem%3A%3Aextension%2F53d66154-57cb-447f-8878-432a2ab10fe3%2F4657e942-e56c-445a-b16d-dae0a27c9c6a%2Fstatic%2Fcutoff-shipment-panel → 200 (398 ms)
+  GET /rest/api/3/issue/66478/properties/ari%3Acloud%3Aecosystem%3A%3Aextension%2F53d66154-57cb-447f-8878-432a2ab10fe3%2F4657e942-e56c-445a-b16d-dae0a27c9c6a%2Fstatic%2Fcutoff-shipment-panel → 200 (400 ms)
+  GET /rest/api/3/issue/66480/properties/ari%3Acloud%3Aecosystem%3A%3Aextension%2F53d66154-57cb-447f-8878-432a2ab10fe3%2F4657e942-e56c-445a-b16d-dae0a27c9c6a%2Fstatic%2Fcutoff-shipment-panel → 200 (398 ms)
+  GET /rest/api/3/issue/66479/properties/ari%3Acloud%3Aecosystem%3A%3Aextension%2F53d66154-57cb-447f-8878-432a2ab10fe3%2F4657e942-e56c-445a-b16d-dae0a27c9c6a%2Fstatic%2Fcutoff-shipment-panel → 200 (401 ms)
+  GET /rest/api/3/issue/66478/properties/issue.content.panel.customised.flag → 200 (427 ms)
+  GET /rest/api/3/issue/66480/properties/issue.content.panel.customised.flag → 200 (436 ms)
+  GET /rest/api/3/issue/66476/properties/issue.content.panel.customised.flag → 200 (441 ms)
+  GET /rest/api/3/issue/66479/properties/issue.content.panel.customised.flag → 200 (436 ms)
+  GET /rest/api/3/issue/66477/properties/issue.content.panel.customised.flag → 200 (450 ms)
+load 2: CUH created=true CUH-1=complete CUH-2=complete CUH-3=review CUH-4=blocked CUH-5=blocked
+PASS: the same work items came back
+  DELETE /rest/api/3/project/CUH?enableUndo=true → 204 (484 ms)
+remove 2: {"suppliers":6,"sets":6,"plots":40,"links":6,"evidence":0,"issues":["CUH-1","CUH-2","CUH-3","CUH-4","CUH-5"],"project":"CUH","failed":[]}
+  GET /rest/api/3/project/CUH → 404 (278 ms)
+PASS: CUH gone after Remove sample (site as before)
+  GET /rest/api/3/project/search?status=deleted&keys=CUH → 200 (302 ms)
+  POST /rest/api/3/project/CUH/restore → 200 (503 ms)
+  DELETE /rest/api/3/project/CUH?enableUndo=false → 204 (2577 ms)
+rc=0

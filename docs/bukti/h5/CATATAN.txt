@@ -16,3 +16,8 @@ BELUM: laluan yang sama melalui app terpasang (Forge SQL) 5× = H5r selepas depl
 H5r separuh sasateguh-dev (PELAN H5r, D92), 17 Dis 2026 11:10–11:11 UTC — kod HEAD selepas H1f, --panel=<uuid production>:
 5 / 5 rc 0 (h5r-sasateguh-dev-1..5.txt). Load 1 menulis 5 sifat panel + 5 bendera; Load 2 selepas Remove = 0 tulisan; 404 pemulihan 5/5, pulih pada
 bacaan kedua. Selepasnya: CUH tiada, dipadam kekal. Belum: one-atlas-asus atas production (selepas J2h 1).
+
+H5r separuh one-atlas-asus (PELAN H5r, D96), 17 Dis 2026 13:42–13:43 UTC — kod app = build production 01bd911, --panel=<uuid production>:
+5 / 5 rc 0 (h5r-one-atlas-asus-1..5.txt). Load 1 menulis 5 sifat panel + 5 bendera; Load 2 selepas Remove = tiada work item / sifat ditulis (hanya
+pemulihan projek); 404 pemulihan 3/5, pulih pada bacaan kedua. Selepasnya CUH 404 dan tong sampah kosong; CUT-1..8 sama sebelum dan selepas
+(h5r-one-atlas-asus-cut.txt). Storan = memori; Forge SQL + klik dalam app terpasang = larian juri H1 dan wakil k-2c59f939 (J2i).
