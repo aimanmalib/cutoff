@@ -1,6 +1,6 @@
 # Cutoff judge video: how it is put together
 
-182 s, 1080p, English voice and burned-in captions. No music. One scene has one voice line.
+173 s, 1080p, English voice and burned-in captions. No music. One scene has one voice line.
 
 | What | File |
 |---|---|
@@ -8,7 +8,7 @@
 | Voice text (`sari` = caption, `baca` = spoken) | `video/skrip.json` |
 | When each line starts, end-card texts | `video/filem.json` |
 | Pictures, headings, camera moves and clicks | `video/index.tmpl` (blocks `#camera` and `#clicks`) |
-| Stand-in pictures still in `video/assets/` | `video/drafts.json`; `node scripts/semak-syot.mjs --final` must exit 0 before the video is published |
+| Stand-in pictures (none left since 17 Dec 2026) | `video/drafts.json`; `node scripts/semak-syot.mjs --final` must exit 0 before the video is published |
 
 `tests/pakej/filem.test.ts` keeps the four files in step.
 

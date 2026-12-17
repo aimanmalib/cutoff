@@ -1,6 +1,6 @@
 {
  "_nota": "Filem J3b (kaedah v2). Suara bermula 0.6 s selepas babaknya; babak + saat = video/shots.json (tests/pakej/filem.test.ts menguji kedua-duanya dan index.tmpl). Gerak kamera = blok #camera dalam index.tmpl.",
- "tempoh": 182,
+ "tempoh": 173,
  "sari": {"maks_perkataan": 7, "tanpa": []},
  "suara": [
   {"id": "problem", "mula": 0.6},
@@ -8,14 +8,14 @@
   {"id": "forest", "mula": 24.6},
   {"id": "decisions", "mula": 42.6},
   {"id": "blocked", "mula": 52.6},
-  {"id": "review", "mula": 70.6},
-  {"id": "follow-up", "mula": 86.6},
-  {"id": "held", "mula": 98.6},
-  {"id": "rovo", "mula": 112.6},
-  {"id": "graph", "mula": 130.6},
-  {"id": "export", "mula": 150.6},
-  {"id": "limits", "mula": 162.6},
-  {"id": "install", "mula": 172.6}
+  {"id": "review", "mula": 67.6},
+  {"id": "follow-up", "mula": 83.6},
+  {"id": "held", "mula": 95.6},
+  {"id": "rovo", "mula": 109.6},
+  {"id": "graph", "mula": 125.6},
+  {"id": "export", "mula": 141.6},
+  {"id": "limits", "mula": 153.6},
+  {"id": "install", "mula": 163.6}
  ],
  "teks": {
    "tajuk": "Cutoff",

@@ -4,7 +4,7 @@
 
 Every product picture in the final video is a capture of Cutoff inside Jira, on `one-atlas-asus.atlassian.net`, with the sample data loaded.
 
-## Running order (182 s)
+## Running order (173 s)
 
 | Scene | Seconds | What it shows | Captures |
 |---|---|---|---|
@@ -12,12 +12,12 @@ Every product picture in the final video is a capture of Cutoff inside Jira, on 
 | paste | 12 | A polygon pasted into the Cutoff page in Jira | `01-paste.png` |
 | forest | 18 | The plot over the 2020 forest map, with its share | `02-forest-map.png` |
 | decisions | 10 | Five shipments, one decision each | `03-sample-loaded.png` |
-| blocked | 18 | Why the palm oil shipment is blocked, with sources and who acts | `04-blocked.png`, `05-blocked-source.png`, `16-blocked-dark.png` |
+| blocked | 15 | Why the palm oil shipment is blocked, with sources and who acts | `04-blocked.png`, `05-blocked-source.png`, `16-blocked-dark.png` |
 | review | 16 | The cocoa shipment and the plot that was forest in 2020 | `06-review-forest.png`, `07-review-reasons.png` |
 | follow-up | 12 | Sub-tasks listed first, created only after a second click | `08-follow-up.png` |
 | held | 14 | Jira refusing to move the blocked shipment to Done | `10-held.png` |
-| rovo | 18 | The Cutoff agent in Rovo answering two questions | `11-rovo-blocked.png`, `12-rovo-ready.png` |
-| graph | 20 | Teamwork Graph: related work on the panel, plot sets in Rovo Search | `09-related-work.png`, `13-graph-search.png` |
+| rovo | 16 | The Cutoff agent in Rovo answering two questions | `11-rovo-blocked.png`, `12-rovo-ready.png` |
+| graph | 16 | Teamwork Graph: related work on the panel, plot sets in Rovo Search | `09-related-work.png`, `13-graph-search.png` |
 | export | 12 | One clean file per country for the soya shipment | `14-export.png`, `15-complete.png` |
 | limits | 10 | What Cutoff does not do | drawn |
 | install | 10 | How to install it, built on Atlassian Forge | drawn |
