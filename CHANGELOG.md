@@ -16,6 +16,8 @@ Forge production versions judges install; the site versions are the images behin
 ## 2026-12-16 (app 3.3.0, site 0.2.8)
 
 ### Added
+- Demo site with a checker that runs the same engine in the browser on synthetic files, and the demo
+  video (site 0.2.0).
 - Related work panel on a shipment, read from the Teamwork Graph (app 3.0.0).
 - MCP server offering the four read actions of the Rovo agent as tools, off until an admin enables them (app 3.0.0).
 - Workflow rules: a work item cannot move on while its verdict is Blocked, or until its evidence is complete.
@@ -36,9 +38,10 @@ Forge production versions judges install; the site versions are the images behin
 ### Fixed
 - The sample survives Remove sample followed by Load sample.
 
-## 2026-12-13 (site 0.2.0)
+## 2026-12-13 (site 0.1.0, waiting page)
 
 ### Added
+- Cutoff page in Jira (English and Bahasa Melayu, light and dark).
 - Shipment panel on the work item: verdict, reasons with the rule behind each, the 2020 forest map, follow-up
   sub-tasks, linked plot sets, evidence and history.
 - Export of one clean GeoJSON file per country of production.
@@ -46,12 +49,11 @@ Forge production versions judges install; the site versions are the images behin
 - Rovo agent with five actions (list shipments by verdict, explain a shipment, supplier gaps, check a GeoJSON file,
   create follow-up tasks).
 - Teamwork Graph connector: one document per plot set, with no coordinates, plot labels or people.
-- Demo site with a checker that runs the same engine in the browser on synthetic files.
+- Waiting page at `cutoff.sasateguh.com` until the public date.
 
 ## 2026-12-12
 
 ### Added
 - Geometry checks G1 to G13 on GeoJSON plot files, with limits and wording in `config/` and `locales/`.
 - Forest screening against the JRC Global Forest Cover 2020 map, with retries and an "unavailable" result.
-- Cutoff page in Jira (English and Bahasa Melayu, light and dark).
 - Plot set storage in Forge SQL, migrated on install and upgrade.

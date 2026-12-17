@@ -43,6 +43,7 @@ App Forge di AKAR repo (`manifest.yml`, `package.json`, `src/`, `static/`), enji
 <!-- Pembina: GANTI blok ini setiap potongan (jangan tambah blok bertarikh). -->
 - **J5d ✅ (17 Dis 02:14–, D79).** Kerja ~/ops #8375 siap (CHANGELOG dalam skop, C0 tanpa nota). `CLAUDE.md` + `NEXT.md` keluar dari git
   (`git rm --cached` + `.git/info/exclude`; kekal di hos), `CHANGELOG.md` akar ditulis (tarikh UTC + versi production/laman). `gilap readme ~/cutoff` rc 0.
+  Pembaikan penyemak (D80): tajuk 13 Dis = laman 0.1.0 (halaman menunggu), laman 0.2.0 + halaman Jira dipindah ke tarikh deploy/komit sebenar.
 - **J5c ✅ (17 Dis 01:08–, D78).** `site/README.md` tidak lagi menunjuk ke `CLAUDE.md`; `tests/readme-repo.test.ts` menolak sebutan nota dalaman.
 - **R4 ➖ (17 Dis 01:05–, D77).** Penyenaraian Marketplace dipotong: akaun rakan tiada (k-46c4e602 tak berkenaan, ukuran 13 Dis), bonus Marketplace milik
   Linkproof. Buka semula hanya bila `~/linkproof/docs/bukti/marketplace-tiket.txt` wujud sebelum Jum 18 Dis 23:59 MYT. Bukti `docs/bukti/r4/potong.txt`.
