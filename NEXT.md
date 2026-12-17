@@ -1,10 +1,10 @@
 # NEXT — Cutoff
 
 ## MULA DI SINI
-- **Potongan seterusnya:** laman **v0.2.8** membawa dek 12 slaid J4b (D73; `site/content/deck.pdf` sudah dijana semula, `/deck` 404 hingga
-  `publicAt`), `check-preview` + `meta-awam`. Kemudian baris wakil yang tiba. **J7b** tangga bonus = Isn 21 Dis 12:00 MYT.
+- **Potongan seterusnya:** baris wakil yang tiba (laman **v0.2.8** dengan dek 12 slaid ✅ D74). **J7b** tangga bonus = Isn 21 Dis 12:00 MYT.
   Wakil terbuka: **J3** tangkapan (k-dbd25869), **R2h** (k-c7224b2d), **J2h (1)** + **H5r** (k-0d3e0943), **R3k** klien MCP luar (k-040caed7),
   **H1r** larian juri kedua (k-c9dca685, had Jum 18 Dis 20:00 MYT). **Contoh di `one-atlas-asus` tiada set plot** sehingga k-0d3e0943 langkah 1.
+  Tiada yang tiba = baris ⬜ [hos] seterusnya dalam PELAN Kemajuan. Dek berubah = `jana-laman.mjs` + laman versi baharu (`/deck` sha = `docs/deck.pdf`).
 - **Dek J4b (D73):** slaid bonus = `kriteria` `Bonus: <hadiah SUBMISSION>` (ujian `pakej.test.ts`); J7b menukar hadiah = tulis semula slaid 9 +
   jana dek + `jana-laman.mjs`. Gambar panel = `tests/pakej/tangkap.spec.ts` (`PAKEJ_KELUAR=<folder> ujian-pelayar.sh npx playwright test -c
   tests/pakej/playwright.config.ts tangkap.spec.ts`), salin fail yang berubah sahaja ke `video/assets/`.
