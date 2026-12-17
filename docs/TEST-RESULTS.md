@@ -150,3 +150,17 @@ sample → the temporary project is gone.
 Before the fix the second *Load sample* failed 2 / 2 with `work items: HTTP 404`: for under a second after a project
 leaves the Jira trash, `issue/bulkfetch` answers 404. Fixed in `src/jira-sample.ts` (retry from `config/sample.json` →
 `readRetry`), test `tests/sample/jira-sample.test.ts`, deployed as dev 6.4.0 + production 3.3.0. Logs: `docs/bukti/h5/`.
+
+## R1 — workflow rules on the loaded sample (PELAN C9h a2, production 3.3.0)
+
+`scripts/ukur-peraturan.mjs` puts one Cutoff rule at a time on the «Done» transition of the sample project CUT on
+sasateguh-dev (production install), asks Jira to move each work item, and puts the workflow back. Read 17 Dec 2026 00:55 UTC.
+
+| Rule | CUT-1 Evidence complete | CUT-3 Needs review | CUT-4 Blocked | CUT-5 Blocked |
+|---|---|---|---|---|
+| *Cutoff: shipment is not blocked* | moves (204) | moves (204) | held (400) | held (400) |
+| *Cutoff: evidence is complete* | moves (204) | held (400) | held (400) | held (400) |
+
+8 / 8 as `config/rules.json` → `workflow.gates` says. Jira's message names the decision and the open reasons with their
+plots (CUT-4: G5 RPS-003, G4 RPS-005). Production log: 8 `workflow.rule` lines, all `error:null`, 57–1 018 ms. Workflow put
+back, moved work items moved back. Log: `docs/bukti/r1/contoh.txt`.

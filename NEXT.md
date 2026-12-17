@@ -1,7 +1,7 @@
 # NEXT — Cutoff
 
 ## MULA DI SINI
-- **Potongan seterusnya:** baris wakil yang tiba (J5a ✅ D75: `docs/juri/` keluar, README 479 ujian / 40 fail diikat `tests/readme-repo.test.ts`, perihal repo ditetapkan). **J7b** tangga bonus = Isn 21 Dis 12:00 MYT.
+- **Potongan seterusnya:** baris wakil yang tiba (C9h ✅ D76: R1 8 / 8 atas contoh production di `sasateguh-dev`, `docs/TEST-RESULTS.md` § R1). **J7b** tangga bonus = Isn 21 Dis 12:00 MYT.
   Wakil terbuka: **J3** tangkapan (k-dbd25869), **R2h** (k-c7224b2d), **J2h (1)** + **H5r** (k-0d3e0943), **R3k** klien MCP luar (k-040caed7),
   **H1r** larian juri kedua (k-c9dca685, had Jum 18 Dis 20:00 MYT). **Contoh di `one-atlas-asus` tiada set plot** sehingga k-0d3e0943 langkah 1.
   Tiada yang tiba = baris ⬜ [hos] seterusnya dalam PELAN Kemajuan. Dek berubah = `jana-laman.mjs` + laman versi baharu (`/deck` sha = `docs/deck.pdf`).

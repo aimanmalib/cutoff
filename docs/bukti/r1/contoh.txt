@@ -1,0 +1,22 @@
+# R1 workflow rules on the loaded sample, production (PELAN C9h a2; 2026-12-17T00:55:59Z, HEAD a4e6c9f, production 3.3.0 = 0337326)
+## node scripts/ukur-peraturan.mjs sasateguh-dev.atlassian.net CUT CUT-1=complete CUT-3=review CUT-4=blocked CUT-5=blocked
+sasateguh-dev.atlassian.net CUT: workflow «CUT: Task Management Workflow (1)», transition «Done» (DIRECTED)
+ok   cutoff-not-blocked · CUT-1 (complete) → HTTP 204 in 3999 ms
+ok   cutoff-not-blocked · CUT-3 (review) → HTTP 204 in 1099 ms
+ok   cutoff-not-blocked · CUT-4 (blocked) → HTTP 400 in 644 ms: [["Cutoff holds this transition: the shipment is «Blocked». Open: G5 Points only for plots up to 4 ha (RPS-003); G4 Closed, simple rings without holes (RPS-005). The Cutoff panel on the work item shows every reason and who acts."],{}]
+ok   cutoff-not-blocked · CUT-5 (blocked) → HTTP 400 in 696 ms: [["Cutoff holds this transition: the shipment is «Blocked». Open: G7 Inside the country of production (6 plots). The Cutoff panel on the work item shows every reason and who acts."],{}]
+ok   cutoff-evidence-complete · CUT-1 (complete) → HTTP 204 in 3197 ms
+ok   cutoff-evidence-complete · CUT-3 (review) → HTTP 400 in 844 ms: [["Cutoff holds this transition: the shipment is «Needs review». Open: forest in 2020, no reviewed evidence yet (SCU-007); G3 Six decimal digits (6 plots); G10 No overlap with other suppliers (KCP-001). The Cutoff panel on the work item shows every reason and who acts."],{}]
+ok   cutoff-evidence-complete · CUT-4 (blocked) → HTTP 400 in 720 ms: [["Cutoff holds this transition: the shipment is «Blocked». Open: G5 Points only for plots up to 4 ha (RPS-003); G4 Closed, simple rings without holes (RPS-005). The Cutoff panel on the work item shows every reason and who acts."],{}]
+ok   cutoff-evidence-complete · CUT-5 (blocked) → HTTP 400 in 597 ms: [["Cutoff holds this transition: the shipment is «Blocked». Open: G7 Inside the country of production (6 plots). The Cutoff panel on the work item shows every reason and who acts."],{}]
+workflow put back: true
+rc=0
+## npx forge logs -e production --since 30m | grep workflow.rule
+INFO    2026-12-17T00:56:08.424Z 85da924a-8b08-42d9-aae5-fc1249a45051 {"event":"workflow.rule","gate":"cutoff-not-blocked","outcome":"complete","result":true,"error":null,"ms":1018}
+INFO    2026-12-17T00:56:10.646Z 752d20a7-e236-4b2b-a759-df5c5af3fee6 {"event":"workflow.rule","gate":"cutoff-not-blocked","outcome":"review","result":true,"error":null,"ms":173}
+INFO    2026-12-17T00:56:12.485Z 645e31d2-1e64-4356-ae30-e95449d4c99e {"event":"workflow.rule","gate":"cutoff-not-blocked","outcome":"blocked","result":false,"error":null,"ms":79}
+INFO    2026-12-17T00:56:13.463Z 0f14423c-628a-4d91-8633-2f297c13b02e {"event":"workflow.rule","gate":"cutoff-not-blocked","outcome":"blocked","result":false,"error":null,"ms":84}
+INFO    2026-12-17T00:56:18.022Z cef87589-20f7-4919-a161-b613ac7f00c5 {"event":"workflow.rule","gate":"cutoff-evidence-complete","outcome":"complete","result":true,"error":null,"ms":837}
+INFO    2026-12-17T00:56:20.181Z 3e013daa-5a01-4e16-bfb2-e94464238da3 {"event":"workflow.rule","gate":"cutoff-evidence-complete","outcome":"review","result":false,"error":null,"ms":239}
+INFO    2026-12-17T00:56:21.168Z e1e6cdcf-45ac-4219-89f8-208b5b561225 {"event":"workflow.rule","gate":"cutoff-evidence-complete","outcome":"blocked","result":false,"error":null,"ms":57}
+INFO    2026-12-17T00:56:21.948Z 4ecafff1-96b6-48a7-aea4-065403cf9d7b {"event":"workflow.rule","gate":"cutoff-evidence-complete","outcome":"blocked","result":false,"error":null,"ms":58}
