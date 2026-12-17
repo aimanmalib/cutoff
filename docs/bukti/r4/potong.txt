@@ -1,0 +1,21 @@
+R4 (PRD §4.3 f) — bacaan 2026-12-17T01:04:57Z
+
+1. Butir k-46c4e602 (entri kembar 2026-codegeist-2026-build-with-context-ship-with-conf, entri.json):
+    tindakan = Marketplace Atlassian: terima perjanjian rakan standard, terbitkan Developer Space, hantar Ratchet for Bitbucket untuk penyenaraian melalui web cdcd; rekod pautan tiket semakan (ganti k-7f392dba).
+    siap = 2026-12-12T22:02:46+00:00
+    oleh = mesin:tak-berkenaan
+    tunda.sebab = Belum masa: menghantar penyenaraian mematikan installation link juri (nota rasmi halaman Distribution, diukur 12 Dis) — pembina mesti dahulu daftar salinan app tanpa lesen untuk juri (M1), terbitkan p
+
+2. Ukuran wakil Linkproof 13 Dis (~/linkproof/docs/bukti/marketplace-langkau-20261213.txt, baris akaun rakan):
+   7:- marketplace.atlassian.com (SSO tanpa kata laluan) → menu profil: «Manage partner account» = /manage/vendor/create → akaun rakan BELUM wujud.
+   8:  (Entri kembar k-46c4e602 juga langkau 12 Dis: Perjanjian Rakan tidak diterima, Developer Space tidak diterbitkan.)
+   9:- Developer Space ratchet-codegeist (449e84b3-…) → Settings → «Make public on Marketplace» → butang «Review & publish».
+   15:Langkah seterusnya: pemilik (atau lorong akhir yang dilancar mesin) tekan «Review & publish» pada Developer Space (terbit = tindakan awam
+
+3. Tiket semakan Marketplace mana-mana entri kembar:
+   tiada /home/claude/linkproof/docs/bukti/marketplace-tiket.txt
+
+4. Butir Linkproof k-55766e58 (wakil:draf-borang, «hantar app PENYENARAIAN Linkproof … akaun rakan = butir k-46c4e602»): masih TERBUKA
+   pada bacaan ini, sasaran 2026-12-18T12:00+08:00 — satu-satunya jalan akaun rakan wujud sebelum Jum 18 Dis.
+
+Keputusan: D77 (potong R4; dibuka semula hanya bila fail di 3 wujud sebelum Jum 18 Dis 23:59 MYT).
