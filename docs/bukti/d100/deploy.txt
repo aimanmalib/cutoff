@@ -1,0 +1,10 @@
+D100 — panel hint when Evidence complete has no forest plot (17 Dec 2026, UTC)
+
+Commit: 35412b15a7fc2364958a63acd8c9b4bb5830e39a
+22:4x  forge lint            -> No issues found
+       forge-deploy.sh production --no-verify -> "Deployed Cutoff to the production environment."
+       forge install list    -> production, one-atlas-asus.atlassian.net: Jira, Version 3, Up-to-date
+                                production, sasateguh-dev.atlassian.net: Jira, Version 3, Up-to-date
+Full vitest (berat, host path: site/deploy/site.env kept the job on the host): 513 tests in 42 files;
+only red before the README edit = tests/readme-repo.test.ts (41 -> 42 files).
+Not yet seen in a browser: the next visit by the delegate lane (J2i, k-2c59f939) to a complete shipment shows it.

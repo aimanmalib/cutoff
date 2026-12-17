@@ -7,6 +7,8 @@ Forge production versions judges install; the site versions are the images behin
 
 - The final demo video (173 s, every product picture captured in Jira) replaces the 76 s video in both READMEs, the
   submission text and the site (v0.2.11), with a new poster frame taken from it.
+- Under **Evidence complete**, a shipment with no forest plot now says that none was forest on 31 Dec 2020, so no
+  evidence is needed. It used to read «0 with reviewed forest evidence» (deployed 17 December).
 - The `v1.0.0` tag is still to come.
 
 ## 2026-12-17
