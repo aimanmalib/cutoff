@@ -4,6 +4,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { decode } from 'fast-png';
 import { describe, expect, it } from 'vitest';
 import { draftsIn, type ShotList } from '../../scripts/semak-syot.mjs';
 
@@ -48,6 +49,39 @@ describe('the film', () => {
         expect(k.at, file).toBeLessThan(from + seconds);
       }
       for (const k of camera[file]!) expect(k.z, `${file} never shrinks below the frame`).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  it('lets each camera move finish before the next, and presses each click on a button the camera is showing', () => {
+    const move = Number(/MOVE = ([\d.]+)/.exec(tmpl)![1]);
+    const camera = block<Record<string, { at: number; x: number; y: number; z: number }[]>>('camera');
+    for (const [file, keys] of Object.entries(camera))
+      for (const [i, k] of keys.entries()) if (i > 0) expect(k.at - keys[i - 1]!.at, file).toBeGreaterThanOrEqual(move);
+    // The part of the picture in the frame: the same clamp as the timeline in index.tmpl, in fractions of the picture.
+    const view = (k: { x: number; y: number; z: number }) => {
+      const edge = (v: number) => -Math.min(0, Math.max(1 - k.z, 0.5 - v * k.z)) / k.z;
+      return { x: [edge(k.x), edge(k.x) + 1 / k.z], y: [edge(k.y), edge(k.y) + 1 / k.z] };
+    };
+    for (const [file, c] of Object.entries(block<Record<string, { at: number; x: number; y: number }>>('clicks'))) {
+      const keys = camera[file]!.filter((k) => k.at <= c.at);
+      const k = keys[keys.length - 1]!;
+      expect(c.at - k.at, `${file}: the camera has stopped`).toBeGreaterThanOrEqual(move);
+      const v = view(k);
+      expect(c.x, file).toBeGreaterThan(v.x[0]!);
+      expect(c.x, file).toBeLessThan(v.x[1]!);
+      expect(c.y, file).toBeGreaterThan(v.y[0]!);
+      expect(c.y, file).toBeLessThan(v.y[1]!);
+      // Jira's primary buttons are blue: most pixels round the pressed point must be.
+      const png = decode(readFileSync(new URL(`../../video/assets/${file}`, import.meta.url)));
+      const [px, py] = [Math.round(c.x * png.width), Math.round(c.y * png.height)];
+      let blue = 0;
+      for (let dy = -3; dy <= 3; dy++)
+        for (let dx = -3; dx <= 3; dx++) {
+          const at = ((py + dy) * png.width + px + dx) * png.channels;
+          const [r, b] = [png.data[at]!, png.data[at + 2]!];
+          if (b >= 180 && b - r >= 100) blue++;
+        }
+      expect(blue, `${file}: the click lands on the button`).toBeGreaterThan(49 / 2);
     }
   });
 
