@@ -1,0 +1,6 @@
+ujian-pelayar: menunggu ujian pelayar sesi lain (2 slot, ≤ 8 min)…
+waiting page: 317 closed texts looked for in 3 pages, their page data and 11 scripts; 0 leaks
+140 checks, 0 problems
+# J3u 17 Dis 2026 ~22:10 UTC: laman v0.2.11 (b452f25), `ujian-pelayar.sh node site/scripts/check-preview.mjs https://cutoff.sasateguh.com docs/bukti/j3u/laman` rc 0.
+# meta-awam https://cutoff.sasateguh.com/ rc 0: «LULUS https://cutoff.sasateguh.com/  (og:image 67 KB)».
+# Kontena cutoff-web: So7Q5tIyGhE dalam chunk SSR, nt3F-qoWxM8 tiada. Tangkapan: laman/video-desktop-en.png, laman/video-iphone-en.png.
