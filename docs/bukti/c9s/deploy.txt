@@ -1,0 +1,7 @@
+C9s deploy, 17 Dis 2026 (UTC), komit 9147bc1
+ℹ The version of your app [6.6.0] that was just deployed to [development]
+deployed 9147bc16cca6157d6d4dfa5f010560ff53672779 to development
+ℹ The version of your app [3.5.0] that was just deployed to [production]
+deployed 9147bc16cca6157d6d4dfa5f010560ff53672779 to production
+Cubaan dev pertama: «Request timed out after 300000ms» semasa Uploading app; cubaan kedua lulus tanpa perubahan.
+Ujian: tests/shipment/api.test.ts (4 baharu), tests/rovo/actions.test.ts (1 baharu) merah atas kod lama (4 gagal + subtasksOf tiada); tests/e2e/panel.spec.ts lulus WebKit iPhone 13 + Chromium 1440 (8/8).

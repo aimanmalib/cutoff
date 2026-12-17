@@ -10,6 +10,8 @@ Forge production versions judges install; the site versions are the images behin
 ## 2026-12-17
 
 ### Fixed
+- **Create follow-up tasks** no longer creates the same sub-tasks twice. Follow-ups that are already sub-tasks of the
+  work item are named in the panel instead of offered again, and the Rovo agent says so too (app 3.5.0).
 - **Re-run live** on the sample reads the JRC map again for every plot and dates the answers with that read. It could
   return an answer kept from an earlier read (app 3.4.0).
 
