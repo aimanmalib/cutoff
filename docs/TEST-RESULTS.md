@@ -180,4 +180,4 @@ back, moved work items moved back. Log: `docs/bukti/r1/contoh.txt`.
 
 The fix makes *Re-run live* skip kept answers (`src/sample-text.ts`, test `tests/page-api.test.ts`). The app's code over
 the 32 screened sample plots against the real JRC map: 32 map reads per pass, dated that minute, every forest share equal
-to the stored sample. Notes and logs: `docs/bukti/c9r/`, `docs/bukti/r2/`, `docs/bukti/r3/`.
+to the stored sample. Deployed as development 6.5.0 and production 3.4.0; the click on a real site is still to be repeated. Notes and logs: `docs/bukti/c9r/`, `docs/bukti/r2/`, `docs/bukti/r3/`.

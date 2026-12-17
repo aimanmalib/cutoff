@@ -1,0 +1,25 @@
+bina ok
+Warning: Your version of Forge CLI is out of date. We recommend you update to the latest version to get the latest features and bug fixes.
+Run npm install -g @forge/cli@latest to update from version 16.1.0 to 16.2.0.
+
+Deploying your app to the development environment.
+Press Ctrl+C to cancel.
+
+Running forge lint...
+No issues found.
+
+Deploying Cutoff to development...
+
+ℹ Packaging app files
+ℹ Uploading app
+ℹ Validating manifest
+ℹ Deploying to environment
+
+✔ Deployed
+
+Deployed Cutoff to the development environment.
+
+ℹ The version of your app [6.5.0] that was just deployed to [development] is not eligible for the Runs on Atlassian program. Run forge eligibility to know more.
+
+To know more about Runs on Atlassian, go to https://go.atlassian.com/runs-on-atlassian.
+deployed 6bcc167cc61adb59986264b1d1efee45a1665335 to development
