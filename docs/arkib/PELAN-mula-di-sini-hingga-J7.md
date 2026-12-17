@@ -62,4 +62,7 @@
 - **Peraturan susunan masa (bukan menunggu):** beku keluasan **Khamis 17 Dis 08:00 MYT** — C11 ✅ + C12h ✅ sebelum had; R1 ✅ sebelum had.
 - **Sekatan diketahui:** cakera hos 19 GB bebas (13 Dis 14:29 UTC, 97 %) — `df -h /` sebelum setiap deploy. Beban hos tinggi (purata
   ≈ 46): ujian pelayar panjang memerlukan `test.setTimeout` sendiri.
-
+- **J3b ✅ (16 Dis 17:30–, D65).** Draf filem 182 s disuarakan (`vp`) dan dirender: 13 babak ikut `video/shots.json`, satu baris suara setiap babak,
+  kamera dan klik sebagai data dalam `video/index.tmpl`. 16 gambar sementara bernama SHOTS (12 = UI sebenar dalam pratonton, 4 = kad «Draft»);
+  `node scripts/semak-syot.mjs --final` kekal rc 1 sehingga semuanya diganti. Ujian `tests/pakej/filem.test.ts`. README masih menyebut 76 s
+  kerana pautannya masih video lama; ditukar bersama pautan dalam J3.
