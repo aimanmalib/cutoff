@@ -1,0 +1,76 @@
+H5r — sasateguh-dev larian 5/5 (kod HEAD 5c921cc, selepas H1f), projek sementara CUH dipadam kekal di hujung
+Arahan: node ukur.mjs sasateguh-dev.atlassian.net --key=CUH --panel=4657e942-e56c-445a-b16d-dae0a27c9c6a
+
+2026-12-17T11:11:14Z
+  GET /rest/api/3/myself → 200 (492 ms)
+  GET /rest/api/3/project/CUH → 404 (173 ms)
+  GET /rest/api/3/project/CUH → 404 (132 ms)
+  POST /rest/api/3/project → 201 (2662 ms)
+  POST /rest/api/3/issue/bulkfetch → 200 (199 ms)
+  GET /rest/api/3/issuetype/project?projectId=10052 → 200 (181 ms)
+  POST /rest/api/3/issue/bulk → 201 (2086 ms)
+  GET /rest/api/3/issue/10118/properties/<kunci panel> → 404 (192 ms)
+  GET /rest/api/3/issue/10120/properties/<kunci panel> → 404 (216 ms)
+  GET /rest/api/3/issue/10121/properties/<kunci panel> → 404 (262 ms)
+  GET /rest/api/3/issue/10119/properties/<kunci panel> → 404 (310 ms)
+  GET /rest/api/3/issue/10122/properties/<kunci panel> → 404 (285 ms)
+  PUT /rest/api/3/issue/10118/properties/<kunci panel> → 201 (219 ms)
+  PUT /rest/api/3/issue/10120/properties/<kunci panel> → 201 (199 ms)
+  PUT /rest/api/3/issue/10119/properties/<kunci panel> → 201 (188 ms)
+  GET /rest/api/3/issue/10118/properties/issue.content.panel.customised.flag → 404 (157 ms)
+  GET /rest/api/3/issue/10120/properties/issue.content.panel.customised.flag → 404 (159 ms)
+  PUT /rest/api/3/issue/10121/properties/<kunci panel> → 201 (305 ms)
+  PUT /rest/api/3/issue/10122/properties/<kunci panel> → 201 (287 ms)
+  GET /rest/api/3/issue/10119/properties/issue.content.panel.customised.flag → 404 (191 ms)
+  GET /rest/api/3/issue/10122/properties/issue.content.panel.customised.flag → 404 (184 ms)
+  GET /rest/api/3/issue/10121/properties/issue.content.panel.customised.flag → 404 (197 ms)
+  PUT /rest/api/3/issue/10118/properties/issue.content.panel.customised.flag → 201 (212 ms)
+  PUT /rest/api/3/issue/10120/properties/issue.content.panel.customised.flag → 201 (212 ms)
+  PUT /rest/api/3/issue/10119/properties/issue.content.panel.customised.flag → 201 (196 ms)
+  PUT /rest/api/3/issue/10122/properties/issue.content.panel.customised.flag → 201 (195 ms)
+  PUT /rest/api/3/issue/10121/properties/issue.content.panel.customised.flag → 201 (195 ms)
+load 1: CUH created=true CUH-1=complete CUH-2=complete CUH-3=review CUH-4=blocked CUH-5=blocked
+  GET /rest/api/3/issue/10118/properties/<kunci panel> → 200 (132 ms)
+  GET /rest/api/3/issue/10118/properties/issue.content.panel.customised.flag → 200 (161 ms)
+panel 10118: 200 [{"added":1797505880967,"id":"f6baf599","collapsed":false}] · flag 200
+  GET /rest/api/3/issue/10119/properties/<kunci panel> → 200 (147 ms)
+  GET /rest/api/3/issue/10119/properties/issue.content.panel.customised.flag → 200 (149 ms)
+panel 10119: 200 [{"added":1797505881070,"id":"619dff18","collapsed":false}] · flag 200
+  GET /rest/api/3/issue/10120/properties/<kunci panel> → 200 (156 ms)
+  GET /rest/api/3/issue/10120/properties/issue.content.panel.customised.flag → 200 (176 ms)
+panel 10120: 200 [{"added":1797505880993,"id":"d3473705","collapsed":false}] · flag 200
+  GET /rest/api/3/issue/10121/properties/<kunci panel> → 200 (147 ms)
+  GET /rest/api/3/issue/10121/properties/issue.content.panel.customised.flag → 200 (221 ms)
+panel 10121: 200 [{"added":1797505881051,"id":"7b494af4","collapsed":false}] · flag 200
+  GET /rest/api/3/issue/10122/properties/<kunci panel> → 200 (198 ms)
+  GET /rest/api/3/issue/10122/properties/issue.content.panel.customised.flag → 200 (205 ms)
+panel 10122: 200 [{"added":1797505881077,"id":"48f01008","collapsed":false}] · flag 200
+  DELETE /rest/api/3/project/CUH?enableUndo=true → 204 (318 ms)
+remove 1: {"suppliers":6,"sets":6,"plots":40,"links":6,"evidence":0,"issues":["CUH-1","CUH-2","CUH-3","CUH-4","CUH-5"],"project":"CUH","failed":[]}
+loaded after remove: null
+  GET /rest/api/3/project/CUH → 404 (178 ms)
+  POST /rest/api/3/project → 400 (196 ms)
+  GET /rest/api/3/project/search?status=deleted&keys=CUH → 200 (199 ms)
+  POST /rest/api/3/project/CUH/restore → 200 (316 ms)
+  POST /rest/api/3/issue/bulkfetch → 404 (197 ms)
+  POST /rest/api/3/issue/bulkfetch → 200 (184 ms)
+  GET /rest/api/3/issue/10120/properties/<kunci panel> → 200 (135 ms)
+  GET /rest/api/3/issue/10122/properties/<kunci panel> → 200 (142 ms)
+  GET /rest/api/3/issue/10119/properties/<kunci panel> → 200 (145 ms)
+  GET /rest/api/3/issue/10118/properties/<kunci panel> → 200 (147 ms)
+  GET /rest/api/3/issue/10121/properties/<kunci panel> → 200 (198 ms)
+  GET /rest/api/3/issue/10119/properties/issue.content.panel.customised.flag → 200 (152 ms)
+  GET /rest/api/3/issue/10122/properties/issue.content.panel.customised.flag → 200 (157 ms)
+  GET /rest/api/3/issue/10121/properties/issue.content.panel.customised.flag → 200 (129 ms)
+  GET /rest/api/3/issue/10118/properties/issue.content.panel.customised.flag → 200 (197 ms)
+  GET /rest/api/3/issue/10120/properties/issue.content.panel.customised.flag → 200 (263 ms)
+load 2: CUH created=true CUH-1=complete CUH-2=complete CUH-3=review CUH-4=blocked CUH-5=blocked
+PASS: the same work items came back
+  DELETE /rest/api/3/project/CUH?enableUndo=true → 204 (340 ms)
+remove 2: {"suppliers":6,"sets":6,"plots":40,"links":6,"evidence":0,"issues":["CUH-1","CUH-2","CUH-3","CUH-4","CUH-5"],"project":"CUH","failed":[]}
+  GET /rest/api/3/project/CUH → 404 (113 ms)
+PASS: CUH gone after Remove sample (site as before)
+  GET /rest/api/3/project/search?status=deleted&keys=CUH → 200 (161 ms)
+  POST /rest/api/3/project/CUH/restore → 200 (283 ms)
+  DELETE /rest/api/3/project/CUH?enableUndo=false → 204 (1597 ms)
+rc 0

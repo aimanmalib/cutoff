@@ -159,6 +159,7 @@ sample → the temporary project is gone.
 |---|---|---|---|
 | sasateguh-dev | 5 | 5 | Jira's post-restore 404 seen in 5 / 5, absorbed by one retry |
 | one-atlas-asus | 5 | 5 | post-restore 404 seen in 1 / 5 |
+| sasateguh-dev, again after the panel change (17 Dec 11:10 UTC) | 5 | 5 | first Load also opens the Cutoff panel on all five work items; Load after Remove writes nothing; post-restore 404 seen in 5 / 5, absorbed by one retry |
 
 Before the fix the second *Load sample* failed 2 / 2 with `work items: HTTP 404`: for under a second after a project
 leaves the Jira trash, `issue/bulkfetch` answers 404. Fixed in `src/jira-sample.ts` (retry from `config/sample.json` →

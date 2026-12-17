@@ -12,3 +12,7 @@ BAIKI: readIssues membaca semula pada 404 (config/sample.json → readRetry, 6 �
 SELEPAS BAIKI (lulus-*.txt): 5/5 sasateguh-dev + 5/5 one-atlas-asus, rc 0; 404 jurang pemulihan berlaku dalam 6/10 larian dan
 pulih pada bacaan kedua. Kedua-dua tapak selepasnya: tiada CUH, tong sampah kosong.
 BELUM: laluan yang sama melalui app terpasang (Forge SQL) 5× = H5r selepas deploy kod ini (dev + production).
+
+H5r separuh sasateguh-dev (PELAN H5r, D92), 17 Dis 2026 11:10–11:11 UTC — kod HEAD selepas H1f, --panel=<uuid production>:
+5 / 5 rc 0 (h5r-sasateguh-dev-1..5.txt). Load 1 menulis 5 sifat panel + 5 bendera; Load 2 selepas Remove = 0 tulisan; 404 pemulihan 5/5, pulih pada
+bacaan kedua. Selepasnya: CUH tiada, dipadam kekal. Belum: one-atlas-asus atas production (selepas J2h 1).
