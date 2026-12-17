@@ -43,6 +43,25 @@ describe('judge package records', () => {
     }
   });
 
+  it('every README product picture is cut from a real Jira capture and matches its source today', () => {
+    const shots = new Set(json<{ shots: { file: string }[] }>('video/shots.json').shots.map((s) => s.file));
+    const byName = new Map(cuts('readme').map((c) => [c.ke, c]));
+    for (const p of ['README.md', 'README.ms.md']) {
+      const pics = [...read(p).toString('utf8').matchAll(/src="docs\/readme\/([\w-]+\.png)"/g)].map((m) => m[1]!);
+      // The logo is drawn, not captured; everything else shows the product in Jira.
+      for (const name of pics.filter((n) => n !== 'logo.png')) {
+        expect(byName.has(name), `${p}: ${name} is not a cut listed under readme in deck/potong.json`).toBe(true);
+      }
+    }
+    for (const c of byName.values()) {
+      expect(shots.has(c.dari), `${c.dari} is not a capture in video/shots.json`).toBe(true);
+      const kept = decode(read(`docs/readme/${c.ke}`));
+      const fresh = cutOne(c);
+      expect([kept.width, kept.height], c.ke).toEqual([c.w, c.h]);
+      expect(Buffer.from(kept.data.buffer).equals(Buffer.from(fresh.data.buffer)), `${c.ke} is stale`).toBe(true);
+    }
+  });
+
   it('a cut outside the capture is refused instead of padded', () => {
     const png = { width: 4, height: 3, data: new Uint8Array(4 * 3 * 4), depth: 8, channels: 4 };
     expect(() => crop(png, { x: 2, y: 0, w: 3, h: 1 })).toThrow(/outside/);

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Cuts the deck pictures out of the real Jira captures in video/assets, as listed in deck/potong.json (PELAN J4).
-// Usage: node scripts/potong-dek.mjs   (writes video/assets/<ke> for every entry)
+// Cuts the deck and README pictures out of the real Jira captures in video/assets, as listed in deck/potong.json
+// (PELAN J4 `potong` → video/assets/<ke>, PELAN J5 `readme` → docs/readme/<ke>).
+// Usage: node scripts/potong-dek.mjs   (writes every entry of both lists)
 import { readFileSync, writeFileSync } from 'node:fs';
 import { decode, encode } from 'fast-png';
 
@@ -21,8 +22,12 @@ export function crop(png, { x, y, w, h }) {
   return { width: w, height: h, data, depth: png.depth, channels: ch };
 }
 
-export function cuts() {
-  return JSON.parse(readFileSync(new URL('deck/potong.json', root), 'utf8')).potong;
+/** Where each list in deck/potong.json is written, relative to the repo root. */
+export const outDirs = { potong: 'video/assets/', readme: 'docs/readme/' };
+
+/** @param {'potong' | 'readme'} list */
+export function cuts(list = 'potong') {
+  return JSON.parse(readFileSync(new URL('deck/potong.json', root), 'utf8'))[list];
 }
 
 export function cutOne(c) {
@@ -30,8 +35,10 @@ export function cutOne(c) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  for (const c of cuts()) {
-    writeFileSync(new URL(c.ke, assets), encode(cutOne(c)));
-    console.log(`${c.dari} → ${c.ke} (${c.w}×${c.h})`);
+  for (const [list, dir] of Object.entries(outDirs)) {
+    for (const c of cuts(list)) {
+      writeFileSync(new URL(dir + c.ke, root), encode(cutOne(c)));
+      console.log(`${c.dari} → ${dir}${c.ke} (${c.w}×${c.h})`);
+    }
   }
 }

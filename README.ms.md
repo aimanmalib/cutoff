@@ -10,7 +10,7 @@ Dibina di Malaysia oleh <a href="https://aimanmalib.com">Aiman Malib</a> · <a h
 
 Saringan satu plot 5 ha dengan peta hutan 2020 mengambil 1.2 s (p95 bagi 20 plot, dijalankan dalam Forge), dan 40 ms dari cache.
 
-<p align="center"><img src="docs/readme/forest-check.png" width="860" alt="Keputusan Cutoff bagi fail plot yang ditampal: 29 % plot itu hutan pada 31 Disember 2020, dilukis di atas piksel hutan, dengan keputusan Needs review"></p>
+<p align="center"><img src="docs/readme/forest-check.png" width="860" alt="Halaman Cutoff dalam Jira selepas fail plot ditampal: 30 % plot itu hutan pada 31 Disember 2020, dilukis di atas piksel hutan, dengan keputusan Needs review"></p>
 
 Cutoff ialah app Jira untuk pasukan yang menghantar koko, kopi, minyak sawit, getah, soya, kayu atau produk lembu ke EU, dibina untuk
 **Codegeist 2026** (kategori Apps for Specialized Industries). Ia membaca koordinat plot yang dihantar pembekal, memberitahu apa yang
@@ -50,7 +50,7 @@ dari Teamwork Graph API sebagai anda, dan halaman tetapan. Admin Jira boleh mema
 peraturan aliran kerja yang menahan peralihan, contohnya ke *Done*, selagi penghantaran berstatus `Blocked`. Semua skrin ada dalam
 Bahasa Inggeris dan Bahasa Melayu.
 
-<p align="center"><img src="docs/readme/panel-blocked.png" width="560" alt="Panel Cutoff pada penghantaran minyak sawit: Blocked, kerana satu titik mengisytihar 6 ha dan sempadan satu plot lain bersilang"></p>
+<p align="center"><img src="docs/readme/panel-blocked.png" width="720" alt="Panel Cutoff pada work item CUT-4 dalam Jira, penghantaran minyak sawit: Blocked, kerana satu titik mengisytihar 6 ha dan sempadan satu plot lain bersilang"></p>
 
 ## Jalankan dari kod sumber
 

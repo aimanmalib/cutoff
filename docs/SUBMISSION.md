@@ -112,7 +112,7 @@ atlassian-forge, jira, rovo, teamwork-graph, custom-ui, typescript, react, geojs
 
 ## Image gallery
 
-1. The Cutoff page in Jira after a pasted plot file: 29 % of the plot was forest on 31 December 2020, drawn over the forest pixels.
+1. The Cutoff page in Jira after a pasted plot file: 30 % of the plot was forest on 31 December 2020, drawn over the forest pixels.
 2. The Cutoff panel on a palm oil shipment: Blocked, because a point declares 6 ha and another outline crosses itself.
 3. The panel on the cocoa shipment that needs review, with the forest plot first and a named reviewer.
 4. Create follow-up tasks: the sub-tasks are listed before anything is created.

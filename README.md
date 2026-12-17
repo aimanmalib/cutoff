@@ -10,7 +10,7 @@ Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href
 
 Screening a 5 ha plot against the 2020 forest map took 1.2 s (p95 of 20 plots, run inside Forge), and 40 ms from the cache.
 
-<p align="center"><img src="docs/readme/forest-check.png" width="860" alt="Cutoff result for a pasted plot file: 29 % of the plot was forest on 31 December 2020, drawn over the forest pixels, with the decision Needs review"></p>
+<p align="center"><img src="docs/readme/forest-check.png" width="860" alt="The Cutoff page in Jira after a pasted plot file: 30 % of the plot was forest on 31 December 2020, drawn over the forest pixels, with the decision Needs review"></p>
 
 Cutoff is a Jira app for teams that ship cocoa, coffee, palm oil, rubber, soya, wood or cattle products to the EU, built for
 **Codegeist 2026** (category Apps for Specialized Industries). It reads the plot coordinates suppliers send, says what is wrong with
@@ -47,7 +47,7 @@ them, such as a point above 4 ha for anything but cattle. Others pass and descri
 4. **Turns reasons into work.** **Create follow-up tasks** lists the sub-tasks first and creates them after you confirm.
 5. **Exports clean files.** One GeoJSON file per country of production, plus an evidence summary to print. Blocked plots stay out.
 
-<p align="center"><img src="docs/readme/panel-blocked.png" width="560" alt="Cutoff panel on a palm oil shipment: Blocked, because a point declares 6 ha and another plot's outline crosses itself; the supplier acts on both"></p>
+<p align="center"><img src="docs/readme/panel-blocked.png" width="720" alt="The Cutoff panel on work item CUT-4 in Jira, a palm oil shipment: Blocked, because a point declares 6 ha and another plot's outline crosses itself; the supplier acts on both"></p>
 
 ### The checks
 
@@ -79,7 +79,7 @@ read. Thresholds live in [`config/rules.json`](config/rules.json), not in code.
 - **Admin page:** the forest threshold, the map layer and the activity list.
 - **English and Bahasa Melayu**, and the light or dark theme Jira is using.
 
-<p align="center"><img src="docs/readme/forest-check-dark.png" width="640" alt="The same plot in the dark theme: 29 % forest on 31 December 2020, Needs review"></p>
+<p align="center"><img src="docs/readme/panel-blocked-dark.png" width="640" alt="The same Blocked panel on CUT-4 with Jira in the dark theme"></p>
 
 ## Run it from source
 
