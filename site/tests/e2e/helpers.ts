@@ -19,6 +19,9 @@ export const fill = (text: string, vars: Record<string, string | number> = {}) =
 /** Collects console errors, page errors and failed requests; call `expectClean()` at the end of a test. */
 export function watch(page: Page) {
   const problems: string[] = [];
+  // Requests of this site still on the wire: a test that navigates while they run cancels them itself (WebKit reports
+  // the lazy image a scroll just started as «Load request cancelled»), so it calls `settle()` before leaving the page.
+  const inFlight = new Set<Request>();
   // A route prefetch (?_rsc=) cut short by navigation: Chromium reports a failed request, WebKit a page error.
   // The kit's own links do not prefetch; this keeps the watcher honest if an entry adds one that does.
   const prefetchCut = (text: string) => text.includes("_rsc=") && /cancel|abort|access control checks/i.test(text);
@@ -35,13 +38,19 @@ export function watch(page: Page) {
   };
   page.on("console", (m) => m.type() === "error" && !prefetchCut(m.text()) && !inPlayer(m.location().url) && problems.push(`console: ${m.text()}`));
   page.on("pageerror", (e) => !prefetchCut(e.message) && problems.push(`pageerror: ${e.message}`));
+  page.on("request", (r) => !fromPlayer(r) && inFlight.add(r));
+  page.on("requestfinished", (r) => inFlight.delete(r));
   page.on("requestfailed", (r) => {
+    inFlight.delete(r);
     const why = r.failure()?.errorText ?? "";
     if (prefetchCut(`${r.url()} ${why}`) || fromPlayer(r)) return;
     problems.push(`requestfailed: ${r.url()} ${why}`);
   });
   page.on("response", (r) => r.status() >= 400 && !fromPlayer(r.request()) && problems.push(`http ${r.status()}: ${r.url()}`));
-  return { expectClean: () => expect(problems).toEqual([]) };
+  return {
+    expectClean: () => expect(problems).toEqual([]),
+    settle: () => expect.poll(() => inFlight.size, { message: "requests still loading" }).toBe(0),
+  };
 }
 
 export const TOUCH_MIN = 44; // CSS px, WCAG 2.5.5

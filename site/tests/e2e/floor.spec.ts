@@ -14,6 +14,8 @@ for (const path of PAGES) {
     await expectFloor(page);
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await expectFloor(page);
+    // The scroll starts the lazy images; leaving before they land would cancel them and count against the site.
+    await log.settle();
 
     await page.setViewportSize(NARROW);
     // The checker fetches the engine on arrival; let it land so a reload does not cancel it mid-flight.

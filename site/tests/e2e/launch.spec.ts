@@ -64,6 +64,7 @@ test.describe("waiting mode (before site.publicAt)", () => {
     await expectFloor(page);
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await expectFloor(page);
+    await log.settle(); // what the scroll started lands before the next visit, as in floor.spec.ts
 
     await page.setViewportSize(NARROW);
     await page.goto(W + "/");
