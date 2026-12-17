@@ -81,16 +81,18 @@ describe('manifest graph:connector', () => {
   });
 
   // Shot 13 (17 Dec, D86): Rovo Search drew the icon as a broken image with src «resource:page;icon.svg».
-  it('gives Search an icon it can load: an https URL of the demo site, a file the site serves', () => {
+  // D87: the gate allows no host but JRC in the manifest, so the mark is a data URI of the site's own icon file.
+  it('gives Search an icon it can load without naming any host: a data URI of the site mark', () => {
     const m = YAML.parse(readFileSync(new URL('../../manifest.yml', import.meta.url), 'utf8'));
     const [c] = m.modules['graph:connector'];
-    const site = JSON.parse(readFileSync(new URL('../../site/kit.config.json', import.meta.url), 'utf8')).url as string;
+    const svg = readFileSync(new URL('../../site/app/icon.svg', import.meta.url));
+    expect(svg.toString('utf8')).toContain('<svg');
     for (const theme of ['light', 'dark']) {
       const icon = c.icons[theme] as string;
       expect(icon.startsWith('resource:')).toBe(false);
-      expect(icon).toBe(`${site.replace(/\/+$/, '')}/icon.svg`);
+      expect(icon).not.toMatch(/https?:\/\//);
+      expect(icon).toBe(`data:image/svg+xml;base64,${svg.toString('base64')}`);
     }
-    expect(readFileSync(new URL('../../site/app/icon.svg', import.meta.url), 'utf8')).toContain('<svg');
   });
 });
 

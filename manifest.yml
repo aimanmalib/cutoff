@@ -41,10 +41,11 @@ modules:
   graph:connector:
     - key: cutoff-evidence
       name: Cutoff
-      # Rovo Search does not resolve a resource: reference here (shot 13, 17 Dec, D86): the site's public mark instead.
+      # Rovo Search does not resolve a resource: reference here (shot 13, 17 Dec, D86). The brand mark travels inside the
+      # manifest as a data URI of site/app/icon.svg (D87): no host other than JRC appears in the manifest (PRD §5.1).
       icons:
-        light: https://cutoff.sasateguh.com/icon.svg
-        dark: https://cutoff.sasateguh.com/icon.svg
+        light: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHJlY3Qgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiByeD0iNSIgZmlsbD0iI2ZmZmNmNiIvPjxyZWN0IHg9IjMiIHk9IjMiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiIHJ4PSIxIiBmaWxsPSIjMTgxODE4Ii8+PHJlY3QgeD0iMTMiIHk9IjMiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiIHJ4PSIxIiBmaWxsPSIjZmYyZjAwIi8+PHJlY3QgeD0iMyIgeT0iMTMiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiIHJ4PSIxIiBmaWxsPSIjMTgxODE4Ii8+PHJlY3QgeD0iMTMiIHk9IjEzIiB3aWR0aD0iOCIgaGVpZ2h0PSI4IiByeD0iMSIgZmlsbD0iIzE4MTgxOCIvPjwvc3ZnPgo=
+        dark: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHJlY3Qgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiByeD0iNSIgZmlsbD0iI2ZmZmNmNiIvPjxyZWN0IHg9IjMiIHk9IjMiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiIHJ4PSIxIiBmaWxsPSIjMTgxODE4Ii8+PHJlY3QgeD0iMTMiIHk9IjMiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiIHJ4PSIxIiBmaWxsPSIjZmYyZjAwIi8+PHJlY3QgeD0iMyIgeT0iMTMiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiIHJ4PSIxIiBmaWxsPSIjMTgxODE4Ii8+PHJlY3QgeD0iMTMiIHk9IjEzIiB3aWR0aD0iOCIgaGVpZ2h0PSI4IiByeD0iMSIgZmlsbD0iIzE4MTgxOCIvPjwvc3ZnPgo=
       objectTypes:
         - atlassian:document
       capabilities:
