@@ -116,11 +116,19 @@ Target (PRD §3 H1): ≤ 3 minutes and ≤ 6 clicks from the install link to the
 | Run | Date (UTC) | Build | Time | Clicks | Result | Evidence |
 |---|---|---|---|---|---|---|
 | 1 | 16 Dec 2026 17:17–17:21 | production 3.1.0 | 3 min 31 s | 10 | not met | `docs/bukti/h1/catatan-larian-1.txt` |
-| 2 | pending (k-c9dca685, by Fri 18 Dec 20:00 MYT) | production 3.3.0 | — | — | — | — |
+| 2 | 17 Dec 2026 04:59–05:02 | production 3.3.0 | 3 min 21 s | 9 | not met | `docs/bukti/h1/catatan-larian-2.txt` |
 
 Run 1 broke down as 4 clicks in the Atlassian install flow (Get app, site picker, site, Install) and 64 s waiting for
 Atlassian to install, 3 clicks in Cutoff (Apps, Cutoff, Load sample), and 3 to reach the panel (CUT-1, *View app actions*,
 Cutoff). Its three findings were fixed in H1p (D66). The click floor of this route is 10 (D69).
+
+Run 2 was timed by a scripted browser, which adds about 5–10 s before each click. It spent 63 s waiting for Atlassian to
+install and about 31 s on page loads; the site picker opened from the keyboard, so the Atlassian flow took 3 clicks. It
+had no errors and no consent screen beyond the install dialog. *Remove sample* followed by *Load sample* on the installed
+app gave CUT-1..5 again with the same 2 / 1 / 2 decisions and no error (the D69 fix); the restored project also brings back
+the old sub-tasks CUT-6..8 (PELAN C9s). Jira remembers an added issue panel as an issue property named after the app,
+environment and module (`docs/bukti/h1/panel-property.txt`), so *Load sample* can open the panel on CUT-1..5 itself and
+remove the last two clicks (PELAN H1f).
 
 ## H2 — the sample on a real site (PELAN J2h 3)
 

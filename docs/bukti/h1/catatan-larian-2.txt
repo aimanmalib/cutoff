@@ -1,0 +1,54 @@
+# Salinan catatan wakil k-c9dca685 (sumber: folder bukti entri di hos, cutoff-h1-2/catatan.txt; tangkapan skrin kekal di sana). Tanpa e-mel/token.
+
+Cutoff H1r — larian juri kedua, production 3.3.0, tapak sasateguh-dev.atlassian.net SAHAJA
+Sesi: sesi:tangan-2026-codegeist-2026-202612170408 · Khamis 17 Dis 2026 · masa UTC (MYT = +8 j)
+Pelayar wakil desktop 1920×1080. Masa antara klik termasuk ≈ 5–10 s overhed skrip pelayar (manusia sama atau lebih pantas).
+
+SEBELUM JAM
+- (a) Apps → Cutoff → «Remove sample» → pengesahan → «Sample removed: 5 work items, 6 plot sets, 40 plots, 6 links, 0 evidence notes. Project CUT moved to the Jira trash.» (04:43Z; sebelum-a-remove.png)
+- (b) «Jira settings → Apps → Manage apps» kini memaparkan «App management has moved to Administration … Connected Apps» → admin.atlassian.com → Connected apps
+  (berhalaman; cari «Cutoff») → Cutoff (Version «Up to date 3.3.0») → «Uninstall» → dialog «Uninstall ‘Cutoff’?» → «Uninstall» →
+  «Uninstalling app» → «Uninstall successful» (≈ 70 s). Dibuat dua kali: 04:46:54→04:47:5xZ dan 04:57:59→04:59:11Z (larian pertama terputus — lihat CATATAN SAH).
+
+JAM (larian sah)
+04:59:24Z MULA — pautan pasang dibuka (sama tepat dengan pautan dalam docs/JUDGES.md)
+04:59:30Z halaman «Cutoff · By … (Sasa Teguh) · Get app · For Jira», Permissions (10) dimuat (langkah-1.png) — 6 s
+04:59:33Z klik 1 «Get app» → dialog «Install ‘Cutoff‘ by Sasa Teguh · Select a site to install this app on»
+04:59:37Z klik 2 pilih «sasateguh-dev.atlassian.net» (senarai dibuka dengan ArrowDown; fokus sudah pada kotak) (langkah-2.png)
+04:59:39Z klik 3 «Install» → «Installing...» → 05:00:42Z «Installation successful» — MENUNGGU ATLASSIAN 63 s (langkah-3.png)
+           Tiada skrin persetujuan tambahan. Dialog tidak menawarkan pautan «Open app»: juri mesti membuka tapak Jira sendiri.
+05:00:53Z buka https://sasateguh-dev.atlassian.net/jira/your-work (taip URL tapak; dihala ke /jira/for-you) — 15 s
+           Nota: URL /jira (tanpa laluan) pada tapak ini menghala ke «Welcome to Service Collection — Create space» (langkah-4-onboarding-tapak.png
+           dari cubaan terputus) — sifat tapak tanpa ruang aktif, bukan app.
+05:01:22Z klik 4 «Apps» (bar sisi) → «Your apps: Cutoff» (langkah-4.png)
+05:01:34Z klik 5 «Cutoff» → 05:01:44Z halaman app, «Try it with sample data · Load sample» kelihatan, tiada spotlight menghalang (langkah-5.png) — 10 s
+05:01:58Z klik 6 «Load sample» → «Loading the sample: creating work items and saving plot sets…» → 05:02:03Z senarai CUT-1..5 (2/1/2) — 5 s (langkah-6.png)
+05:02:13Z klik 7 «CUT-1» (pautan dalam app) → 05:02:26Z halaman CUT-1 «Soya beans, 240 t · NW-26-101» (langkah-7.png) — 13 s
+05:02:40Z klik 8 «View app actions» (ikon di sebelah tajuk) → menu «Cutoff» (langkah-8.png)
+05:02:44Z klik 9 «Cutoff» → 05:02:45Z panel memapar keputusan «Evidence complete · Every plot passed its checks … 8 plots checked» + peta TPG-001 (langkah-9.png)
+HENTI 05:02:45Z
+
+JUMLAH: 3 min 21 s dari pautan pasang hingga keputusan CUT-1 · 9 klik + 1 URL tapak ditaip · menunggu Atlassian ≈ 63 s (pasang) + ≈ 31 s muat halaman
+· 0 ralat · 0 skrin persetujuan selain dialog pasang.
+
+DAPATAN (untuk pembina)
+H1: Halaman CUT-1 sudah memaparkan bahagian «Cutoff» di bawah Description sebelum klik 8–9. Kemungkinan besar kesan ruang CUT yang DIPULIHKAN
+    (panel pernah ditambah pada isu ini dalam larian lalu) — tidak diukur pada tapak baharu. JUDGES.md («Jira does not open app panels by
+    itself … View app actions») kekal betul untuk juri baharu; tiada perubahan dicadangkan.
+H2: «Load sample» selepas «Remove sample» MEMULIHKAN ruang lama dari tong sampah (CUT-1 created 2026-12-17T01:20+08:00 = 16 Dis 17:20Z, «Created 12 hours ago»), termasuk sub-tugas
+    CUT-6..8 (= D3 di one-atlas-asus). Juri di tapak baharu tidak terjejas; tapak ujian berulang membawa sejarah lama.
+H3: Dialog «Installation successful» tiada pautan ke app; JUDGES.md langkah 1 («In Jira, open Apps → Cutoff») sudah menampungnya — tiada perubahan.
+H4: «Jira settings → Apps → Manage apps» kini hanya pautan ke admin.atlassian.com «Connected apps»; JUDGES.md (baris 81, 90) SUDAH memakai
+    laluan Connected apps — tiada perubahan perlu.
+
+SELEPAS JAM
+05:03:04Z Apps → Cutoff · 05:03:25Z «Remove sample» → 05:03:30Z pengesahan → 05:03:32Z «Sample removed: 5 work items, 6 plot sets, 40 plots, 6 links, 0 evidence notes. Project CUT moved to the Jira trash.» (langkah-10-remove.png)
+05:03:42Z «Load sample» → 05:03:46Z CUT-1..5 kembali, 2/1/2, «Forest map answers were read on December 13, 2026.» TANPA RALAT (langkah-11-load-semula.png)
+REST /rest/api/3/search/jql project=CUT: CUT-1..5 Task + CUT-6..8 Sub-task, semua To Do.
+KEADAAN AKHIR: app Cutoff 3.3.0 + contoh DIPASANG di sasateguh-dev (dibiarkan).
+
+CATATAN SAH
+- Cubaan 04:48:26Z dibatalkan: ralat operator sesi (lajur ketiga fail pautan tercantum ke URL → «Looks like this app isn't configured for the right
+  Atlassian apps»; langkah-0-ralat-operator.png). BUKAN kecacatan app. Pautan betul = baris 'cutoff' lajur kedua sahaja.
+- Cubaan 04:49Z (pasang OK 04:51:39Z) terputus oleh had sesi sebelum app dibuka; app dinyahpasang semula 04:59:11Z dan jam dimulakan dari awal.
+Log bermasa mentah: log-mentah.txt. Tiada alamat e-mel dan tiada token dalam fail ini.

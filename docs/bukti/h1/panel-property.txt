@@ -1,0 +1,12 @@
+H1r — bagaimana Jira mengingat panel isu yang «ditambah» (bacaan REST baca-sahaja, 17 Dis 2026 ~05:40 UTC, sasateguh-dev, production)
+
+GET /rest/api/3/issue/CUT-1/properties
+  ari:cloud:ecosystem::extension/53d66154-57cb-447f-8878-432a2ab10fe3/4657e942-e56c-445a-b16d-dae0a27c9c6a/static/cutoff-shipment-panel
+  issue.content.panel.customised.flag
+GET …/properties/<kunci ARI di atas>         → [{"added": 1797441664828, "id": "3e4b820d", "collapsed": false}]   (added = 16 Dis 17:21 UTC, larian juri 1)
+GET …/properties/issue.content.panel.customised.flag → {"createdOn": "2026-12-16T17:21:05.340Z"}
+GET /rest/api/3/issue/CUT-2/properties       → {"keys":[]}
+
+Bentuk kunci: ari:cloud:ecosystem::extension/<uuid app.id manifest>/<uuid persekitaran>/static/<kunci modul jira:issuePanel>.
+Ini sebab catatan wakil H1 «CUT-1 sudah memaparkan bahagian Cutoff sebelum klik 8–9»: ruang CUT dipulihkan dari tong sampah membawa sifat ini.
+Akibat untuk H1: «Load sample» yang menulis sifat yang sama pada CUT-1..5 membuang dua klik (View app actions, Cutoff) → baris PELAN H1f.
