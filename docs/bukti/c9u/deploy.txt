@@ -1,0 +1,22 @@
+C9u — Rovo work item links + Teamwork Graph connector icon (D86), 17 Dec 2026 UTC
+Commit 0125bd9. Findings: wakil k-dbd25869 notes (shots 11, 12: links https://example.atlassian.net/browse/CUT-n + «Can't find link»; shot 13: Search icon img src «resource:page;icon.svg»).
+
+Regression tests (red on the code before 0125bd9, green after):
+  tests/rovo/actions.test.ts › work item links come from this site, never from the model (3 tests)
+  tests/graph/connector.test.ts › gives Search an icon it can load
+  before: Tests 4 failed | 43 passed (47); after: GERBANG_TANPA_SITE=1 gerbang-ujian.sh rc 0, Tests 499 passed (499)
+
+Icon URL served publicly: 200 image/svg+xml https://cutoff.sasateguh.com/icon.svg
+
+forge lint (online): No issues found (5 min 49 s, busy host); deploys with --no-verify after it:
+== development
+✔ Deployed
+Deployed Cutoff to the development environment.
+deployed 0125bd9c3373453f80ba81aeec78410402cce2ab to development
+== production (CUTOFF_J2=1)
+✔ Deployed
+Deployed Cutoff to the production environment.
+deployed 0125bd9c3373453f80ba81aeec78410402cce2ab to production
+production major version stays 3 (forge version list: latest major 3, deployed 2026-12-16T15:28Z) = minor, no new consent
+
+Retake of shots 11-13 on the fixed app: wakil k-dab5f220 → ~/hackathon/entri/2026-codegeist-2026/bukti/cutoff-syot-2/catatan.txt
