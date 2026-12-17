@@ -14,6 +14,7 @@
     },
     "allClear": "Setiap plot lulus semakan, sudah disaring dengan peta hutan 2020, dan setiap plot berhutan ada bukti yang disemak.",
     "counts": "{plots} plot disemak, {evidenced} dengan bukti hutan yang disemak",
+    "countsNoForest": "{plots} plot disemak, tiada yang berhutan pada 31 Dis 2020, jadi tiada bukti diperlukan",
     "reasonsHeading": "Sebab",
     "reason": {
       "noLink": "Tiada set plot dipaut kepada penghantaran ini.",

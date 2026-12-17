@@ -14,6 +14,7 @@ import { FollowUps } from './FollowUps.js';
 import { PlotSets } from './PlotSets.js';
 import { ExportFiles } from './ExportFiles.js';
 import { RelatedWork } from './RelatedWork.js';
+import { countsKey } from './counts.js';
 
 export { ShipmentLozenge };
 
@@ -60,12 +61,13 @@ export function Panel({ s, lang, accountId }: { s: Strings; lang: string; accoun
   const { decision } = state;
   const first = decision.reasons[0];
   const num = new Intl.NumberFormat(lang);
+  const counts = countsKey(decision);
   return (
     <div className="cutoff-panel">
       <header className="cutoff-verdict" data-testid="verdict">
         <ShipmentLozenge s={s} outcome={decision.outcome} />
         <p className="cutoff-verdict-line">{first ? reasonSentence(s, first) : s.panel.allClear}</p>
-        {decision.plots > 0 && <p className="cutoff-hint">{fill(s.panel.counts, { plots: num.format(decision.plots), evidenced: num.format(decision.evidenced) })}</p>}
+        {counts && <p className="cutoff-hint">{fill(s.panel[counts], { plots: num.format(decision.plots), evidenced: num.format(decision.evidenced) })}</p>}
       </header>
       {status && (
         <p className={status.error ? 'cutoff-error' : 'cutoff-hint'} role="status" data-testid="panel-status">

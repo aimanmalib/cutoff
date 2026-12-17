@@ -14,6 +14,7 @@
     },
     "allClear": "Every plot passed its checks, was screened against the 2020 forest map, and every forest plot has reviewed evidence.",
     "counts": "{plots} plots checked, {evidenced} with reviewed forest evidence",
+    "countsNoForest": "{plots} plots checked, none was forest on 31 Dec 2020, so no evidence is needed",
     "reasonsHeading": "Reasons",
     "reason": {
       "noLink": "No plot set is linked to this shipment.",
