@@ -9,6 +9,9 @@ Forge production versions judges install; the site versions are the images behin
 
 ## 2026-12-17
 
+### Added
+- The test gate script is checked under bash 3.2, the shell macOS ships, on every change to it.
+
 ### Changed
 - Public pages no longer point readers at internal working notes.
 - Workflow rules measured on the loaded sample in production: every expected transition was held or allowed.

@@ -55,7 +55,7 @@ them, such as a point above 4 ha for anything but cattle. Others pass and descri
 |---|---|
 | G1, G2 | Broken JSON, unsupported geometry types, projected metres instead of degrees, values out of range |
 | G3 | Fewer than six decimal digits |
-| G4 | Open rings, crossing outlines, holes, points that merge once cut to six decimals |
+| G4 | Rings that do not close, crossing outlines, holes, points that merge once cut to six decimals |
 | G5, G6 | A point where a polygon is required (above 4 ha, except for cattle), or a point with no area |
 | G7, G8 | Plots outside the declared country, swapped latitude and longitude, several countries in one file |
 | G9, G10 | The same plot twice, or land claimed by two suppliers |
@@ -121,14 +121,14 @@ npx forge install -e development # choose your Jira site
 
 ## Tests and results
 
-- `npx vitest run`: 479 tests in 40 files pass on 17 December 2026. They cover the engine, the forest pixel count, storage, decisions,
+- `npx vitest run`: 481 tests in 40 files pass on 17 December 2026. They cover the engine, the forest pixel count, storage, decisions,
   the sample data, the Rovo answers and MCP tools, the connector and the workflow rules.
 - `tests/emas/` holds one plot file for each way a file can fail, with the expected answer beside it.
 - Engine accuracy, measured by `node scripts/ukur-ketepatan.mjs` on seeded synthetic plots in 20 producing countries: 31 / 32 ways
   to fail caught in every file they were planted in (2 155 / 2 156 files), and 0 / 541 valid files wrongly Blocked. The one partial
   miss and the method are in [`docs/TEST-RESULTS.md`](docs/TEST-RESULTS.md#engine-accuracy-pelan-j6a).
 - `bash scripts/gerbang-ujian.sh` is the full gate: types, unit tests, language files, manifest, then browser tests of the app and the
-  site in WebKit (iPhone 13) and Chromium. CI runs it.
+  site in WebKit (iPhone 13) and Chromium. CI runs it, and checks the script itself under bash 3.2, the shell macOS ships.
 - Forest screening from the Forge runtime, 13 December 2026, 20 plots of 5 ha: 20 of 20 answered. Method and figures:
   [`docs/TEST-RESULTS.md`](docs/TEST-RESULTS.md).
 

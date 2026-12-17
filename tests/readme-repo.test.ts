@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -37,5 +38,17 @@ describe('README and repo contents', () => {
       const text = readFileSync(join(root, page), 'utf8');
       expect(text, page).not.toMatch(/\b(CLAUDE|NEXT)(\.local)?\.md\b/);
     }
+  });
+
+  // PL-59: the README tells readers to run scripts/gerbang-ujian.sh; macOS runs it with bash 3.2. The shell check runs
+  // here with the host bash and in CI inside the bash:3.2 image.
+  it('the gate script the README names is checked under bash 3.2', () => {
+    const readme = readFileSync(join(root, 'README.md'), 'utf8');
+    expect(readme).toContain('bash scripts/gerbang-ujian.sh');
+    const workflow = readFileSync(join(root, '.github/workflows/bash32.yml'), 'utf8');
+    expect(workflow).toMatch(/bash:3\.2 bash scripts\/uji-bash32\.sh/);
+    expect(workflow).toContain('BASH32_WAJIB=1');
+    const out = execFileSync('bash', ['scripts/uji-bash32.sh'], { cwd: root, encoding: 'utf8' });
+    expect(out).toMatch(/^uji-bash32 ok/m);
   });
 });

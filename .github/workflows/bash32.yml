@@ -1,0 +1,18 @@
+# macOS ships bash 3.2. The README tells readers to run scripts/gerbang-ujian.sh, so its shell is checked under that version
+# (npm, npx and node stubbed: scripts/uji-bash32.sh). The full gate itself runs on Depot (.depot/workflows/gerbang.yml).
+name: Gate script under bash 3.2
+on:
+  push:
+    paths: ['scripts/gerbang-ujian.sh', 'scripts/uji-bash32.sh', '.github/workflows/bash32.yml']
+  pull_request:
+    paths: ['scripts/gerbang-ujian.sh', 'scripts/uji-bash32.sh', '.github/workflows/bash32.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bash32:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker run --rm -v "$PWD":/w:ro -w /w -e BASH32_WAJIB=1 bash:3.2 bash scripts/uji-bash32.sh
