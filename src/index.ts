@@ -22,7 +22,7 @@ import sampleConfig from '../config/sample.json' with { type: 'json' };
 import sampleData from '../data/sample.json' with { type: 'json' };
 import { SAMPLE_FUNCTIONS, type SampleDeps } from './sample-api.js';
 import type { SampleData } from './sample/types.js';
-import { sampleJira } from './jira-sample.js';
+import { panelProperty, sampleJira } from './jira-sample.js';
 import { liveScreen, sampleIssueText } from './sample-text.js';
 import { appPageUrl, type GraphConfig, type GraphStrings } from './graph/document.js';
 import { graphNotifier, onConnectionChange, type GraphClient, type GraphDeps } from './graph/sync.js';
@@ -140,6 +140,10 @@ const sampleDeps = (caller: shipment.Caller): SampleDeps => ({
   screen: liveScreen(() => pageDeps()),
   ready: ensureSchema,
   graph,
+  panel: () => {
+    const app = getAppContext();
+    return panelProperty(sampleConfig.panel, app.appAri.appId, app.environmentAri.environmentId);
+  },
 });
 for (const [key, fn] of Object.entries(SAMPLE_FUNCTIONS)) {
   const handler = shipment.answer(fn);

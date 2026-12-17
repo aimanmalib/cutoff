@@ -10,6 +10,12 @@
     "attempts": 6,
     "delayMs": 400
   },
+  "panel": {
+    "_note": "Load sample opens the Cutoff issue panel on each sample work item (PELAN H1f, D85). Jira keeps a panel a user added as two issue properties (measured 17 Dec 2026, docs/bukti/h1/panel-property.txt); Load sample writes them, as the user, only where they are absent. {app} and {environment} come from the Forge context, {module} is the jira:issuePanel key in manifest.yml.",
+    "module": "cutoff-shipment-panel",
+    "propertyKey": "ari:cloud:ecosystem::extension/{app}/{environment}/static/{module}",
+    "flagKey": "issue.content.panel.customised.flag"
+  },
   "pageExample": {
     "_note": "«Use an example plot» on the Cutoff page. SYNTHETIC shapes over the recorded JRC tile area (the same DEMO-PLOT-07 as site/data/world-input.json), not real farms.",
     "type": "FeatureCollection",

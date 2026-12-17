@@ -65,7 +65,8 @@ in English and Bahasa Melayu, in the light or dark theme Jira is using.
   the live schema with graphql-js, with a negative control, and it runs as the signed-in user inside the app.
 - Jira answers 404 to a bulk read for a moment after a project comes back from the trash, which broke *Load sample* after
   *Remove sample*. A short retry, set in config, fixed it.
-- Jira does not open app panels by itself. Every step in the judges' guide now says where the *View app actions* icon is.
+- Jira does not open app panels by itself. It keeps a panel a user added as an issue property, so *Load sample* now writes that
+  property on its five work items; the judges' guide still says where the *View app actions* icon is.
 
 ### Accomplishments that we're proud of
 
@@ -150,8 +151,8 @@ About 10 minutes. The full guide with the numbers you should see is at https://c
 1. Open the installation link above and install Cutoff on your Jira site.
 2. In Jira, open *Apps → Cutoff* and select **Load sample**. Cutoff creates the project `CUT` (*Cutoff sample*) with five shipment
    work items and six plot sets from fictional suppliers. If you may not create projects, it asks you to pick an existing one.
-3. Open the palm oil shipment. Jira does not open app panels by itself: select the app icon beside the work item title
-   (*View app actions*) and choose **Cutoff**, here and on each shipment below. The panel says `Blocked` and names each plot: a
+3. Open the palm oil shipment. *Load sample* opens the Cutoff panel on each sample work item. If a panel is not there, select the
+   app icon beside the work item title (*View app actions*) and choose **Cutoff**. The panel says `Blocked` and names each plot: a
    point given for a 6 ha plot, and a polygon whose outline crosses itself.
 4. Open the 61 t cocoa shipment. The panel says `Needs review` and leads with the plot that was forest on 31 December 2020,
    drawn over the forest pixels. Select **Create follow-up tasks**: the sub-tasks are listed first and created after you confirm.

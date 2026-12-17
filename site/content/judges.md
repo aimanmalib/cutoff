@@ -14,8 +14,8 @@ Install it on a Jira Cloud site where you are a Jira admin (the app asks for per
 2. **Load the sample.** Close any Jira tip that covers the page, then select **Load sample**. Cutoff creates the project `CUT` (*Cutoff sample*) and five shipment work
    items, and saves six plot sets from fictional suppliers. If you may not create projects, it asks you to pick an
    existing project instead. The strip then lists the five shipments with their decisions.
-3. **Open a blocked shipment.** Select the palm oil shipment. Jira does not open app panels by itself: select the app icon
-   beside the work item title (*View app actions*) and choose **Cutoff**, here and on each shipment below. The panel
+3. **Open a blocked shipment.** Select the palm oil shipment. *Load sample* opens the Cutoff panel on each sample work item. If
+   a panel is not there, select the app icon beside the work item title (*View app actions*) and choose **Cutoff**. The panel
    says `Blocked` and names each plot: a point given for a 6 ha plot, and a polygon whose outline crosses itself. Each
    reason shows the check, the quoted source, and who acts (the supplier).
 4. **Open the shipment that needs review.** Select the 61 t cocoa shipment. The panel leads with the plot that sits inside a

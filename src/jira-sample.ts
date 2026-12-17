@@ -25,7 +25,39 @@ export interface ReadRetry {
 }
 const pause = (ms: number) => new Promise<void>((done) => setTimeout(done, ms));
 
-export function sampleJira(request: RequestJira, accountId: () => string | null, retry: ReadRetry, sleep = pause): SampleJira {
+/** config/sample.json → panel. */
+export interface PanelConfig {
+  module: string;
+  propertyKey: string;
+  flagKey: string;
+}
+/** The two issue properties Jira keeps for an issue panel a user added (docs/bukti/h1/panel-property.txt). */
+export interface PanelProperty {
+  key: string;
+  flagKey: string;
+}
+/** Fills {app}, {environment} and {module} of config/sample.json → panel.propertyKey. */
+export function panelProperty(config: PanelConfig, appId: string, environmentId: string): PanelProperty {
+  const values: Record<string, string> = { app: appId, environment: environmentId, module: config.module };
+  return { key: config.propertyKey.replace(/\{(app|environment|module)\}/g, (_, name: string) => values[name]!), flagKey: config.flagKey };
+}
+/** Clock and the 8-hex id Jira gives an added panel; tests pass fixed ones. */
+export interface PanelClock {
+  now(): number;
+  id(): string;
+}
+const realClock: PanelClock = { now: () => Date.now(), id: () => globalThis.crypto.randomUUID().slice(0, 8) };
+
+export function sampleJira(request: RequestJira, accountId: () => string | null, retry: ReadRetry, sleep = pause, clock = realClock): SampleJira {
+  const property = (id: string, key: string) => `/rest/api/3/issue/${encodeURIComponent(id)}/properties/${encodeURIComponent(key)}`;
+  /** Writes the property when Jira answers 404 for it; true when it is there afterwards (already, or written now). */
+  const ensure = async (id: string, key: string, value: () => unknown): Promise<boolean> => {
+    const now = await request(property(id, key));
+    if (now.ok) return true;
+    if (now.status !== 404) return false;
+    const put = await request(property(id, key), { method: 'PUT', headers: JSON_HEADERS, body: JSON.stringify(value()) });
+    return put.ok;
+  };
   return {
     async findProject(key) {
       const res = await request(`/rest/api/3/project/${encodeURIComponent(key)}`);
@@ -85,6 +117,21 @@ export function sampleJira(request: RequestJira, accountId: () => string | null,
     async deleteIssue(id) {
       const res = await request(`/rest/api/3/issue/${encodeURIComponent(id)}?deleteSubtasks=true`, { method: 'DELETE' });
       return res.ok || res.status === 404;
+    },
+    async showPanel(ids, panel) {
+      // A panel the user already added (or collapsed) is left as it is: only an absent property is written.
+      const open = await Promise.all(
+        ids.map(async (id) => {
+          try {
+            if (!(await ensure(id, panel.key, () => [{ added: clock.now(), id: clock.id(), collapsed: false }]))) return false;
+            await ensure(id, panel.flagKey, () => ({ createdOn: new Date(clock.now()).toISOString() }));
+            return true;
+          } catch {
+            return false;
+          }
+        }),
+      );
+      return open.filter(Boolean).length;
     },
     async deleteProject(key) {
       // enableUndo: the project goes to the Jira trash first, so an admin can restore it.

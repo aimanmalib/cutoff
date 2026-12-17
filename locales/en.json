@@ -535,7 +535,7 @@
     "loaded": "Sample loaded in project {project}.",
     "partial": "The sample in project {project} is not complete.",
     "partialLead": "The work items are there, the sample plot sets are not. Load the sample again to complete it, or remove what is left.",
-    "open": "Open a shipment, then open the Cutoff panel with the app icon beside the title (View app actions → Cutoff):",
+    "open": "Open a shipment. The Cutoff panel is open on each sample shipment (if not: the app icon beside the title, View app actions → Cutoff):",
     "screenedAt": "Forest map answers were read on {date}.",
     "rescreen": "Re-run live",
     "rescreening": "Screening plot {done} of {total} against the live map…",

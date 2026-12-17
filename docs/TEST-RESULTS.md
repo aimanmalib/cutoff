@@ -130,6 +130,11 @@ the old sub-tasks CUT-6..8 (PELAN C9s). Jira remembers an added issue panel as a
 environment and module (`docs/bukti/h1/panel-property.txt`), so *Load sample* can open the panel on CUT-1..5 itself and
 remove the last two clicks (PELAN H1f).
 
+Since H1f (D85), *Load sample* writes that property, as the user, on each sample work item where it is absent. Measured on
+the second site with a temporary project (`scripts/ukur-contoh-jira.ts --panel=<environment>`): 5 of 5 work items carry the
+panel property and the flag after the first load; a load after *Remove sample* finds them and writes nothing
+(`docs/bukti/h1f/ukur-rest.txt`). Whether Jira then shows the panel without a click is run 3's to time.
+
 ## H2 — the sample on a real site (PELAN J2h 3)
 
 `scripts/ukur-h2.ts` reads the sample project over REST (read only) and compares every work item with what *Load sample*

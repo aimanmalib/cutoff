@@ -535,7 +535,7 @@
     "loaded": "Contoh dimuat dalam projek {project}.",
     "partial": "Contoh dalam projek {project} belum lengkap.",
     "partialLead": "Work item sudah ada, set plot contoh tiada. Muat contoh sekali lagi untuk melengkapkannya, atau buang yang tinggal.",
-    "open": "Buka satu penghantaran, kemudian buka panel Cutoff dengan ikon app di sebelah tajuk (View app actions → Cutoff):",
+    "open": "Buka satu penghantaran. Panel Cutoff terbuka pada setiap penghantaran contoh (jika tidak: ikon app di sebelah tajuk, View app actions → Cutoff):",
     "screenedAt": "Jawapan peta hutan dibaca pada {date}.",
     "rescreen": "Jalankan semula secara langsung",
     "rescreening": "Menyaring plot {done} daripada {total} dengan peta langsung…",

@@ -25,6 +25,8 @@ interface FakeIssue {
   key: string;
   projectId: string;
   summary: string;
+  /** Issue properties by key (the Cutoff panel, PELAN H1f). */
+  properties: Map<string, unknown>;
 }
 
 export function fakeJira(base: FakeJiraOptions = {}) {
@@ -59,7 +61,7 @@ export function fakeJira(base: FakeJiraOptions = {}) {
         items.slice(0, o.createAtMost).map((i) => {
           const id = String(++next);
           const n = [...issues.values()].filter((x) => x.projectId === projectId).length + 1;
-          const issue = { id, key: `${byId(projectId)!.key}-${n}`, projectId, summary: i.summary };
+          const issue = { id, key: `${byId(projectId)!.key}-${n}`, projectId, summary: i.summary, properties: new Map<string, unknown>() };
           issues.set(id, issue);
           return { id, key: issue.key };
         }),
@@ -69,6 +71,17 @@ export function fakeJira(base: FakeJiraOptions = {}) {
         if (!issue || byId(issue.projectId)!.trashed) return true;
         if (!byId(issue.projectId)!.mayDelete) return false;
         return issues.delete(id);
+      },
+      showPanel: async (ids, panel) => {
+        let open = 0;
+        for (const id of ids) {
+          const props = issues.get(id)?.properties;
+          if (!props) continue;
+          if (!props.has(panel.key)) props.set(panel.key, [{ added: 0, id: 'fake0000', collapsed: false }]);
+          if (!props.has(panel.flagKey)) props.set(panel.flagKey, { createdOn: new Date(0).toISOString() });
+          open++;
+        }
+        return open;
       },
       deleteProject: async (key) => {
         const p = live(key);

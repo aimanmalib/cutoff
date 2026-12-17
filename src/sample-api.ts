@@ -6,6 +6,7 @@ import type { Caller, ShipmentConfig, TaskText } from './shipment-api.js';
 import { decideMany, RequestError } from './shipment-api.js';
 import type { PlotGeometry, SampleRemoved, ShipmentStore, StoredScreening } from './storage/shipment-store.js';
 import type { GraphNotifier } from './graph/sync.js';
+import type { PanelProperty } from './jira-sample.js';
 
 export interface SampleProject {
   id: string;
@@ -30,6 +31,11 @@ export interface SampleJira {
   /** true when the work item is gone (deleted now or already). */
   deleteIssue(id: string): Promise<boolean>;
   deleteProject(key: string): Promise<boolean>;
+  /**
+   * Opens the Cutoff issue panel on these work items the way Jira records a panel the user added (PELAN H1f, D85): the
+   * judge opens CUT-1 and sees the decision without «View app actions». Returns how many show it; never throws.
+   */
+  showPanel(issueIds: string[], panel: PanelProperty): Promise<number>;
 }
 
 export interface SampleDeps {
@@ -49,6 +55,8 @@ export interface SampleDeps {
   ready?: () => Promise<unknown>;
   /** Teamwork Graph connector: sample sets get documents on load and lose them on removal (syncFidelity mirror). */
   graph?: GraphNotifier;
+  /** Issue properties of the Cutoff panel in this app and environment (src/index.ts, from the Forge context); absent = not opened. */
+  panel?: () => PanelProperty | null;
 }
 
 export interface SampleState {
@@ -192,7 +200,10 @@ export async function sampleLoad(payload: unknown, caller: Caller, deps: SampleD
     for (const key of sh.sets) await deps.store.link(issues[n]!.id, setIds.get(key)!, data.sets.find((s) => s.key === key)!.commodity, share);
   }
   await save([...setIds.values()]);
-  await deps.store.audit(caller.accountId, 'sample.load', 'sample', { project: project.key, created, issues: issues.map((i) => i.key), reused: reused.size });
+  // After the sample is complete: a panel Jira will not open leaves «View app actions» → Cutoff, and the sample stands.
+  const panel = deps.panel?.() ?? null;
+  const panelOpen = panel ? await jira.showPanel(issues.map((i) => i.id), panel).catch(() => 0) : 0;
+  await deps.store.audit(caller.accountId, 'sample.load', 'sample', { project: project.key, created, issues: issues.map((i) => i.key), reused: reused.size, panelOpen });
   await deps.graph?.changed([...setIds.values()]);
   return sampleState(null, caller, deps);
 }
