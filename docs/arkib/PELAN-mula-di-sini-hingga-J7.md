@@ -66,3 +66,34 @@
   kamera dan klik sebagai data dalam `video/index.tmpl`. 16 gambar sementara bernama SHOTS (12 = UI sebenar dalam pratonton, 4 = kad «Draft»);
   `node scripts/semak-syot.mjs --final` kekal rc 1 sehingga semuanya diganti. Ujian `tests/pakej/filem.test.ts`. README masih menyebut 76 s
   kerana pautannya masih video lama; ditukar bersama pautan dalam J3.
+
+## Dipindah 17 Dis 2026 (J3)
+
+- **J3c ✅ (17 Dis 08:38–, D88).** Kamera + klik video juri dilaras pada 13 tangkapan Jira sebenar dan diikat pada masa perkataan suara
+  (syot 16 «Supplier acts» kini muncul semasa ayatnya, bukan selepas suara tamat). Klik syot 08 jatuh pada ruang kosong → butang «Create 3 sub-tasks».
+  Ujian filem membaca PNG: klik mesti atas butang biru Jira, kamera berhenti, gerak tidak bertindih. Bingkai `docs/bukti/j3c/`. Video belum dirender semula.
+- **C9v ✅ (17 Dis 08:13–, D87).** Gerbang menolak C9u: `manifest.yml` menamakan hos laman (`cutoff.sasateguh.com`) untuk ikon `graph:connector` —
+  PRD §5.1 = JRC sahaja. Ikon kini data URI `site/app/icon.svg` (ujian mengikat fail + tiada `http(s)://`). Production (minor, major 3) + dev = 01bd911
+  (`docs/bukti/c9v/deploy.txt`). Wakil **k-dab5f220** dikemas (cubaan 2): ulang syot 11–13 + catat `src` ikon; ikon masih pecah = dapatan, bukan URL laman.
+- **C9u ✅ (17 Dis, D86).** Pautan Rovo ke `/browse/` tapak sebenar (prompt memaut URL tindakan sahaja); 13 tangkapan dalam `video/assets/`;
+  k-10a620c4 «Re-run live» LULUS. Ikon = diganti C9v.
+- **H1f ✅ (17 Dis 06:23–, D85).** «Load sample» menulis sifat isu panel Cutoff (+ bendera) SEBAGAI PENGGUNA pada setiap work item contoh
+  bila tiada — cara Jira sendiri mengingat panel yang ditambah; panel yang pengguna tambah/lipat dibiar; gagal = contoh tetap dimuat. Templat kunci +
+  modul = `config/sample.json` → `panel`. REST hidup (projek sementara CUH, `sasateguh-dev`): 5 / 5 ditulis, Load selepas Remove = 0 tulisan
+  (`docs/bukti/h1f/ukur-rest.txt`). Dev **6.7.0** + production (minor selepas 3.5.0) = 1e6ea00. JUDGES/SUBMISSION/jalur contoh: «View app actions» = sandaran.
+- **C9s ✅ (17 Dis 05:41–, D84).** «Create follow-up tasks» dan tindakan Rovo membaca sub-tugas sedia ada (sebagai pengguna) dan tidak mencipta
+  tugas yang ringkasannya sudah ada (EN atau BM); panel menamakannya («Already sub-tasks of …»). Production **3.5.0**, dev **6.6.0** = 9147bc1.
+  Bukti `docs/bukti/c9s/` (tangkapan WebKit iPhone 13). Klik hidup di Jira ikut larian juri 3 selepas H1f.
+- **H1r ✅ (17 Dis 05:32–, D83).** Larian juri kedua wakil k-c9dca685 (production 3.3.0, `sasateguh-dev`): **3 min 21 s, 9 klik** — sasaran ≤ 3 min /
+  ≤ 6 klik belum dicapai (masa termasuk ≈ 5–10 s skrip pelayar setiap klik; Atlassian memasang 63 s). 0 ralat; Remove → Load beri CUT-1..5 sama (D69).
+  Dapatan: Jira mengingat panel yang ditambah sebagai sifat isu → **H1f** (Load sample membuka panel sendiri, −2 klik). `docs/TEST-RESULTS.md` § H1 baris 2.
+- **C9r + R2h + R3k ✅ (17 Dis 04:49–, D82).** Tiga butir wakil dibaca: contoh, ejen Rovo, Rovo Search (H7), Related work dan klien MCP luar LULUS di
+  `one-atlas-asus`. Satu pepijat: «Re-run live» memulangkan jawapan tersimpan → kini membaca peta semula (production **3.4.0**, dev **6.5.0** = 6bcc167).
+  Sahkan klik hidup = wakil **k-10a620c4** (Jum 18 Dis 20:00 MYT). `docs/JUDGES.md` langkah 2 menyebut tip Jira: laman membawanya pada deploy seterusnya.
+- **J8a ✅ (17 Dis 02:50–, D81).** `semak_hantar` dibaca awal (PL-146): GAGAL 0. P33 dibaiki — skrip gerbang yang README sebut diuji di bawah
+  bash 3.2 (`scripts/uji-bash32.sh`, `.github/workflows/bash32.yml` imej `bash:3.2`, ujian `readme-repo`); P5 «Open rings» → «Rings that do not close»;
+  P13/P20 positif palsu (tempoh pengeluaran sintetik, tarikh guna peraturan); P22 `panel-blocked.png` diganti dalam J5 (tangkapan Jira sebenar). README 481 ujian.
+- **J5d ✅ (17 Dis 02:14–, D79).** Kerja ~/ops #8375 siap (CHANGELOG dalam skop, C0 tanpa nota). `CLAUDE.md` + `NEXT.md` keluar dari git
+  (`git rm --cached` + `.git/info/exclude`; kekal di hos), `CHANGELOG.md` akar ditulis (tarikh UTC + versi production/laman). `gilap readme ~/cutoff` rc 0.
+  Pembaikan penyemak (D80): tajuk 13 Dis = laman 0.1.0 (halaman menunggu), laman 0.2.0 + halaman Jira dipindah ke tarikh deploy/komit sebenar.
+- **J5c ✅ (17 Dis 01:08–, D78).** `site/README.md` tidak lagi menunjuk ke `CLAUDE.md`; `tests/readme-repo.test.ts` menolak sebutan nota dalaman.

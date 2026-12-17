@@ -5,7 +5,9 @@ Forge production versions judges install; the site versions are the images behin
 
 ## [Unreleased]
 
-- Final demo video and the `v1.0.0` tag are still to come.
+- The final demo video (173 s, every product picture captured in Jira) is rendered; its link replaces the 76 s video once it
+  is uploaded.
+- The `v1.0.0` tag is still to come.
 
 ## 2026-12-17
 
