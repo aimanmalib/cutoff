@@ -41,6 +41,9 @@ App Forge di AKAR repo (`manifest.yml`, `package.json`, `src/`, `static/`), enji
 ## ⭐ MULA DI SINI — keadaan
 
 <!-- Pembina: GANTI blok ini setiap potongan (jangan tambah blok bertarikh). -->
+- **Gerbang H1f dibaiki ✅ (17 Dis 07:20 UTC, d4dcf27).** Gerbang Depot merah sekali: `floor /` WebKit — `page-dark.png` «Load request cancelled»; ujian sendiri
+  menatal ke bawah (gambar lazy mula dimuat) lalu `goto` serta-merta membatalkannya. `watch()` kini menjejak permintaan laman yang belum siap; `settle()`
+  sebelum lawatan seterusnya (`floor.spec.ts`, `launch.spec.ts`). Depot penuh hijau (vitest 495, e2e 26 + 42). Tatal + lawatan baharu = `log.settle()` dahulu.
 - **H1f ✅ (17 Dis 06:23–, D85).** «Load sample» menulis sifat isu panel Cutoff (+ bendera) SEBAGAI PENGGUNA pada setiap work item contoh
   bila tiada — cara Jira sendiri mengingat panel yang ditambah; panel yang pengguna tambah/lipat dibiar; gagal = contoh tetap dimuat. Templat kunci +
   modul = `config/sample.json` → `panel`. REST hidup (projek sementara CUH, `sasateguh-dev`): 5 / 5 ditulis, Load selepas Remove = 0 tulisan
