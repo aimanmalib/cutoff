@@ -1,0 +1,11 @@
+Laman v0.2.9 — 2026-12-17T10:09:51Z
+Komit imej: b474d61 (Depot build sx1jfll76s); dek = 6265487 (gambar dek dipotong dari tangkapan Jira sebenar, deck/potong.json)
+deploy.sh v0.2.9: rc 0; v0.2.8 dipegang untuk undur
+meta-awam https://cutoff.sasateguh.com/ : LULUS (og:image 64 KB), rc 0
+check-preview (ujian-pelayar.sh, cubaan pertama): 140 checks, 0 problems
+  waiting page: 317 closed texts looked for in 3 pages, their page data and 11 scripts; 0 leaks
+/deck dengan kuki pratonton: 200 application/pdf, sha256 b35316eacfb31d87… = docs/deck.pdf
+/deck tanpa kuki: 404 (tiada bocor sebelum publicAt)
+semak.py dek: nombor 20 dalam slaid, 0 tiada dalam sumber; gaya 0 dapatan; seterusnya ada; LULUS
+legasi semak --kandidat deck/kandungan.json: LULUS
+Slaid 2, 3, 4, 7, 8, 9, 11 (bergambar): dek-jira-sebenar.png
