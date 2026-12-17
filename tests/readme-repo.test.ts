@@ -50,5 +50,5 @@ describe('README and repo contents', () => {
     expect(workflow).toContain('BASH32_WAJIB=1');
     const out = execFileSync('bash', ['scripts/uji-bash32.sh'], { cwd: root, encoding: 'utf8' });
     expect(out).toMatch(/^uji-bash32 ok/m);
-  });
+  }, 60_000); // a busy host took 5.5 s for 0.1 s of work
 });
