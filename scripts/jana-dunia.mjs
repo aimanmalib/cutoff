@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Builds the waiting-page world from the REAL recorded JRC tile and the synthetic plot in site/data/world-input.json:
+// Builds the waiting-page world from the REAL JRC map, recorded on the app's own pixel grid for the synthetic plot in
+// site/data/world-input.json (so the page counts the same pixels and prints the same share as the app in Jira):
 //   site/data/world.json   numbers the page prints (pixels inside, forest share, hectares, dates, attribution)
 //   site/public/world.svg  the image: forest pixels of 2020, the plot in ink, pixels inside lighting up row by row
 // Counting follows the engine: a pixel is inside when its CENTRE is inside the ring (even-odd); forest = exact RGBA
@@ -27,15 +28,16 @@ export function buildWorld() {
   const img = decode(tileBytes);
   const forest = rules.screening.forestRgba;
   const mpd = rules.geometry.metresPerDegree;
-  const { bbox, size } = input.tile;
-  const deg = (bbox.maxLon - bbox.minLon) / size;
-  const { col: c0, row: r0, width: w, height: h } = input.window;
+  const { bbox, width: w, height: h } = input.tile;
+  if (img.width !== w || img.height !== h) throw new Error(`tile is ${img.width} × ${img.height}, world-input.json says ${w} × ${h}`);
+  const dLon = (bbox.maxLon - bbox.minLon) / w;
+  const dLat = (bbox.maxLat - bbox.minLat) / h;
   const isForest = (c, r) => {
-    const i = ((r0 + r) * img.width + (c0 + c)) * img.channels;
+    const i = (r * img.width + c) * img.channels;
     return [0, 1, 2, 3].every((k) => img.data[i + k] === forest[k]);
   };
-  // Ring in window pixel units (x right, y down).
-  const ring = input.plot.ring.map(([lon, lat]) => [(lon - bbox.minLon) / deg - c0, (bbox.maxLat - lat) / deg - r0]);
+  // Ring in tile pixel units (x right, y down).
+  const ring = input.plot.ring.map(([lon, lat]) => [(lon - bbox.minLon) / dLon, (bbox.maxLat - lat) / dLat]);
   const inside = (x, y) => {
     let hit = false;
     for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
@@ -83,7 +85,8 @@ export function buildWorld() {
     height: h,
     plotId: input.plot.id,
     centre: { lat: Number(lat0.toFixed(6)), lon: Number(lon0.toFixed(6)) },
-    metresPerPixel: Number((deg * kx).toFixed(1)),
+    // Coarser pixel side, as the app reports it (src/screening/grid.ts).
+    metresPerPixel: Number(Math.max(dLon * kx, dLat * mpd).toFixed(1)),
     hectares: Number(hectares.toFixed(1)),
     pixelsInside,
     forestPixels,

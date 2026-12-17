@@ -1,24 +1,64 @@
 {
-  "_note": "Input of the waiting-page world (scripts/jana-dunia.mjs at the repo root). The map is the REAL JRC GFC2020 v4 tile recorded from the Forge runtime in P0 §3 (tests/fixtures/jrc-gfc2020v4-tai-1024.png, 1024 px over 5.5–5.6 N, 7.3–7.2 W). The plot is SYNTHETIC: drawn by us on cleared land at a forest edge, not any real farm. Edit here, run `node scripts/jana-dunia.mjs`, commit data/world.json and public/world.svg.",
+  "_note": "Input of the waiting-page world (scripts/jana-dunia.mjs at the repo root). The map is the REAL JRC GFC2020 v4 layer on the SAME pixel grid the app asks for when it checks DEMO-PLOT-07 in Jira (engine plan: box 5.596–5.6 N, 7.278–7.273 W, 56 × 45 px; tests/fixtures/jrc-gfc2020v4-demo-plot-07.png is that image byte for byte). The picture is 14 px wider on each side on the same grid (tests/fixtures/jrc-gfc2020v4-demo-plot-07-wide.png, fetched from ies-ows.jrc.ec.europa.eu on 17 Dec 2026), so the page counts the same pixels and prints the same share as the app. The plot is SYNTHETIC: drawn by us on cleared land at a forest edge, not any real farm. Edit here, run `node scripts/jana-dunia.mjs`, commit data/world.json and public/world.svg.",
   "tile": {
-    "file": "tests/fixtures/jrc-gfc2020v4-tai-1024.png",
-    "sha256": "4a7b2b6cb8f9a42d90c4f43ff367240afae7d1bd459dcf47be7550c09efec7eb",
-    "bbox": { "minLat": 5.5, "minLon": -7.3, "maxLat": 5.6, "maxLon": -7.2 },
-    "size": 1024
+    "file": "tests/fixtures/jrc-gfc2020v4-demo-plot-07-wide.png",
+    "sha256": "f159562d4a525fd3b67a6ec9ea09f1758b434ae893786e256999a2f05681cb8f",
+    "bbox": {
+      "minLat": 5.596,
+      "minLon": -7.27925,
+      "maxLat": 5.6,
+      "maxLon": -7.27175
+    },
+    "width": 84,
+    "height": 45
   },
-  "window": { "col": 206, "row": 0, "width": 72, "height": 40 },
+  "engineTile": {
+    "_note": "The image the app's screening (src/screening/grid.ts planTile) requests for this plot; tests/site-world.test.ts recounts on it.",
+    "file": "tests/fixtures/jrc-gfc2020v4-demo-plot-07.png",
+    "sha256": "8a1d5231c268fdb6a2acae33a3198eda719e5c511579b6fd7f6ecd2e31691d85",
+    "col": 14,
+    "row": 0
+  },
   "plot": {
     "id": "DEMO-PLOT-07",
     "ring": [
-      [-7.276758, 5.599219],
-      [-7.274414, 5.599121],
-      [-7.273633, 5.597949],
-      [-7.274805, 5.596875],
-      [-7.276562, 5.597168],
-      [-7.277246, 5.59834],
-      [-7.276758, 5.599219]
+      [
+        -7.276758,
+        5.599219
+      ],
+      [
+        -7.274414,
+        5.599121
+      ],
+      [
+        -7.273633,
+        5.597949
+      ],
+      [
+        -7.274805,
+        5.596875
+      ],
+      [
+        -7.276562,
+        5.597168
+      ],
+      [
+        -7.277246,
+        5.59834
+      ],
+      [
+        -7.276758,
+        5.599219
+      ]
     ]
   },
-  "map": { "date": "2020-12-31", "cutoff": "2026-12-30" },
-  "motion": { "delayMs": 600, "sweepMs": 2400, "pixelMs": 240 }
+  "map": {
+    "date": "2020-12-31",
+    "cutoff": "2026-12-30"
+  },
+  "motion": {
+    "delayMs": 600,
+    "sweepMs": 2400,
+    "pixelMs": 240
+  }
 }
