@@ -5,11 +5,13 @@ Forge production versions judges install; the site versions are the images behin
 
 ## [Unreleased]
 
-- Final demo video, real Jira screenshots in the README and the `v1.0.0` tag are still to come.
+- Final demo video and the `v1.0.0` tag are still to come.
 
 ## 2026-12-17
 
 ### Changed
+- The README pictures are cut from screenshots of Cutoff in a real Jira site: the forest result on the Cutoff
+  page, and the Blocked panel on CUT-4 in the light and dark themes.
 - The judge deck shows Cutoff inside a real Jira site on every slide with a picture (site 0.2.9).
 - **Load sample** opens the Cutoff panel on each sample work item, so a shipment shows its decision when it is
   opened. A panel the user already added or collapsed is left as it is (app 3.x after 3.5.0, deployed 17 December).
