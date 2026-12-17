@@ -1,0 +1,9 @@
+# forge logs -e production --since 12h (dibaca 17 Dis 2026 ~22:30 UTC), baris graph.related sahaja.
+# 12:29 = larian juri 3 (production 3.8.0, sebelum R2e: hanya bilangan ralat dilog).
+# 20:54–20:56 = lawatan wakil k-2855a903 (production 9f967bc, R2e: ralat dilog dengan details).
+2026-12-17T12:29:40.436Z {"event":"graph.related","status":200,"rows":0,"errors":2,"ms":161}
+2026-12-17T20:54:29.489Z {"event":"graph.related","status":200,"rows":0,"errors":0,"ms":370}   CUT-5
+2026-12-17T20:55:40.748Z {"event":"graph.related","status":200,"rows":0,"errors":0,"ms":225}   CUT-2
+2026-12-17T20:56:17.341Z {"event":"graph.related","status":200,"rows":0,"errors":0,"ms":213}   CUT-5 (ukuran semula)
+2026-12-17T20:56:45.908Z {"event":"graph.related","status":200,"rows":3,"errors":0,"ms":575}   CUT-3 (CUT-6, CUT-7, CUT-8)
+# Tiada baris "details" dalam 12 jam: tiada ralat Teamwork Graph selepas R2e.

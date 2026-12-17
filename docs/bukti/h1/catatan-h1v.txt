@@ -1,0 +1,39 @@
+# Salinan catatan wakil k-2855a903 (H1v), dari ~/hackathon/entri/2026-codegeist-2026/bukti/cutoff-h1-panel/catatan.txt
+# Tangkapan cut-2.png / cut-5.png kekal di folder bukti entri (memaparkan nama pelapor akaun; tidak disalin ke repo).
+
+H1v — panel Cutoff terbuka sendiri, https://sasateguh-dev.atlassian.net (app Cutoff PRODUCTION) — sesi:tangan-2026-codegeist-2026-202612172038
+Tiada Remove / Load sample / uninstall; «View app actions» TIDAK ditekan; tiada klik dalam halaman isu (hanya buka URL + baca DOM + tangkapan).
+
+(1) /browse/CUT-5 — dibuka 2026-12-17 20:54:01 UTC
+    Bahagian «Cutoff» dengan keputusan kelihatan di bawah Description TANPA klik: YA
+    Keputusan dipapar: «Blocked» — «GFG-001: The plot is outside GH, but with latitude and longitude exchanged it would be inside: they look swapped.» · «6 plots checked, 0 with reviewed forest evidence»
+    Ukuran semula 20:56:00 UTC: iframe panel (atlassian-dev) > 200 px tinggi 17.0 s selepas buka() bermula (termasuk masa muat halaman).
+    Tangkapan: cut-5.png
+(2) /browse/CUT-2 — dibuka 2026-12-17 20:55:23 UTC
+    Bahagian «Cutoff» dengan keputusan kelihatan TANPA klik: YA (iframe muncul 16.8 s selepas buka() bermula)
+    Keputusan dipapar: «Evidence complete» — «Every plot passed its checks, was screened against the 2020 forest map, and every forest plot has reviewed evidence.» · «7 plots checked, 0 with reviewed forest evidence»
+    Tangkapan: cut-2.png
+(3) «Related work» SEPERTI DITULIS (innerText iframe panel)
+  CUT-5 (20:56:00 UTC):
+    Related work
+    Refresh
+
+    Teamwork Graph has no work items around CUT-5 yet. Follow-up tasks you create appear here once Jira has indexed them.
+  CUT-3 (20:56:29 UTC; keputusan «Needs review»):
+    Related work
+    Refresh
+
+    From Teamwork Graph: work items around CUT-3 that you can see.
+
+    Sub-tasks
+    CUT-6
+    Fix G3 Six decimal digits in the plot file
+    To Do
+    CUT-7
+    Fix G10 No overlap with other suppliers in the plot file
+    To Do
+    CUT-8
+    Review forest evidence for plots that were forest in 2020
+    To Do
+
+Nota: CUT-5 dibuka sekali lagi (20:56:00) untuk ukuran masa + salinan Related work; CUT-2 sekali sahaja.

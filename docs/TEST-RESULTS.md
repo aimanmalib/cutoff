@@ -144,8 +144,20 @@ in 4 s and the panel showed the decision 15 s after CUT-4 was selected.
 The panel on CUT-4 was there without *View app actions*, but that is not proof that *Load sample* opened it. The property on
 CUT-1, CUT-3 and CUT-4 is dated 16 December, when run 1 added those panels by hand, and came back with the project from the
 Jira trash. Only CUT-2 and CUT-5 carry a property written by the load in run 3 (`docs/bukti/h1/panel-larian-3.txt`), and
-run 3 did not open either of them. That check is PELAN H1v. Until it is done, the two saved clicks on a new site
-are expected, not measured, and the judges' guide keeps the *View app actions* step as the fallback.
+run 3 did not open either of them.
+
+That check was made on 17 Dec 2026 at 20:54–20:56 UTC (PELAN H1v, `docs/bukti/h1/catatan-h1v.txt`): the two work items
+were opened by URL only, with no click on the page and no *View app actions*. Both showed the Cutoff section with its
+decision under the description: CUT-5 *Blocked* (GFG-001, latitude and longitude look swapped) and CUT-2 *Evidence
+complete*. The panel frame was taller than 200 px about 17 s after the page load began. So *Load sample* does open the
+panel on a new site, and the two clicks it saves are measured. The judges' guide still names *View app actions* as the
+fallback, for a work item a judge creates by hand.
+
+On the same visit *Related work* read Teamwork Graph four times without an error: CUT-3 listed its three sub-tasks
+CUT-6..8, CUT-2 and CUT-5 have none. The two errors logged during run 3 (12:29 UTC, minutes after *Load sample* brought
+the project back) came before the panel kept their details (R2e, D97), and have not been seen since
+(`docs/bukti/h1/h1v-log.txt`). If they return, the panel names the part Teamwork Graph did not answer instead of saying
+there is no related work, and the log keeps the path, message and code.
 
 ## H2 — the sample on a real site (PELAN J2h 3)
 
