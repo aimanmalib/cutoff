@@ -30,8 +30,8 @@
         "Six of the seven commodities: about EUR 60 billion of EU imports a year (Commission, 2015–2019 average, without rubber).",
         "The EU system refuses a 6 ha palm plot sent as a single point. Cutoff finds it first, on the shipment's work item."
       ],
-      "gambar": "../video/assets/panel-disekat.png",
-      "kapsyen": "A blocked palm oil shipment in the Cutoff panel"
+      "gambar": "../video/assets/dek-blocked.png",
+      "kapsyen": "The blocked palm oil shipment, CUT-4, in Jira"
     },
     {
       "jenis": "biasa",
@@ -42,8 +42,8 @@
         "Each reason names the plot, the check, the quoted rule and who must act: supplier or compliance.",
         "Follow-up tasks carry the fix, and an admin can stop a Blocked shipment from moving to Done."
       ],
-      "gambar": "../video/assets/panel-semakan.png",
-      "kapsyen": "The cocoa shipment that needs review"
+      "gambar": "../video/assets/dek-review.png",
+      "kapsyen": "The cocoa shipment that needs review, CUT-3, in Jira"
     },
     {
       "jenis": "biasa",
@@ -54,8 +54,8 @@
         "Forest on 31 December 2020 means Needs review with a named reviewer, never an automatic Blocked.",
         "Every result says it is a screening signal, not a compliance decision."
       ],
-      "gambar": "../video/assets/semakan-terang.png",
-      "kapsyen": "Check a plot file: share of the plot that was forest in 2020"
+      "gambar": "../video/assets/dek-forest-map.png",
+      "kapsyen": "The Cutoff page in Jira: share of the plot that was forest in 2020"
     },
     {
       "jenis": "angka",
@@ -98,8 +98,8 @@
         "Each decision has a word and a shape, never colour alone.",
         "Every screen in English and Malay."
       ],
-      "gambar": "../video/assets/semakan-gelap.png",
-      "kapsyen": "The same check in the dark theme"
+      "gambar": "../video/assets/dek-blocked-dark.png",
+      "kapsyen": "The blocked shipment in the Jira dark theme"
     },
     {
       "jenis": "biasa",
@@ -110,8 +110,8 @@
         "Blocked plots stay out of the files and are named in a printable evidence summary.",
         "Cutoff never submits anything: the user uploads the files to the EU Information System."
       ],
-      "gambar": "../video/assets/panel-eksport.png",
-      "kapsyen": "Export on the soya shipment"
+      "gambar": "../video/assets/dek-export.png",
+      "kapsyen": "Export on the soya shipment, CUT-1"
     },
     {
       "jenis": "biasa",
@@ -122,8 +122,8 @@
         "No coordinates, plot names or people go in, and removing a plot set removes its document.",
         "From the graph: Related work on the shipment lists the sub-tasks and linked work items that the signed-in user can see."
       ],
-      "gambar": "../video/assets/panel-related.png",
-      "kapsyen": "Related work on the cocoa shipment"
+      "gambar": "../video/assets/dek-related-work.png",
+      "kapsyen": "Related work on the cocoa shipment, CUT-3"
     },
     {
       "jenis": "angka",
@@ -161,8 +161,8 @@
         "It does not decide compliance: the forest result is one official map, used as a signal.",
         "Sample plots are synthetic shapes. They do not represent real farms or companies."
       ],
-      "gambar": "../video/assets/contoh-dimuat.png",
-      "kapsyen": "The sample loaded in project CUT"
+      "gambar": "../video/assets/dek-sample-loaded.png",
+      "kapsyen": "The sample loaded in project CUT, in Jira"
     },
     {
       "jenis": "seterusnya",

@@ -2,7 +2,9 @@
 // without its record, or a video record that never passed its own measurement, fails here instead of at submission.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { decode } from 'fast-png';
 import { describe, expect, it } from 'vitest';
+import { crop, cutOne, cuts } from '../../scripts/potong-dek.mjs';
 
 const root = new URL('../../', import.meta.url);
 const read = (p: string) => readFileSync(new URL(p, root));
@@ -21,6 +23,30 @@ describe('judge package records', () => {
     const k = json<{ sumber: string[]; slaid: { gambar?: string }[] }>('deck/kandungan.json');
     for (const s of k.sumber) expect(() => read(s), s).not.toThrow();
     for (const s of k.slaid.filter((x) => x.gambar)) expect(s.gambar).toMatch(/^\.\.\/video\/assets\/[\w-]+\.png$/);
+  });
+
+  it('every deck picture is cut from a real Jira capture in video/shots.json, and the cut matches its source today', () => {
+    const shots = new Set(json<{ shots: { file: string }[] }>('video/shots.json').shots.map((s) => s.file));
+    const list = cuts();
+    const byName = new Map(list.map((c) => [c.ke, c]));
+    for (const s of json<{ slaid: { gambar?: string }[] }>('deck/kandungan.json').slaid.filter((x) => x.gambar)) {
+      const name = s.gambar!.replace('../video/assets/', '');
+      expect(byName.has(name), `${name} is not a cut listed in deck/potong.json`).toBe(true);
+    }
+    for (const c of list) {
+      expect(shots.has(c.dari), `${c.dari} is not a capture in video/shots.json`).toBe(true);
+      const kept = decode(read(`video/assets/${c.ke}`));
+      const fresh = cutOne(c);
+      expect([kept.width, kept.height], c.ke).toEqual([c.w, c.h]);
+      // A retaken capture changes the source pixels: run node scripts/potong-dek.mjs and regenerate the deck.
+      expect(Buffer.from(kept.data.buffer).equals(Buffer.from(fresh.data.buffer)), `${c.ke} is stale`).toBe(true);
+    }
+  });
+
+  it('a cut outside the capture is refused instead of padded', () => {
+    const png = { width: 4, height: 3, data: new Uint8Array(4 * 3 * 4), depth: 8, channels: 4 };
+    expect(() => crop(png, { x: 2, y: 0, w: 3, h: 1 })).toThrow(/outside/);
+    expect(crop(png, { x: 1, y: 1, w: 3, h: 2 })).toMatchObject({ width: 3, height: 2 });
   });
 
   it('the deck says what comes next: at least three steps, each with what it opens', () => {

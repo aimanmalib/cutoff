@@ -1,0 +1,12 @@
+{
+  "_nota": "Deck pictures cut from the real Jira captures in video/assets (PELAN J4). x, y, w, h in pixels of the 1920 × 1080 capture. Regenerate: node scripts/potong-dek.mjs",
+  "potong": [
+    { "dari": "04-blocked.png", "ke": "dek-blocked.png", "x": 80, "y": 215, "w": 830, "h": 425 },
+    { "dari": "07-review-reasons.png", "ke": "dek-review.png", "x": 80, "y": 215, "w": 1080, "h": 700 },
+    { "dari": "02-forest-map.png", "ke": "dek-forest-map.png", "x": 640, "y": 450, "w": 1100, "h": 610 },
+    { "dari": "16-blocked-dark.png", "ke": "dek-blocked-dark.png", "x": 80, "y": 215, "w": 830, "h": 425 },
+    { "dari": "14-export.png", "ke": "dek-export.png", "x": 80, "y": 225, "w": 1080, "h": 615 },
+    { "dari": "09-related-work.png", "ke": "dek-related-work.png", "x": 80, "y": 200, "w": 1080, "h": 760 },
+    { "dari": "03-sample-loaded.png", "ke": "dek-sample-loaded.png", "x": 150, "y": 170, "w": 850, "h": 660 }
+  ]
+}

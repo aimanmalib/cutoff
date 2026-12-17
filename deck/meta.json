@@ -12,15 +12,15 @@
   ]
  },
  {
-  "text": "CODEGEIST 2026 · APPS FOR SPECIALIZED INDUSTRIES\nPOTENTIAL IMPACT\nEVERY PLOT, FROM 30 DECEMBER 2026\nAbout 275,000 companies import these goods; a business handles 42 shipments a year on average (European Commission, 2026).\nSix of the seven commodities: about EUR 60 billion of EU imports a year (Commission, 2015–2019 average, without rubber).\nThe EU system refuses a 6 ha palm plot sent as a single point. Cutoff finds it first, on the shipment's work item.\nA blocked palm oil shipment in the Cutoff panel",
+  "text": "CODEGEIST 2026 · APPS FOR SPECIALIZED INDUSTRIES\nPOTENTIAL IMPACT\nEVERY PLOT, FROM 30 DECEMBER 2026\nAbout 275,000 companies import these goods; a business handles 42 shipments a year on average (European Commission, 2026).\nSix of the seven commodities: about EUR 60 billion of EU imports a year (Commission, 2015–2019 average, without rubber).\nThe EU system refuses a 6 ha palm plot sent as a single point. Cutoff finds it first, on the shipment's work item.\nThe blocked palm oil shipment, CUT-4, in Jira",
   "links": []
  },
  {
-  "text": "CODEGEIST 2026 · APPS FOR SPECIALIZED INDUSTRIES\nINNOVATION/IDEA\nONE DECISION, EVERY REASON, WHO ACTS\nEvidence complete, Needs review or Blocked, on the work item where the shipment is already tracked.\nEach reason names the plot, the check, the quoted rule and who must act: supplier or compliance.\nFollow-up tasks carry the fix, and an admin can stop a Blocked shipment from moving to Done.\nThe cocoa shipment that needs review",
+  "text": "CODEGEIST 2026 · APPS FOR SPECIALIZED INDUSTRIES\nINNOVATION/IDEA\nONE DECISION, EVERY REASON, WHO ACTS\nEvidence complete, Needs review or Blocked, on the work item where the shipment is already tracked.\nEach reason names the plot, the check, the quoted rule and who must act: supplier or compliance.\nFollow-up tasks carry the fix, and an admin can stop a Blocked shipment from moving to Done.\nThe cocoa shipment that needs review, CUT-3, in Jira",
   "links": []
  },
  {
-  "text": "CODEGEIST 2026 · APPS FOR SPECIALIZED INDUSTRIES\nINNOVATION/IDEA\nTHE 2020 FOREST MAP, PLOT BY PLOT\nCutoff reads the JRC Global Forest Cover 2020 map for the exact outline, at about 10 m per pixel, and counts the forest pixels inside it.\nForest on 31 December 2020 means Needs review with a named reviewer, never an automatic Blocked.\nEvery result says it is a screening signal, not a compliance decision.\nCheck a plot file: share of the plot that was forest in 2020",
+  "text": "CODEGEIST 2026 · APPS FOR SPECIALIZED INDUSTRIES\nINNOVATION/IDEA\nTHE 2020 FOREST MAP, PLOT BY PLOT\nCutoff reads the JRC Global Forest Cover 2020 map for the exact outline, at about 10 m per pixel, and counts the forest pixels inside it.\nForest on 31 December 2020 means Needs review with a named reviewer, never an automatic Blocked.\nEvery result says it is a screening signal, not a compliance decision.\nThe Cutoff page in Jira: share of the plot that was forest in 2020",
   "links": []
  },
  {
@@ -32,15 +32,15 @@
   "links": []
  },
  {
-  "text": "CODEGEIST 2026 · APPS FOR SPECIALIZED INDUSTRIES\nDESIGN\nAT HOME IN JIRA, LIGHT AND DARK\nAtlassian Design System tokens and lozenges, so Cutoff follows the Jira theme.\nEach decision has a word and a shape, never colour alone.\nEvery screen in English and Malay.\nThe same check in the dark theme",
+  "text": "CODEGEIST 2026 · APPS FOR SPECIALIZED INDUSTRIES\nDESIGN\nAT HOME IN JIRA, LIGHT AND DARK\nAtlassian Design System tokens and lozenges, so Cutoff follows the Jira theme.\nEach decision has a word and a shape, never colour alone.\nEvery screen in English and Malay.\nThe blocked shipment in the Jira dark theme",
   "links": []
  },
  {
-  "text": "CODEGEIST 2026 · APPS FOR SPECIALIZED INDUSTRIES\nPOTENTIAL IMPACT\nEXPORT WHAT THE EU SYSTEM ACCEPTS\nOne clean GeoJSON file per country of production, at six decimal digits.\nBlocked plots stay out of the files and are named in a printable evidence summary.\nCutoff never submits anything: the user uploads the files to the EU Information System.\nExport on the soya shipment",
+  "text": "CODEGEIST 2026 · APPS FOR SPECIALIZED INDUSTRIES\nPOTENTIAL IMPACT\nEXPORT WHAT THE EU SYSTEM ACCEPTS\nOne clean GeoJSON file per country of production, at six decimal digits.\nBlocked plots stay out of the files and are named in a printable evidence summary.\nCutoff never submits anything: the user uploads the files to the EU Information System.\nExport on the soya shipment, CUT-1",
   "links": []
  },
  {
-  "text": "CODEGEIST 2026 · APPS FOR SPECIALIZED INDUSTRIES\nBONUS: BEST APPS WITH TEAMWORK GRAPH INTEGRATION\nTEAMWORK GRAPH, BOTH WAYS\nInto the graph: one document per finished plot set, with supplier, country, commodity, plots, area and decision, so Rovo Search finds it by supplier.\nNo coordinates, plot names or people go in, and removing a plot set removes its document.\nFrom the graph: Related work on the shipment lists the sub-tasks and linked work items that the signed-in user can see.\nRelated work on the cocoa shipment",
+  "text": "CODEGEIST 2026 · APPS FOR SPECIALIZED INDUSTRIES\nBONUS: BEST APPS WITH TEAMWORK GRAPH INTEGRATION\nTEAMWORK GRAPH, BOTH WAYS\nInto the graph: one document per finished plot set, with supplier, country, commodity, plots, area and decision, so Rovo Search finds it by supplier.\nNo coordinates, plot names or people go in, and removing a plot set removes its document.\nFrom the graph: Related work on the shipment lists the sub-tasks and linked work items that the signed-in user can see.\nRelated work on the cocoa shipment, CUT-3",
   "links": []
  },
  {
@@ -56,7 +56,7 @@
   ]
  },
  {
-  "text": "CODEGEIST 2026 · APPS FOR SPECIALIZED INDUSTRIES\nPRESENTATION\nWHAT CUTOFF DOES NOT DO\nIt does not file anything with the EU Information System.\nIt does not decide compliance: the forest result is one official map, used as a signal.\nSample plots are synthetic shapes. They do not represent real farms or companies.\nThe sample loaded in project CUT",
+  "text": "CODEGEIST 2026 · APPS FOR SPECIALIZED INDUSTRIES\nPRESENTATION\nWHAT CUTOFF DOES NOT DO\nIt does not file anything with the EU Information System.\nIt does not decide compliance: the forest result is one official map, used as a signal.\nSample plots are synthetic shapes. They do not represent real farms or companies.\nThe sample loaded in project CUT, in Jira",
   "links": []
  },
  {
