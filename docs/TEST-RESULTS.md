@@ -117,6 +117,7 @@ Target (PRD §3 H1): ≤ 3 minutes and ≤ 6 clicks from the install link to the
 |---|---|---|---|---|---|---|
 | 1 | 16 Dec 2026 17:17–17:21 | production 3.1.0 | 3 min 31 s | 10 | not met | `docs/bukti/h1/catatan-larian-1.txt` |
 | 2 | 17 Dec 2026 04:59–05:02 | production 3.3.0 | 3 min 21 s | 9 | not met | `docs/bukti/h1/catatan-larian-2.txt` |
+| 3 | 17 Dec 2026 12:25–12:29 | production 3.8.0 | 4 min 25 s | 7 | not met | `docs/bukti/h1/catatan-larian-3.txt` |
 
 Run 1 broke down as 4 clicks in the Atlassian install flow (Get app, site picker, site, Install) and 64 s waiting for
 Atlassian to install, 3 clicks in Cutoff (Apps, Cutoff, Load sample), and 3 to reach the panel (CUT-1, *View app actions*,
@@ -133,7 +134,18 @@ remove the last two clicks (PELAN H1f).
 Since H1f (D85), *Load sample* writes that property, as the user, on each sample work item where it is absent. Measured on
 the second site with a temporary project (`scripts/ukur-contoh-jira.ts --panel=<environment>`): 5 of 5 work items carry the
 panel property and the flag after the first load; a load after *Remove sample* finds them and writes nothing
-(`docs/bukti/h1f/ukur-rest.txt`). Whether Jira then shows the panel without a click is run 3's to time.
+(`docs/bukti/h1f/ukur-rest.txt`). Whether Jira then shows the panel without a click was run 3's to time.
+
+Run 3 stopped at the decision on CUT-4 (runs 1 and 2 stopped at CUT-1). It took 7 clicks, two fewer than run 2, with one
+key press and the site address typed. It had no errors. About 73 s went on waiting for Atlassian to install and about 40 s
+on the scripted browser closing its own tabs between two clicks; the raw time stands in the table. *Load sample* answered
+in 4 s and the panel showed the decision 15 s after CUT-4 was selected.
+
+The panel on CUT-4 was there without *View app actions*, but that is not proof that *Load sample* opened it. The property on
+CUT-1, CUT-3 and CUT-4 is dated 16 December, when run 1 added those panels by hand, and came back with the project from the
+Jira trash. Only CUT-2 and CUT-5 carry a property written by the load in run 3 (`docs/bukti/h1/panel-larian-3.txt`), and
+run 3 did not open either of them. That check is PELAN H1v. Until it is done, the two saved clicks on a new site
+are expected, not measured, and the judges' guide keeps the *View app actions* step as the fallback.
 
 ## H2 — the sample on a real site (PELAN J2h 3)
 

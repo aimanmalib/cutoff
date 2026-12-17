@@ -1,0 +1,53 @@
+# Salinan catatan wakil k-b25f639c (sumber: folder bukti entri di hos, cutoff-h1-3/catatan.txt; tangkapan skrin kekal di sana). Tanpa e-mel/token.
+
+Cutoff H1t — larian juri KETIGA, production 3.8.0 (Connected apps «Version: Up to date 3.8.0»; butir menyebut komit 1e6ea00 «Load sample opens the Cutoff panel»), tapak sasateguh-dev.atlassian.net SAHAJA
+Sesi: sesi:tangan-2026-codegeist-2026-202612171208 (butir k-b25f639c) · Khamis 17 Dis 2026 · masa UTC (MYT = +8 j)
+Pelayar wakil desktop 1920×1080 (override CDP, deviceScaleFactor 1). Masa antara klik termasuk overhed skrip pelayar ≈ 3–15 s setiap langkah
+(manusia sama atau lebih pantas). Pautan pasang = baris 'cutoff' lajur kedua ~/ops/codegeist/pautan-pasang.txt; disemak SAMA tepat dengan pautan dalam docs/JUDGES.md.
+
+SEBELUM JAM
+- (a) Jira → Apps → Cutoff → «Remove sample» (12:22:04Z) → pengesahan «Remove the sample? … Remove sample | Keep it» → «Remove sample» (12:22:15Z) →
+  «Sample removed: 5 work items, 6 plot sets, 40 plots, 6 links, 0 evidence notes. Project CUT moved to the Jira trash.» (sebelum-a-remove.png)
+- (b) admin.atlassian.com → sasateguh-dev → Connected apps → Cutoff (Version «Up to date 3.8.0») → «Uninstall» → dialog «Uninstall ‘Cutoff’? Cutoff app will be
+  permanently removed from Jira on sasateguh-dev.atlassian.net» → «Uninstall» (12:23:16Z) → «Uninstalling app» → «Uninstall successful» (dilihat 12:24:59Z; ≤ 103 s).
+  Tiada tangkapan skrin halaman admin (ia memaparkan e-mel pemasang).
+
+JAM
+12:25:16Z MULA — pautan pasang dibuka
+12:25:25Z halaman «Cutoff … Get app» dimuat, butang «Get app» kelihatan (langkah-1.png) — 9 s
+12:25:37Z klik 1 «Get app» → dialog «Install ‘Cutoff‘ by Sasa Teguh · Select a site to install this app on» (fokus sudah pada kotak tapak; kekunci ArrowDown membuka senarai 3 tapak)
+12:25:53Z klik 2 pilih «sasateguh-dev.atlassian.net» (langkah-2.png)
+≈12:26:06Z klik 3 «Install» (cap masa tepat terpotong dalam log sesi; ±3 s) → «Installing...» → 12:27:19Z «Installation successful» — MENUNGGU ATLASSIAN ≈ 73 s (langkah-3.png)
+          Tiada skrin persetujuan tambahan. Dialog tiada pautan «Open app»: juri membuka tapak Jira sendiri (JUDGES.md langkah 1 menampungnya).
+12:27:53Z URL tapak ditaip: https://sasateguh-dev.atlassian.net/jira/your-work → 12:27:59Z /jira/for-you dimuat — 6 s (bahagian «Apps» di bar sisi tertutup)
+12:28:13Z klik 4 «Apps» (bar sisi) → «Your apps: Cutoff» (langkah-4.png)
+12:28:18Z klik 5 «Cutoff» → halaman app «Cutoff» rangka pemuatan (kelabu) pada 12:28:19Z; borang + «Try it with sample data · Load sample» kelihatan ≤ 12:28:46Z
+          (masa tepat tidak diukur: sesi menutup tab lamanya sendiri di tengah — overhed sesi ≈ 40 s di antara klik 5 dan klik 6, BUKAN masa app) (langkah-5.png, 12:28:58Z)
+          Tiada tip / spotlight Jira menutup halaman.
+12:29:02Z klik 6 «Load sample» → 12:29:06Z senarai «Sample loaded in project CUT.» CUT-1..5 (2 Evidence complete / 1 Needs review / 2 Blocked) — 4 s (langkah-6.png)
+12:29:26Z klik 7 «CUT-4» (pautan dalam senarai app, /browse/CUT-4, tab sama) → halaman «Palm oil, 120 t · NW-26-104»
+12:29:41Z panel «Cutoff» pada CUT-4 memaparkan keputusan: «Blocked · RPS-003: This point declares 6 ha; above 4 ha a polygon is required for this commodity. ·
+          6 plots checked, 0 with reviewed forest evidence · Reasons: Blocked G5 Points only for plots up to 4 ha (Supplier acts) · Blocked G4 Closed, simple rings
+          without holes (Supplier acts)» — 15 s selepas klik 7 (langkah-7.png)
+HENTI 12:29:41Z
+
+JUMLAH: 4 min 25 s dari pautan pasang hingga keputusan CUT-4 · 7 klik + 1 kekunci (ArrowDown) + 1 URL tapak ditaip · menunggu Atlassian ≈ 73 s (pasang)
++ ≈ 9 s (halaman pasang) + 6 s (tapak) + 15 s (halaman CUT-4 + panel) · 0 ralat · 0 skrin persetujuan selain dialog pasang.
+Tanpa overhed sesi ≈ 40 s di antara klik 5–6, masa bersih ≈ 3 min 45 s.
+(Larian H1r 17 Dis 05:0xZ: 3 min 21 s, 9 klik + 1 URL — beza: H1r berhenti pada CUT-1 dan menekan «View app actions» → «Cutoff».)
+
+PANEL CUTOFF KELIHATAN PADA CUT-4 TANPA MENEKAN «View app actions»: YA (langkah-7.png — bahagian «Cutoff» terus di bawah Description, tiada klik ikon).
+⚠ Penafian ukuran: ruang CUT DIPULIHKAN dari tong sampah Jira oleh «Load sample» (CUT-1..5 created 2026-12-17T01:20+08:00 = 16 Dis 17:20Z, «Created 19 hours ago»;
+  sub-tugas CUT-6..8 juga kembali). Sifat isu CUT-4 = «ari:cloud:ecosystem::extension/53d66154…/4657e942…/static/cutoff-shipment-panel» + «issue.content.panel.customised.flag».
+  Sifat itu mungkin ditulis oleh «Load sample» 3.8.0 (komit 1e6ea00) ATAU dibawa bersama isu yang dipulihkan — larian ini TIDAK dapat membezakan kedua-duanya.
+  Bukti bersih = tapak / projek yang belum pernah ada ruang CUT (cth tapak ujian baharu, atau buang CUT terus dari tong sampah sebelum Load sample).
+
+DAPATAN (untuk pembina)
+H1: «Load sample» selepas «Remove sample» memulihkan ruang CUT lama (sama seperti H1r H2) — ukuran «panel terbuka sendiri» pada tapak ujian berulang terkeliru
+    oleh sejarah. Cadangan: ukur sekali pada tapak tanpa ruang CUT dalam tong sampah (lihat penafian di atas).
+H2: Dialog «Installation successful» tiada pautan ke app (sama H1r H3); JUDGES.md langkah 1 sudah menampungnya.
+H3: Pemasangan ≈ 73 s (H1r: 63 s) — masa Atlassian, bukan app.
+
+SELEPAS JAM
+KEADAAN AKHIR: app Cutoff 3.8.0 + contoh DIPASANG di sasateguh-dev (dibiarkan). REST /rest/api/3/search/jql project=CUT: CUT-1..5 Task + CUT-6..8 Sub-task, semua To Do.
+Tiada alamat e-mel dan tiada token dalam fail ini.

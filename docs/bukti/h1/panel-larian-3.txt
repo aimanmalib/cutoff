@@ -1,0 +1,17 @@
+H1t — siapa menulis sifat panel pada CUT-1..8? (bacaan REST baca-sahaja, 17 Dis 2026 selepas larian 3, sasateguh-dev, production)
+GET /rest/api/3/issue/<CUT-n>/properties/<kunci panel> dan …/issue.content.panel.customised.flag (kunci: panel-property.txt)
+
+CUT-1  added 2026-12-16T17:21:04.828Z  id 3e4b820d  flag 2026-12-16T17:21:05.340Z  → klik manual larian 1
+CUT-2  added 2026-12-17T12:29:05.813Z  id 887f46a1  flag 2026-12-17T12:29:06.137Z  → «Load sample» larian 3
+CUT-3  added 2026-12-16T17:22:20.251Z  id 81435e1f  flag 2026-12-16T17:22:20.697Z  → klik manual larian 1
+CUT-4  added 2026-12-16T17:21:54.395Z  id 7f368943  flag 2026-12-16T17:21:54.910Z  → klik manual larian 1
+CUT-5  added 2026-12-17T12:29:05.780Z  id 9c76d70c  flag 2026-12-17T12:29:06.125Z  → «Load sample» larian 3
+CUT-6..8  tiada sifat (sub-tugas)
+
+forge logs -e production, larian 3:
+12:29:06.474Z {"event":"sample.call","key":"sample.load","error":null,"ms":3370}
+12:29:39.635Z {"event":"shipment.call","key":"shipment.panel","error":null}
+12:29:40.436Z {"event":"graph.related","status":200,"rows":0,"errors":2,"ms":161}
+
+Akibat: panel CUT-4 yang kelihatan tanpa klik dalam larian 3 datang dari klik manual 16 Dis (dibawa pulang dari tong sampah), BUKAN dari
+«Load sample». Larian 3 membuktikan «Load sample» menulis sifat pada CUT-2 dan CUT-5 sahaja; belum ada orang membuka kedua-duanya.
