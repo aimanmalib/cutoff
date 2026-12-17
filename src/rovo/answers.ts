@@ -41,6 +41,8 @@ export interface RovoDeps {
   engine: () => Engine;
   /** config/sources.json → screening.notice: said beside every verdict. */
   notice: string;
+  /** The Jira site base URL (serverInfo), so the agent links work items to this site instead of making a URL up. */
+  siteUrl?: () => Promise<string | null>;
 }
 
 /** What Rovo passes: the action inputs, plus the work item the chat was opened from (payload.context.jira). */
@@ -56,6 +58,11 @@ const fail = (message: string): never => {
 };
 const fill = (t: string, p: Readonly<Record<string, string | number>>) => t.replace(/\{(\w+)\}/g, (m, k: string) => (k in p ? String(p[k]) : m));
 const str = (v: unknown): string => (typeof v === 'string' ? v.trim() : '');
+/** Work item key → its page on this site, or null when the site URL cannot be read (the agent then names the key only). */
+async function browser(deps: RovoDeps): Promise<(key: string) => string | null> {
+  const base = deps.siteUrl ? await deps.siteUrl().catch(() => null) : null;
+  return (key) => (base && /^https:\/\//.test(base) ? `${base.replace(/\/+$/, '')}/browse/${encodeURIComponent(key)}` : null);
+}
 const norm = (v: string) => v.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 /** «Blocked», «needs review», «Evidence complete», «complete» … → engine outcome; empty → null (all). */
@@ -101,11 +108,13 @@ export async function listShipments(call: RovoCall, deps: RovoDeps, catalogues: 
     .sort((a, b) => SHIPMENT_OUTCOMES.indexOf(b.decision.outcome) - SHIPMENT_OUTCOMES.indexOf(a.decision.outcome) || a.issue.key.localeCompare(b.issue.key, 'en', { numeric: true }));
   const counts = Object.fromEntries(SHIPMENT_OUTCOMES.map((o) => [s.panel.outcome[o], visible.filter((i) => out.get(i.id)!.decision.outcome === o).length]));
   const shown = rows.slice(0, deps.config.maxShipments);
+  const url = await browser(deps);
   return {
     filter: verdict ? s.panel.outcome[verdict] : null,
     counts,
     shipments: shown.map((r) => ({
       key: r.issue.key,
+      url: url(r.issue.key),
       summary: r.issue.summary,
       verdict: s.panel.outcome[r.decision.outcome],
       plotSets: r.sets.map(setName),
@@ -125,8 +134,10 @@ export async function explainShipment(call: RovoCall, deps: RovoDeps) {
   await deps.shipment.ready?.();
   const { sets, decision, tasks, links } = await evaluate(issue.id, deps.config.locale, deps.shipment);
   const s = deps.strings;
+  const url = await browser(deps);
   return {
     key: issue.key,
+    url: url(issue.key),
     summary: issue.summary,
     verdict: s.panel.outcome[decision.outcome],
     readyToDeclare: decision.outcome === 'complete',
@@ -175,11 +186,13 @@ export async function supplierGaps(call: RovoCall, deps: RovoDeps) {
   const visible = await deps.jira.issuesById(linkedIssues);
   const list = [...gaps.values()].sort((a, b) => (a.verdict === b.verdict ? b.plots - a.plots : a.verdict === s.panel.outcome.blocked ? -1 : 1));
   const shown = list.slice(0, deps.config.maxGaps);
+  const url = await browser(deps);
   return {
     supplier: wanted,
     found: true,
     plotSets: matched.map((x) => ({ name: setName(x), plots: x.plotCount, verdict: s.panel.outcome[out.get(x.id)!.decision.outcome] })),
     shipments: visible.map((i) => i.key),
+    shipmentUrls: visible.map((i) => url(i.key)),
     gaps: shown,
     supplierActs: list.filter((g) => g.who === s.panel.actor.supplier).length,
     moreGaps: more(list.length - shown.length, s),

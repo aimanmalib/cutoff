@@ -49,10 +49,13 @@ const store = sqlShipmentStore(sql as unknown as SqlLike);
 const asUserRequest: RequestJira = async (path, init) => asUser().requestJira(assumeTrustedRoute(path), init);
 // Teamwork Graph connector cutoff-evidence (PELAN C12, docs/CONNECTOR.md): one document per plot set, sent after a set changes.
 const graphConfig = rules.graph as GraphConfig;
-const pageUrl = async (): Promise<string | null> => {
+const siteUrl = async (): Promise<string | null> => {
   const res = await asApp().requestJira(route`/rest/api/3/serverInfo`);
   if (!res.ok) return null;
-  const { baseUrl } = (await res.json()) as { baseUrl?: string };
+  return ((await res.json()) as { baseUrl?: string }).baseUrl ?? null;
+};
+const pageUrl = async (): Promise<string | null> => {
+  const baseUrl = await siteUrl();
   const app = getAppContext();
   return baseUrl ? appPageUrl(baseUrl, app.appAri.appId, app.environmentAri.environmentId) : null;
 };
@@ -192,6 +195,7 @@ const rovoDeps = (): RovoDeps => ({
   strings: stringsFor(rovoConfig.locale),
   engine: defaultEngine,
   notice: sources.screening.notice,
+  siteUrl,
 });
 const rovoAction = (key: string) => async (payload: unknown, context: unknown) => {
   const reply = await runAction(key, rovoCall(payload, context), rovoDeps(), [stringsFor('en'), stringsFor('ms')]);

@@ -41,9 +41,10 @@ modules:
   graph:connector:
     - key: cutoff-evidence
       name: Cutoff
+      # Rovo Search does not resolve a resource: reference here (shot 13, 17 Dec, D86): the site's public mark instead.
       icons:
-        light: resource:page;icon.svg
-        dark: resource:page;icon.svg
+        light: https://cutoff.sasateguh.com/icon.svg
+        dark: https://cutoff.sasateguh.com/icon.svg
       objectTypes:
         - atlassian:document
       capabilities:

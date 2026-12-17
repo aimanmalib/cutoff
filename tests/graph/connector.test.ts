@@ -79,6 +79,19 @@ describe('manifest graph:connector', () => {
     expect(fn.handler).toBe('index.graphConnection');
     expect(m.permissions.scopes).toEqual(expect.arrayContaining(['write:object:jira', 'read:object:jira', 'delete:object:jira']));
   });
+
+  // Shot 13 (17 Dec, D86): Rovo Search drew the icon as a broken image with src «resource:page;icon.svg».
+  it('gives Search an icon it can load: an https URL of the demo site, a file the site serves', () => {
+    const m = YAML.parse(readFileSync(new URL('../../manifest.yml', import.meta.url), 'utf8'));
+    const [c] = m.modules['graph:connector'];
+    const site = JSON.parse(readFileSync(new URL('../../site/kit.config.json', import.meta.url), 'utf8')).url as string;
+    for (const theme of ['light', 'dark']) {
+      const icon = c.icons[theme] as string;
+      expect(icon.startsWith('resource:')).toBe(false);
+      expect(icon).toBe(`${site.replace(/\/+$/, '')}/icon.svg`);
+    }
+    expect(readFileSync(new URL('../../site/app/icon.svg', import.meta.url), 'utf8')).toContain('<svg');
+  });
 });
 
 describe('before an org admin connects', () => {

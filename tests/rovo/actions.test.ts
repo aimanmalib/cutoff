@@ -28,7 +28,7 @@ const ms = stringsFor('ms');
 const cfg = rules.rovo as RovoConfig;
 const caller: ship.Caller = { accountId: 'acc-loader', moduleKey: 'cutoff-page', issueId: null, issueKey: null, locale: 'en' };
 
-async function setup(opts: { hidden?: string[]; config?: Partial<RovoConfig> } = {}) {
+async function setup(opts: { hidden?: string[]; config?: Partial<RovoConfig>; siteUrl?: RovoDeps['siteUrl'] } = {}) {
   const store = memoryShipmentStore();
   const issues: IssueRef[] = [];
   const created: { key: string; tasks: TaskText[] }[] = [];
@@ -71,6 +71,7 @@ async function setup(opts: { hidden?: string[]; config?: Partial<RovoConfig> } =
     strings: en,
     engine: defaultEngine,
     notice: sources.screening.notice,
+    ...(opts.siteUrl ? { siteUrl: opts.siteUrl } : {}),
   };
   const ask = (action: string, inputs: Record<string, unknown> = {}, issueKey: string | null = null) =>
     runAction(action, { inputs, issueKey, accountId: 'acc-rovo-user' }, deps, [en, ms]) as Promise<Record<string, any>>;
@@ -174,6 +175,33 @@ describe('H6 «Which shipments are blocked and why?» — list-shipments-by-verd
     const r = await t.ask('list-shipments-by-verdict');
     expect(r.shipments).toEqual([]);
     expect(r.note).toBe(en.rovo.noShipments);
+  });
+});
+
+// Shots 11 and 12 (17 Dec, D86): with only keys to go on, the agent wrote «https://example.atlassian.net/browse/CUT-n» links.
+describe('work item links come from this site, never from the model', () => {
+  const site = async () => 'https://acme.atlassian.net/';
+  it('every listed, explained and supplier shipment carries its /browse URL on the site', async () => {
+    const t = await setup({ siteUrl: site });
+    const list = await t.ask('list-shipments-by-verdict');
+    for (const s of list.shipments) expect(s.url).toBe(`https://acme.atlassian.net/browse/${s.key}`);
+    const one = await t.ask('explain-shipment', { issueKey: 'CUT-3' });
+    expect(one.url).toBe('https://acme.atlassian.net/browse/CUT-3');
+    const gaps = await t.ask('supplier-gaps', { supplier: d.sets[0]!.supplier });
+    expect(gaps.shipmentUrls).toEqual(gaps.shipments.map((k: string) => `https://acme.atlassian.net/browse/${k}`));
+  });
+  it('no site URL (unreadable or not https) = no link, and the answer still comes', async () => {
+    for (const siteUrl of [undefined, async () => null, async () => Promise.reject(new Error('HTTP 403')), async () => 'http://acme.test']) {
+      const t = await setup({ siteUrl });
+      const one = await t.ask('explain-shipment', { issueKey: 'CUT-3' });
+      expect(one.url).toBeNull();
+      expect(one.verdict).toBe('Needs review');
+    }
+  });
+  it('the agent prompt tells the model to link only the URL an action returns', () => {
+    const prompt = readFileSync(new URL('../../static/agent/prompt.txt', import.meta.url), 'utf8');
+    expect(prompt).toMatch(/link the key to exactly that url/);
+    expect(prompt).toMatch(/Never write, guess or shorten a URL yourself/);
   });
 });
 
