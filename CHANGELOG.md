@@ -1,0 +1,57 @@
+# Changelog
+
+All notable changes to Cutoff, the Jira app, and to its demo site. Dates are UTC. The app versions are the
+Forge production versions judges install; the site versions are the images behind `cutoff.sasateguh.com`.
+
+## [Unreleased]
+
+- Final demo video, screenshots from a real Jira site and the `v1.0.0` tag are still to come.
+
+## 2026-12-17
+
+### Changed
+- Public pages no longer point readers at internal working notes.
+- Workflow rules measured on the loaded sample in production: every expected transition was held or allowed.
+
+## 2026-12-16 (app 3.3.0, site 0.2.8)
+
+### Added
+- Related work panel on a shipment, read from the Teamwork Graph (app 3.0.0).
+- MCP server offering the four read actions of the Rovo agent as tools, off until an admin enables them (app 3.0.0).
+- Workflow rules: a work item cannot move on while its verdict is Blocked, or until its evidence is complete.
+- Each follow-up sub-task carries a "How to fix" line in English and Bahasa Melayu (app 3.2.0).
+- Engine accuracy measured on a seeded synthetic corpus, with the figures in `docs/TEST-RESULTS.md`.
+- Sourced figures on the size of the problem in `docs/SOURCES.md`, used by the README and the deck.
+- Judges' deck (12 slides) on the demo site, behind the preview until the public date.
+
+### Fixed
+- A plot 8 to 25 km outside its declared country is Needs review ("near the border"), not Blocked as swapped
+  coordinates (app 3.1.0).
+- Needs review puts a plot in forest in 2020 with no evidence first, so the panel title and default map show it
+  (app 3.2.0).
+- Load sample works right after a project comes back from the Jira trash (app 3.3.0).
+
+## 2026-12-15
+
+### Fixed
+- The sample survives Remove sample followed by Load sample.
+
+## 2026-12-13 (site 0.2.0)
+
+### Added
+- Shipment panel on the work item: verdict, reasons with the rule behind each, the 2020 forest map, follow-up
+  sub-tasks, linked plot sets, evidence and history.
+- Export of one clean GeoJSON file per country of production.
+- One-click sample: a Jira project with five work items and six synthetic plot sets.
+- Rovo agent with five actions (list shipments by verdict, explain a shipment, supplier gaps, check a GeoJSON file,
+  create follow-up tasks).
+- Teamwork Graph connector: one document per plot set, with no coordinates, plot labels or people.
+- Demo site with a checker that runs the same engine in the browser on synthetic files.
+
+## 2026-12-12
+
+### Added
+- Geometry checks G1 to G13 on GeoJSON plot files, with limits and wording in `config/` and `locales/`.
+- Forest screening against the JRC Global Forest Cover 2020 map, with retries and an "unavailable" result.
+- Cutoff page in Jira (English and Bahasa Melayu, light and dark).
+- Plot set storage in Forge SQL, migrated on install and upgrade.
