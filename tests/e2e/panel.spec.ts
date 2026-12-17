@@ -164,6 +164,28 @@ test('panel in Malay, dark, 320 px: blocked with no set, link form and history o
   await shot(page, 'panel-ms-dark-320', info.project.name);
 });
 
+test('Related work, Malay dark 320 px: a group Teamwork Graph could not read is named, not called empty', async ({ page }, info) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  let items: unknown[] = [];
+  await page.route('**/__invoke', async (route) => {
+    if ((route.request().postDataJSON() as { functionKey?: string }).functionKey !== 'shipment.related') return route.continue();
+    const real = (await (await route.fetch()).json()) as { data?: unknown };
+    const reply = { state: 'ok', issueKey: 'CUT-3', groups: [{ key: 'children', items, more: false, incomplete: false }, { key: 'linked', items: [], more: false, incomplete: true }] };
+    await route.fulfill({ json: 'data' in real ? { ...real, data: reply } : reply });
+  });
+  await page.goto(`/panel/?lang=ms&theme=dark&issue=${80000 + Math.floor(Math.random() * 9000)}`);
+  const note = page.getByTestId('related-incomplete');
+  await expect(note).toHaveText(fillT(ms.panel.related.incomplete, { groups: ms.panel.related.groups.linked }));
+  await expect(page.getByTestId('related-empty')).toHaveCount(0);
+  items = [{ key: 'CUT-6', summary: 'Baiki enam digit perpuluhan', status: 'To Do', category: 'new' }];
+  await page.getByRole('button', { name: ms.panel.related.refresh }).click();
+  await expect(page.getByTestId('related-children').locator('li')).toHaveCount(1);
+  await expect(note).toBeVisible();
+  await noSideScroll(page);
+  await note.scrollIntoViewIfNeeded();
+  await shot(page, 'related-incomplete-ms-dark-320', info.project.name);
+});
+
 test('admin page: settings save and appear in the activity list', async ({ page }, info) => {
   await page.goto('/admin/');
   const pct = page.getByLabel(en.admin.threshold);

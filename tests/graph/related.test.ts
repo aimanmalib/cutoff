@@ -8,7 +8,7 @@ import rules from '../../config/rules.json' with { type: 'json' };
 import en from '../../locales/en.json' with { type: 'json' };
 import ms from '../../locales/ms.json' with { type: 'json' };
 import * as ship from '../../src/shipment-api.js';
-import { HIERARCHY_KINDS, readGroup, relatedConfig, relatedQuery, relatedWork, rowCount, workItemAri, type GraphQlReply, type RelatedConfig, type TwgRequest } from '../../src/graph/related.js';
+import { errorDetails, HIERARCHY_KINDS, readGroup, relatedConfig, relatedQuery, relatedWork, rowCount, workItemAri, type GraphQlReply, type RelatedConfig, type TwgRequest } from '../../src/graph/related.js';
 import { fakeTwg } from '../../src/preview/fake-twg.js';
 
 // Frozen test config: the tests do not lock the values in config/rules.json, only that they parse.
@@ -116,7 +116,37 @@ describe('resolver shipment.related', () => {
   it('partial data with field errors still lists what came back', async () => {
     const r = recorder({ data: { children: { edges: [node('CUT-101')] }, linked: null }, errors: [{ message: 'linked failed' }] });
     const reply = await relatedWork(null, caller, { config, request: r.request });
-    expect(reply.state === 'ok' && reply.groups[1]).toEqual({ key: 'linked', items: [], more: false });
+    expect(reply.state === 'ok' && reply.groups[1]).toEqual({ key: 'linked', items: [], more: false, incomplete: true });
+    expect(reply.state === 'ok' && reply.groups[0]!.incomplete).toBe(false);
+  });
+
+  it('every group failing is «did not answer» with the reason, never «no work items»', async () => {
+    const errors = [{ message: 'not indexed', path: ['children'] }, { message: 'not indexed', path: ['linked'] }];
+    const empty = { edges: [], pageInfo: { hasNextPage: false } };
+    for (const data of [{ children: null, linked: null }, { children: empty, linked: empty }]) {
+      expect(await relatedWork(null, caller, { config, request: recorder({ data, errors }).request })).toEqual({ state: 'unavailable', issueKey: 'CUT-3', error: 'not indexed' });
+    }
+    // Both groups answered empty and no error: that is «no work items».
+    expect((await relatedWork(null, caller, { config, request: recorder({ data: { children: empty, linked: empty } }).request })).state).toBe('ok');
+  });
+
+  it('an error inside a row marks only its own group; one without a path marks the empty groups', async () => {
+    const data = { children: { edges: [node('CUT-101')] }, linked: { edges: [] } };
+    const flags = async (errors: NonNullable<GraphQlReply['errors']>) => {
+      const reply = await relatedWork(null, caller, { config, request: recorder({ data, errors }).request });
+      return reply.state === 'ok' ? reply.groups.map((g) => g.incomplete) : reply.state;
+    };
+    expect(await flags([{ message: 'x', path: ['children', 'edges', 0, 'node', 'status'] }])).toEqual([true, false]);
+    expect(await flags([{ message: 'x' }])).toEqual([false, true]);
+    expect(await flags([])).toEqual([false, false]);
+  });
+
+  it('the log line names where, what and the code, without resource ids or addresses, at most five', () => {
+    const e = { message: 'No access to ari:cloud:jira:c0ffee:issue/10003 for a.b@example.com', path: ['linked', 'edges', 0], extensions: { errorType: 'FORBIDDEN' } };
+    expect(errorDetails({ errors: [e] })).toEqual([{ path: 'linked.edges.0', message: 'No access to ari:… for …@…', code: 'FORBIDDEN' }]);
+    expect(errorDetails({ errors: Array(9).fill({ message: 'x'.repeat(500) }) })).toHaveLength(5);
+    expect(errorDetails({ errors: [{ message: 'x'.repeat(500) }] })[0]!.message.length).toBeLessThanOrEqual(200);
+    expect(errorDetails({ data: {} })).toEqual([]);
   });
 
   it('turns every failure into a message instead of throwing', async () => {
@@ -157,8 +187,8 @@ describe('preview stand-in', () => {
     twg.created('10003', ['CUT-101', 'CUT-102', 'CUT-103', 'CUT-104'].map((key) => ({ key, summary: `Task ${key}` })));
     const reply = await relatedWork(null, caller, { config, request: twg.request });
     expect(reply.state === 'ok' && reply.groups).toEqual([
-      { key: 'children', items: ['CUT-101', 'CUT-102', 'CUT-103'].map((key) => ({ key, summary: `Task ${key}`, status: 'To Do', category: 'new' })), more: true },
-      { key: 'linked', items: [], more: false },
+      { key: 'children', items: ['CUT-101', 'CUT-102', 'CUT-103'].map((key) => ({ key, summary: `Task ${key}`, status: 'To Do', category: 'new' })), more: true, incomplete: false },
+      { key: 'linked', items: [], more: false, incomplete: false },
     ]);
   });
 });

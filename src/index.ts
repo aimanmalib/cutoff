@@ -26,7 +26,7 @@ import { panelProperty, sampleJira } from './jira-sample.js';
 import { liveScreen, sampleIssueText } from './sample-text.js';
 import { appPageUrl, type GraphConfig, type GraphStrings } from './graph/document.js';
 import { graphNotifier, onConnectionChange, type GraphClient, type GraphDeps } from './graph/sync.js';
-import { relatedConfig, rowCount, type GraphQlReply, type TwgRequest } from './graph/related.js';
+import { errorDetails, relatedConfig, rowCount, type GraphQlReply, type TwgRequest } from './graph/related.js';
 import { stringsFor } from './follow-up-text.js';
 import { defaultEngine } from '../engine/bundled.js';
 import { runAction, type RovoConfig, type RovoDeps } from './rovo/answers.js';
@@ -83,7 +83,7 @@ const twgRequest: TwgRequest = async (query, variables, operation) => {
   const res = await asUser().requestTeamworkGraph(query, variables, operation);
   const reply = (await res.json().catch(() => ({ errors: [{ message: `HTTP ${res.status}` }] }))) as GraphQlReply;
   const errors = Array.isArray(reply.errors) ? reply.errors.length : 0;
-  console.log(JSON.stringify({ event: 'graph.related', status: res.status, rows: rowCount(reply), errors, ms: Date.now() - started }));
+  console.log(JSON.stringify({ event: 'graph.related', status: res.status, rows: rowCount(reply), errors, ms: Date.now() - started, ...(errors ? { details: errorDetails(reply) } : {}) }));
   return res.ok || reply.data ? reply : { errors: reply.errors ?? [{ message: `HTTP ${res.status}` }] };
 };
 

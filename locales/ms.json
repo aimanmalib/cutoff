@@ -161,6 +161,7 @@
         "linked": "Kerja dipaut, menyekat dan induk"
       },
       "empty": "Teamwork Graph belum ada work item di sekitar {key}. Tugasan susulan yang anda cipta muncul di sini selepas Jira mengindeksnya.",
+      "incomplete": "Teamwork Graph tidak dapat membaca semuanya bagi: {groups}. Pilih Muat semula untuk bertanya lagi.",
       "more": "Teamwork Graph ada lagi; memaparkan {count} yang pertama.",
       "unavailable": "Teamwork Graph tidak menjawab: {error}. Bahagian lain panel ini tidak terjejas.",
       "refresh": "Muat semula",

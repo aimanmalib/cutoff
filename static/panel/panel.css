@@ -47,6 +47,7 @@
 .cutoff-related-summary { min-width: 0; overflow-wrap: anywhere; text-wrap: pretty; }
 @container (max-width: 359px) {
   .cutoff-related-row { grid-template-columns: auto minmax(0, 1fr); }
+  .cutoff-related-row > :last-child { justify-self: start; }
   .cutoff-related-summary { grid-column: 1 / -1; grid-row: 2; }
 }
 

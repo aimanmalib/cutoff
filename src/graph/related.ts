@@ -21,7 +21,13 @@ export interface RelatedConfig {
 
 export interface GraphQlReply {
   data?: Record<string, unknown> | null;
-  errors?: { message?: unknown }[];
+  errors?: GraphQlError[];
+}
+export interface GraphQlError {
+  message?: unknown;
+  /** Where in the reply it happened; the first step is the alias, i.e. the group key. */
+  path?: unknown;
+  extensions?: unknown;
 }
 export type TwgRequest = (query: string, variables: Record<string, unknown>, operation: string) => Promise<GraphQlReply>;
 
@@ -42,6 +48,8 @@ export interface RelatedGroup {
   items: RelatedItem[];
   /** The graph holds more rows than `first`. */
   more: boolean;
+  /** Teamwork Graph reported an error for this group, or sent nothing for it: an empty list here is not «no work items». */
+  incomplete: boolean;
 }
 export type RelatedState =
   | { state: 'ok'; issueKey: string | null; groups: RelatedGroup[] }
@@ -49,6 +57,7 @@ export type RelatedState =
 
 const MAX_FIRST = 25;
 const MAX_ERROR = 200;
+const MAX_LOGGED_ERRORS = 5;
 const GROUP_KEY = /^[a-z][A-Za-z]{0,30}$/;
 const OPERATION = /^[A-Za-z_][A-Za-z0-9_]{0,60}$/;
 const ISSUE_KEY = /^[A-Z][A-Z0-9_]{0,30}-\d{1,12}$/;
@@ -91,7 +100,7 @@ const str = (v: unknown, max: number): string | null => (typeof v === 'string' &
 const clip = (s: string): string => (s.length > MAX_ERROR ? `${s.slice(0, MAX_ERROR - 1)}…` : s);
 
 /** Reads one aliased connection; rows without a usable key are dropped, the work item itself and repeats too. */
-export function readGroup(raw: unknown, self: string | null): Omit<RelatedGroup, 'key'> {
+export function readGroup(raw: unknown, self: string | null): Pick<RelatedGroup, 'items' | 'more'> {
   const conn = rec(raw);
   const items: RelatedItem[] = [];
   const seen = new Set<string>();
@@ -117,6 +126,12 @@ const errorText = (errors: GraphQlReply['errors']): string | null => {
   return first ? clip(String(first.message)) : null;
 };
 
+/** An error belongs to the group its path starts with; one without a path belongs to every group that came back empty. */
+function isIncomplete(key: string, raw: unknown, items: number, errors: GraphQlReply['errors']): boolean {
+  if (!raw || typeof raw !== 'object') return true;
+  return (Array.isArray(errors) ? errors : []).some((e) => (Array.isArray(e?.path) && e.path.length > 0 ? e.path[0] === key : items === 0));
+}
+
 /** Resolver `shipment.related`. Never throws on a Teamwork Graph failure: the panel shows it and carries on. */
 export async function relatedWork(_payload: unknown, caller: Caller, related: RelatedDeps | undefined): Promise<RelatedState> {
   const issueKey = caller.issueKey;
@@ -132,9 +147,25 @@ export async function relatedWork(_payload: unknown, caller: Caller, related: Re
     return off(clip(err instanceof Error ? err.message : String(err)));
   }
   const data = rec(reply?.data);
-  const answered = config.groups.some((g) => g.key in data);
-  if (!answered) return off(errorText(reply?.errors) ?? 'Teamwork Graph sent no data');
-  return { state: 'ok', issueKey, groups: config.groups.map((g) => ({ key: g.key, ...readGroup(data[g.key], issueKey) })) };
+  const groups = config.groups.map((g): RelatedGroup => {
+    const read = readGroup(data[g.key], issueKey);
+    return { key: g.key, ...read, incomplete: isIncomplete(g.key, data[g.key], read.items.length, reply?.errors) };
+  });
+  // Nothing readable in any group is a failure, never «no work items around this shipment».
+  if (groups.every((g) => g.incomplete && g.items.length === 0)) return off(errorText(reply?.errors) ?? 'Teamwork Graph sent no data');
+  return { state: 'ok', issueKey, groups };
+}
+
+/** Errors of a reply for the log line: where, what and the code. Resource ids and addresses are taken out of the text. */
+export function errorDetails(reply: GraphQlReply): { path: string; message: string; code: string | null }[] {
+  return (Array.isArray(reply?.errors) ? reply.errors : []).slice(0, MAX_LOGGED_ERRORS).map((e) => {
+    const ext = rec(e?.extensions);
+    return {
+      path: Array.isArray(e?.path) ? clip(e.path.join('.')) : '',
+      message: clip(String(e?.message ?? '').replace(/ari:[^\s"'`,)\]]+/g, 'ari:…').replace(/[^\s"'<>]+@[^\s"'<>]+/g, '…@…')),
+      code: str(ext.errorType, 80) ?? str(ext.classification, 80) ?? str(ext.code, 80),
+    };
+  });
 }
 
 /** Rows across all groups of a reply, for the log line in src/index.ts. */
