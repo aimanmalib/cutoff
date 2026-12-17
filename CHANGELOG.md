@@ -16,7 +16,8 @@ Forge production versions judges install; the site versions are the images behin
 ### Fixed
 - The Rovo agent links each work item it names to its page on your Jira site. It could write a made-up
   `example.atlassian.net` link that Rovo showed as «Can't find link» (app 3.x after 3.5.0).
-- Plot sets found in Rovo Search show the Cutoff icon instead of a broken image.
+- Plot sets found in Rovo Search carry the Cutoff mark inside the app itself, instead of a broken image or a link to
+  another site.
 - **Create follow-up tasks** no longer creates the same sub-tasks twice. Follow-ups that are already sub-tasks of the
   work item are named in the panel instead of offered again, and the Rovo agent says so too (app 3.5.0).
 - **Re-run live** on the sample reads the JRC map again for every plot and dates the answers with that read. It could

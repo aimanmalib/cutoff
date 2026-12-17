@@ -1,0 +1,17 @@
+C9v — connector icon as a data URI (D87), 17 Dec 2026 UTC
+Commit 01bd911. Cause: autopilot gate «hos luar dalam manifest selain JRC (PRD §5.1): cutoff.sasateguh.com» on 0125bd9.
+
+Test: tests/graph/connector.test.ts 17 passed (icons = data:image/svg+xml;base64 of site/app/icon.svg, no http(s)://)
+Manifest hosts after: https://ies-ows.jrc.ec.europa.eu 
+forge lint (online): No issues found; deploys with --no-verify after it:
+== development
+ℹ Deploying to environment
+✔ Deployed
+Deployed Cutoff to the development environment.
+deployed 01bd9117bc17c51304071965da80413dc0098b79 to development
+== production (CUTOFF_J2=1)
+ℹ Deploying to environment
+✔ Deployed
+Deployed Cutoff to the production environment.
+deployed 01bd9117bc17c51304071965da80413dc0098b79 to production
+production major version stays 3 (forge version list: latest major 3, deployed 2026-12-16T15:28Z) = minor, no new consent
