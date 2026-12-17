@@ -17,6 +17,9 @@ Forge production versions judges install; the site versions are the images behin
   opened. A panel the user already added or collapsed is left as it is (app 3.x after 3.5.0, deployed 17 December).
 
 ### Fixed
+- The demo site and its share card print the same forest share as the app for the example plot
+  DEMO-PLOT-07: 30 %, counted on the same JRC map pixels the app reads in Jira (site 0.2.10). They printed 29 %
+  before, counted on a coarser pixel grid.
 - The Rovo agent links each work item it names to its page on your Jira site. It could write a made-up
   `example.atlassian.net` link that Rovo showed as «Can't find link» (app 3.x after 3.5.0).
 - Plot sets found in Rovo Search carry the Cutoff mark inside the app itself, instead of a broken image or a link to
