@@ -1,0 +1,11 @@
+R2e: production deploy of 9f967bc, 2026-12-17 14:07-14:08 UTC. forge lint: No issues found. Both sites: production, version 3, Up-to-date.
+│ 3              │ 2026-12-16T15:28:09.512Z 
+
+graph.related in the production log before this deploy (no message was kept):
+INFO    2026-12-16T17:21:11.178Z d03fa491-7919-45e1-aad5-8bb1c3a0a15d {"event":"graph.related","status":200,"rows":0,"errors":4,"ms":761}
+INFO    2026-12-16T17:21:57.284Z 7853a595-d9a0-4542-baa0-c7130479a5c8 {"event":"graph.related","status":200,"rows":0,"errors":2,"ms":136}
+INFO    2026-12-16T17:22:22.996Z 83ae3cbe-dcf9-466f-96a6-56824730fcf6 {"event":"graph.related","status":200,"rows":0,"errors":4,"ms":77}
+INFO    2026-12-16T17:22:51.441Z aca5d234-6f0d-497c-bc31-5b6dbb419699 {"event":"graph.related","status":200,"rows":3,"errors":2,"ms":436}
+INFO    2026-12-16T17:23:46.762Z 5d395374-0e4d-4e55-a709-fb0dbb4fc514 {"event":"graph.related","status":200,"rows":3,"errors":2,"ms":479}
+INFO    2026-12-17T05:02:28.323Z 6177eb44-6eb3-41e5-90fb-eb92aec04a41 {"event":"graph.related","status":200,"rows":0,"errors":0,"ms":658}
+INFO    2026-12-17T12:29:40.436Z b27c54a3-5bc2-4055-898a-6f2ff7c9f01e {"event":"graph.related","status":200,"rows":0,"errors":2,"ms":161}
