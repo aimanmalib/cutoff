@@ -5,7 +5,7 @@
 <p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-181818" alt="Lesen: MIT"></a> <img src="https://img.shields.io/badge/Atlassian%20Forge-Jira%20app-181818" alt="App Jira Atlassian Forge"> <img src="https://img.shields.io/badge/Codegeist%202026-Apps%20for%20Specialized%20Industries-ff2f00" alt="Codegeist 2026: Apps for Specialized Industries"></p>
 
 <p align="center"><b>Check the plot files behind an EU-bound commodity shipment, in Jira.</b> · <i>Semak fail plot di sebalik penghantaran komoditi ke EU, dalam Jira.</i><br>
-<a href="https://cutoff.sasateguh.com"><b>demo hidup</b></a> · <a href="https://youtu.be/nt3F-qoWxM8">▶︎ video, 76 s</a> · <a href="docs/JUDGES.md">panduan juri (EN)</a> · <a href="docs/deck.pdf">slaid (PDF)</a> · <a href="README.md">English</a><br>
+<a href="https://cutoff.sasateguh.com"><b>demo hidup</b></a> · <a href="https://youtu.be/So7Q5tIyGhE">▶︎ video, 173 s</a> · <a href="docs/JUDGES.md">panduan juri (EN)</a> · <a href="docs/deck.pdf">slaid (PDF)</a> · <a href="README.md">English</a><br>
 Dibina di Malaysia oleh <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 Saringan satu plot 5 ha dengan peta hutan 2020 mengambil 1.2 s (p95 bagi 20 plot, dijalankan dalam Forge), dan 40 ms dari cache.

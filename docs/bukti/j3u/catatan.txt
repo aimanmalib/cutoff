@@ -1,0 +1,11 @@
+https://youtu.be/So7Q5tIyGhE
+sha256 b8f4021a7a5c36c74844bbba89c4f8ebe0c566fcfd9fda208d5d0e29c6521c74 (= ~/cutoff/video/JANA.json sha256_mp4; sha256sum disemak SEBELUM muat naik)
+tempoh fail 173.0 s (ffprobe), 1920x1080; Studio memapar 2:54
+dimuat naik 2026-12-17 ~20:50 UTC, Save «Video published»; youtube_kunci siap 2026-12-17T20:53:14Z
+keterlihatan: Unlisted — saluran «Aiman Malib» (UCllumhrszJtXhjinyCBY61A); oEmbed 200 (tajuk sama); Studio /video/So7Q5tIyGhE/edit «Visibility Unlisted», tiada «draft state»
+tajuk: Cutoff: check the plot files behind every EU-bound shipment
+huraian: sama seperti nt3F-qoWxM8 (dibaca dari Studio)
+Not made for kids (aria-checked true) · altered/synthetic content = Yes (suara vp, JANA.json) · bahasa English · sari kata EN dari ~/cutoff/video/demo.srt («English by you») · «Checks complete. No issues found.» sebelum Save
+video lama nt3F-qoWxM8 DIBIAR Unlisted (tidak dipadam); hantar.json youtube[] = [owusNe-I-pk (Linkproof), So7Q5tIyGhE (Cutoff)]
+tangkapan: studio-unlisted.png (folder ini) + ~/portal/uploads/hackathon-2026-codegeist-2026-cutoff-video-akhir-studio.png
+oleh sesi:tangan-2026-codegeist-2026-202612172038

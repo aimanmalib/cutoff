@@ -123,7 +123,7 @@ atlassian-forge, jira, rovo, teamwork-graph, custom-ui, typescript, react, geojs
 
 ## Demo video
 
-https://youtu.be/nt3F-qoWxM8
+https://youtu.be/So7Q5tIyGhE
 
 ## Submitter
 

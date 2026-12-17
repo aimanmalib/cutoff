@@ -83,7 +83,7 @@ describe('the film', () => {
         }
       expect(blue, `${file}: the click lands on the button`).toBeGreaterThan(49 / 2);
     }
-  });
+  }, 60_000); // reads the capture PNGs: 5.9 s on the shared host at load 22 (17 Dec), so 5 s timed out
 
   it('never says the claim the product may not make, and says what Cutoff does not do', () => {
     const words = [...script.baris.flatMap((b) => [b.sari, b.baca ?? '']), tmpl, read('video/filem.json')].join(' ');

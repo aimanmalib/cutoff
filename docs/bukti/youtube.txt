@@ -1,6 +1,7 @@
-https://youtu.be/nt3F-qoWxM8
+https://youtu.be/So7Q5tIyGhE
 # Cutoff: check the plot files behind every EU-bound shipment — Unlisted, saluran «Aiman Malib» (UCllumhrszJtXhjinyCBY61A)
-# fail video/demo.mp4 sha256 e082a5336d4c4ca5… (76.0 s, 1080p), sari kata EN dari video/demo.srt («English by you»)
-# Not made for kids · altered/synthetic content = Yes (suara vp) · bahasa English
-# dimuat naik 14 Dis 2026 ~20:45 MYT oleh sesi:tangan-2026-codegeist-2026-202612141218; disahkan oEmbed 200 + Studio /video/nt3F-qoWxM8/edit «Unlisted», tiada draf
-# Tukar Public sebelum Submit (peraturan: «made publicly visible on YouTube»). Fail ini TIDAK dikomit oleh sesi tangan (repo entri baca sahaja).
+# fail video/demo.mp4 sha256 b8f4021a7a5c36c74844bbba89c4f8ebe0c566fcfd9fda208d5d0e29c6521c74 (= video/JANA.json sha256_mp4; 173.0 s, 1920x1080; Studio 2:54)
+# sari kata EN dari video/demo.srt («English by you») · Not made for kids · altered/synthetic content = Yes (suara vp) · bahasa English
+# dimuat naik 17 Dis 2026 ~20:50 UTC oleh sesi:tangan-2026-codegeist-2026-202612172038 (wakil k-58520cca); oEmbed 200 + Studio «Visibility Unlisted», tiada draf
+# Menggantikan nt3F-qoWxM8 (76 s, 14 Dis; dibiar Unlisted, tidak dipadam). J3u disahkan 17 Dis 22:00 UTC: sha256sum video/demo.mp4 = catatan wakil, oEmbed 200.
+# Tukar Public sebelum Submit (peraturan: «made publicly visible on YouTube»).
