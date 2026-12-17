@@ -149,6 +149,15 @@ describe('sample.remove', () => {
     expect((await sample.sampleRemove(null, caller, t.deps)).project).toBe('CUT');
   });
 
+  it('a fresh install over the CUT an earlier install left takes the same work items and creates none', async () => {
+    const t = setup();
+    const before = loaded(await sample.sampleLoad(null, caller, t.deps));
+    const again = loaded(await sample.sampleLoad(null, caller, { ...t.deps, store: memoryShipmentStore() }));
+    expect(again.issues).toEqual(before.issues);
+    expect(again.shipments.map((s) => s.decision)).toEqual(d.shipments.map((s) => s.decision));
+    expect(t.inProject('CUT')).toHaveLength(d.shipments.length);
+  });
+
   it('load → remove → load works: Jira keeps the key of a trashed project, so the project is restored with the same work items', async () => {
     const t = setup();
     const first = loaded(await sample.sampleLoad(null, caller, t.deps));

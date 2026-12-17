@@ -177,6 +177,14 @@ Before the fix the second *Load sample* failed 2 / 2 with `work items: HTTP 404`
 leaves the Jira trash, `issue/bulkfetch` answers 404. Fixed in `src/jira-sample.ts` (retry from `config/sample.json` →
 `readRetry`), test `tests/sample/jira-sample.test.ts`, deployed as dev 6.4.0 + production 3.3.0. Logs: `docs/bukti/h5/`.
 
+### A fresh install over an existing sample project (17 Dec 2026 13:27 UTC)
+
+On one-atlas-asus the development install was removed and production installed in its place, so the app starts with an
+empty database while the project CUT is still there. `scripts/ukur-contoh-jira.ts --adopt` ran the app's *Load sample* with
+empty storage against that project and refused every write to Jira: CUT-1 to CUT-5 were taken as they are, with the five
+documented decisions, and `scripts/ukur-h2.ts` reads the same project before and after. *Load sample* pressed in the
+installed production app on this site is still to be recorded. Log: `docs/bukti/j2h/one-atlas-asus-production.txt`.
+
 ## R1 — workflow rules on the loaded sample (PELAN C9h a2, production 3.3.0)
 
 `scripts/ukur-peraturan.mjs` puts one Cutoff rule at a time on the «Done» transition of the sample project CUT on

@@ -97,3 +97,11 @@
   (`git rm --cached` + `.git/info/exclude`; kekal di hos), `CHANGELOG.md` akar ditulis (tarikh UTC + versi production/laman). `gilap readme ~/cutoff` rc 0.
   Pembaikan penyemak (D80): tajuk 13 Dis = laman 0.1.0 (halaman menunggu), laman 0.2.0 + halaman Jira dipindah ke tarikh deploy/komit sebenar.
 - **J5c ✅ (17 Dis 01:08–, D78).** `site/README.md` tidak lagi menunjuk ke `CLAUDE.md`; `tests/readme-repo.test.ts` menolak sebutan nota dalaman.
+- **J2h (2) ✅ (16 Dis 19:51–, D67).** Pautan pasang production (Sharing) dalam `site/kit.config.json` `install` dan `docs/JUDGES.md`
+  (antara penanda `install-link`, dibaca sendiri di repo; laman menukarnya dengan butang «Install in Jira»). Laman **v0.2.6** hidup membawa JUDGES H1p,
+  teks MCP R3 dan enjin G7; `meta-awam` rc 0, `check-preview` 140/140 (cubaan kedua; cubaan pertama 2 pemain YouTube 320 px semasa beban hos 39).
+  Bukti `docs/bukti/j2h/laman-v0.2.6.txt`, ujian `site/tests/judges.test.mjs`.
+- **H1p ✅ (16 Dis 19:25–, D66).** Empat dapatan larian juri pertama dibaiki: JUDGES langkah 3 + jalur contoh menyebut «View app actions» → Cutoff;
+  `decision.reasonOrder` (config) meletakkan hutan tanpa bukti di depan dalam Needs review, jadi tajuk CUT-3 dan peta lalai = SCU-007; sub-tugas
+  membawa «How to fix» (EN/BM). Dev **6.3.0** + production **3.2.0** = 1521aef (`docs/bukti/h1/`). Syot 06 tidak lagi perlu «Show on map».
+  Laman membawa JUDGES baharu sejak v0.2.6 (J2h 2).

@@ -1,0 +1,81 @@
+J2h (1): one-atlas-asus from the development install to production (PELAN J2h 1, D95). App code = 01bd911 (tag forge-production-kini).
+
+== 1. no Cutoff workflow rule left on CUT (scripts/ukur-peraturan.mjs --release) ==
+one-atlas-asus.atlassian.net CUT: workflow «CUT: Task Management Workflow», transition «Done» (DIRECTED)
+«Done» (DIRECTED): no Cutoff rule
+
+== 2. forge uninstall -e development, forge install -e production ==
+2026-12-17T13:24:11Z
+
+Uninstalling...
+
+Uninstalling...
+✔ Uninstalled
+
+✔ Uninstalled from the development environment in Jira on one-atlas-asus.atlassian.net.
+uninstall rc 0
+
+Installing your app onto an Atlassian site.
+
+Your app will be installed with the following scopes:
+- read:jira-work
+- write:jira-work
+- read:jira-user
+- manage:jira-configuration
+- write:object:jira
+- read:object:jira
+- delete:object:jira
+- read:graph:issue:jira
+- read:graph:issue-status:jira
+
+Your app will exchange data with the following urls:
+- ies-ows.jrc.ec.europa.eu
+
+Installing your app in Jira on to production...
+✔ Install in Jira complete!
+
+Your app in the production environment is now installed in Jira on one-atlas-asus.atlassian.net. You can install the app into other Atlassian apps by running the forge install command again.
+
+Check them out here:
+- jira:globalPage (cutoff-page): https://one-atlas-asus.atlassian.net/jira/apps/53d66154-57cb-447f-8878-432a2ab10fe3/4657e942-e56c-445a-b16d-dae0a27c9c6a
+- jira:adminPage (cutoff-admin): https://one-atlas-asus.atlassian.net/jira/settings/apps/53d66154-57cb-447f-8878-432a2ab10fe3/4657e942-e56c-445a-b16d-dae0a27c9c6a
+install rc 0
+2026-12-17T13:26:49Z
+┌──────────────────────────────────────┬─────────────┬──────────────┬────────────────────────────────────┬─────────┬────────────┐
+│ Installation ID                      │ Environment │ Installed in │ Connected to                       │ Version │ Status     │
+│ 1702170e-dd52-4683-b15d-18459f31be58 │ production  │ Site         │ one-atlas-asus.atlassian.net: Jira │ 3       │ Up-to-date │
+│ 42c4548b-2c30-4f1c-9a9f-88d0de0d1834 │ production  │ Site         │ sasateguh-dev.atlassian.net: Jira  │ 3       │ Up-to-date │
+└──────────────────────────────────────┴─────────────┴──────────────┴────────────────────────────────────┴─────────┴────────────┘
+
+== 3. Load sample over the CUT left behind, app has no record (scripts/ukur-contoh-jira.ts --adopt: app code, memory storage, Jira writes refused) ==
+2026-12-17T13:27:32Z
+  GET /rest/api/3/myself → 200 (710 ms)
+  POST /rest/api/3/issue/bulkfetch → 200 (504 ms)
+  GET /rest/api/3/project/CUT → 200 (425 ms)
+  POST /rest/api/3/issue/bulkfetch → 200 (400 ms)
+load over the existing project: CUT created=true CUT-1=complete CUT-2=complete CUT-3=review CUT-4=blocked CUT-5=blocked
+PASS: CUT-1 CUT-2 CUT-3 CUT-4 CUT-5 taken as they are, nothing written to Jira
+rc 0
+
+== 4. CUT read back after (scripts/ukur-h2.ts; identical to the reading before the uninstall) ==
+  GET /rest/api/3/project/CUT → 200
+  POST(search) /rest/api/3/search/jql → 200
+CUT-1 NW-26-101: text same as Load sample · 8 plots (JUDGES 8) · To Do
+CUT-2 NW-26-102: text same as Load sample · 7 plots (JUDGES 7) · To Do
+CUT-3 NW-26-103: text same as Load sample · 13 plots (JUDGES 13) · To Do
+CUT-4 NW-26-104: text same as Load sample · 6 plots (JUDGES 6) · To Do
+CUT-5 NW-26-105: text same as Load sample · 6 plots (JUDGES 6) · To Do
+CUT-6 sub-task of CUT-3: Fix G3 Six decimal digits in the plot file (To Do)
+CUT-7 sub-task of CUT-3: Fix G10 No overlap with other suppliers in the plot file (To Do)
+CUT-8 sub-task of CUT-3: Review forest evidence for plots that were forest in 2020 (To Do)
+PASS: CUT on one-atlas-asus.atlassian.net = the documented sample (5 shipments, 3 sub-tasks)
+
+== 5. Issue properties per work item after (fc884711… = development environment, left behind by the old install) ==
+CUT-1: ["ari:cloud:ecosystem::extension/53d66154-57cb-447f-8878-432a2ab10fe3/fc884711-b1b1-4556-9ec1-e6873520a215/static/cutoff-shipment-panel","issue.content.panel.customised.flag"]
+CUT-2: []
+CUT-3: ["ari:cloud:ecosystem::extension/53d66154-57cb-447f-8878-432a2ab10fe3/fc884711-b1b1-4556-9ec1-e6873520a215/static/cutoff-shipment-panel","issue.content.panel.customised.flag"]
+CUT-4: ["ari:cloud:ecosystem::extension/53d66154-57cb-447f-8878-432a2ab10fe3/fc884711-b1b1-4556-9ec1-e6873520a215/static/cutoff-shipment-panel","issue.content.panel.customised.flag"]
+CUT-5: []
+
+== 6. forge logs -e production, 40 minutes ==
+INFO 2026-12-17T13:27:34.954Z 7e6c5472-49df-4a26-972e-f1e17b793deb {"event":"sql.migrate","applied":["v001_create_supplier","v002_create_plot_set","v003_create_plot","v004_create_shipment_link","v005_create_evidence","v006_create_audit_log","v007_create_screening_cache","v008_create_plot_set_file","v009_create_setting"],"known":[{"name":"v001_create_supplier","migratedAt":"2026-12-17T13:27:32.000Z"},{"name":"v002_create_plot_set","migratedAt":"2026-12-17T13:27:33.000Z"},{"name":"v003_create_plot","migratedAt":"2026-12-17T13:27:33.000Z"},{"name":"v004_create_shipment_link","migratedAt":"2026-12-17T13:27:33.000Z"},{"name":"v005_create_evidence","migratedAt":"2026-12-17T13:27:33.000Z"},{"name":"v006_create_audit_log","migratedAt":"2026-12-17T13:27:34.000Z"},{"name":"v007_create_screening_cache","migratedAt":"2026-12-17T13:27:34.000Z"},{"name":"v008_create_plot_set_file","migratedAt":"2026-12-17T13:27:34.000Z"},{"name":"v009_create_setting","migratedAt":"2026-12-17T13:27:34.000Z"}],"ms":3386}
