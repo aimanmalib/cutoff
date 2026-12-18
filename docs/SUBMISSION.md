@@ -164,8 +164,10 @@ About 10 minutes. The full guide with the numbers you should see is at https://c
 
 Optional: ask the Rovo agent *Cutoff* «Which shipments are blocked and why?». An org admin can connect the Teamwork Graph
 connector under Atlassian Administration → Apps → Sites → your site → Connected apps → Cutoff → View app details → Connections →
-Connect (nothing to fill in), then search Rovo Search for `Goldleaf Farmers Group`. **Remove sample** on the Cutoff page says
-exactly what it removes before it does.
+Connect (nothing to fill in), then search Rovo Search for `Goldleaf Farmers Group`. Rovo Search does not list the documents at
+once: on our production site they appeared 18 minutes after Connect (18 December 2026). The Connections page shows *Connected*
+straight away, and *Related work* in the panel needs no wait. **Remove sample** on the Cutoff page says exactly what it removes
+before it does.
 
 ## App ID
 
@@ -202,9 +204,8 @@ Cutoff both connects data into the graph and consumes data from the Teamwork Gra
   commodity, number of plots, total area, decision and date, with a link back to the app. It holds no coordinates, plot names or
   people. It mirrors the app, so removing a plot set removes its document. An org admin connects it under Connected apps, with no
   outside configuration, so a plot set can be found in Rovo Search by its supplier name.
-- **From the graph:** the shipment panel shows *Related work*: the sub-tasks Cutoff created and the parent, blocking, blocked and
-  linked work items around the shipment, read through the curated query `jiraWorkItemHierarchy` as the signed-in user, so it only
-  lists what that person can see. The follow-up tasks a decision creates come back through the graph, which closes the loop from
+- **From the graph:** the shipment panel shows *Related work*: the sub-tasks Cutoff created, with their Jira status, read through
+  the curated query `jiraWorkItemHierarchy` as the signed-in user, so it only lists what that person can see. The follow-up tasks a decision creates come back through the graph, which closes the loop from
   reason to work.
 
 Data scope, permissions, sync and deletion are written down in `docs/CONNECTOR.md` in the repository.

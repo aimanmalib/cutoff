@@ -92,6 +92,7 @@
   "judges": {
     "title": "Panduan juri",
     "lead": "Panduan yang sama dengan docs/JUDGES.md dalam repositori.",
+    "back": "Kembali ke panduan juri",
     "languageNote": "Panduan ini dalam bahasa Inggeris kerana bahan penyertaan mesti dalam bahasa Inggeris.",
     "install": "Pasang dalam Jira",
     "installPending": "diterbitkan bersama binaan pengeluaran"

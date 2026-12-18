@@ -82,7 +82,7 @@ and once a site admin turns the tools on (Atlassian Administration → Apps → 
 an MCP client can connect to `https://mcp.atlassian.com/forge/53d66154-57cb-447f-8878-432a2ab10fe3` and sign in as you.
 Creating sub-tasks is not one of its tools; it stays with the agent, which asks first.
 
-## Optional: Teamwork Graph (3 minutes, org admin)
+## Optional: Teamwork Graph (3 minutes of clicks, org admin; Rovo Search needs about 20 minutes)
 
 Cutoff ships a Teamwork Graph connector, *Cutoff*, that sends one searchable document per plot set: supplier,
 commodity, country, plot count, area and the set's verdict. It never sends coordinates, plot names or people.
@@ -92,14 +92,15 @@ commodity, country, plot count, area and the set's verdict. It never sends coord
 2. Cutoff sends the plot sets it already holds right away; later sets are sent when they are saved.
 3. In Rovo Search, search for `Goldleaf Farmers Group`. Expected: the document *Plot set Goldleaf Farmers Group
    (sample): cocoa, GH (Blocked)*; it opens the Cutoff page. With the sample loaded there are six such documents.
+   Rovo Search does not list them at once: on our production site they appeared 18 minutes after Connect
+   (18 December 2026). The Connections page shows *Connected* straight away, and *Related work* below needs no wait.
 
 **Remove sample** also removes the sample documents from the graph. Disconnecting removes every Cutoff document.
-Details: [CONNECTOR.md](CONNECTOR.md).
+Details: [data scope, permissions, sync and deletion](CONNECTOR.md).
 
 Cutoff also reads from the graph, with no admin step: on CUT-3, after **Create follow-up tasks**, the panel's
-**Related work** lists the new sub-tasks with their Jira status, and any linked, blocking or parent work items. It
-asks the Teamwork Graph API as you, so it shows only work items you can see, and new sub-tasks appear once Jira has
-indexed them (select **Refresh**).
+**Related work** lists the new sub-tasks with their Jira status. It asks the Teamwork Graph API as you, so it shows
+only work items you can see, and new sub-tasks appear once Jira has indexed them (select **Refresh**).
 
 ## Optional: hold the transition (3 minutes, Jira admin)
 

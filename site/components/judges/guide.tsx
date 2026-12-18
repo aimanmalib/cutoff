@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
+import { siteHref } from "@/lib/guide-docs";
 
 // A small renderer for docs/JUDGES.md (copied to content/judges.md by scripts/jana-laman.mjs): headings, paragraphs,
-// ordered and unordered lists, tables, **bold**, *italic*, `code`, [links](url). HTML comments are dropped, except the
+// ordered and unordered lists, tables, **bold**, *italic*, `code`, [links](url) (a repository document listed in
+// data/guide-docs.json links to its /judges page). HTML comments are dropped, except the
 // install-link region (`<!-- install-link -->[link](url)<!-- /install-link -->`, or the bare opening marker), which becomes
 // `install`, so the site shows the link from kit.config.json while the repository copy stays readable on its own.
 
@@ -74,7 +76,7 @@ function inline(text: string, install: ReactNode): ReactNode[] {
       else if (tok.startsWith("`")) out.push(<code key={key} className="font-mono text-sm wrap-anywhere">{tok.slice(1, -1)}</code>);
       else if (tok.startsWith("[")) {
         const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(tok)!;
-        out.push(<a key={key} href={link[2]} className="underline underline-offset-4">{link[1]}</a>);
+        out.push(<a key={key} href={siteHref(link[2]!)} className="underline underline-offset-4">{link[1]}</a>);
       } else out.push(<em key={key}>{tok.slice(1, -1)}</em>);
       last = m.index! + tok.length;
     }

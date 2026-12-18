@@ -109,6 +109,15 @@ for (const target of targets) {
     check((await heading.innerText()).trim() === texts[lang].judges.title, at("/judges: not the guide"));
     await noOverflow("/judges");
     await shot("judges");
+    // every link of the guide that stays on this site answers (CONNECTOR.md was a 404 until D105)
+    const own = (await page.locator("article a[href]").evaluateAll((as) => as.map((a) => a.href))).filter((h) => h.startsWith(base));
+    for (const href of new Set(own)) {
+      const status = (await page.request.get(href)).status();
+      check(status === 200, at(`/judges link ${new URL(href).pathname}: HTTP ${status}`));
+    }
+    await page.goto(`${base}/judges/connector`, { waitUntil: "load" });
+    await noOverflow("/judges/connector");
+    await shot("judges-connector");
     await context.close();
   }
   await browser.close();

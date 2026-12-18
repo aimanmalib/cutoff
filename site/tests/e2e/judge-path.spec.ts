@@ -109,3 +109,20 @@ test("judges' guide: the numbers table and the install line", async ({ page }) =
   await expect(page.getByText(config.install ? en.judges.install : en.judges.installPending).first()).toBeVisible();
   log.expectClean();
 });
+
+test("judges' guide: every link on this site answers 200; the connector details open as a page", async ({ page }) => {
+  const log = watch(page);
+  await page.goto("/judges");
+  const origin = new URL(page.url()).origin;
+  const hrefs = await page.locator("article a[href]").evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
+  const own = [...new Set(hrefs.filter((h) => h.startsWith(origin)))];
+  expect(own.length, "the guide links to pages of this site").toBeGreaterThan(0);
+  for (const href of own) expect((await page.request.get(href)).status(), href).toBe(200);
+  await page.getByRole("link", { name: "data scope, permissions, sync and deletion" }).click();
+  await expect(page).toHaveURL(/\/judges\/connector$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Cutoff Teamwork Graph connector");
+  await expect(page.getByRole("heading", { name: "Data scope" })).toBeVisible();
+  await page.getByRole("link", { name: en.judges.back }).click();
+  await expect(page).toHaveURL(/\/judges$/);
+  log.expectClean();
+});

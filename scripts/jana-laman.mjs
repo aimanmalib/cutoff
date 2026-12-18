@@ -4,6 +4,7 @@
 //   site/public/engine/borders.json       data/borders-ne50m.json (country outlines for G7/G8)
 //   site/public/engine/forest-tile.bin    the recorded JRC GFC2020 v4 window, one bit per pixel (forest or not)
 //   site/content/judges.md, deck.pdf      docs/JUDGES.md and docs/deck.pdf, served by the site after site.publicAt
+//   site/content/<slug>.md                docs/<file> for each entry of site/data/guide-docs.json (/judges/<slug>)
 //   site/data/try.json                    asset URLs (?v=hash), texts from locales/, examples with the numbers they give
 // The examples' expected numbers come from running the built bundle itself in a sandbox, so the page and its e2e test
 // read the same answers the engine gives.
@@ -120,6 +121,7 @@ export function buildSite() {
     ['site/public/engine/borders.json', borders],
     ['site/public/engine/forest-tile.bin', bits],
     ['site/content/judges.md', judges],
+    ...Object.entries(read('site/data/guide-docs.json').docs).map(([file, slug]) => [`site/content/${slug}.md`, readFileSync(at(`docs/${file}`))]),
     ['site/content/deck.pdf', deck],
   ]);
   const url = (f) => `/${path.relative('site/public', f)}?v=${hash(files.get(f))}`;

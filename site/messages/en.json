@@ -92,6 +92,7 @@
   "judges": {
     "title": "Judges' guide",
     "lead": "The same guide as docs/JUDGES.md in the repository.",
+    "back": "Back to the judges' guide",
     "languageNote": "",
     "install": "Install in Jira",
     "installPending": "published with the production build"

@@ -3,7 +3,7 @@
 // kit.config.json. Both must name the same link, and the swap must leave neither the markers nor a second link behind.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -32,4 +32,28 @@ test("swapping the region leaves no marker and no copy of the link", () => {
 
 test("the bare opening marker (no link yet) is still recognised", () => {
   assert.equal("a <!-- install-link: pending --> b".split(INSTALL).join("X"), "a X b");
+});
+
+// Every link of the guide must open on the site (a relative link to a repository file was a 404 on /judges, 18 Dec 2026):
+// absolute https links, a site path, or a repository document listed in data/guide-docs.json whose copy is in content/.
+const guideDocs = JSON.parse(read("data/guide-docs.json")).docs;
+const links = (text) => [...text.replace(/<!--[\s\S]*?-->/g, " ").matchAll(/\[[^\]]+\]\(([^)]+)\)/g)].map((m) => m[1]);
+
+export function unservedLinks(text, docs = guideDocs, exists = (f) => existsSync(join(root, f))) {
+  return links(text).filter((href) => {
+    if (/^https:\/\//.test(href) || href.startsWith("/")) return false;
+    return !(docs[href] && exists(`content/${docs[href]}.md`));
+  });
+}
+
+test("every link in the guide opens on the site", () => {
+  assert.ok(links(md).length > 0, "the guide has links to check");
+  assert.deepEqual(unservedLinks(md), []);
+  for (const slug of Object.values(guideDocs)) assert.deepEqual(unservedLinks(read(`content/${slug}.md`)), [], `content/${slug}.md`);
+});
+
+test("a relative link to a file the site does not serve is caught", () => {
+  assert.deepEqual(unservedLinks("Details: [CONNECTOR.md](CONNECTOR.md).", {}), ["CONNECTOR.md"]);
+  assert.deepEqual(unservedLinks("[x](CONNECTOR.md)", { "CONNECTOR.md": "connector" }, () => false), ["CONNECTOR.md"]);
+  assert.deepEqual(unservedLinks("[x](CONNECTOR.md) [y](https://a.example/) [z](/try)"), []);
 });

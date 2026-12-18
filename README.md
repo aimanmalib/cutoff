@@ -72,8 +72,8 @@ read. Thresholds live in [`config/rules.json`](config/rules.json), not in code.
   site admin turns them on, for MCP clients signed in as you. Creating sub-tasks stays with the agent, which asks first.
 - **Teamwork Graph connector:** one searchable document per plot set, without coordinates, plot names or people. An org admin switches
   it on ([`docs/CONNECTOR.md`](docs/CONNECTOR.md)).
-- **Related work from Teamwork Graph:** the panel lists the sub-tasks and the linked, blocking or parent work items around a shipment,
-  read from the Teamwork Graph API as you, so it only shows what you can see.
+- **Related work from Teamwork Graph:** the panel lists the sub-tasks of a shipment with their Jira status, read from the Teamwork
+  Graph API as you, so it only shows what you can see.
 - **Workflow rules:** an admin can stop a transition, for example to *Done*, while a shipment is `Blocked`, or until it is
   `Evidence complete`. Jira shows which problem holds it. Sub-tasks always pass.
 - **Admin page:** the forest threshold, the map layer and the activity list.
