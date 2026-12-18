@@ -18,6 +18,9 @@ for (const path of PAGES) {
     await log.settle();
 
     await page.setViewportSize(NARROW);
+    // The narrower layout reflows the scrolled page and can bring another lazy image into view (WebKit: page-dark.png);
+    // the next visit would cancel it mid-flight, so it lands first.
+    await log.settle();
     // The checker fetches the engine on arrival; let it land so a reload does not cancel it mid-flight.
     await page.goto(path, { waitUntil: "networkidle" });
     await expectFloor(page);
@@ -25,6 +28,7 @@ for (const path of PAGES) {
     await page.getByRole("button", { name: "BM" }).click();
     await expect(page.locator("html")).toHaveAttribute("lang", "ms");
     await expectFloor(page);
+    await log.settle();
     log.expectClean();
   });
 }
