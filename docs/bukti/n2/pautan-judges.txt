@@ -1,0 +1,11 @@
+# Live links of /judges with the preview cookie, 2026-12-18T20:55:54Z, site v0.2.13 (token not printed)
+/judges 200
+200 https://developer.atlassian.com/console/install/53d66154-57cb-447f-8878-432a2ab10fe3?signa
+200 https://cutoff.sasateguh.com/judges/connector
+old target /CONNECTOR.md: 404 (no longer linked)
+without cookie /judges/connector: 200 (waiting page until site.publicAt)
+/judges/connector: Data scope
+/judges/connector: <h1 class="mt-4 text-7xl font-bold tracking-display text-balance">Cutoff Teamwork Graph connector</h1>
+/judges: 18 minutes after Connect
+/judges: about 20 minutes
+/judges: <h1 class="text-7xl font-bold tracking-display">Judges&#x27; guide</h1>

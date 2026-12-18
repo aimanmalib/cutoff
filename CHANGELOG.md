@@ -7,7 +7,7 @@ Forge production versions judges install; the site versions are the images behin
 
 - The judges' guide says how long Rovo Search takes to list the Teamwork Graph documents (18 minutes after Connect on our
   production site) and no longer promises linked, blocking or parent work items in *Related work*. Its link to the connector
-  details, a 404 on the site, now opens `/judges/connector`.
+  details, a 404 on the site, now opens `/judges/connector` (site v0.2.13, 18 December).
 - The submission text now opens its Inspiration with where the problem is felt and who the app is for, and the Teamwork Graph
   write-up ends with what was checked on the production app on 18 December 2026.
 - The final demo video (173 s, every product picture captured in Jira) replaces the 76 s video in both READMEs, the

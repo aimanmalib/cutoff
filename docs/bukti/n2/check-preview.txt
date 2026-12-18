@@ -1,0 +1,1 @@
+check-preview https://cutoff.sasateguh.com (v0.2.13, 2026-12-18T21:00:42Z): 152 checks, 0 problems (v0.2.12: 140); /judges links + /judges/connector no overflow at 1440 Chromium, iPhone 13 + 320 WebKit, EN + BM
