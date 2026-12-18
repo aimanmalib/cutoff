@@ -1,0 +1,12 @@
+N4h — dek slaid 2 + laman v0.2.15 — 2026-12-18T23:26:02Z
+Komit dek: 89bde83 (deck/kandungan.json slaid 2 poin 3 = sentenceDeck(data/real-data/ringkasan.json))
+pakej dek: 12 slaid → docs/deck.pdf (991 KB, sha256 1a60b1031633…); deck/JANA.json sha256_pdf sama
+semak.py (sumber JUDGES, CHECKS, TEST-RESULTS, SOURCES, REAL-DATA): gaya 0 dapatan; seterusnya ada; pautan 200; LULUS
+Percubaan 1 (4 poin + tajuk dua baris): eksport menolak limpahan «slaid 2: LI. 1094»; percubaan 2 lulus eksport tetapi
+  senarai bertindih tajuk dua baris (tidak dikesan mesin, dilihat pada PNG) → tajuk «Every plot, from 30 Dec 2026» satu baris.
+Slaid 2 dilihat: slaid2.png (pymupdf 40 dpi)
+deploy.sh v0.2.15: rc 0 (Depot build dts25c7zxj); v0.2.14 dipegang untuk undur
+meta-awam https://cutoff.sasateguh.com/ : LULUS (og:image 67 KB), rc 0
+/deck dengan kuki pratonton (?preview= grant): 200 application/pdf, sha256 1a60b1031633bbcf… = docs/deck.pdf
+/deck tanpa kuki: 404 (tiada bocor sebelum publicAt)
+gilap sumbang --gaya + legasi semak --ciptaan hk-2026-codegeist-2026 --kandidat: REAL-DATA, README, SUBMISSION lulus / rc 0

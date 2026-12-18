@@ -5,6 +5,8 @@ Forge production versions judges install; the site versions are the images behin
 
 ## [Unreleased]
 
+- Deck slide 2 (Potential Impact) carries the OpenStreetMap measurement in one line, from `data/real-data/ringkasan.json`;
+  demo site v0.2.15 serves the new deck (18 December).
 - The same engine and forest screening run on 740 plantation outlines mapped on OpenStreetMap in Malaysia, Indonesia and
   Côte d'Ivoire (`node scripts/real-data/ukur.mjs`, results in `docs/REAL-DATA.md`); no change to the app.
 - Deployed 18 December: production app on both Jira sites (commit 638daa0) and demo site v0.2.14 carry the *Related work* change below.
