@@ -6,7 +6,8 @@
     "docs/JUDGES.md",
     "docs/CHECKS.md",
     "docs/TEST-RESULTS.md",
-    "docs/SOURCES.md"
+    "docs/SOURCES.md",
+    "docs/REAL-DATA.md"
   ],
   "tema": [
     "deck/tema.css"
@@ -23,12 +24,13 @@
     },
     {
       "jenis": "biasa",
-      "tajuk": "Every plot, from 30 December 2026",
+      "tajuk": "Every plot, from 30 Dec 2026",
       "kriteria": "Potential Impact",
       "poin": [
         "About 275,000 companies import these goods; a business handles 42 shipments a year on average (European Commission, 2026).",
         "Six of the seven commodities: about EUR 60 billion of EU imports a year (Commission, 2015–2019 average, without rubber).",
-        "The EU system refuses a 6 ha palm plot sent as a single point. Cutoff finds it first, on the shipment's work item."
+        "740 OpenStreetMap plantation outlines: Blocked 0, Needs review 48, Evidence complete 692; 42 (5.7 %) on 2020 forest.",
+        "The EU system refuses a 6 ha palm plot sent as one point. Cutoff finds it first."
       ],
       "gambar": "../video/assets/dek-blocked.png",
       "kapsyen": "The blocked palm oil shipment, CUT-4, in Jira"

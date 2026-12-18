@@ -73,3 +73,11 @@ export function sentenceMs(s: Summary): string {
     `${n(s.screening.forest)} (${s.screening.forestPct} %) bertindih hutan pada peta 2020.`
   );
 }
+
+/** The short form on slide 2 of the deck (deck/kandungan.json, Potential Impact), within the deck's line budget. */
+export function sentenceDeck(s: Summary): string {
+  return (
+    `${n(s.plots)} OpenStreetMap plantation outlines: Blocked ${n(s.decisions.blocked)}, ` +
+    `Needs review ${n(s.decisions.review)}, Evidence complete ${n(s.decisions.complete)}; ${n(s.screening.forest)} (${s.screening.forestPct} %) on 2020 forest.`
+  );
+}

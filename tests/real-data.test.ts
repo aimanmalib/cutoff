@@ -7,7 +7,7 @@ import { defaultEngine } from '../engine/bundled.js';
 import { decisionRules } from '../engine/index.js';
 import { checkOutline, rowOf, summarise, type Summary } from '../src/real-data/measure.js';
 import { commodityOf, geoJsonOf, outlineOf, overpassQuery, sample, type OsmWay, type Outline, type RealDataConfig } from '../src/real-data/osm.js';
-import { BLOCK_END, BLOCK_START, renderBlock, sentenceEn, sentenceMs, withBlock } from '../src/real-data/report.js';
+import { BLOCK_END, BLOCK_START, renderBlock, sentenceDeck, sentenceEn, sentenceMs, withBlock } from '../src/real-data/report.js';
 
 // PELAN N4: the OpenStreetMap measurement script (scripts/real-data/ukur.mjs) and the numbers it publishes. The run itself
 // needs Overpass and the JRC map, so CI locks the pure parts and ties every published sentence to ringkasan.json.
@@ -130,5 +130,11 @@ describe('published numbers = data/real-data/ringkasan.json', () => {
     expect(flat('README.md')).toContain(sentenceEn(s));
     expect(flat('docs/SUBMISSION.md')).toContain(sentenceEn(s));
     expect(flat('README.ms.md')).toContain(sentenceMs(s));
+  });
+
+  it('slide 2 of the deck (Potential Impact) carries the short measured sentence', () => {
+    const deck = JSON.parse(read('deck/kandungan.json')) as { slaid: { kriteria?: string; poin?: string[] }[] };
+    expect(deck.slaid[1]!.kriteria).toBe('Potential Impact');
+    expect(deck.slaid[1]!.poin).toContain(sentenceDeck(summary()));
   });
 });
