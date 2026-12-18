@@ -17,7 +17,7 @@ export interface RelatedConfig {
   first: number;
   /** One aliased query per group, shown in this order. */
   groups: { key: string; kinds: HierarchyKind[] }[];
-  /** Tries in all when no group could be read (Teamwork Graph answers «retry after a short delay» now and then). */
+  /** Tries in all while a group is incomplete; later tries ask for the incomplete groups only. */
   attempts: number;
   /** Pause before each new try. */
   retryDelayMs: number;
@@ -148,27 +148,43 @@ export async function relatedWork(_payload: unknown, caller: Caller, related: Re
   if (!caller.cloudId) return off('no site in the context');
   if (!related) return off('Teamwork Graph is not available here');
   const { config, request } = related;
-  const ask = async (): Promise<RelatedState> => {
+  // One request for `groups` (a subset of the config, in config order). Unavailable = nothing at all could be read.
+  const ask = async (groups: RelatedConfig['groups']): Promise<RelatedState> => {
+    const asked = { ...config, groups };
     let reply: GraphQlReply;
     try {
-      reply = await request(relatedQuery(config), { id: workItemAri(caller.cloudId!, caller.issueId!), first: config.first }, config.operation);
+      reply = await request(relatedQuery(asked), { id: workItemAri(caller.cloudId!, caller.issueId!), first: config.first }, config.operation);
     } catch (err) {
       return off(clip(err instanceof Error ? err.message : String(err)));
     }
     const data = rec(reply?.data);
-    const groups = config.groups.map((g): RelatedGroup => {
-      const read = readGroup(data[g.key], issueKey);
-      return { key: g.key, ...read, incomplete: isIncomplete(g.key, data[g.key], read.items.length, reply?.errors) };
+    const read = groups.map((g): RelatedGroup => {
+      const got = readGroup(data[g.key], issueKey);
+      return { key: g.key, ...got, incomplete: isIncomplete(g.key, data[g.key], got.items.length, reply?.errors) };
     });
     // Nothing readable in any group is a failure, never «no work items around this shipment».
-    if (groups.every((g) => g.incomplete && g.items.length === 0)) return off(errorText(reply?.errors) ?? 'Teamwork Graph sent no data');
-    return { state: 'ok', issueKey, groups };
+    if (read.every((g) => g.incomplete && g.items.length === 0)) return off(errorText(reply?.errors) ?? 'Teamwork Graph sent no data');
+    return { state: 'ok', issueKey, groups: read };
   };
-  // Only a reply with nothing readable is asked again; a partial answer is shown as it is.
-  let state = await ask();
-  for (let n = 1; n < config.attempts && state.state === 'unavailable'; n++) {
+  // Teamwork Graph fails now and then for a whole reply or for one group (J2i, J2j: «retry after a short delay», «In evaluation
+  // not implemented yet»). Ask again, up to `attempts` in all, for the groups that are still incomplete only; a group read
+  // completely is kept, an incomplete one is replaced by a newer answer that has more.
+  let state = await ask(config.groups);
+  for (let n = 1; n < config.attempts; n++) {
+    const done = new Set(state.state === 'ok' ? state.groups.filter((g) => !g.incomplete).map((g) => g.key) : []);
+    const missing = config.groups.filter((g) => !done.has(g.key));
+    if (missing.length === 0) break;
     await new Promise((done) => setTimeout(done, config.retryDelayMs));
-    state = await ask();
+    const again = await ask(missing);
+    if (state.state !== 'ok') state = again;
+    else if (again.state === 'ok') {
+      const fresh = new Map(again.groups.map((g) => [g.key, g]));
+      const better = (g: RelatedGroup): RelatedGroup => {
+        const f = fresh.get(g.key);
+        return f && (!f.incomplete || f.items.length > g.items.length) ? f : g;
+      };
+      state = { ...state, groups: state.groups.map(better) };
+    }
   }
   return state;
 }

@@ -176,10 +176,50 @@ describe('resolver shipment.related', () => {
     expect(once.calls()).toBe(1);
   });
 
-  it('a partial answer is shown as it is, not asked again', async () => {
-    const s = sequence({ data: { children: { edges: [node('CUT-101')] }, linked: null }, errors: [{ message: 'linked failed' }] });
-    expect((await relatedWork(null, caller, { config, request: s.request })).state).toBe('ok');
-    expect(s.calls()).toBe(1);
+  // Measured 18 Dec 2026 on one-atlas-asus after the production connector was connected (J2j, D102): CUT-3 got its sub-tasks
+  // and, in the same reply, these two errors for the empty «linked» group; the panel said «could not read everything».
+  const partial = { data: { children: { edges: [node('CUT-6'), node('CUT-7')] }, linked: { edges: [] } }, errors: [
+    { message: 'An operation is not implemented: In evaluation not implemented yet', path: [], extensions: { errorType: 'OperationNotSupported' } },
+    { message: "The field at path '/graphStore/cypherQueryV2' was declared as a non null type", path: ['graphStore', 'cypherQueryV2'] },
+  ] };
+  const asking = (...replies: GraphQlReply[]) => {
+    const queries: string[] = [];
+    const request: TwgRequest = async (query) => {
+      queries.push(query);
+      return replies[Math.min(queries.length - 1, replies.length - 1)]!;
+    };
+    return { request, queries };
+  };
+
+  it('a partial answer is asked again for the incomplete groups only, and keeps the groups already read', async () => {
+    const s = asking(partial, { data: { linked: { edges: [] } } });
+    const reply = await relatedWork(null, caller, { config, request: s.request });
+    expect(s.queries).toHaveLength(2);
+    expect(s.queries[1]).toMatch(/linked: jiraWorkItemHierarchy/);
+    expect(s.queries[1]).not.toMatch(/children:/);
+    expect(reply.state === 'ok' && reply.groups.map((g) => [g.key, g.items.map((i) => i.key), g.incomplete])).toEqual([
+      ['children', ['CUT-6', 'CUT-7'], false],
+      ['linked', [], false],
+    ]);
+  });
+
+  it('a group that stays incomplete is shown as incomplete after attempts; a later whole failure loses nothing', async () => {
+    const stays = asking(partial, { data: { linked: null }, errors: [{ message: 'x' }] });
+    const reply = await relatedWork(null, caller, { config, request: stays.request });
+    expect(stays.queries).toHaveLength(3);
+    expect(reply.state === 'ok' && reply.groups.map((g) => [g.items.length, g.incomplete])).toEqual([[2, false], [0, true]]);
+    const lost = asking(partial, transient);
+    const kept = await relatedWork(null, caller, { config, request: lost.request });
+    expect(kept.state === 'ok' && kept.groups[0]!.items.map((i) => i.key)).toEqual(['CUT-6', 'CUT-7']);
+    const one = asking(partial);
+    expect((await relatedWork(null, caller, { config: { ...config, attempts: 1 }, request: one.request })).state).toBe('ok');
+    expect(one.queries).toHaveLength(1);
+  });
+
+  it('a complete answer is asked once', async () => {
+    const s = asking({ data: { children: { edges: [node('CUT-6')] }, linked: { edges: [] } } });
+    await relatedWork(null, caller, { config, request: s.request });
+    expect(s.queries).toHaveLength(1);
   });
 
   it('the log line names where, what and the code, without resource ids or addresses, at most five', () => {
