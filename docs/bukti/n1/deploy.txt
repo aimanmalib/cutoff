@@ -1,0 +1,24 @@
+N1h — N1 live on production (both sites) and on the demo site (18 Dec 2026, UTC)
+
+(a) Before the deploy (production = 7ba5bb1): forge logs -e production --since 2d, graph.related rows -> log-sebelum.txt.
+    The Teamwork Graph answer «An operation is not implemented: In evaluation not implemented yet» (OperationNotSupported, empty path)
+    is still in the newest rows (12:26:27 … 13:58:04 UTC, after the J2j connect). No graph.related row after the 7ba5bb1 deploy (14:06).
+    One other kind seen: 12:25 «Permission checks are temporarily unavailable» (DataFetchingException) — a real error, it still warns.
+(b) 21:48  forge lint                                         -> No issues found.
+    21:50  CUTOFF_J2=1 bash scripts/forge-deploy.sh production --no-verify
+                                                               -> deployed 638daa0e371b5aeb578ff05cd4bb5b6c44b8c6c4 to production
+           (638daa0 = N1 code 891c589 + this evidence file; no app file differs from 891c589)
+           tags: forge-production-kini 638daa0, forge-production-sebelum 7ba5bb1 (undo: bash scripts/forge-undur.sh production)
+    forge install list:
+      production  one-atlas-asus.atlassian.net: Jira  3  Up-to-date
+      production  sasateguh-dev.atlassian.net: Jira   3  Up-to-date
+    22:00  site/deploy/deploy.sh v0.2.14  -> image cutoff-web:v0.2.14 built on Depot, "v0.2.14 is live", v0.2.13 held for rollback
+           meta-awam https://cutoff.sasateguh.com/  -> LULUS (og:image 67 KB), rc 0
+           sha256 https://cutoff.sasateguh.com/engine/cutoff-engine.js = cacfcc63c2cd2186… = site/public/engine/cutoff-engine.js
+           ujian-pelayar.sh node site/scripts/check-preview.mjs https://cutoff.sasateguh.com <tmp>
+             -> 318 closed texts in 3 pages, 11 scripts, 0 leaks; 152 checks, 0 problems; rc 0
+             (two earlier runs stopped on «the preview link did not load» / timeout 124 with host load 19–31 and the browser queue;
+              curl of the preview link answered 303 each time; third run detached, same code, passed)
+(c) Proxy item k-84285097 (wakil:tangkap-skrin, target Sat 19 Dec 20:00 MYT): open CUT-3 on one-atlas-asus, read Related work,
+    capture the full panel -> ~/hackathon/entri/2026-codegeist-2026/bukti/cutoff-n1/catatan.txt. N1h is closed when that file shows
+    no «could not read everything» line; the screenshots then go to docs/bukti/n1/.

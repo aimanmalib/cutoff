@@ -5,6 +5,7 @@ Forge production versions judges install; the site versions are the images behin
 
 ## [Unreleased]
 
+- Deployed 18 December: production app on both Jira sites (commit 638daa0) and demo site v0.2.14 carry the *Related work* change below.
 - *Related work* no longer warns «could not read everything» when Teamwork Graph answers that a read is not implemented yet
   (measured on the linked, blocking and parent group on 18 December); real errors still warn. The rule is `graph.related.notSupported`
   in `config/rules.json`.
