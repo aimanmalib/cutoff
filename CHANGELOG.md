@@ -5,6 +5,8 @@ Forge production versions judges install; the site versions are the images behin
 
 ## [Unreleased]
 
+- The submission text now opens its Inspiration with where the problem is felt and who the app is for, and the Teamwork Graph
+  write-up ends with what was checked on the production app on 18 December 2026.
 - The final demo video (173 s, every product picture captured in Jira) replaces the 76 s video in both READMEs, the
   submission text and the site (v0.2.11), with a new poster frame taken from it.
 - Under **Evidence complete**, a shipment with no forest plot now says that none was forest on 31 Dec 2020, so no

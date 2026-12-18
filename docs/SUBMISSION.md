@@ -16,15 +16,17 @@ Cutoff checks every farm plot behind a shipment against EU deforestation rules a
 
 ### Inspiration
 
-From 30 December 2026 the EU Deforestation Regulation asks whoever places cocoa, coffee, palm oil, rubber, soya, wood or cattle
-products on the EU market for the location of every plot they came from. The Commission estimates about 275,000 companies import
-these goods, and that a business handles 42 shipments a year on average. Six of the seven commodities alone came to about
-EUR 60 billion of imports a year.
+I live in Malaysia. From 30 December 2026, palm oil and rubber exporters here have to give their EU buyers the coordinates of
+every plot the goods came from. The same rule covers cocoa, coffee, soya, wood and cattle. The European Commission estimates
+that about 275,000 companies import these goods, and that a business handles 42 shipments a year on average. Six of the seven
+commodities alone came to about EUR 60 billion of imports a year.
 
-The coordinates come from many suppliers, and the mistakes look small: a single point for a 6 ha farm, latitude and longitude
-swapped, an outline that crosses itself, coordinates rounded to five digits. Some of these the EU Information System refuses.
-Others pass and describe the wrong land. Either way someone finds out late, when the shipment should already be moving. In most
-teams that shipment is already a Jira work item with an owner and a date, so that is where the check belongs.
+The coordinates arrive as files from many suppliers, and the mistakes look small: a single point for a 6 ha farm, latitude and
+longitude swapped, an outline that crosses itself, coordinates rounded to five digits. Some of these the EU Information System
+refuses. Others pass and describe the wrong land. Either way someone finds out late, when the shipment should already be moving.
+
+Cutoff is for teams that already track each shipment as a Jira work item with an owner and a date. The check runs on that work
+item, so the answer and the follow-up work stay where the shipment is.
 
 ### What it does
 
@@ -206,6 +208,10 @@ Cutoff both connects data into the graph and consumes data from the Teamwork Gra
   reason to work.
 
 Data scope, permissions, sync and deletion are written down in `docs/CONNECTOR.md` in the repository.
+
+Checked on the production app on 18 December 2026: the connector showed *Connected*, six plot set documents were sent, and Rovo
+Search listed *Plot set Goldleaf Farmers Group* 18 minutes later. On CUT-3, *Related work* listed the three follow-up sub-tasks
+from the Teamwork Graph API.
 
 ## Forge experience
 

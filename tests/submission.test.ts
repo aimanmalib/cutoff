@@ -60,6 +60,20 @@ describe('docs/SUBMISSION.md', () => {
     expect(outside).not.toMatch(/Claude|ElevenLabs|\bAI\b|\bLLM\b/);
   });
 
+  it('opens Inspiration with where the author lives and names the users, without the old «In most teams» line (N3)', () => {
+    const about = field('About the project');
+    const inspiration = about.slice(about.indexOf('### Inspiration'), about.indexOf('### What it does')).replace(/\s+/g, ' ');
+    expect(inspiration).toMatch(/^### Inspiration I live in Malaysia\. /);
+    expect(inspiration).toContain('Cutoff is for teams that already track each shipment as a Jira work item');
+    expect(text.replace(/\s+/g, ' ')).not.toContain('In most teams');
+  });
+
+  it('ends the bonus write-up with what was checked on the production app (N3)', () => {
+    const last = field('Bonus prize write-up').split(/\n\s*\n/).at(-1)!.replace(/\s+/g, ' ');
+    expect(last).toMatch(/^Checked on the production app on 18 December 2026: /);
+    expect(last).toContain('Rovo Search listed *Plot set Goldleaf Farmers Group* 18 minutes later');
+  });
+
   it('carries none of the forbidden words or placeholders', () => {
     expect(text).not.toMatch(/\bcompliant\b/i);
     for (const p of ['[PEMILIK TULIS]', 'TODO', 'TBD', 'lorem']) expect(text.toLowerCase()).not.toContain(p.toLowerCase());
