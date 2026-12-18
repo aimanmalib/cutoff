@@ -198,8 +198,17 @@ leaves the Jira trash, `issue/bulkfetch` answers 404. Fixed in `src/jira-sample.
 On one-atlas-asus the development install was removed and production installed in its place, so the app starts with an
 empty database while the project CUT is still there. `scripts/ukur-contoh-jira.ts --adopt` ran the app's *Load sample* with
 empty storage against that project and refused every write to Jira: CUT-1 to CUT-5 were taken as they are, with the five
-documented decisions, and `scripts/ukur-h2.ts` reads the same project before and after. *Load sample* pressed in the
-installed production app on this site is still to be recorded. Log: `docs/bukti/j2h/one-atlas-asus-production.txt`.
+documented decisions, and `scripts/ukur-h2.ts` reads the same project before and after. Log: `docs/bukti/j2h/one-atlas-asus-production.txt`.
+
+*Load sample* pressed once in the installed production app on this site (18 Dec 2026 12:24 UTC): «Sample loaded in project
+CUT.» within 4 s, no error, CUT-1 and CUT-2 *Evidence complete*, CUT-3 *Needs review*, CUT-4 and CUT-5 *Blocked*. Jira still
+holds CUT-1 to CUT-8 and the one project CUT: nothing new was created. Opening CUT-2 and CUT-5 by URL showed the Cutoff panel
+with its decision in 21 s and 15 s without a click (the second measurement of H1f, after sasateguh-dev). The production log
+has `sample.load`, five `shipment.panel` and five `shipment.geometry` calls, all without error. Four of the five *Related work*
+reads failed whole on Atlassian's side («Permission checks are temporarily unavailable. Please retry after a short delay.»,
+«In evaluation not implemented yet»), while the same query on CUT-5 answered between them. *Related work* now asks again up to
+three times in all when the whole answer failed (`config/rules.json` → `graph.related.attempts`, production 1ca9201).
+Notes and log: `docs/bukti/j2h/catatan-j2i.txt`, `docs/bukti/j2h/j2i-log.txt`.
 
 ## R1 — workflow rules on the loaded sample (PELAN C9h a2, production 3.3.0)
 

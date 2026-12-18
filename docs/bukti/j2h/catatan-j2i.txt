@@ -1,0 +1,41 @@
+Cutoff J2h — contoh production di tapak bina one-atlas-asus.atlassian.net (butir k-2c59f939)
+Sesi: sesi:tangan-2026-codegeist-2026-202612181218 · semua masa UTC · tiada alamat e-mel dalam fail ini.
+
+App: Cutoff production, appId 53d66154-57cb-447f-8878-432a2ab10fe3, env 4657e942-e56c-445a-b16d-dae0a27c9c6a
+(halaman /jira/apps/53d66154-…/4657e942-…; admin Connected apps: «Cutoff» tanpa lencana DEV, versi 3.10.0 «Up to date», Installed on Dec 17, 2026).
+
+(1) Load sample
+- 12:24:09 halaman app dibuka. Tiada «Allow access» dipaparkan (tiada apa perlu dibenarkan).
+- 12:24:46 «Load sample» ditekan SEKALI. Dalam 4 s panel memapar «Sample loaded in project CUT.» — tiada ralat.
+- Lima kunci + keputusan dipapar:
+    CUT-1 Soya beans, 240 t   — Evidence complete
+    CUT-2 Green coffee, 38 t  — Evidence complete
+    CUT-3 Cocoa beans, 61 t   — Needs review
+    CUT-4 Palm oil, 120 t     — Blocked
+    CUT-5 Cocoa beans, 22 t   — Blocked
+  «Forest map answers were read on December 13, 2026.» Butang «Re-run live» + «Remove sample» (Remove TIDAK ditekan).
+- Sama seperti jangkaan. REST /rest/api/3/search/jql «project = CUT»: CUT-1..CUT-5 (Task, dicipta 2026-12-14 12:41 UTC) + CUT-6..CUT-8
+  (Sub-task, 14 Dis) — TIADA CUT-9, tiada item baharu. Senarai projek: satu projek «Cutoff sample» (CUT, id 10202), tiada projek baharu.
+- Tangkapan: load.png
+
+(2) Panel isu tanpa klik («View app actions» TIDAK ditekan)
+- /browse/CUT-2 (dibuka 12:25:2x): bahagian «Cutoff» (h2 y=688 @1920x1080, iframe production env 4657e942) dengan keputusan
+  «Evidence complete» kelihatan sendiri dalam 21.4 s. → YA. Tangkapan cut-2.png (12:25:52).
+- /browse/CUT-5 (dibuka 12:26:0x): bahagian «Cutoff» dengan «Blocked» + sebab G7 (GFG-001 latitud/longitud tertukar) kelihatan
+  sendiri dalam 15.2 s. → YA. Tangkapan cut-5.png (12:26:22).
+- Ralat dalam panel (seperti ditulis), bahagian «Related work»:
+    CUT-2 12:25:5x: «Teamwork Graph did not answer: Perm…» (bacaan dipotong pada 600 aksara; muatan pertama)
+    CUT-5 12:26:2x dan CUT-2 12:28:1x: «Teamwork Graph did not answer: An operation is not implemented: In evaluation not implemented yet.
+    The rest of this panel is not affected.»
+
+(3) Rovo Search «Goldleaf Farmers Group» (≥ 10 min selepas Load)
+- 12:35:2x melalui URL carian home.atlassian.com/o/<org>/search, dan 12:36:19 ditaip semula dalam kotak «Search» + Enter.
+- Hasil bertajuk «Plot set Goldleaf Farmers Group (sample)»: 0 (sifar) — tiada dokumen Teamwork Graph langsung; teks «Plot set» dan
+  «Goldleaf» tiada dalam seluruh senarai hasil selepas tatal. Hasil teratas = CUT-3, CUT-4, CUT-1 (Jira Task, «Updated 3 days ago»),
+  diikuti halaman Confluence yang tidak berkaitan (padanan kata «group»).
+- Ikon hasil: TIADA (tiada hasil dokumen) → src ikon dan masa «Updated …» = tidak berkenaan; imej pecah = tidak berkenaan.
+- Tangkapan: search.png
+- Punca yang dibaca (baca sahaja, tiada perubahan): admin.atlassian.com → Connected apps → Cutoff (production) → Connections:
+  «Jira Apps … Connected», tetapi jadual «Teamwork Graph connectors»: «Cutoff — NOT CONNECTED — Connect». Penyambung production
+  belum disambung (pada 14 Dis yang disambung ialah «Cutoff DEV», kini dinyahpasang) → tiada dokumen plot set production
+  diingest. Butang «Connect» TIDAK ditekan (arahan butir: jangan baiki). Tangkapan connector.png.
