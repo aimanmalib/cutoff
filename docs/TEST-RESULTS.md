@@ -210,6 +210,17 @@ reads failed whole on Atlassian's side («Permission checks are temporarily unav
 three times in all when the whole answer failed (`config/rules.json` → `graph.related.attempts`, production 1ca9201).
 Notes and log: `docs/bukti/j2h/catatan-j2i.txt`, `docs/bukti/j2h/j2i-log.txt`.
 
+The production Teamwork Graph connector on this site was connected by an org admin on 18 Dec 2026 at 13:33 UTC
+(«Connect», then «Install»; the log shows `graph.connection` CREATED with 6 plot sets sent, 0 rejected). Rovo Search for
+«Goldleaf Farmers Group» 18 minutes later listed *Plot set Goldleaf Farmers Group (sample): cocoa, GH (Blocked)*, linked to
+the production app page, with the Cutoff icon shown (Rovo serves it inline; its bytes equal `https://cutoff.sasateguh.com/icon.svg`).
+*Related work* without a click: CUT-3 listed CUT-6, CUT-7 and CUT-8 and said «Teamwork Graph could not read everything for:
+Linked, blocking and parent work»; CUT-2 said «no work items around CUT-2 yet». The log shows the whole-answer retry working
+(CUT-2 answered on the third try, CUT-3 on the second on its first load) and, on the reload of CUT-3, a partial answer: three
+rows plus «In evaluation not implemented yet» for the linked group, which was not asked again. *Related work* now asks again
+for the incomplete groups only and keeps the groups already read (production 7ba5bb1).
+Notes and log: `docs/bukti/j2h/catatan-j2j.txt`, `docs/bukti/j2h/j2j-log.txt`.
+
 ## R1 — workflow rules on the loaded sample (PELAN C9h a2, production 3.3.0)
 
 `scripts/ukur-peraturan.mjs` puts one Cutoff rule at a time on the «Done» transition of the sample project CUT on

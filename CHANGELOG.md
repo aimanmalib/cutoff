@@ -11,6 +11,9 @@ Forge production versions judges install; the site versions are the images behin
   evidence is needed. It used to read «0 with reviewed forest evidence» (deployed 17 December).
 - **Related work** asks Teamwork Graph again, up to three times in all, when the whole answer failed. On 18 December the
   graph answered «Permission checks are temporarily unavailable» and then the same list a few seconds later (deployed 18 December).
+- **Related work** also asks again when only part of the answer failed, for the missing groups only, and keeps what it
+  already read. After the production connector was connected on 18 December, CUT-3 listed its sub-tasks but «could not read»
+  the linked work items because of a passing Teamwork Graph error (deployed 18 December).
 - The `v1.0.0` tag is still to come.
 
 ## 2026-12-17

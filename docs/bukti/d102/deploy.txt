@@ -1,0 +1,9 @@
+# D102 deploy (18 Dis 2026 ~14:06 UTC)
+forge lint: No issues found.
+CUTOFF_J2=1 bash scripts/forge-deploy.sh production --no-verify
+  ✔ Deployed — deployed 7ba5bb1beee3f607b9a2600d55d0fe86ce4bc050 to production
+forge install list:
+  production  one-atlas-asus.atlassian.net: Jira  3  Up-to-date
+  production  sasateguh-dev.atlassian.net: Jira   3  Up-to-date
+vitest penuh (berat, salinan git ls-files + perubahan): 517 passed / 42 files.
+tests/graph/related.test.ts atas src lama: 2 failed (ulang separa) | 19 passed.

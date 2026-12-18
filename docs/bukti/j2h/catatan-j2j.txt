@@ -1,0 +1,40 @@
+Butir k-9f16d7a2 — Cutoff J2j: penyambung Teamwork Graph PRODUCTION + Related work
+Sesi: sesi:tangan-2026-codegeist-2026-202612181328 · laman one-atlas-asus.atlassian.net · semua masa UTC
+
+(1) Connect penyambung
+- Halaman: admin.atlassian.com /s/1dbe69de-4acb-4824-905a-c0f12fb3afce/user-connected-apps/Uk8YMEotaQESB4frY3AzlcoFzFQaXy7R/details?product=jira
+  (app «Cutoff», tanpa lencana DEV; tab Details: Version «Up to date» 3.11.0)
+- Sebelum: jadual «Teamwork Graph connectors», baris «Cutoff» = NOT CONNECTED (2026-12-18 13:33:20Z)
+- «Connect» ditekan SEKALI ~13:33:30Z → dialog «Configure and connect Cutoff» (Connector name terisi «Cutoff», tiada apa diisi)
+  → «Install» ditekan ~13:33:45Z → butang «Install, Loading» → status dibaca 13:34:20Z = CONNECTED (+ butang «Update», «⋯»).
+- Jalan undur: «⋯» → Disconnect.
+- Tangkapan: connector.png
+
+(2) Rovo Search «Goldleaf Farmers Group» (home.atlassian.com search, org one-atlas-asus)
+- 13:50:12Z (≈16 min selepas Install), carian "Goldleaf Farmers Group" (bertanda petik): 1 hasil sahaja = CUT-5 (Jira task). TIADA dokumen «Plot set …».
+- 13:51:10Z carian tanpa tanda petik: hasil CUT-5, CUT-4, CUT-1 + halaman Confluence lain; TIADA «Plot set …».
+- 13:52:07Z carian bertanda petik dibuka semula: 2 hasil —
+    1. «Plot set Goldleaf Farmers Group (sample): cocoa, GH (Blocked)» · Document · «Updated 17 minutes ago»
+       petikan: «…Cutoff plot set from Goldleaf Farmers Group (sample) · Commodity: cocoa. Country of production: GH. Plots: 6. Declared or measured area: 13.37 ha…»
+       pautan hasil → https://one-atlas-asus.atlassian.net/jira/apps/53d66154-57cb-447f-8878-432a2ab10fe3/4657e942-e56c-445a-b16d-dae0a27c9c6a (halaman app PRODUCTION)
+    2. CUT-5: Cocoa beans, 22 t · NW-26-105
+- Bilangan hasil bertajuk «Plot set Goldleaf Farmers Group (sample)»: 1.
+- Ikon hasil itu: KELIHATAN (img complete, naturalWidth 150; empat petak hitam + satu oren). src BUKAN https://cutoff.sasateguh.com/icon.svg
+  tetapi `data:image/svg+xml;base64,…` (522 aksara); bait dinyahkod = SAMA (371 bait, banding tepat) dengan https://cutoff.sasateguh.com/icon.svg.
+- Tangkapan: search.png (13:52:07Z)
+
+(3) Related work (panel Cutoff, iframe persekitaran 4657e942-… = PRODUCTION; tiada apa ditekan)
+- /browse/CUT-3 dibuka 13:56:38Z, dibaca 13:57:18Z:
+    «Related work / Refresh / From Teamwork Graph: work items around CUT-3 that you can see.
+     Sub-tasks
+     CUT-6 Fix G3 Six decimal digits in the plot file To Do
+     CUT-7 Fix G10 No overlap with other suppliers in the plot file To Do
+     CUT-8 Review forest evidence for plots that were forest in 2020 To Do
+     Teamwork Graph could not read everything for: Linked, blocking and parent work. Select Refresh to ask again.»
+  (Refresh TIDAK ditekan.) Tangkapan: cut-3.png (13:57:32Z)
+  Nota: muatan pertama CUT-3 13:53Z tergantung (pelayar 8.0/8.0 GiB); tab dibuka semula — keputusan di atas dari muatan kedua.
+- /browse/CUT-2 dibuka 13:57:50Z, dibaca 13:58:16Z:
+    «Related work / Refresh / Teamwork Graph has no work items around CUT-2 yet. Follow-up tasks you create appear here once Jira has indexed them.»
+  Tangkapan: cut-2.png (13:58:25Z)
+- «Teamwork Graph did not answer …» TIDAK muncul pada kedua-dua isu (berbanding 18 Dis 20:2x MYT sebelum Connect: «Teamwork Graph did not answer: An operation is not implemented: In evaluation not implemented yet.»).
+- Load sample / Remove sample TIDAK disentuh.
