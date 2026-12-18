@@ -115,18 +115,22 @@ npx forge install -e development # choose your Jira site
 |---|---|
 | Technological Implementation | `engine/` and its golden files in `tests/emas/`, the forest pixel count in `src/screening/`, Forge SQL, five Rovo actions (four also served as a Forge MCP server), the graph connector, two workflow rules |
 | Design | One decision first, then the reasons; a word and a shape for each decision, never colour alone; both Jira themes |
-| Potential Impact | The regulation applies from 30 December 2026, and plot locations are part of what it asks for |
+| Potential Impact | The regulation applies from 30 December 2026, and plot locations are part of what it asks for; the same engine run on real mapped plantation outlines ([`docs/REAL-DATA.md`](docs/REAL-DATA.md)) |
 | Innovation/Idea | The official forest map under each plot, inside the work item where the shipment is already tracked |
 | Presentation | The [video](https://youtu.be/So7Q5tIyGhE), the [slides](docs/deck.pdf) and [`docs/JUDGES.md`](docs/JUDGES.md) |
 
 ## Tests and results
 
-- `npx vitest run`: 522 tests in 42 files pass on 18 December 2026. They cover the engine, the forest pixel count, storage, decisions,
+- `npx vitest run`: 532 tests in 43 files pass on 19 December 2026. They cover the engine, the forest pixel count, storage, decisions,
   the sample data, the Rovo answers and MCP tools, the connector and the workflow rules.
 - `tests/emas/` holds one plot file for each way a file can fail, with the expected answer beside it.
 - Engine accuracy, measured by `node scripts/ukur-ketepatan.mjs` on seeded synthetic plots in 20 producing countries: 31 / 32 ways
   to fail caught in every file they were planted in (2 155 / 2 156 files), and 0 / 541 valid files wrongly Blocked. The one partial
   miss and the method are in [`docs/TEST-RESULTS.md`](docs/TEST-RESULTS.md#engine-accuracy-pelan-j6a).
+- Real outlines, measured by `node scripts/real-data/ukur.mjs`: On 740 plantation outlines mapped on OpenStreetMap in 3 producing
+  countries, the same engine answered Blocked for 0, Needs review for 48 and Evidence complete for 692; 42 (5.7 %) overlap forest
+  on the 2020 map. These are mapped outlines, not plots declared by suppliers. Method, per-check counts and attribution
+  (© OpenStreetMap contributors, ODbL): [`docs/REAL-DATA.md`](docs/REAL-DATA.md).
 - `bash scripts/gerbang-ujian.sh` is the full gate: types, unit tests, language files, manifest, then browser tests of the app and the
   site in WebKit (iPhone 13) and Chromium. CI runs it, and checks the script itself under bash 3.2, the shell macOS ships.
 - Forest screening from the Forge runtime, 13 December 2026, 20 plots of 5 ha: 20 of 20 answered. Method and figures:

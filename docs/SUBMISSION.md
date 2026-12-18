@@ -74,6 +74,9 @@ in English and Bahasa Melayu, in the light or dark theme Jira is using.
 
 - On seeded synthetic plot files in 20 producing countries, 31 / 32 ways to fail were caught in every file they were planted in
   (2 155 / 2 156 files), and 0 / 541 valid files were wrongly Blocked.
+- On 740 plantation outlines mapped on OpenStreetMap in 3 producing countries, the same engine answered Blocked for 0, Needs review
+  for 48 and Evidence complete for 692; 42 (5.7 %) overlap forest on the 2020 map. These are mapped outlines, not plots declared
+  by suppliers (© OpenStreetMap contributors, ODbL).
 - One file for each way a plot file can fail, with the expected answer beside it, kept as golden tests.
 - Each decision has a word and a shape, never colour alone, and reads the same in both Jira themes.
 

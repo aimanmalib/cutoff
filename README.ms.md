@@ -68,6 +68,11 @@ Ketepatan enjin (`node scripts/ukur-ketepatan.mjs`, plot sintetik bertabur benih
 ditangkap dalam setiap fail yang ditanam (2 155 / 2 156 fail), dan 0 / 541 fail sah tersalah `Blocked`. Kaedah dan satu-satunya
 tangkapan separa: [`docs/TEST-RESULTS.md`](docs/TEST-RESULTS.md#engine-accuracy-pelan-j6a).
 
+Data sebenar (`node scripts/real-data/ukur.mjs`): Pada 740 garis luar ladang yang dipetakan di OpenStreetMap dalam 3 negara
+pengeluar, enjin yang sama menjawab Blocked bagi 0, Needs review bagi 48 dan Evidence complete bagi 692; 42 (5.7 %) bertindih
+hutan pada peta 2020. Ini garis luar yang dipetakan, bukan plot yang diisytiharkan pembekal. Kaedah, kiraan setiap semakan dan
+atribusi (© OpenStreetMap contributors, ODbL): [`docs/REAL-DATA.md`](docs/REAL-DATA.md).
+
 ## Had
 
 - Cutoff tidak membuat keputusan pematuhan. Keputusan hutan ialah isyarat saringan dari satu peta rasmi, untuk disemak oleh manusia.

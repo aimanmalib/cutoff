@@ -1,0 +1,26 @@
+{
+  "_note": "PELAN N4: the same engine and forest screening run on mapped plantation outlines from OpenStreetMap (scripts/real-data/ukur.mjs). One Overpass request per country, pauseMs between requests, busy answers (429/502/503/504) retried with backoffMs doubling up to retries times; raw answers are cached outside git (cacheDir, override with CUTOFF_REAL_DATA_CACHE). A closed way counts when its landuse is listed and its trees= or crop= value (a ;-list) names exactly one commodity below. sample.perCell outlines per country × commodity are drawn with sample.seed; every sampled outline is checked and screened. productionPeriod stands in for the declaration a supplier would make (G13). Edit here, not in code.",
+  "overpassUrl": "https://overpass-api.de/api/interpreter",
+  "userAgent": "cutoff-real-data/1.0 (Codegeist 2026 entry; one request per country)",
+  "timeoutS": 300,
+  "pauseMs": 20000,
+  "retries": 5,
+  "backoffMs": 30000,
+  "cacheDir": "~/.cache/cutoff-real-data",
+  "landuse": ["orchard", "plantation", "farmland"],
+  "countries": [
+    { "iso": "MY", "name": "Malaysia" },
+    { "iso": "ID", "name": "Indonesia" },
+    { "iso": "CI", "name": "Côte d'Ivoire" }
+  ],
+  "commodities": {
+    "oil palm": { "trees": ["oil_palms"], "crop": ["oil_palm", "palm_oil"] },
+    "rubber": { "trees": ["rubber_trees"], "crop": ["rubber"] },
+    "cocoa": { "trees": ["cacao_trees", "cocoa_trees", "cocoa_plants"], "crop": ["cocoa", "cacao"] },
+    "coffee": { "trees": ["coffea_plants", "coffee_plants", "coffee_trees"], "crop": ["coffee"] }
+  },
+  "sample": { "seed": 20261218, "perCell": 150 },
+  "screening": { "pauseMs": 300 },
+  "productionPeriod": { "start": "2025-01-01", "end": "2025-12-31" },
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)"
+}

@@ -1,0 +1,205 @@
+{
+  "method": {
+    "seed": 20261218,
+    "perCell": 150,
+    "productionPeriod": {
+      "start": "2025-01-01",
+      "end": "2025-12-31"
+    },
+    "landuse": [
+      "orchard",
+      "plantation",
+      "farmland"
+    ]
+  },
+  "pulled": {
+    "MY": "2026-12-18T22:38:36Z",
+    "ID": "2026-12-18T22:40:36Z",
+    "CI": "2026-12-18T22:42:36Z"
+  },
+  "frame": {
+    "CI · cocoa": {
+      "matched": 7,
+      "sampled": 7
+    },
+    "CI · oil palm": {
+      "matched": 439,
+      "sampled": 150
+    },
+    "CI · rubber": {
+      "matched": 107,
+      "sampled": 107
+    },
+    "ID · cocoa": {
+      "matched": 7,
+      "sampled": 7
+    },
+    "ID · coffee": {
+      "matched": 27,
+      "sampled": 27
+    },
+    "ID · oil palm": {
+      "matched": 2320,
+      "sampled": 150
+    },
+    "ID · rubber": {
+      "matched": 36,
+      "sampled": 36
+    },
+    "MY · oil palm": {
+      "matched": 5472,
+      "sampled": 150
+    },
+    "MY · rubber": {
+      "matched": 106,
+      "sampled": 106
+    }
+  },
+  "excluded": {
+    "notClosed": 0,
+    "noGeometry": 0,
+    "noCommodity": 0,
+    "mixedCommodity": 2
+  },
+  "plots": 740,
+  "countries": 3,
+  "checks": {
+    "G1": {
+      "plots": 0,
+      "reasons": {}
+    },
+    "G2": {
+      "plots": 0,
+      "reasons": {}
+    },
+    "G3": {
+      "plots": 0,
+      "reasons": {}
+    },
+    "G4": {
+      "plots": 0,
+      "reasons": {}
+    },
+    "G5": {
+      "plots": 0,
+      "reasons": {}
+    },
+    "G6": {
+      "plots": 0,
+      "reasons": {}
+    },
+    "G7": {
+      "plots": 6,
+      "reasons": {
+        "nearBorder": 6
+      }
+    },
+    "G8": {
+      "plots": 0,
+      "reasons": {}
+    },
+    "G9": {
+      "plots": 0,
+      "reasons": {}
+    },
+    "G10": {
+      "plots": 0,
+      "reasons": {}
+    },
+    "G11": {
+      "plots": 0,
+      "reasons": {}
+    },
+    "G12": {
+      "plots": 0,
+      "reasons": {}
+    },
+    "G13": {
+      "plots": 0,
+      "reasons": {}
+    }
+  },
+  "decisions": {
+    "complete": 692,
+    "review": 48,
+    "blocked": 0
+  },
+  "screening": {
+    "screened": 740,
+    "forest": 42,
+    "edge": 17,
+    "none": 681,
+    "unavailable": 0,
+    "forestPct": 5.7
+  },
+  "forestShare": {
+    "under10": 25,
+    "from10to50": 10,
+    "over50": 7
+  },
+  "byCell": {
+    "CI · cocoa": {
+      "plots": 7,
+      "blocked": 0,
+      "review": 0,
+      "complete": 7,
+      "forest": 0
+    },
+    "CI · oil palm": {
+      "plots": 150,
+      "blocked": 0,
+      "review": 0,
+      "complete": 150,
+      "forest": 0
+    },
+    "CI · rubber": {
+      "plots": 107,
+      "blocked": 0,
+      "review": 0,
+      "complete": 107,
+      "forest": 0
+    },
+    "ID · cocoa": {
+      "plots": 7,
+      "blocked": 0,
+      "review": 2,
+      "complete": 5,
+      "forest": 2
+    },
+    "ID · coffee": {
+      "plots": 27,
+      "blocked": 0,
+      "review": 2,
+      "complete": 25,
+      "forest": 2
+    },
+    "ID · oil palm": {
+      "plots": 150,
+      "blocked": 0,
+      "review": 16,
+      "complete": 134,
+      "forest": 15
+    },
+    "ID · rubber": {
+      "plots": 36,
+      "blocked": 0,
+      "review": 5,
+      "complete": 31,
+      "forest": 5
+    },
+    "MY · oil palm": {
+      "plots": 150,
+      "blocked": 0,
+      "review": 11,
+      "complete": 139,
+      "forest": 9
+    },
+    "MY · rubber": {
+      "plots": 106,
+      "blocked": 0,
+      "review": 12,
+      "complete": 94,
+      "forest": 9
+    }
+  }
+}
