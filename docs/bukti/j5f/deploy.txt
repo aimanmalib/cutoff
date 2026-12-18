@@ -1,0 +1,10 @@
+J5f — demo site v0.2.12 carries the engine bundle of 7ba5bb1 (18 Dec 2026, UTC)
+
+Repository HEAD at build: 4f5f975 (site files unchanged since 7ba5bb1).
+14:17  site/deploy/deploy.sh v0.2.12   -> image cutoff-web:v0.2.12 built on Depot, "v0.2.12 is live", previous v0.2.11 held for rollback
+       meta-awam https://cutoff.sasateguh.com/  -> LULUS (og:image 67 KB), rc 0
+       sha256 of https://cutoff.sasateguh.com/engine/cutoff-engine.js = d14ec2d48eddcd08… = site/public/engine/cutoff-engine.js
+       /try with the preview cookie loads /engine/cutoff-engine.js?v=d14ec2d48e (v0.2.11 loaded ?v=79c0022c5b)
+       ujian-pelayar.sh node site/scripts/check-preview.mjs https://cutoff.sasateguh.com <tmp>
+         -> waiting page: 317 closed texts in 3 pages, 11 scripts, 0 leaks; 140 checks, 0 problems; rc 0
+The only data change since v0.2.11 is graph.related (attempts, retryDelayMs, partial retry) copied from config/rules.json.

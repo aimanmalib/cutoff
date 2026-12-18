@@ -14,6 +14,7 @@ Forge production versions judges install; the site versions are the images behin
 - **Related work** also asks again when only part of the answer failed, for the missing groups only, and keeps what it
   already read. After the production connector was connected on 18 December, CUT-3 listed its sub-tasks but «could not read»
   the linked work items because of a passing Teamwork Graph error (deployed 18 December).
+- The demo site (v0.2.12) carries the same engine bundle and settings as the app deployed on 18 December.
 - The `v1.0.0` tag is still to come.
 
 ## 2026-12-17
