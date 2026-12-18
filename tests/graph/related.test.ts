@@ -21,6 +21,7 @@ const config: RelatedConfig = {
   ],
   attempts: 3,
   retryDelayMs: 0,
+  notSupported: { codes: ['OperationNotSupported'], messages: ['not implemented'] },
 };
 const caller: ship.Caller = { accountId: 'u1', moduleKey: 'cutoff-shipment-panel', issueId: '10003', issueKey: 'CUT-3', locale: 'en_US', cloudId: 'c0ffee' };
 const node = (key: unknown, extra: Record<string, unknown> = {}) => ({ node: { id: `ari:x/${String(key)}`, key, summary: `Fix ${String(key)}`, status: { name: 'In Progress', statusCategory: { key: 'indeterminate' } }, ...extra } });
@@ -58,6 +59,10 @@ describe('config/rules.json graph.related', () => {
     expect(() => relatedConfig({ ...config, attempts: 5 })).toThrow(/attempts/);
     expect(() => relatedConfig({ ...config, retryDelayMs: 3001 })).toThrow(/retryDelayMs/);
     expect(() => relatedConfig({ ...config, retryDelayMs: undefined })).toThrow(/retryDelayMs/);
+    expect(() => relatedConfig({ ...config, notSupported: undefined })).toThrow(/notSupported/);
+    expect(() => relatedConfig({ ...config, notSupported: { codes: [''], messages: [] } })).toThrow(/notSupported.codes/);
+    expect(() => relatedConfig({ ...config, notSupported: { codes: [], messages: 'not implemented' } })).toThrow(/notSupported.messages/);
+    expect(relatedConfig({ ...config, notSupported: { codes: [], messages: [] } }).notSupported).toEqual({ codes: [], messages: [] });
   });
 
   it('the manifest asks for the Teamwork Graph read scopes of every object type the query reads', () => {
@@ -122,7 +127,7 @@ describe('resolver shipment.related', () => {
   it('partial data with field errors still lists what came back', async () => {
     const r = recorder({ data: { children: { edges: [node('CUT-101')] }, linked: null }, errors: [{ message: 'linked failed' }] });
     const reply = await relatedWork(null, caller, { config, request: r.request });
-    expect(reply.state === 'ok' && reply.groups[1]).toEqual({ key: 'linked', items: [], more: false, incomplete: true });
+    expect(reply.state === 'ok' && reply.groups[1]).toEqual({ key: 'linked', items: [], more: false, incomplete: true, unsupported: false });
     expect(reply.state === 'ok' && reply.groups[0]!.incomplete).toBe(false);
   });
 
@@ -182,6 +187,8 @@ describe('resolver shipment.related', () => {
     { message: 'An operation is not implemented: In evaluation not implemented yet', path: [], extensions: { errorType: 'OperationNotSupported' } },
     { message: "The field at path '/graphStore/cypherQueryV2' was declared as a non null type", path: ['graphStore', 'cypherQueryV2'] },
   ] };
+  // A real failure for the empty group (no path, no «not supported» code): the panel must still say so.
+  const broken = { data: partial.data, errors: [{ message: 'Internal server error', path: [], extensions: { errorType: 'InternalError' } }] };
   const asking = (...replies: GraphQlReply[]) => {
     const queries: string[] = [];
     const request: TwgRequest = async (query) => {
@@ -192,7 +199,7 @@ describe('resolver shipment.related', () => {
   };
 
   it('a partial answer is asked again for the incomplete groups only, and keeps the groups already read', async () => {
-    const s = asking(partial, { data: { linked: { edges: [] } } });
+    const s = asking(broken, { data: { linked: { edges: [] } } });
     const reply = await relatedWork(null, caller, { config, request: s.request });
     expect(s.queries).toHaveLength(2);
     expect(s.queries[1]).toMatch(/linked: jiraWorkItemHierarchy/);
@@ -204,16 +211,57 @@ describe('resolver shipment.related', () => {
   });
 
   it('a group that stays incomplete is shown as incomplete after attempts; a later whole failure loses nothing', async () => {
-    const stays = asking(partial, { data: { linked: null }, errors: [{ message: 'x' }] });
+    const stays = asking(broken, { data: { linked: null }, errors: [{ message: 'x' }] });
     const reply = await relatedWork(null, caller, { config, request: stays.request });
     expect(stays.queries).toHaveLength(3);
     expect(reply.state === 'ok' && reply.groups.map((g) => [g.items.length, g.incomplete])).toEqual([[2, false], [0, true]]);
-    const lost = asking(partial, transient);
+    const lost = asking(broken, transient);
     const kept = await relatedWork(null, caller, { config, request: lost.request });
     expect(kept.state === 'ok' && kept.groups[0]!.items.map((i) => i.key)).toEqual(['CUT-6', 'CUT-7']);
-    const one = asking(partial);
+    const one = asking(broken);
     expect((await relatedWork(null, caller, { config: { ...config, attempts: 1 }, request: one.request })).state).toBe('ok');
     expect(one.queries).toHaveLength(1);
+  });
+
+  // N1 (D106): CUT-3 on one-atlas-asus showed «could not read everything for: Linked, blocking and parent work» because of the
+  // reply above. «Not implemented» is the platform not offering that read yet, not a failure: no warning, not asked again.
+  it('«not implemented» for the empty group is no warning and is not asked again; the sub-tasks show', async () => {
+    const s = asking(partial);
+    const reply = await relatedWork(null, caller, { config, request: s.request });
+    expect(s.queries).toHaveLength(1);
+    expect(reply.state === 'ok' && reply.groups.map((g) => [g.key, g.items.map((i) => i.key), g.incomplete, g.unsupported])).toEqual([
+      ['children', ['CUT-6', 'CUT-7'], false, false],
+      ['linked', [], false, true],
+    ]);
+  });
+
+  it('a real error next to «not implemented» still warns; the code alone or the message alone is enough to tell them apart', async () => {
+    const both = { data: partial.data, errors: [...partial.errors, { message: 'Service unavailable', path: ['linked'], extensions: { errorType: 'UpstreamError' } }] };
+    const reply = await relatedWork(null, caller, { config: { ...config, attempts: 1 }, request: asking(both).request });
+    expect(reply.state === 'ok' && reply.groups.map((g) => [g.incomplete, g.unsupported])).toEqual([[false, false], [true, false]]);
+    const flags = async (error: NonNullable<GraphQlReply['errors']>[number]) => {
+      const r = await relatedWork(null, caller, { config: { ...config, attempts: 1 }, request: asking({ data: partial.data, errors: [error] }).request });
+      return r.state === 'ok' ? [r.groups[1]!.incomplete, r.groups[1]!.unsupported] : r.state;
+    };
+    expect(await flags({ message: 'Nope', extensions: { errorType: 'OperationNotSupported' } })).toEqual([false, true]);
+    expect(await flags({ message: 'Feature NOT IMPLEMENTED for this kind' })).toEqual([false, true]);
+    expect(await flags({ message: 'Internal server error', extensions: { errorType: 'InternalError' } })).toEqual([true, false]);
+    // The rule lives in config: with no patterns the same reply is a warning again.
+    const none = await relatedWork(null, caller, { config: { ...config, attempts: 1, notSupported: { codes: [], messages: [] } }, request: asking(partial).request });
+    expect(none.state === 'ok' && none.groups[1]!.incomplete).toBe(true);
+  });
+
+  it('every group empty with «not implemented» is asked again (the whole reply may be lost), then shown without a warning', async () => {
+    const empty = { data: { children: { edges: [] }, linked: { edges: [] } }, errors: [partial.errors[0]!] };
+    const later = asking(empty, { data: { children: { edges: [node('CUT-6')] }, linked: { edges: [] } } });
+    const got = await relatedWork(null, caller, { config, request: later.request });
+    expect(later.queries).toHaveLength(2);
+    expect(later.queries[1]).toMatch(/children:/);
+    expect(got.state === 'ok' && got.groups.map((g) => [g.items.length, g.incomplete])).toEqual([[1, false], [0, false]]);
+    const never = asking(empty);
+    const still = await relatedWork(null, caller, { config, request: never.request });
+    expect(never.queries).toHaveLength(3);
+    expect(still.state === 'ok' && still.groups.every((g) => !g.incomplete && g.unsupported)).toBe(true);
   });
 
   it('a complete answer is asked once', async () => {
@@ -268,8 +316,8 @@ describe('preview stand-in', () => {
     twg.created('10003', ['CUT-101', 'CUT-102', 'CUT-103', 'CUT-104'].map((key) => ({ key, summary: `Task ${key}` })));
     const reply = await relatedWork(null, caller, { config, request: twg.request });
     expect(reply.state === 'ok' && reply.groups).toEqual([
-      { key: 'children', items: ['CUT-101', 'CUT-102', 'CUT-103'].map((key) => ({ key, summary: `Task ${key}`, status: 'To Do', category: 'new' })), more: true, incomplete: false },
-      { key: 'linked', items: [], more: false, incomplete: false },
+      { key: 'children', items: ['CUT-101', 'CUT-102', 'CUT-103'].map((key) => ({ key, summary: `Task ${key}`, status: 'To Do', category: 'new' })), more: true, incomplete: false, unsupported: false },
+      { key: 'linked', items: [], more: false, incomplete: false, unsupported: false },
     ]);
   });
 });

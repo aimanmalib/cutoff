@@ -232,6 +232,15 @@
       "operation": "cutoff_relatedWork",
       "attempts": 3,
       "retryDelayMs": 1500,
+      "notSupported": {
+        "_note": "N1 (D106): an error whose code (extensions.errorType / classification / code) is listed in codes, or whose message contains one of messages (any case), means Teamwork Graph does not offer that read yet — measured 18 Dec 2026 on one-atlas-asus: «An operation is not implemented: In evaluation not implemented yet», OperationNotSupported, for the linked group. Such a group is not a warning on the panel and is not asked again (it stays in the graph.related log line); real errors (network, 4xx/5xx, broken replies) still show «could not read everything». Edit here, not in code.",
+        "codes": [
+          "OperationNotSupported"
+        ],
+        "messages": [
+          "not implemented"
+        ]
+      },
       "first": 10,
       "groups": [
         {

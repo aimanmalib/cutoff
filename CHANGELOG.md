@@ -5,6 +5,9 @@ Forge production versions judges install; the site versions are the images behin
 
 ## [Unreleased]
 
+- *Related work* no longer warns «could not read everything» when Teamwork Graph answers that a read is not implemented yet
+  (measured on the linked, blocking and parent group on 18 December); real errors still warn. The rule is `graph.related.notSupported`
+  in `config/rules.json`.
 - The judges' guide says how long Rovo Search takes to list the Teamwork Graph documents (18 minutes after Connect on our
   production site) and no longer promises linked, blocking or parent work items in *Related work*. Its link to the connector
   details, a 404 on the site, now opens `/judges/connector` (site v0.2.13, 18 December).

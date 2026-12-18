@@ -21,6 +21,8 @@ export interface RelatedConfig {
   attempts: number;
   /** Pause before each new try. */
   retryDelayMs: number;
+  /** Errors that mean «this read is not offered yet» (N1), not «something failed»: logged, never a warning on the panel. */
+  notSupported: { codes: string[]; messages: string[] };
 }
 
 export interface GraphQlReply {
@@ -54,6 +56,8 @@ export interface RelatedGroup {
   more: boolean;
   /** Teamwork Graph reported an error for this group, or sent nothing for it: an empty list here is not «no work items». */
   incomplete: boolean;
+  /** The only errors for this group were «not supported» ones (config notSupported): not a warning, only in the log. */
+  unsupported: boolean;
 }
 export type RelatedState =
   | { state: 'ok'; issueKey: string | null; groups: RelatedGroup[] }
@@ -64,6 +68,7 @@ const MAX_ATTEMPTS = 4;
 const MAX_RETRY_DELAY_MS = 3000;
 const MAX_ERROR = 200;
 const MAX_LOGGED_ERRORS = 5;
+const MAX_PATTERN = 80;
 const GROUP_KEY = /^[a-z][A-Za-z]{0,30}$/;
 const OPERATION = /^[A-Za-z_][A-Za-z0-9_]{0,60}$/;
 const ISSUE_KEY = /^[A-Z][A-Z0-9_]{0,30}-\d{1,12}$/;
@@ -86,7 +91,11 @@ export function relatedConfig(raw: unknown): RelatedConfig {
   }
   if (!Number.isInteger(r.attempts) || r.attempts! < 1 || r.attempts! > MAX_ATTEMPTS) bad(`attempts must be 1–${MAX_ATTEMPTS}`);
   if (!Number.isInteger(r.retryDelayMs) || r.retryDelayMs! < 0 || r.retryDelayMs! > MAX_RETRY_DELAY_MS) bad(`retryDelayMs must be 0–${MAX_RETRY_DELAY_MS}`);
-  return { operation: r.operation!, first: r.first!, groups: r.groups!.map((g) => ({ key: g.key, kinds: [...g.kinds] })), attempts: r.attempts!, retryDelayMs: r.retryDelayMs! };
+  const ns = (r.notSupported ?? {}) as Partial<RelatedConfig['notSupported']>;
+  const words = (v: unknown, name: string): string[] =>
+    Array.isArray(v) && v.every((w) => typeof w === 'string' && w.trim().length > 0 && w.length <= MAX_PATTERN) ? [...v] : bad(`notSupported.${name} must list words of 1–${MAX_PATTERN} characters`);
+  const notSupported = { codes: words(ns.codes, 'codes'), messages: words(ns.messages, 'messages') };
+  return { operation: r.operation!, first: r.first!, groups: r.groups!.map((g) => ({ key: g.key, kinds: [...g.kinds] })), attempts: r.attempts!, retryDelayMs: r.retryDelayMs!, notSupported };
 }
 
 /** Jira work item ARI (the curated queries take an ARI, not a key). */
@@ -134,10 +143,25 @@ const errorText = (errors: GraphQlReply['errors']): string | null => {
   return first ? clip(String(first.message)) : null;
 };
 
-/** An error belongs to the group its path starts with; one without a path belongs to every group that came back empty. */
-function isIncomplete(key: string, raw: unknown, items: number, errors: GraphQlReply['errors']): boolean {
-  if (!raw || typeof raw !== 'object') return true;
-  return (Array.isArray(errors) ? errors : []).some((e) => (Array.isArray(e?.path) && e.path.length > 0 ? e.path[0] === key : items === 0));
+const errorCode = (e: GraphQlError): string | null => {
+  const ext = rec(e?.extensions);
+  return str(ext.errorType, 80) ?? str(ext.classification, 80) ?? str(ext.code, 80);
+};
+
+/** «In evaluation not implemented yet» (J2j, D102; code OperationNotSupported): the platform does not offer this read yet. */
+export function isNotSupported(e: GraphQlError, rule: RelatedConfig['notSupported']): boolean {
+  const code = errorCode(e);
+  const message = typeof e?.message === 'string' ? e.message.toLowerCase() : '';
+  return (code !== null && rule.codes.includes(code)) || rule.messages.some((m) => message.includes(m.toLowerCase()));
+}
+
+/** An error belongs to the group its path starts with; one without a path belongs to every group that came back empty.
+ *  A group with real errors (or no data) is incomplete; one whose only errors are «not supported» is unsupported. */
+function groupErrors(key: string, raw: unknown, items: number, errors: GraphQlReply['errors'], rule: RelatedConfig['notSupported']): Pick<RelatedGroup, 'incomplete' | 'unsupported'> {
+  const mine = (Array.isArray(errors) ? errors : []).filter((e) => (Array.isArray(e?.path) && e.path.length > 0 ? e.path[0] === key : items === 0));
+  const real = mine.filter((e) => !isNotSupported(e, rule));
+  const incomplete = !raw || typeof raw !== 'object' || real.length > 0;
+  return { incomplete, unsupported: !incomplete && mine.length > 0 };
 }
 
 /** Resolver `shipment.related`. Never throws on a Teamwork Graph failure: the panel shows it and carries on. */
@@ -160,18 +184,20 @@ export async function relatedWork(_payload: unknown, caller: Caller, related: Re
     const data = rec(reply?.data);
     const read = groups.map((g): RelatedGroup => {
       const got = readGroup(data[g.key], issueKey);
-      return { key: g.key, ...got, incomplete: isIncomplete(g.key, data[g.key], got.items.length, reply?.errors) };
+      return { key: g.key, ...got, ...groupErrors(g.key, data[g.key], got.items.length, reply?.errors, config.notSupported) };
     });
     // Nothing readable in any group is a failure, never «no work items around this shipment».
     if (read.every((g) => g.incomplete && g.items.length === 0)) return off(errorText(reply?.errors) ?? 'Teamwork Graph sent no data');
     return { state: 'ok', issueKey, groups: read };
   };
-  // Teamwork Graph fails now and then for a whole reply or for one group (J2i, J2j: «retry after a short delay», «In evaluation
-  // not implemented yet»). Ask again, up to `attempts` in all, for the groups that are still incomplete only; a group read
-  // completely is kept, an incomplete one is replaced by a newer answer that has more.
+  // Teamwork Graph fails now and then for a whole reply or for one group (J2i, J2j: «retry after a short delay»). Ask again,
+  // up to `attempts` in all, for the groups that are still incomplete only; a group read completely is kept, an incomplete one
+  // is replaced by a newer answer that has more. A group that is only «not supported» is not asked again (N1) — unless every
+  // group came back empty, which is how a whole reply lost to that error looked on 18 Dec (D101: the next try had the rows).
   let state = await ask(config.groups);
   for (let n = 1; n < config.attempts; n++) {
-    const done = new Set(state.state === 'ok' ? state.groups.filter((g) => !g.incomplete).map((g) => g.key) : []);
+    const lost = state.state === 'ok' && state.groups.every((g) => g.items.length === 0) && state.groups.some((g) => g.unsupported);
+    const done = new Set(state.state === 'ok' ? state.groups.filter((g) => !g.incomplete && !(lost && g.unsupported)).map((g) => g.key) : []);
     const missing = config.groups.filter((g) => !done.has(g.key));
     if (missing.length === 0) break;
     await new Promise((done) => setTimeout(done, config.retryDelayMs));
@@ -192,11 +218,10 @@ export async function relatedWork(_payload: unknown, caller: Caller, related: Re
 /** Errors of a reply for the log line: where, what and the code. Resource ids and addresses are taken out of the text. */
 export function errorDetails(reply: GraphQlReply): { path: string; message: string; code: string | null }[] {
   return (Array.isArray(reply?.errors) ? reply.errors : []).slice(0, MAX_LOGGED_ERRORS).map((e) => {
-    const ext = rec(e?.extensions);
     return {
       path: Array.isArray(e?.path) ? clip(e.path.join('.')) : '',
       message: clip(String(e?.message ?? '').replace(/ari:[^\s"'`,)\]]+/g, 'ari:…').replace(/[^\s"'<>]+@[^\s"'<>]+/g, '…@…')),
-      code: str(ext.errorType, 80) ?? str(ext.classification, 80) ?? str(ext.code, 80),
+      code: errorCode(e),
     };
   });
 }
