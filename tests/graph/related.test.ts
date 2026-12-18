@@ -19,6 +19,8 @@ const config: RelatedConfig = {
     { key: 'children', kinds: ['CHILD'] },
     { key: 'linked', kinds: ['PARENT', 'LINKED'] },
   ],
+  attempts: 3,
+  retryDelayMs: 0,
 };
 const caller: ship.Caller = { accountId: 'u1', moduleKey: 'cutoff-shipment-panel', issueId: '10003', issueKey: 'CUT-3', locale: 'en_US', cloudId: 'c0ffee' };
 const node = (key: unknown, extra: Record<string, unknown> = {}) => ({ node: { id: `ari:x/${String(key)}`, key, summary: `Fix ${String(key)}`, status: { name: 'In Progress', statusCategory: { key: 'indeterminate' } }, ...extra } });
@@ -52,6 +54,10 @@ describe('config/rules.json graph.related', () => {
     expect(() => relatedConfig({ ...config, groups: [{ key: 'a', kinds: ['SIBLING'] }] })).toThrow(/kinds/);
     expect(() => relatedConfig({ ...config, groups: [{ key: 'a', kinds: ['CHILD'] }, { key: 'a', kinds: ['LINKED'] }] })).toThrow(/unique/);
     expect(() => relatedConfig({ ...config, groups: [{ key: 'Bad-key', kinds: ['CHILD'] }] })).toThrow(/key/);
+    expect(() => relatedConfig({ ...config, attempts: 0 })).toThrow(/attempts/);
+    expect(() => relatedConfig({ ...config, attempts: 5 })).toThrow(/attempts/);
+    expect(() => relatedConfig({ ...config, retryDelayMs: 3001 })).toThrow(/retryDelayMs/);
+    expect(() => relatedConfig({ ...config, retryDelayMs: undefined })).toThrow(/retryDelayMs/);
   });
 
   it('the manifest asks for the Teamwork Graph read scopes of every object type the query reads', () => {
@@ -139,6 +145,41 @@ describe('resolver shipment.related', () => {
     expect(await flags([{ message: 'x', path: ['children', 'edges', 0, 'node', 'status'] }])).toEqual([true, false]);
     expect(await flags([{ message: 'x' }])).toEqual([false, true]);
     expect(await flags([])).toEqual([false, false]);
+  });
+
+  // Measured 18 Dec 2026 on one-atlas-asus (J2i, D101): the same query failed whole with these two errors and answered seconds later.
+  const transient = { data: null, errors: [
+    { message: 'Permission checks are temporarily unavailable. Please retry after a short delay.', path: [], extensions: { errorType: 'DataFetchingException' } },
+    { message: "The field at path '/graphStore/cypherQueryV2' was declared as a non null type", path: ['graphStore', 'cypherQueryV2'] },
+  ] };
+  const sequence = (...replies: (GraphQlReply | Error)[]) => {
+    let n = 0;
+    const request: TwgRequest = async () => {
+      const reply = replies[Math.min(n++, replies.length - 1)]!;
+      if (reply instanceof Error) throw reply;
+      return reply;
+    };
+    return { request, calls: () => n };
+  };
+
+  it('asks again when nothing could be read, up to attempts, and shows the answer that came', async () => {
+    const good = { data: { children: { edges: [node('CUT-101')] }, linked: { edges: [] } } };
+    const s = sequence(transient, new Error('socket hang up'), good);
+    const reply = await relatedWork(null, caller, { config, request: s.request });
+    expect(s.calls()).toBe(3);
+    expect(reply.state === 'ok' && reply.groups[0]!.items.map((i) => i.key)).toEqual(['CUT-101']);
+    const never = sequence(transient);
+    expect(await relatedWork(null, caller, { config, request: never.request })).toEqual({ state: 'unavailable', issueKey: 'CUT-3', error: transient.errors[0]!.message });
+    expect(never.calls()).toBe(3);
+    const once = sequence(transient, good);
+    expect((await relatedWork(null, caller, { config: { ...config, attempts: 1 }, request: once.request })).state).toBe('unavailable');
+    expect(once.calls()).toBe(1);
+  });
+
+  it('a partial answer is shown as it is, not asked again', async () => {
+    const s = sequence({ data: { children: { edges: [node('CUT-101')] }, linked: null }, errors: [{ message: 'linked failed' }] });
+    expect((await relatedWork(null, caller, { config, request: s.request })).state).toBe('ok');
+    expect(s.calls()).toBe(1);
   });
 
   it('the log line names where, what and the code, without resource ids or addresses, at most five', () => {

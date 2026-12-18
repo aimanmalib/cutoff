@@ -17,6 +17,10 @@ export interface RelatedConfig {
   first: number;
   /** One aliased query per group, shown in this order. */
   groups: { key: string; kinds: HierarchyKind[] }[];
+  /** Tries in all when no group could be read (Teamwork Graph answers «retry after a short delay» now and then). */
+  attempts: number;
+  /** Pause before each new try. */
+  retryDelayMs: number;
 }
 
 export interface GraphQlReply {
@@ -56,6 +60,8 @@ export type RelatedState =
   | { state: 'unavailable'; issueKey: string | null; error: string };
 
 const MAX_FIRST = 25;
+const MAX_ATTEMPTS = 4;
+const MAX_RETRY_DELAY_MS = 3000;
 const MAX_ERROR = 200;
 const MAX_LOGGED_ERRORS = 5;
 const GROUP_KEY = /^[a-z][A-Za-z]{0,30}$/;
@@ -78,7 +84,9 @@ export function relatedConfig(raw: unknown): RelatedConfig {
     seen.add(g.key);
     if (!Array.isArray(g.kinds) || g.kinds.length === 0 || g.kinds.some((k) => !(HIERARCHY_KINDS as readonly string[]).includes(k))) bad(`group ${g.key}: kinds must be from ${HIERARCHY_KINDS.join(', ')}`);
   }
-  return { operation: r.operation!, first: r.first!, groups: r.groups!.map((g) => ({ key: g.key, kinds: [...g.kinds] })) };
+  if (!Number.isInteger(r.attempts) || r.attempts! < 1 || r.attempts! > MAX_ATTEMPTS) bad(`attempts must be 1–${MAX_ATTEMPTS}`);
+  if (!Number.isInteger(r.retryDelayMs) || r.retryDelayMs! < 0 || r.retryDelayMs! > MAX_RETRY_DELAY_MS) bad(`retryDelayMs must be 0–${MAX_RETRY_DELAY_MS}`);
+  return { operation: r.operation!, first: r.first!, groups: r.groups!.map((g) => ({ key: g.key, kinds: [...g.kinds] })), attempts: r.attempts!, retryDelayMs: r.retryDelayMs! };
 }
 
 /** Jira work item ARI (the curated queries take an ARI, not a key). */
@@ -140,20 +148,29 @@ export async function relatedWork(_payload: unknown, caller: Caller, related: Re
   if (!caller.cloudId) return off('no site in the context');
   if (!related) return off('Teamwork Graph is not available here');
   const { config, request } = related;
-  let reply: GraphQlReply;
-  try {
-    reply = await request(relatedQuery(config), { id: workItemAri(caller.cloudId, caller.issueId), first: config.first }, config.operation);
-  } catch (err) {
-    return off(clip(err instanceof Error ? err.message : String(err)));
+  const ask = async (): Promise<RelatedState> => {
+    let reply: GraphQlReply;
+    try {
+      reply = await request(relatedQuery(config), { id: workItemAri(caller.cloudId!, caller.issueId!), first: config.first }, config.operation);
+    } catch (err) {
+      return off(clip(err instanceof Error ? err.message : String(err)));
+    }
+    const data = rec(reply?.data);
+    const groups = config.groups.map((g): RelatedGroup => {
+      const read = readGroup(data[g.key], issueKey);
+      return { key: g.key, ...read, incomplete: isIncomplete(g.key, data[g.key], read.items.length, reply?.errors) };
+    });
+    // Nothing readable in any group is a failure, never «no work items around this shipment».
+    if (groups.every((g) => g.incomplete && g.items.length === 0)) return off(errorText(reply?.errors) ?? 'Teamwork Graph sent no data');
+    return { state: 'ok', issueKey, groups };
+  };
+  // Only a reply with nothing readable is asked again; a partial answer is shown as it is.
+  let state = await ask();
+  for (let n = 1; n < config.attempts && state.state === 'unavailable'; n++) {
+    await new Promise((done) => setTimeout(done, config.retryDelayMs));
+    state = await ask();
   }
-  const data = rec(reply?.data);
-  const groups = config.groups.map((g): RelatedGroup => {
-    const read = readGroup(data[g.key], issueKey);
-    return { key: g.key, ...read, incomplete: isIncomplete(g.key, data[g.key], read.items.length, reply?.errors) };
-  });
-  // Nothing readable in any group is a failure, never «no work items around this shipment».
-  if (groups.every((g) => g.incomplete && g.items.length === 0)) return off(errorText(reply?.errors) ?? 'Teamwork Graph sent no data');
-  return { state: 'ok', issueKey, groups };
+  return state;
 }
 
 /** Errors of a reply for the log line: where, what and the code. Resource ids and addresses are taken out of the text. */

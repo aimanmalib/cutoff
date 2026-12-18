@@ -228,8 +228,10 @@
     "locale": "en",
     "connectionSetting": "graph.connection",
     "related": {
-      "_note": "Teamwork Graph API read for «Related work» on the shipment panel (src/graph/related.ts, PELAN R2). Curated query jiraWorkItemHierarchy, one aliased field per group, shown in this order; kinds from CHILD, PARENT, BLOCKS, BLOCKED_BY, LINKED. first = rows per group (the API refuses more than 25). Group key = locales/<lang>.json panel.related.groups.<key>. Needs scopes read:graph:issue:jira and read:graph:issue-status:jira (status name) in manifest.yml. Edit here, not in code.",
+      "_note": "Teamwork Graph API read for «Related work» on the shipment panel (src/graph/related.ts, PELAN R2). Curated query jiraWorkItemHierarchy, one aliased field per group, shown in this order; kinds from CHILD, PARENT, BLOCKS, BLOCKED_BY, LINKED. first = rows per group (the API refuses more than 25). Group key = locales/<lang>.json panel.related.groups.<key>. Needs scopes read:graph:issue:jira and read:graph:issue-status:jira (status name) in manifest.yml. attempts = tries in all when no group could be read (Teamwork Graph sometimes answers «Permission checks are temporarily unavailable. Please retry after a short delay»), 1–4, with retryDelayMs (0–3000) before each new try; a partial answer is never asked again. Edit here, not in code.",
       "operation": "cutoff_relatedWork",
+      "attempts": 3,
+      "retryDelayMs": 1500,
       "first": 10,
       "groups": [
         {
