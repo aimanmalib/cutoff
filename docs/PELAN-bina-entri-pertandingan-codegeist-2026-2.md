@@ -52,7 +52,8 @@ App Forge di AKAR repo (`manifest.yml`, `package.json`, `src/`, `static/`), enji
 <!-- Pembina: GANTI blok ini setiap potongan (jangan tambah blok bertarikh). -->
 - **JG3 ✅ (D120, 19 Dis 10:50 UTC):** helaian membaca `hantar.json teks[]` (tiada `borang.medan`) → `## Eligibility checkboxes` (empat kotak
   bertanda, kata borang) dalam SUBMISSION **Cutoff sahaja**; `scripts/hantar-teks.py` kini menulis SETIAP medan Cutoff (21) dan tidak
-  menyentuh item Linkproof / Sunclaim. `HANTAR.md` 39 medan ✓ · Sunclaim 16 sebutan; `semak_hantar` GAGAL 0. Kotak Linkproof / Sunclaim =
+  menyentuh item Linkproof / Sunclaim. `HANTAR.md` 39 medan ✓ · Sunclaim 16 sebutan; `semak_hantar` GAGAL 0. Suite DIUKUR
+  Depot run c6x4v0mjzp: 45 fail, 560 ujian (README + D120 dibetulkan dari 561 kiraan tangan). Kotak Linkproof / Sunclaim =
   PELAN mereka (#8816, #8817). **Seterusnya: JG2.**
 - **PINDAAN JURANG T-72 (perancang #8813, Sab 19 Dis 2026 ±09:40 UTC; sumber `~/PASTE-CODEGEIST-2026-JURANG.md`).** Produk bukan jurang
   utama (tiga app hidup); jurang terbesar = RANTAI HANTAR. Buat SEKARANG ikut tertib jadual: ~~JG1~~ ✅ → ~~JG3~~ ✅ → **JG2** → **JG4** (kumpulan A,
