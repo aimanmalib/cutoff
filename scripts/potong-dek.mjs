@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Cuts the deck and README pictures out of the real Jira captures in video/assets, as listed in deck/potong.json
-// (PELAN J4 `potong` → video/assets/<ke>, PELAN J5 `readme` → docs/readme/<ke>).
+// (PELAN J4 `potong` → video/assets/<ke>, PELAN J5 `readme` → docs/readme/<ke>, PELAN N6 `laman` → site/public/product/<ke>).
 // Usage: node scripts/potong-dek.mjs   (writes every entry of both lists)
 import { readFileSync, writeFileSync } from 'node:fs';
 import { decode, encode } from 'fast-png';
@@ -23,9 +23,9 @@ export function crop(png, { x, y, w, h }) {
 }
 
 /** Where each list in deck/potong.json is written, relative to the repo root. */
-export const outDirs = { potong: 'video/assets/', readme: 'docs/readme/' };
+export const outDirs = { potong: 'video/assets/', readme: 'docs/readme/', laman: 'site/public/product/' };
 
-/** @param {'potong' | 'readme'} list */
+/** @param {'potong' | 'readme' | 'laman'} list */
 export function cuts(list = 'potong') {
   return JSON.parse(readFileSync(new URL('deck/potong.json', root), 'utf8'))[list];
 }

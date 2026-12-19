@@ -1,0 +1,8 @@
+{
+  "_nota": "The three answers on the home page, each a real panel cut from a Jira capture (deck/potong.json `laman`, node scripts/potong-dek.mjs). Order = order on the page; `issue` = the sample work item shown in the capture.",
+  "shots": [
+    { "answer": "blocked", "issue": "CUT-4", "src": "/product/answer-blocked.png", "width": 1070, "height": 430 },
+    { "answer": "review", "issue": "CUT-3", "src": "/product/answer-review.png", "width": 1070, "height": 430 },
+    { "answer": "complete", "issue": "CUT-1", "src": "/product/answer-complete.png", "width": 1070, "height": 430 }
+  ]
+}

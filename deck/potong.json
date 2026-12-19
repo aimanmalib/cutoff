@@ -1,5 +1,5 @@
 {
-  "_nota": "Pictures cut from the real Jira captures in video/assets: `potong` = deck slides (PELAN J4, written to video/assets/), `readme` = README pictures (PELAN J5, written to docs/readme/). x, y, w, h in pixels of the 1920 × 1080 capture. Regenerate: node scripts/potong-dek.mjs",
+  "_nota": "Pictures cut from the real Jira captures in video/assets: `potong` = deck slides (PELAN J4, written to video/assets/), `readme` = README pictures (PELAN J5, written to docs/readme/), `laman` = the three answers on the site home page (PELAN N6, written to site/public/product/). x, y, w, h in pixels of the 1920 × 1080 capture. Regenerate: node scripts/potong-dek.mjs",
   "potong": [
     { "dari": "04-blocked.png", "ke": "dek-blocked.png", "x": 80, "y": 215, "w": 830, "h": 425 },
     { "dari": "07-review-reasons.png", "ke": "dek-review.png", "x": 80, "y": 215, "w": 1080, "h": 700 },
@@ -13,5 +13,10 @@
     { "dari": "02-forest-map.png", "ke": "forest-check.png", "x": 660, "y": 455, "w": 1075, "h": 615 },
     { "dari": "04-blocked.png", "ke": "panel-blocked.png", "x": 70, "y": 120, "w": 1090, "h": 790 },
     { "dari": "16-blocked-dark.png", "ke": "panel-blocked-dark.png", "x": 70, "y": 120, "w": 1090, "h": 790 }
+  ],
+  "laman": [
+    { "dari": "04-blocked.png", "ke": "answer-blocked.png", "x": 80, "y": 215, "w": 1070, "h": 430 },
+    { "dari": "07-review-reasons.png", "ke": "answer-review.png", "x": 80, "y": 215, "w": 1070, "h": 430 },
+    { "dari": "15-complete.png", "ke": "answer-complete.png", "x": 80, "y": 215, "w": 1070, "h": 430 }
   ]
 }

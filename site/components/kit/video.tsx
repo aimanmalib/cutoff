@@ -1,31 +1,33 @@
 /* eslint-disable @next/next/no-img-element -- one poster at its own size */
-import { embedUrl, youtubeId } from "@/lib/video";
+import { youtubeId } from "@/lib/video";
+import { VideoFacade } from "@/components/kit/video-facade";
 import { Button } from "@/components/ui/button";
 
 const POSTER = { src: "/video/poster.jpg", width: 1280, height: 720 };
 const frame = "relative aspect-video w-full overflow-hidden rounded-xl border border-foreground bg-secondary shadow-frame";
 
 /**
- * The demo video, embedded. `link` comes from kit.config.json `video`: a YouTube link plays in place (no-cookie host);
- * another link shows the poster and opens it; empty shows the poster and `pending` until the video is published.
+ * The demo video. `link` comes from kit.config.json `video`: a YouTube link shows the poster with a play button and
+ * plays in place after the press (no-cookie host); another link shows the poster and opens it; empty shows the poster
+ * and `pending` until the video is published.
  */
-export function DemoVideo({ link, title, posterAlt, pending, open }: { link: string; title: string; posterAlt: string; pending: string; open: string }) {
+export function DemoVideo({
+  link,
+  title,
+  posterAlt,
+  pending,
+  open,
+  play,
+}: {
+  link: string;
+  title: string;
+  posterAlt: string;
+  pending: string;
+  open: string;
+  play: string;
+}) {
   const id = link ? youtubeId(link) : null;
-  if (id)
-    return (
-      <div className={frame}>
-        <iframe
-          src={embedUrl(id)}
-          title={title}
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-          allowFullScreen
-          referrerPolicy="strict-origin-when-cross-origin"
-          className="absolute inset-0 size-full border-0"
-          data-video-player
-        />
-      </div>
-    );
+  if (id) return <VideoFacade id={id} title={title} play={play} poster={{ ...POSTER, alt: posterAlt }} frame={frame} />;
   return (
     <figure className="flex flex-col gap-3" data-video-poster>
       <div className={frame}>

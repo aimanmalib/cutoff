@@ -3,6 +3,7 @@ import Link from "next/link";
 import { config } from "@/lib/config";
 import world from "@/data/world.json";
 import tryData from "@/data/try.json";
+import answerShots from "@/data/answer-shots.json";
 import { getT } from "@/lib/i18n-server";
 import { isWaiting } from "@/lib/gate";
 import { Button } from "@/components/ui/button";
@@ -14,14 +15,13 @@ import { DemoVideo } from "@/components/kit/video";
 const section = "mx-auto max-w-content px-5 sm:px-8";
 const row = "grid gap-3 border-t py-8 lg:grid-cols-12 lg:gap-x-14";
 const cta = "h-auto min-h-13 max-w-full py-2 text-center whitespace-normal max-sm:w-full";
-const ANSWERS = ["blocked", "review", "complete"] as const;
 const SHOTS = [
   { src: "/product/panel-review-light.png", width: 1000, height: 640, label: "home.panelLabel", address: "one-atlas-asus.atlassian.net/browse/CUT-3" },
   { src: "/product/page-dark.png", width: 820, height: 540, label: "home.pageLabel", address: "one-atlas-asus.atlassian.net/jira/apps/cutoff" },
 ] as const;
 
 // First screen: the problem in one sentence, the real 2020 forest pixels with a plot being counted, one action.
-// Then the three answers, the thirteen checks (titles from the app's own locales), the app in Jira, and the judge path.
+// Then the three answers (each with its real panel in Jira, data/answer-shots.json), the thirteen checks (titles from the app's own locales), the app in Jira, and the judge path.
 export default async function Home() {
   // The layout already shows the waiting page; returning nothing here keeps this page out of the response data too.
   if (await isWaiting()) return null;
@@ -58,17 +58,23 @@ export default async function Home() {
             <h2 id="answers" className="text-3xl font-bold tracking-display">{t("home.answersTitle")}</h2>
             <p className="mt-3 text-muted-foreground">{t("home.answersLead")}</p>
           </div>
-          <dl className="flex flex-col lg:col-span-8">
-            {ANSWERS.map((key) => (
-              <div key={key} className="flex gap-4 border-t py-5 first:border-t-0 first:pt-0">
-                <VerdictMark outcome={key} className="mt-1" />
-                <div>
-                  <dt className="text-xl font-semibold">{decision[key]}</dt>
-                  <dd className="mt-1 max-w-prose text-muted-foreground">{t(`home.answers.${key}`)}</dd>
+          <ul className="flex flex-col lg:col-span-8">
+            {answerShots.shots.map((shot) => (
+              <li key={shot.answer} className="border-t py-6 first:border-t-0 first:pt-0" data-answer={shot.answer}>
+                <div className="flex gap-4">
+                  <VerdictMark outcome={shot.answer as "blocked" | "review" | "complete"} className="mt-1" />
+                  <div>
+                    <h3 className="text-xl font-semibold">{decision[shot.answer]}</h3>
+                    <p className="mt-1 max-w-prose text-muted-foreground">{t(`home.answers.${shot.answer}`)}</p>
+                  </div>
                 </div>
-              </div>
+                <figure className="mt-4 overflow-hidden rounded-lg border bg-background sm:ml-10">
+                  <img src={shot.src} width={shot.width} height={shot.height} alt={t(`home.answerShot.${shot.answer}`)} loading="lazy" className="block h-auto w-full" />
+                  <figcaption className="border-t px-3 py-2 font-mono text-xs text-muted-foreground">{shot.issue}</figcaption>
+                </figure>
+              </li>
             ))}
-          </dl>
+          </ul>
         </section>
 
         <section aria-labelledby="checks" className={row}>
@@ -112,6 +118,7 @@ export default async function Home() {
               posterAlt={t("home.videoPoster")}
               pending={t("home.videoPending")}
               open={t("home.video")}
+              play={t("home.videoPlay")}
             />
           </div>
         </section>

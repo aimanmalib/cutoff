@@ -31,6 +31,11 @@
       "review": "Something needs a person: a plot that was forest in 2020, two suppliers claiming the same land, or rounded coordinates.",
       "blocked": "The file cannot be declared as it is: a wrong country, a point where a polygon is required, an outline that crosses itself."
     },
+    "answerShot": {
+      "blocked": "The Cutoff panel on CUT-4 in Jira: Blocked, because a 6 ha plot was sent as a point where a polygon is required.",
+      "review": "The Cutoff panel on CUT-3 in Jira: Needs review, because plot SCU-007 was forest on 31 December 2020 and no one has recorded evidence yet.",
+      "complete": "The Cutoff panel on CUT-1 in Jira: Evidence complete, with plot TPG-001 showing no forest on 31 December 2020."
+    },
     "jiraTitle": "Where it lives",
     "jiraLead": "{name} is a Forge app. The plot files and decisions stay in your own Jira site; the one outside call reads the JRC forest map.",
     "panelLabel": "The Cutoff panel on a shipment work item (light theme)",
@@ -45,6 +50,7 @@
     "videoTitle": "Watch the run in Jira",
     "videoLead": "Load the sample and five shipments arrive in Jira, each with one decision; then one plot is read on the 2020 forest map.",
     "videoPlayer": "Cutoff demo video",
+    "videoPlay": "Play the demo video",
     "videoPoster": "Frame from the demo video: a plot outline on the 2020 forest map, 30 % forest, needs review.",
     "videoPending": "The demo video plays here once it is published with the entry.",
     "limitsTitle": "What it does not do",

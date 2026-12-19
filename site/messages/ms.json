@@ -31,6 +31,11 @@
       "review": "Ada perkara yang perlukan orang: plot yang berhutan pada 2020, dua pembekal menuntut tanah yang sama, atau koordinat yang dibundarkan.",
       "blocked": "Fail tidak boleh diisytiharkan begitu sahaja: negara salah, titik di tempat poligon diperlukan, garis sempadan yang bersilang."
     },
+    "answerShot": {
+      "blocked": "Panel Cutoff pada CUT-4 dalam Jira: Disekat, kerana plot 6 ha dihantar sebagai titik sedangkan poligon diperlukan.",
+      "review": "Panel Cutoff pada CUT-3 dalam Jira: Perlu semakan, kerana plot SCU-007 berhutan pada 31 Disember 2020 dan belum ada bukti direkod.",
+      "complete": "Panel Cutoff pada CUT-1 dalam Jira: Bukti lengkap, dengan plot TPG-001 tiada hutan pada 31 Disember 2020."
+    },
     "jiraTitle": "Di mana ia berjalan",
     "jiraLead": "{name} ialah app Forge. Fail plot dan keputusan kekal dalam tapak Jira anda sendiri; satu-satunya panggilan keluar membaca peta hutan JRC.",
     "panelLabel": "Panel Cutoff pada work item penghantaran (tema cerah)",
@@ -45,6 +50,7 @@
     "videoTitle": "Tonton larian dalam Jira",
     "videoLead": "Muat sampel dan lima kiriman tiba dalam Jira, setiap satu dengan satu keputusan; kemudian satu plot dibaca atas peta hutan 2020.",
     "videoPlayer": "Video demo Cutoff",
+    "videoPlay": "Main video demo",
     "videoPoster": "Bingkai dari video demo: garis plot atas peta hutan 2020, 30 % hutan, perlu semakan.",
     "videoPending": "Video demo dimainkan di sini sebaik ia diterbitkan bersama entri.",
     "limitsTitle": "Apa yang ia tidak buat",

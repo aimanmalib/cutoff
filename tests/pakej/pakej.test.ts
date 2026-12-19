@@ -62,6 +62,31 @@ describe('judge package records', () => {
     }
   }, 60_000);
 
+  it('the three answers on the site home page are real panels cut from Jira captures, current and light enough', () => {
+    const captured = json<{ shots: { file: string; shipment?: string }[] }>('video/shots.json').shots;
+    const shots = new Set(captured.map((s) => s.file));
+    const byName = new Map(cuts('laman').map((c) => [c.ke, c]));
+    const page = json<{ shots: { answer: string; issue: string; src: string; width: number; height: number }[] }>('site/data/answer-shots.json').shots;
+    expect(page.map((s) => s.answer).sort()).toEqual(['blocked', 'complete', 'review']);
+    for (const s of page) {
+      const name = s.src.replace('/product/', '');
+      const c = byName.get(name);
+      expect(c, `${s.src} is not a cut listed under laman in deck/potong.json`).toBeDefined();
+      expect([s.width, s.height], s.src).toEqual([c!.w, c!.h]);
+      // The work item named under the picture is the one in the capture.
+      expect(captured.find((x) => x.file === c!.dari)?.shipment, s.src).toBe(s.issue);
+      // PELAN N6: each picture at most 200 KB.
+      expect(read(`site/public${s.src}`).length, s.src).toBeLessThanOrEqual(200 * 1024);
+    }
+    for (const c of byName.values()) {
+      expect(shots.has(c.dari), `${c.dari} is not a capture in video/shots.json`).toBe(true);
+      const kept = decode(read(`site/public/product/${c.ke}`));
+      const fresh = cutOne(c);
+      expect([kept.width, kept.height], c.ke).toEqual([c.w, c.h]);
+      expect(Buffer.from(kept.data.buffer).equals(Buffer.from(fresh.data.buffer)), `${c.ke} is stale`).toBe(true);
+    }
+  }, 60_000);
+
   it('a cut outside the capture is refused instead of padded', () => {
     const png = { width: 4, height: 3, data: new Uint8Array(4 * 3 * 4), depth: 8, channels: 4 };
     expect(() => crop(png, { x: 2, y: 0, w: 3, h: 1 })).toThrow(/outside/);

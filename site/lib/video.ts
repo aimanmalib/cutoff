@@ -21,6 +21,7 @@ export function youtubeId(link: string): string | null {
   return id && ID.test(id) ? id : null;
 }
 
-export function embedUrl(id: string): string {
-  return `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
+/** `play` = the reader already pressed play on the poster, so the player starts at once (one press, not two). */
+export function embedUrl(id: string, play = false): string {
+  return `https://www.youtube-nocookie.com/embed/${id}?rel=0${play ? "&autoplay=1" : ""}`;
 }

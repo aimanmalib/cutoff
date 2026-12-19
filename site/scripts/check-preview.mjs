@@ -2,7 +2,7 @@
 //   node scripts/check-preview.mjs <base-url> <out-dir> [waiting]   ("waiting" = only the public scan, no browser)
 // The token is read from deploy/preview.token and is never printed. Exits 1 when any check fails.
 // Desktop 1440 (Chromium), iPhone 13 and 320 px (WebKit), EN + BM: no horizontal overflow (also with every checker answer
-// open and after scrolling), no broken image, no page error, the demo video frame present, every example answered as expected.
+// open and after scrolling), no broken image, no page error, the demo video poster then player after one press, every example answered as expected.
 import { chromium, webkit, devices } from "@playwright/test";
 import { mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -72,12 +72,18 @@ for (const target of targets) {
     check((await heading.innerText()).trim() === texts[lang].home.title, at("/: not the full home page"));
     await page.waitForTimeout(settle);
     await shot("home");
+    // The poster with one play button first (PELAN N6): no player from another site until the reader asks for it.
+    const facade = page.locator("section[aria-labelledby=video]").getByRole("button", { name: texts[lang].home.videoPlay });
+    await facade.scrollIntoViewIfNeeded();
+    check((await page.locator("iframe[data-video-player]").count()) === 0, at("/: the player loads before play is pressed"));
+    await page.waitForTimeout(settle);
+    await shot("poster");
+    await facade.click();
     const player = page.locator("iframe[data-video-player]");
     const id = youtubeId(config.video);
-    check((await player.getAttribute("src")) === embedUrl(id ?? ""), at("/: the demo video is not embedded"));
-    await player.scrollIntoViewIfNeeded();
-    // Another site's page, loaded on scroll; WebKit needs several seconds. Its title shows only when it can play.
-    const ready = page.frameLocator("iframe[data-video-player]").getByText(config.name).first();
+    check((await player.getAttribute("src")) === embedUrl(id ?? "", true), at("/: the demo video does not play after the press"));
+    // Another site's page; WebKit needs several seconds. Its title shows when it can play, its <video> once it plays.
+    const ready = page.frameLocator("iframe[data-video-player]").locator("video").or(page.frameLocator("iframe[data-video-player]").getByText(config.name)).first();
     check(await ready.waitFor({ timeout: PLAYER_MS }).then(() => true, () => false), at("/: the player did not load"));
     await page.waitForTimeout(1500); // its picture
     await shot("video");

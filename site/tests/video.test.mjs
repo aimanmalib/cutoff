@@ -26,3 +26,7 @@ test("empty, broken or non-YouTube links are not embedded", () => {
 test("the player uses the no-cookie host", () => {
   assert.equal(embedUrl(id), `https://www.youtube-nocookie.com/embed/${id}?rel=0`);
 });
+
+test("after the reader presses play on the poster, the player starts without a second press", () => {
+  assert.equal(embedUrl(id, true), `https://www.youtube-nocookie.com/embed/${id}?rel=0&autoplay=1`);
+});

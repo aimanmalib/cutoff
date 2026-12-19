@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { config, en, fill, ms, tryData, watch } from "./helpers";
 import { embedUrl, youtubeId } from "../../lib/video";
+import answerShots from "../../data/answer-shots.json";
 
 // The path a judge takes in their first minutes: the first screen, the checker with every example, the guide.
 // Expected answers come from data/try.json, which scripts/jana-laman.mjs computes by running the same engine bundle.
@@ -25,11 +26,25 @@ test("first screen: one sentence names the problem, one primary action, the fore
     await expect(notice.getByRole("link", { name: label })).toHaveCount(config[key] ? 1 : 0);
   }
   await expect(page.getByRole("link", { name: en.home.install })).toHaveCount(config.install ? 1 : 0);
-  // the demo video plays in the page (full screen allowed); before it is published, the poster and a note stand in
+  // three answers, each with its real Jira panel (data/answer-shots.json), loaded and described in words
+  for (const shot of answerShots.shots) {
+    const img = page.locator(`[data-answer=${shot.answer}] figure img`);
+    await expect(img).toHaveAttribute("src", shot.src);
+    await expect(img).toHaveAttribute("alt", en.home.answerShot[shot.answer as keyof typeof en.home.answerShot]);
+    await img.scrollIntoViewIfNeeded();
+    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(shot.width);
+  }
+  // the demo video: the poster and one play button first (no player from another site until asked), then it plays in
+  // the page (full screen allowed); before it is published, the poster and a note stand in
   const video = page.locator("section[aria-labelledby=video]");
   if (config.video && youtubeId(config.video)) {
+    const facade = video.getByRole("button", { name: en.home.videoPlay });
+    await facade.scrollIntoViewIfNeeded();
+    await expect.poll(() => facade.locator("img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    await expect(video.locator("iframe")).toHaveCount(0);
+    await facade.click();
     const player = video.locator("iframe[data-video-player]");
-    await expect(player).toHaveAttribute("src", embedUrl(youtubeId(config.video)!));
+    await expect(player).toHaveAttribute("src", embedUrl(youtubeId(config.video)!, true));
     await expect(player).toHaveAttribute("allowfullscreen", "");
     await expect(player).toHaveAttribute("allow", /fullscreen/);
   } else {
