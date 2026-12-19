@@ -1,21 +1,20 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- one poster at its own size */
-import { useState } from "react";
-import { embedUrl } from "@/lib/video";
+import { useState, type IframeHTMLAttributes } from "react";
 
 /**
  * The YouTube player loads only after the reader asks for it: until then the page shows the poster (a frame of the
  * film) with one play button, so the home page makes no request to another site and the frame never sits blank.
+ * The player's attributes come from the server component (video.tsx): this script, which the waiting page also names,
+ * carries nothing of the closed site (tests/e2e/launch.spec.ts scans it).
  */
 export function VideoFacade({
-  id,
-  title,
+  player,
   play,
   poster,
   frame,
 }: {
-  id: string;
-  title: string;
+  player: IframeHTMLAttributes<HTMLIFrameElement>;
   play: string;
   poster: { src: string; width: number; height: number; alt: string };
   frame: string;
@@ -24,15 +23,7 @@ export function VideoFacade({
   return (
     <div className={frame}>
       {playing ? (
-        <iframe
-          src={embedUrl(id, true)}
-          title={title}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-          allowFullScreen
-          referrerPolicy="strict-origin-when-cross-origin"
-          className="absolute inset-0 size-full border-0"
-          data-video-player
-        />
+        <iframe {...player} className="absolute inset-0 size-full border-0" />
       ) : (
         <button
           type="button"

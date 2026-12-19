@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- one poster at its own size */
-import { youtubeId } from "@/lib/video";
+import { embedUrl, youtubeId } from "@/lib/video";
 import { VideoFacade } from "@/components/kit/video-facade";
 import { Button } from "@/components/ui/button";
 
@@ -27,7 +27,17 @@ export function DemoVideo({
   play: string;
 }) {
   const id = link ? youtubeId(link) : null;
-  if (id) return <VideoFacade id={id} title={title} play={play} poster={{ ...POSTER, alt: posterAlt }} frame={frame} />;
+  if (id) {
+    const player = {
+      src: embedUrl(id, true),
+      title,
+      allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen",
+      allowFullScreen: true,
+      referrerPolicy: "strict-origin-when-cross-origin" as const,
+      "data-video-player": "",
+    };
+    return <VideoFacade player={player} play={play} poster={{ ...POSTER, alt: posterAlt }} frame={frame} />;
+  }
   return (
     <figure className="flex flex-col gap-3" data-video-poster>
       <div className={frame}>
