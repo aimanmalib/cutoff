@@ -77,6 +77,8 @@ in English and Bahasa Melayu, in the light or dark theme Jira is using.
 - On 740 plantation outlines mapped on OpenStreetMap in 3 producing countries, the same engine answered Blocked for 0, Needs review
   for 48 and Evidence complete for 692; 42 (5.7 %) overlap forest on the 2020 map. These are mapped outlines, not plots declared
   by suppliers (© OpenStreetMap contributors, ODbL).
+- A second map from another team (ESA WorldCover 2020, method frozen before the run) sees tree cover on 41 of the 42 outlines
+  Cutoff flags as forest, and on 692 it clears, because it counts plantations as trees.
 - One file for each way a plot file can fail, with the expected answer beside it, kept as golden tests.
 - Each decision has a word and a shape, never colour alone, and reads the same in both Jira themes.
 

@@ -59,6 +59,11 @@ the 2020 forest answers were read from the JRC map once, dated, and **Re-run liv
 | 5 | Cocoa beans, 22 t (NW-26-105) | Goldleaf Farmers Group (sample), GH | 6 | **Blocked** | G7 Inside the country of production |
 <!-- numbers:end -->
 
+**How far to trust the forest map.** Cutoff screens plots against one forest map, so we checked that map on 740 plantation
+outlines mapped on OpenStreetMap. A second map from another team (ESA WorldCover 2020, method frozen before the run) sees tree
+cover on 41 of the 42 outlines Cutoff flags as forest, and on 692 it clears, because it counts plantations as trees. Method,
+threshold and every outline: [INDEPENDENT-CHECK.md](INDEPENDENT-CHECK.md).
+
 ## Optional: Rovo (2 minutes)
 
 On a site with Rovo, open Rovo Chat, choose the *Cutoff* agent, and ask the three starter questions. The agent answers

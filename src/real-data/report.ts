@@ -49,11 +49,11 @@ export function renderBlock(s: Summary): string {
 }
 
 /** Replaces the generated block in a document; throws when the markers are missing. */
-export function withBlock(doc: string, block: string): string {
-  const a = doc.indexOf(BLOCK_START);
-  const b = doc.indexOf(BLOCK_END);
-  if (a < 0 || b < a) throw new Error('docs/REAL-DATA.md has no real-data block markers');
-  return doc.slice(0, a) + block + doc.slice(b + BLOCK_END.length);
+export function withBlock(doc: string, block: string, start = BLOCK_START, end = BLOCK_END): string {
+  const a = doc.indexOf(start);
+  const b = doc.indexOf(end);
+  if (a < 0 || b < a) throw new Error(`document has no block markers ${start} … ${end}`);
+  return doc.slice(0, a) + block + doc.slice(b + end.length);
 }
 
 /** The one measured sentence, English (README.md, docs/SUBMISSION.md). */

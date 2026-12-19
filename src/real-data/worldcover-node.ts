@@ -15,7 +15,7 @@ const mpd = rules.geometry.metresPerDegree;
 const point = { defaultHa: rules.geometry.point.defaultHa, areaProperty: rules.geometry.point.areaProperty };
 
 /** Bytes and requests that went over the wire while fn ran (geotiff fetches through the global fetch). */
-async function metered<T>(fn: () => Promise<T>): Promise<{ value: T; bytes: number; requests: number; ms: number }> {
+export async function metered<T>(fn: () => Promise<T>): Promise<{ value: T; bytes: number; requests: number; ms: number }> {
   const real = globalThis.fetch;
   let bytes = 0;
   let requests = 0;
@@ -34,7 +34,7 @@ async function metered<T>(fn: () => Promise<T>): Promise<{ value: T; bytes: numb
   }
 }
 
-function areaOf(o: Outline) {
+export function areaOf(o: Outline) {
   const parsed = parseGeoJson(geoJsonOf(o));
   const plot = parsed.ok ? parsed.plots[0] : undefined;
   const area = plot ? screeningArea(plot, point) : null;
@@ -42,13 +42,13 @@ function areaOf(o: Outline) {
   return area;
 }
 
-const gridOf = (img: GeoTIFFImage): TileGrid => {
+export const gridOf = (img: GeoTIFFImage): TileGrid => {
   const [lon, lat] = img.getOrigin();
   const [dx, dy] = img.getResolution();
   return { origin: [lon!, lat!], resolution: [dx!, dy!], width: img.getWidth(), height: img.getHeight() };
 };
 
-async function readOutline(img: GeoTIFFImage, o: Outline): Promise<TreeCount & { window: number[] }> {
+export async function readOutline(img: GeoTIFFImage, o: Outline): Promise<TreeCount & { window: number[] }> {
   const area = areaOf(o);
   const win = windowFor(areaBox(area, mpd), gridOf(img));
   if (!win) throw new Error(`way ${o.wayId}: outside the tile`);

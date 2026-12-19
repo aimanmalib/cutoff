@@ -3,7 +3,9 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import independent from '../config/independent-check.json' with { type: 'json' };
 import rules from '../config/rules.json' with { type: 'json' };
+import realData from '../data/real-data/ringkasan.json' with { type: 'json' };
 import { compareTable, pairOf, type CompareRow } from '../src/real-data/banding.js';
+import { bandingSentence, renderBandingBlock, type BandingFile } from '../src/real-data/banding-report.js';
 
 // PELAN JG12b: the comparison with a second, independent tree-cover source is frozen before the full run (method + threshold
 // committed first). These tests lock the frozen rule on a small fixture, so a changed threshold or pairing goes red.
@@ -60,5 +62,43 @@ describe('frozen comparison rule (src/real-data/banding.ts, config/independent-c
       { wayId: 6, why: 'no JRC screening' },
       { wayId: 7, why: 'tile edge N00E102, N03E102' },
     ]);
+  });
+});
+
+// The committed run: its table must be what the frozen rule gives on its own rows at the config threshold, and the page must
+// carry the block rendered from it. A tuned threshold or a hand-edited number goes red here, without the network.
+describe('committed run (data/real-data/banding-bebas.json, docs/INDEPENDENT-CHECK.md)', () => {
+  const run = JSON.parse(readFileSync(`${root}${frozen.out}`, 'utf8')) as BandingFile;
+
+  it('was made with the frozen threshold, on every N4 outline', () => {
+    expect(run.method).toEqual({ thresholdPct: frozen.thresholdPct, frozenOn: frozen.frozenOn, page: 'docs/INDEPENDENT-CHECK.md' });
+    expect(run.rows).toHaveLength(realData.plots);
+    expect(run.table.all.outlines).toBe(realData.plots);
+    expect(run.source.attribution).toBe(independent.worldcover.attribution);
+  });
+
+  it('holds the table the frozen rule gives on its rows, with each row paired the same way', () => {
+    expect(compareTable(run.rows, frozen.thresholdPct)).toEqual(run.table);
+    for (const r of run.rows) {
+      const want = r.jrc && r.worldcover && !r.skipped ? pairOf(r.jrc.signal, r.worldcover.share, frozen.thresholdPct) : null;
+      expect(r.pair, `way ${r.wayId}`).toBe(want);
+    }
+  });
+
+  it('agrees with the N4 run on the JRC side', () => {
+    expect(run.rows.filter((r) => r.jrc?.signal === 'forest')).toHaveLength(realData.screening.forest);
+  });
+
+  it('shows the block rendered from the run on the page', () => {
+    const doc = readFileSync(`${root}docs/INDEPENDENT-CHECK.md`, 'utf8');
+    expect(doc).toContain(renderBandingBlock(run));
+  });
+
+  it('puts the same measured sentence in About and in the judges\' guide', () => {
+    const sentence = bandingSentence(run);
+    const submission = readFileSync(`${root}docs/SUBMISSION.md`, 'utf8');
+    const about = submission.split('\n## About the project\n')[1]!.split('\n## ')[0]!;
+    expect(about.replace(/\s+/g, ' ')).toContain(sentence);
+    expect(readFileSync(`${root}docs/JUDGES.md`, 'utf8').replace(/\s+/g, ' ')).toContain(sentence);
   });
 });

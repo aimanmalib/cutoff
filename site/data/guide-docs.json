@@ -1,6 +1,7 @@
 {
   "_note": "Repository documents the judges' guide links to by file name. scripts/jana-laman.mjs copies docs/<file> to content/<slug>.md and the site serves it at /judges/<slug>; components/judges/guide.tsx rewrites the link. A relative link in docs/JUDGES.md that is not listed here fails site/tests/judges.test.mjs.",
   "docs": {
-    "CONNECTOR.md": "connector"
+    "CONNECTOR.md": "connector",
+    "INDEPENDENT-CHECK.md": "independent-check"
   }
 }
