@@ -7,29 +7,30 @@ SUBMISSION berubah; kemudian `python3 ~/hackathon/entri.py helaian 2026-codegeis
 import json, os, tempfile
 P = os.path.expanduser('~/hackathon/entri/2026-codegeist-2026/hantar.json')
 FAIL = '~/cutoff/docs/SUBMISSION.md'
+# semak_hantar menuntut had pada setiap item: medan tanpa had borang yang diterbitkan diberi had PENGAWAL (bukan had borang).
 # Tertib = tertib borang (sama dengan ujian tests/submission.test.ts «has every field of the form, in order»).
 CUTOFF = [
     {"bahagian": "## Project name", "had_aksara": 60},
     {"bahagian": "## Elevator pitch", "had_aksara": 200},
     {"bahagian": "## About the project", "had_patah": 1500, "min_patah": 500},
     {"bahagian": "## Built with", "had_aksara": 500},
-    {"bahagian": "## Try it out"},
-    {"bahagian": "## Image gallery"},
-    {"bahagian": "## Demo video"},
-    {"bahagian": "## Submitter"},
-    {"bahagian": "## Start date"},
-    {"bahagian": "## Installation link"},
+    {"bahagian": "## Try it out", "had_aksara": 500},
+    {"bahagian": "## Image gallery", "had_aksara": 1500},
+    {"bahagian": "## Demo video", "had_aksara": 200},
+    {"bahagian": "## Submitter", "had_aksara": 300},
+    {"bahagian": "## Start date", "had_aksara": 200},
+    {"bahagian": "## Installation link", "had_aksara": 2000},
     {"bahagian": "## Testing instructions", "had_patah": 600},
-    {"bahagian": "## App ID"},
-    {"bahagian": "## Main technology requirement"},
-    {"bahagian": "## Category"},
+    {"bahagian": "## App ID", "had_aksara": 60},
+    {"bahagian": "## Main technology requirement", "had_patah": 300},
+    {"bahagian": "## Category", "had_aksara": 100},
     {"bahagian": "## Why this track", "had_patah": 200},
-    {"bahagian": "## Bonus prize"},
+    {"bahagian": "## Bonus prize", "had_aksara": 500},
     {"bahagian": "## Bonus prize write-up", "had_patah": 500},
     {"bahagian": "## Forge experience", "had_patah": 300},
     {"bahagian": "## AI tools", "had_aksara": 500},
-    {"bahagian": "## Survey"},
-    {"bahagian": "## Eligibility checkboxes"},
+    {"bahagian": "## Survey", "had_aksara": 300},
+    {"bahagian": "## Eligibility checkboxes", "had_aksara": 1000},
 ]
 
 

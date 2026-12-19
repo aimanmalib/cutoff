@@ -86,7 +86,10 @@ describe('docs/SUBMISSION.md', () => {
   });
 
   it('sends every field to the form sheet: scripts/hantar-teks.py lists the same headings in the same order (JG3)', () => {
-    const sheet = [...read('scripts/hantar-teks.py').matchAll(/"bahagian": "## ([^"]+)"/g)].map((m) => m[1]);
+    const items = [...read('scripts/hantar-teks.py').matchAll(/\{"bahagian": "## ([^"]+)"([^}]*)\}/g)];
+    const sheet = items.map((m) => m[1]);
+    // semak_hantar fails an item without a limit
+    for (const m of items) expect(m[2], m[1]).toMatch(/"had_(aksara|patah)": \d+/);
     expect(sheet).toEqual([...text.matchAll(/^## (.+)$/gm)].map((m) => m[1]!.trim()));
   });
 
