@@ -105,6 +105,33 @@ geometry checks are what stop a statement from being refused.
 Forest data: JRC Global Forest Cover 2020 v4, European Commission, Joint Research Centre. Country outlines: made with Natural
 Earth. Cutoff is not affiliated with or endorsed by the European Commission.
 
+### Best apps with Teamwork Graph integration
+
+Cutoff both connects data into the graph and consumes data from the Teamwork Graph API.
+
+- **Into the graph:** the `graph:connector` *Cutoff* writes one `atlassian:document` per finished plot set: supplier, country,
+  commodity, number of plots, total area, decision and date, with a link back to the app. It holds no coordinates, plot names or
+  people. It mirrors the app, so removing a plot set removes its document. An org admin connects it under Connected apps, with no
+  outside configuration, so a plot set can be found in Rovo Search by its supplier name.
+- **From the graph:** the shipment panel shows *Related work*: the sub-tasks Cutoff created, with their Jira status, read through
+  the curated query `jiraWorkItemHierarchy` as the signed-in user, so it only lists what that person can see. The follow-up tasks a decision creates come back through the graph, which closes the loop from
+  reason to work.
+
+Data scope, permissions, sync and deletion are written down in `docs/CONNECTOR.md` in the repository.
+
+Checked on the production app on 18 December 2026: the connector showed *Connected*, six plot set documents were sent, and Rovo
+Search listed *Plot set Goldleaf Farmers Group* 18 minutes later. On CUT-3, *Related work* listed the three follow-up sub-tasks
+from the Teamwork Graph API.
+
+### For judges: criteria and evidence
+
+- **Technological Implementation:** paste your own polygon on the Cutoff page, step 6 of https://cutoff.sasateguh.com/judges.
+- **Design:** gallery images 2 and 7: one decision first, then its reasons, in the light and dark Jira themes.
+- **Potential Impact:** the same engine on real mapped plantation outlines:
+  https://github.com/aimanmalib/cutoff/blob/main/docs/REAL-DATA.md
+- **Innovation/Idea:** gallery image 1: the 2020 forest map drawn under the plot, inside the Jira work item.
+- **Presentation:** the demo video, and one slide per criterion at https://cutoff.sasateguh.com/deck.
+
 ## Built with
 
 atlassian-forge, jira, rovo, teamwork-graph, custom-ui, typescript, react, geojson, forge-sql, mcp, node.js, vitest, playwright, next.js

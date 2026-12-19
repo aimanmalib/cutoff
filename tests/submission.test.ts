@@ -74,6 +74,23 @@ describe('docs/SUBMISSION.md', () => {
     expect(last).toContain('Rovo Search listed *Plot set Goldleaf Farmers Group* 18 minutes later');
   });
 
+  // JG7c: the form has no write-up field, so About carries the bonus write-up (moved word for word, the original section stays
+  // for the sheet) and a map from each official criterion to evidence that already exists.
+  it('carries the bonus write-up and the criteria map at the end of About, within 1500 words (JG7c)', () => {
+    const about = field('About the project');
+    const subs = [...about.matchAll(/^### (.+)$/gm)].map((m) => m[1]);
+    expect(subs.slice(-2)).toEqual([field('Bonus prize'), 'For judges: criteria and evidence']);
+    const bonus = about.slice(about.indexOf(`### ${field('Bonus prize')}`), about.indexOf('### For judges')).split('\n').slice(1);
+    expect(bonus.join('\n').trim()).toBe(field('Bonus prize write-up'));
+    const map = about.slice(about.indexOf('### For judges')).split('\n').filter((l) => l.startsWith('- '));
+    const criteria = ['Technological Implementation', 'Design', 'Potential Impact', 'Innovation/Idea', 'Presentation'];
+    expect(map.map((l) => l.match(/^- \*\*(.+?):\*\*/)?.[1])).toEqual(criteria);
+    const block = about.slice(about.indexOf('### For judges')).split(/\n(?=- )/).slice(1);
+    for (const b of block) expect(b, b).toMatch(/https:\/\/|gallery image|demo video/);
+    // the same count semak_hantar makes: markup [#*`] removed, then split on white space
+    expect(about.replace(/[#*`]/g, '').split(/\s+/).filter(Boolean).length).toBeLessThanOrEqual(1500);
+  });
+
   it('ticks the three eligibility boxes and the terms box with the form wording (JG3, PRD §9)', () => {
     const boxes = field('Eligibility checkboxes').split('\n').filter((l) => l.startsWith('- ['));
     expect(boxes).toHaveLength(4);
