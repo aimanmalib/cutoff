@@ -1,0 +1,26 @@
+# 2026-12-19 01:51 UTC — node scripts/semak-akhir.mjs --sebelum-awam
+LULUS   pratonton  cutoff.sasateguh.com — token diterima (kuki diberi)
+LULUS   pratonton  linkproof.sasateguh.com — token diterima (kuki diberi)
+LULUS   pratonton  sunclaim.sasateguh.com — token diterima (kuki diberi)
+LULUS   http       https://cutoff.sasateguh.com — cutoff: 200 (pratonton)
+LULUS   http       https://cutoff.sasateguh.com/try — cutoff: 200 (pratonton)
+LULUS   http       https://cutoff.sasateguh.com/judges — cutoff: 200 (pratonton)
+LULUS   http       https://youtu.be/So7Q5tIyGhE — cutoff: 200
+LULUS   http       https://developer.atlassian.com/console/install/53d66154-57cb-447f-8878-432a2ab10fe3?si… — cutoff: 200
+LULUS   http       https://linkproof.sasateguh.com — linkproof: 200 (pratonton)
+LULUS   http       https://linkproof.sasateguh.com/demo/ — linkproof: 200 (pratonton)
+LULUS   http       https://linkproof.sasateguh.com/judges — linkproof: 200 (pratonton)
+TUNGGU  http       https://github.com/aimanmalib/linkproof/blob/main/skill.md — linkproof: 404, repo aimanmalib/linkproof masih private
+LULUS   http       https://sunclaim.sasateguh.com — sunclaim: 200 (pratonton)
+LULUS   http       https://linkproof.sasateguh.com/demo/good/ — hantar.url: 200 (pratonton)
+LULUS   http       https://youtu.be/owusNe-I-pk — hantar.youtube: 200
+GAGAL   video      So7Q5tIyGhE — tiada bukti keterlihatan (sumber halaman tonton belum disimpan)
+GAGAL   video      owusNe-I-pk — tiada bukti keterlihatan (sumber halaman tonton belum disimpan)
+LULUS   forge      cutoff one-atlas-asus.atlassian.net — production v3 Up-to-date
+LULUS   forge      cutoff sasateguh-dev.atlassian.net — production v3 Up-to-date
+LULUS   forge      linkproof one-atlas-asus.atlassian.net — production v2 Up-to-date
+LULUS   forge      linkproof sasateguh-dev.atlassian.net — production v2 Up-to-date
+LULUS   forge      sunclaim one-atlas-asus.atlassian.net — production v2 Up-to-date
+LULUS   forge      sunclaim sasateguh-dev.atlassian.net — production v2 Up-to-date
+rc 1: LULUS 20 · GAGAL 2 · TUNGGU 1 · LANGKAU 0
+exit 1

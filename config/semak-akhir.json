@@ -1,0 +1,21 @@
+{
+  "_nota": "scripts/semak-akhir.mjs (PELAN N12a): what the last check before Submit reads. A repo is checked only when hantar.json names its folder; forge.sites must all show the env Up-to-date; a video passes only with a saved watch-page source that contains its id and \"isUnlisted\":false.",
+  "entri": "~/hackathon/entri/2026-codegeist-2026",
+  "hantar": "hantar.json",
+  "buktiVideo": "bukti/video-awam",
+  "repos": [
+    { "nama": "cutoff", "folder": "~/cutoff" },
+    { "nama": "linkproof", "folder": "~/linkproof" },
+    { "nama": "sunclaim", "folder": "~/sunclaim" }
+  ],
+  "submission": "docs/SUBMISSION.md",
+  "kit": "site/kit.config.json",
+  "previewToken": "site/deploy/preview.token",
+  "forge": {
+    "env": "production",
+    "sites": ["one-atlas-asus.atlassian.net", "sasateguh-dev.atlassian.net"],
+    "kelayakan": "~/ops/codegeist/forge.env",
+    "masaMaksS": 300
+  },
+  "http": { "masaMaksS": 20, "lompatMaks": 6 }
+}

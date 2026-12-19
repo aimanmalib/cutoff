@@ -1,0 +1,1 @@
+<script>var ytInitialPlayerResponse = {"videoDetails":{"videoId":"Fx1Demo0001","title":"fixture"},"microformat":{"playerMicroformatRenderer":{"isFamilySafe":true,"isUnlisted":true,"category":"Science & Technology"}}};</script>
