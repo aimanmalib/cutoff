@@ -156,12 +156,15 @@ export function isNotSupported(e: GraphQlError, rule: RelatedConfig['notSupporte
 }
 
 /** An error belongs to the group its path starts with; one without a path belongs to every group that came back empty.
- *  A group with real errors (or no data) is incomplete; one whose only errors are «not supported» is unsupported. */
+ *  A group with real errors (or no data and no error) is incomplete; one whose only errors are «not supported» is unsupported. */
 function groupErrors(key: string, raw: unknown, items: number, errors: GraphQlReply['errors'], rule: RelatedConfig['notSupported']): Pick<RelatedGroup, 'incomplete' | 'unsupported'> {
   const mine = (Array.isArray(errors) ? errors : []).filter((e) => (Array.isArray(e?.path) && e.path.length > 0 ? e.path[0] === key : items === 0));
   const real = mine.filter((e) => !isNotSupported(e, rule));
-  const incomplete = !raw || typeof raw !== 'object' || real.length > 0;
-  return { incomplete, unsupported: !incomplete && mine.length > 0 };
+  // Only «not supported» for this group: the read is not offered, even when no data came for it at all (N1j: on 19 Dec the
+  // whole production reply was data null + «not implemented» per group, which used to surface as the raw platform error).
+  const unsupported = mine.length > 0 && real.length === 0;
+  const incomplete = real.length > 0 || (!unsupported && (!raw || typeof raw !== 'object'));
+  return { incomplete, unsupported };
 }
 
 /** Resolver `shipment.related`. Never throws on a Teamwork Graph failure: the panel shows it and carries on. */

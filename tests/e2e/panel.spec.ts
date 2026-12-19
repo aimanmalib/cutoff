@@ -186,6 +186,28 @@ test('Related work, Malay dark 320 px: a group Teamwork Graph could not read is 
   await shot(page, 'related-incomplete-ms-dark-320', info.project.name);
 });
 
+test('Related work, English 320 px: a read Teamwork Graph does not offer on the site is named as such, not an error and not empty', async ({ page }, info) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  // N1j: production 19 Dec answered every group «not implemented»; the resolver now returns both groups as not offered.
+  await page.route('**/__invoke', async (route) => {
+    if ((route.request().postDataJSON() as { functionKey?: string }).functionKey !== 'shipment.related') return route.continue();
+    const real = (await (await route.fetch()).json()) as { data?: unknown };
+    const group = (key: string) => ({ key, items: [], more: false, incomplete: false, unsupported: true });
+    const reply = { state: 'ok', issueKey: 'CUT-3', groups: [group('children'), group('linked')] };
+    await route.fulfill({ json: 'data' in real ? { ...real, data: reply } : reply });
+  });
+  await page.goto(`/panel/?lang=en&issue=${70000 + Math.floor(Math.random() * 9000)}`);
+  const note = page.getByTestId('related-not-offered');
+  const groups = new Intl.ListFormat('en', { type: 'unit' }).format([en.panel.related.groups.children, en.panel.related.groups.linked]);
+  await expect(note).toHaveText(fillT(en.panel.related.notOffered, { groups }));
+  await expect(page.getByTestId('related-empty')).toHaveCount(0);
+  await expect(page.getByTestId('related-unavailable')).toHaveCount(0);
+  await expect(page.getByTestId('related-incomplete')).toHaveCount(0);
+  await noSideScroll(page);
+  await note.scrollIntoViewIfNeeded();
+  await shot(page, 'related-not-offered-en-320', info.project.name);
+});
+
 test('admin page: settings save and appear in the activity list', async ({ page }, info) => {
   await page.goto('/admin/');
   const pct = page.getByLabel(en.admin.threshold);

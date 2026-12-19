@@ -264,6 +264,28 @@ describe('resolver shipment.related', () => {
     expect(still.state === 'ok' && still.groups.every((g) => !g.incomplete && g.unsupported)).toBe(true);
   });
 
+  it('N1j: the whole reply «not implemented» (production 19 Dec) is not a failure: every group says not offered, never the raw error', async () => {
+    // Shape read from the production log graph.related 19 Dec 02:48 UTC: no data for any group, per group one error without a
+    // path (OperationNotSupported) and one internal NullValueInNonNullableField at graphStore.cypherQueryV2.
+    const errors = [
+      { message: 'An operation is not implemented: In evaluation not implemented yet', extensions: { errorType: 'OperationNotSupported' } },
+      { message: "The field at path '/graphStore/cypherQueryV2' was declared as a non null type", path: ['graphStore', 'cypherQueryV2'], extensions: { errorType: 'NullValueInNonNullableField' } },
+    ];
+    for (const data of [null, { children: null, linked: null }]) {
+      const s = asking({ data, errors: [...errors, ...errors] });
+      const got = await relatedWork(null, caller, { config, request: s.request });
+      expect(s.queries).toHaveLength(3);
+      expect(got.state).toBe('ok');
+      expect(got.state === 'ok' && got.groups.map((g) => [g.key, g.items.length, g.incomplete, g.unsupported])).toEqual([
+        ['children', 0, false, true],
+        ['linked', 0, false, true],
+      ]);
+    }
+    // A real error without a path next to it is still «did not answer».
+    const real = asking({ data: null, errors: [errors[0]!, { message: 'Service unavailable', extensions: { errorType: 'UpstreamError' } }] });
+    expect((await relatedWork(null, caller, { config, request: real.request })).state).toBe('unavailable');
+  });
+
   it('a complete answer is asked once', async () => {
     const s = asking({ data: { children: { edges: [node('CUT-6')] }, linked: { edges: [] } } });
     await relatedWork(null, caller, { config, request: s.request });

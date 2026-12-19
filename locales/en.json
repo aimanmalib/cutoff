@@ -163,6 +163,7 @@
       },
       "empty": "Teamwork Graph has no work items around {key} yet. Follow-up tasks you create appear here once Jira has indexed them.",
       "incomplete": "Teamwork Graph could not read everything for: {groups}. Select Refresh to ask again.",
+      "notOffered": "Teamwork Graph does not offer this read on this site yet ({groups}). The sub-tasks and links on the work item itself are not affected.",
       "more": "Teamwork Graph has more; showing the first {count}.",
       "unavailable": "Teamwork Graph did not answer: {error}. The rest of this panel is not affected.",
       "refresh": "Refresh",

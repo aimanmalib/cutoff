@@ -35,6 +35,9 @@ export function RelatedWork({ s, lang, state }: { s: Strings; lang: string; stat
   const groups = reply?.state === 'ok' ? reply.groups.filter((g) => g.items.length > 0) : [];
   const label = (g: string) => (t.groups as Record<string, string>)[g] ?? g;
   const missing = reply?.state === 'ok' ? reply.groups.filter((g) => g.incomplete) : [];
+  // Groups Teamwork Graph does not offer on this site (N1j): named as such, never called «no work items».
+  const notOffered = reply?.state === 'ok' ? reply.groups.filter((g) => g.unsupported && g.items.length === 0) : [];
+  const names = (list: { key: string }[]) => new Intl.ListFormat(lang, { type: 'unit' }).format(list.map((g) => label(g.key)));
   const num = new Intl.NumberFormat(lang);
   return (
     <section className="cutoff-related" aria-labelledby="cutoff-related-h" aria-busy={busy} data-testid="related-work">
@@ -55,11 +58,16 @@ export function RelatedWork({ s, lang, state }: { s: Strings; lang: string; stat
           {fill(t.unavailable, { error: reply.error })}
         </p>
       ) : groups.length === 0 ? (
-        missing.length === 0 && (
+        missing.length === 0 &&
+        (notOffered.length > 0 ? (
+          <p className="cutoff-hint" role="status" data-testid="related-not-offered">
+            {fill(t.notOffered, { groups: names(notOffered) })}
+          </p>
+        ) : (
           <p className="cutoff-hint" data-testid="related-empty">
             {fill(t.empty, { key })}
           </p>
-        )
+        ))
       ) : (
         <>
           <p className="cutoff-hint">{fill(t.source, { key })}</p>
@@ -78,7 +86,7 @@ export function RelatedWork({ s, lang, state }: { s: Strings; lang: string; stat
       )}
       {missing.length > 0 && (
         <p className="cutoff-hint" role="status" data-testid="related-incomplete">
-          {fill(t.incomplete, { groups: new Intl.ListFormat(lang, { type: 'unit' }).format(missing.map((g) => label(g.key))) })}
+          {fill(t.incomplete, { groups: names(missing) })}
         </p>
       )}
     </section>

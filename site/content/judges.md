@@ -100,7 +100,9 @@ Details: [data scope, permissions, sync and deletion](CONNECTOR.md).
 
 Cutoff also reads from the graph, with no admin step: on CUT-3, after **Create follow-up tasks**, the panel's
 **Related work** lists the new sub-tasks with their Jira status. It asks the Teamwork Graph API as you, so it shows
-only work items you can see, and new sub-tasks appear once Jira has indexed them (select **Refresh**).
+only work items you can see, and new sub-tasks appear once Jira has indexed them (select **Refresh**). On 19 December
+2026 Teamwork Graph answered this read with «not implemented» on our production site; the section then says the read
+is not offered on the site yet, and the sub-tasks stay on the work item itself.
 
 ## Optional: hold the transition (3 minutes, Jira admin)
 
