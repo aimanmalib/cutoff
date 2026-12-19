@@ -10,5 +10,12 @@
     "attribution": "© ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium",
     "citation": "Zanaga, D., Van De Kerchove, R., De Keersmaecker, W., Souverijns, N., Brockmann, C., Quast, R., Wevers, J., Grosu, A., Paccini, A., Vergnaud, S., Cartus, O., Santoro, M., Fritz, S., Georgieva, I., Lesiv, M., Carter, S., Herold, M., Li, Linlin, Tsendbazar, N.E., Ramoino, F., Arino, O., 2021. ESA WorldCover 10 m 2020 v100. https://doi.org/10.5281/zenodo.5571936",
     "source": "https://esa-worldcover.org/en/data-access"
+  },
+  "comparison": {
+    "_note": "PELAN JG12b, frozen before the full run (docs/INDEPENDENT-CHECK.md § Method). Cutoff flags an outline when the app's JRC screening signal is forest (share ≥ rules.screening.evidenceSharePct); WorldCover flags it when the share of tree-cover pixels inside the outline is ≥ thresholdPct. thresholdPct is the app's threshold at the freeze and must not be tuned on the results: a different value is a new, separately labelled run. A failed tile or outline read is retried `retries` more times, then listed as not compared. out = the per-outline file the run writes.",
+    "thresholdPct": 1,
+    "frozenOn": "2026-12-19",
+    "retries": 2,
+    "out": "data/real-data/banding-bebas.json"
   }
 }
