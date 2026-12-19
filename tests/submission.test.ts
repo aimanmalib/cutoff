@@ -23,7 +23,7 @@ describe('docs/SUBMISSION.md', () => {
     const order = [
       'Project name', 'Elevator pitch', 'About the project', 'Built with', 'Try it out', 'Image gallery', 'Demo video', 'Submitter',
       'Start date', 'Installation link', 'Testing instructions', 'App ID', 'Main technology requirement', 'Category',
-      'Why this track', 'Bonus prize', 'Bonus prize write-up', 'Forge experience', 'AI tools', 'Survey',
+      'Why this track', 'Bonus prize', 'Bonus prize write-up', 'Forge experience', 'AI tools', 'Survey', 'Eligibility checkboxes',
     ];
     const found = [...text.matchAll(/^## (.+)$/gm)].map((m) => m[1]!.trim());
     expect(found).toEqual(order);
@@ -72,6 +72,22 @@ describe('docs/SUBMISSION.md', () => {
     const last = field('Bonus prize write-up').split(/\n\s*\n/).at(-1)!.replace(/\s+/g, ' ');
     expect(last).toMatch(/^Checked on the production app on 18 December 2026: /);
     expect(last).toContain('Rovo Search listed *Plot set Goldleaf Farmers Group* 18 minutes later');
+  });
+
+  it('ticks the three eligibility boxes and the terms box with the form wording (JG3, PRD §9)', () => {
+    const boxes = field('Eligibility checkboxes').split('\n').filter((l) => l.startsWith('- ['));
+    expect(boxes).toHaveLength(4);
+    for (const b of boxes) expect(b.startsWith('- [x] '), b).toBe(true);
+    const say = boxes.map((b) => b.slice(6));
+    expect(say[0]).toMatch(/^I, and, if applicable, all of my teammates, are at least the age of majority where I reside/);
+    expect(say[1]).toMatch(/are from an eligible jurisdiction to compete\.$/);
+    expect(say[2]).toMatch(/are not employees, representatives nor agents of the Promotion Entities of this hackathon/);
+    expect(say[3]).toMatch(/have read and agree to be bound by the Official Rules and the Devpost Terms of Service\.$/);
+  });
+
+  it('sends every field to the form sheet: scripts/hantar-teks.py lists the same headings in the same order (JG3)', () => {
+    const sheet = [...read('scripts/hantar-teks.py').matchAll(/"bahagian": "## ([^"]+)"/g)].map((m) => m[1]);
+    expect(sheet).toEqual([...text.matchAll(/^## (.+)$/gm)].map((m) => m[1]!.trim()));
   });
 
   it('carries none of the forbidden words or placeholders', () => {
