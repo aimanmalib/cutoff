@@ -126,10 +126,10 @@ from the Teamwork Graph API.
 ### For judges: criteria and evidence
 
 - **Technological Implementation:** paste your own polygon on the Cutoff page, step 6 of https://cutoff.sasateguh.com/judges.
-- **Design:** gallery images 2 and 7: one decision first, then its reasons, in the light and dark Jira themes.
+- **Design:** gallery images 1 and 7: one decision first, then its reasons, in the light and dark Jira themes.
 - **Potential Impact:** the same engine on real mapped plantation outlines:
   https://github.com/aimanmalib/cutoff/blob/main/docs/REAL-DATA.md
-- **Innovation/Idea:** gallery image 1: the 2020 forest map drawn under the plot, inside the Jira work item.
+- **Innovation/Idea:** gallery image 2: the 2020 forest map drawn under the plot, inside the Jira work item.
 - **Presentation:** the demo video, and one slide per criterion at https://cutoff.sasateguh.com/deck.
 
 ## Built with
@@ -144,14 +144,16 @@ atlassian-forge, jira, rovo, teamwork-graph, custom-ui, typescript, react, geojs
 
 ## Image gallery
 
-1. The Cutoff page in Jira after a pasted plot file: 30 % of the plot was forest on 31 December 2020, drawn over the forest pixels.
-2. The Cutoff panel on a palm oil shipment: Blocked, because a point declares 6 ha and another outline crosses itself.
-3. The panel on the cocoa shipment that needs review, with the forest plot first and a named reviewer.
-4. Create follow-up tasks: the sub-tasks are listed before anything is created.
-5. Export: one clean GeoJSON file per country of production and an evidence summary.
-6. The Rovo agent answering which shipments are blocked and why.
-7. The same result in the dark theme.
-8. The slides, one per judging criterion.
+Each line: the file to upload, then its caption. The files are cut from real Jira captures (`deck/potong.json` → `node scripts/potong-dek.mjs`).
+
+1. `docs/galeri/01-blocked.png` The Cutoff panel on a palm oil shipment: Blocked, because a point declares 6 ha and another outline crosses itself. Each reason says who acts and cites its source.
+2. `docs/galeri/02-forest-map.png` The Cutoff page after a pasted plot file: 30 % of the plot was forest on 31 December 2020, drawn over the forest pixels.
+3. `docs/galeri/03-needs-review.png` A cocoa shipment that needs review: the forest plot comes first, then the file problems, each with who acts.
+4. `docs/galeri/04-follow-up.png` Create follow-up tasks: the three sub-tasks are listed before anything is created.
+5. `docs/galeri/05-export.png` Export: one clean GeoJSON file per country of production, and an evidence summary to print or download.
+6. `docs/galeri/06-rovo.png` The Rovo agent answering which shipments are blocked and why.
+7. `docs/galeri/07-blocked-dark.png` The same blocked shipment in the dark theme.
+8. `docs/galeri/08-related-work.png` Related work from Teamwork Graph: the work items around the shipment that you can see.
 
 ## Demo video
 

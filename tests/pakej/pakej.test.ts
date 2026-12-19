@@ -87,6 +87,30 @@ describe('judge package records', () => {
     }
   }, 60_000);
 
+  it('the Devpost image gallery: one real 3:2 cut per caption, in caption order, the first a Blocked shipment (JG5)', () => {
+    const captured = json<{ shots: { file: string; decision?: string }[] }>('video/shots.json').shots;
+    const list = cuts('galeri');
+    const sub = read('docs/SUBMISSION.md').toString('utf8');
+    const gallery = sub.slice(sub.indexOf('## Image gallery\n'), sub.indexOf('\n## ', sub.indexOf('## Image gallery\n') + 1));
+    const lines = gallery.split('\n').filter((l) => /^\d+\. /.test(l));
+    // Every caption names its file, and the files are exactly the listed cuts, in the same order.
+    const named = lines.map((l) => l.match(/^\d+\. `docs\/galeri\/([\w-]+\.png)` \S/)?.[1]);
+    expect(named).toEqual(list.map((c) => c.ke));
+    expect(list.length).toBe(8);
+    // Image 1 is the consequence a buyer can count: a Blocked shipment.
+    expect(captured.find((s) => s.file === list[0]!.dari)?.decision).toBe('blocked');
+    for (const c of list) {
+      expect(captured.some((s) => s.file === c.dari), `${c.dari} is not a capture in video/shots.json`).toBe(true);
+      expect(c.w * 2, `${c.ke} is not 3:2`).toBe(c.h * 3);
+      const file = read(`docs/galeri/${c.ke}`);
+      // Devpost help (know-your-submission-steps): JPG, PNG or GIF, 5 MB max, 3:2 for best results.
+      expect(file.length, c.ke).toBeLessThanOrEqual(5 * 1024 * 1024);
+      const kept = decode(file);
+      expect([kept.width, kept.height], c.ke).toEqual([c.w, c.h]);
+      expect(Buffer.from(kept.data.buffer).equals(Buffer.from(cutOne(c).data.buffer)), `${c.ke} is stale`).toBe(true);
+    }
+  }, 60_000);
+
   it('a cut outside the capture is refused instead of padded', () => {
     const png = { width: 4, height: 3, data: new Uint8Array(4 * 3 * 4), depth: 8, channels: 4 };
     expect(() => crop(png, { x: 2, y: 0, w: 3, h: 1 })).toThrow(/outside/);
