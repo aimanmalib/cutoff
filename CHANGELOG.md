@@ -5,6 +5,10 @@ Forge production versions judges install; the site versions are the images behin
 
 ## [Unreleased]
 
+- Cutoff's forest screening checked against a second, independently made map (ESA WorldCover 2020) on the 740 OpenStreetMap
+  plantation outlines, with the method and threshold committed before the run: the second map sees tree cover on 41 of the 42
+  outlines Cutoff flags as forest (`docs/INDEPENDENT-CHECK.md`). Demo site v0.2.19 (19 December) serves the page from the
+  judges' guide.
 - *Related work* no longer shows Teamwork Graph's raw «An operation is not implemented» error. On 19 December the graph
   answered every read on our production site that way; the section now says the read is not offered on the site yet and
   never calls the shipment empty. Real errors still say the graph did not answer. Deployed 19 December: production app on

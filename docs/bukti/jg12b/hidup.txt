@@ -1,0 +1,12 @@
+JG12b run (node scripts/real-data/banding-bebas.mjs, host, 19 Dec 2026):
+compared 740 / 740 · both 41 · Cutoff only 1 · WorldCover only 692 · neither 6 · agree 6.4 % · Cutoff flags seen 97.6 %
+cost 41 tiles · 1959 requests · 39485500 B · 326 s
+
+Demo site v0.2.19 deploy (site/deploy/deploy.sh):
+LULUS https://cutoff.sasateguh.com/  (og:image 67 KB)
+> v0.2.19 is live at https://cutoff.sasateguh.com
+meta-awam https://cutoff.sasateguh.com/ rc 0
+
+Live check 2026-12-19T12:19:06Z with a preview cookie (token not recorded):
+/judges: contains «How far to trust the forest map» and href="/judges/independent-check"
+/judges/independent-check: HTTP 200, contains «WorldCover sees tree cover on 41»
