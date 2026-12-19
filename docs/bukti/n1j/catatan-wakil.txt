@@ -1,0 +1,20 @@
+Cutoff N1j — bukti Related work CUT-3 (PRODUCTION one-atlas-asus), butir k-e072ca32
+Oleh: sesi:tangan-2026-codegeist-2026-202612190518 (wakil:tangkap-skrin)
+Masa UTC: CUT-3 dibuka 2026-12-19T05:49:30Z; panel Cutoff menunjukkan keputusan + Related work 12.5 s kemudian (±05:50Z); tangkapan ±05:51Z
+Halaman: https://one-atlas-asus.atlassian.net/browse/CUT-3 (paparan 1920x1080; akaun pelayar tidak disalin)
+URL iframe persekitaran (tanpa token konteks): https://6dtlhq-2e9bco1d99-9gjz6y7vc--n9ffis-y7timoq60-q6dh9336r.cdn.prod.atlassian-dev.net/53d66154-57cb-447f-8878-432a2ab10fe3/4657e942-e56c-445a-b16d-dae0a27c9c6a/4b071252-1c7d-4ebe-aa79-3fef1ccd7678/panel/
+  appId 53d66154-57cb-447f-8878-432a2ab10fe3 · envId 4657e942-e56c-445a-b16d-dae0a27c9c6a (= PRODUCTION, panduan laman one-atlas-asus)
+Keputusan panel: Shipment decision: Needs review.
+
+Teks bahagian Related work (tepat, innerText iframe):
+Related work
+Refresh
+
+Teamwork Graph does not offer this read on this site yet (Sub-tasks, Linked, blocking and parent work). The sub-tasks and links on the work item itself are not affected.
+
+Baris di atasnya dalam panel: «Already sub-tasks of CUT-3: CUT-8, CUT-6, CUT-7»
+
+Lulus: TIADA baris «Teamwork Graph did not answer: An operation is not implemented…» (innerText iframe penuh diperiksa: "Teamwork Graph did not answer" = False).
+Yang dipapar = varian dijangka «Teamwork Graph does not offer this read on this site yet (…)».
+Tiada Remove/Load sample, tiada klik dalam panel (Refresh tidak ditekan).
+Tangkapan: cut-3-related-work.png (1920x1080, panel Cutoff dari peta hutan 2020 hingga Export/History, Related work di tengah)
