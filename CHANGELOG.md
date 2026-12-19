@@ -5,6 +5,10 @@ Forge production versions judges install; the site versions are the images behin
 
 ## [Unreleased]
 
+- *Related work* no longer shows Teamwork Graph's raw «An operation is not implemented» error. On 19 December the graph
+  answered every read on our production site that way; the section now says the read is not offered on the site yet and
+  never calls the shipment empty. Real errors still say the graph did not answer. Deployed 19 December: production app on
+  both Jira sites (commit 7e0cbf2) and demo site v0.2.18 (judges' guide).
 - Demo site v0.2.17 (19 December): each of the three answers on the home page shows its real Cutoff panel in Jira
   (CUT-4 Blocked, CUT-3 Needs review, CUT-1 Evidence complete); the demo video shows its poster and one play button, and
   the YouTube player loads only after the press.
