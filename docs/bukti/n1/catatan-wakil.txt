@@ -1,0 +1,29 @@
+Butir k-84285097 — Cutoff N1h: bukti Related work CUT-3 (PRODUCTION, selepas pembaikan N1)
+Sesi: sesi:tangan-2026-codegeist-2026-202612182228 · laman one-atlas-asus.atlassian.net · semua masa UTC
+
+Persekitaran: iframe panel Cutoff = …atlassian-dev.net/53d66154-57cb-447f-8878-432a2ab10fe3/4657e942-e56c-445a-b16d-dae0a27c9c6a (= PRODUCTION; DEV ialah fc884711-…).
+
+(1) /browse/CUT-3 dibuka 2026-12-18T22:31:19Z (tiada apa ditekan). Teks panel dibaca 2026-12-18T22:32:05Z (±45 s selepas buka; tiada sebarang klik sebelum itu).
+Bahagian «Related work» seperti dipapar:
+  Related work
+  Refresh
+  From Teamwork Graph: work items around CUT-3 that you can see.
+  Sub-tasks
+  CUT-6  Fix G3 Six decimal digits in the plot file  To Do
+  CUT-7  Fix G10 No overlap with other suppliers in the plot file  To Do
+  CUT-8  Review forest evidence for plots that were forest in 2020  To Do
+Baris kuning «Teamwork Graph could not read everything for: …» = TIADA (bandingkan J2j 18 Dis 13:57Z: baris itu ada «… for: Linked, blocking and parent work. Select Refresh to ask again.»).
+«Teamwork Graph did not answer …» = TIADA. Refresh TIDAK ditekan.
+
+(2) Butang «Create follow-up tasks» TIDAK dipapar. Di tempatnya panel memapar: «Already sub-tasks of CUT-3: CUT-8, CUT-6, CUT-7». Tiada apa ditekan.
+Butang dalam panel (dibaca DOM): Record evidence | Show on map ×7 | Refresh | Unlink ×2 | Link plot set | Export.
+
+Konteks panel (teks dipapar): keputusan «Needs review» — «SCU-007: 100 % of this plot was forest on 31 Dec 2020 and nobody has reviewed evidence for it yet.»
+«13 plots checked, 0 with reviewed forest evidence». Plot sets dipaut: Kestrel Cocoa Partners (sample) 6 plots; Sunfield Cocoa Union (sample) 7 plots.
+
+(3) Tangkapan (zum 75 %: override 2560×1440 dpr 0.75 → PNG 1920×1080; foto profil kanan atas disorok):
+  cut-3.png  (22:33:06Z) — tajuk «Cutoff» + keputusan + Reasons hingga KCP-005
+  cut-3b.png (22:32:48Z) — KCP-005 (hujung) … KCP-006, Plot on the 2020 forest map, Already sub-tasks, Related work, Plot sets, Export, History
+  Kedua-dua bertindih (KCP-005) = seluruh iframe panel (2522 px CSS) diliputi.
+
+TIDAK disentuh: Load sample / Remove sample, status work item, Refresh, Unlink, Link plot set, Export. Tiada ralat.
