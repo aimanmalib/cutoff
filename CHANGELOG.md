@@ -5,6 +5,9 @@ Forge production versions judges install; the site versions are the images behin
 
 ## [Unreleased]
 
+- Demo site v0.2.17 (19 December): each of the three answers on the home page shows its real Cutoff panel in Jira
+  (CUT-4 Blocked, CUT-3 Needs review, CUT-1 Evidence complete); the demo video shows its poster and one play button, and
+  the YouTube player loads only after the press.
 - Deck slide 2 (Potential Impact) carries the OpenStreetMap measurement in one line, from `data/real-data/ringkasan.json`;
   demo site v0.2.15 serves the new deck (18 December).
 - The same engine and forest screening run on 740 plantation outlines mapped on OpenStreetMap in Malaysia, Indonesia and
