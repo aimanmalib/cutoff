@@ -1,0 +1,18 @@
+# N5b — 2026-12-19T03:25:00Z
+$ node scripts/semak-rakaman.mjs ~/hackathon/entri/2026-codegeist-2026/bukti/cutoff-rakaman
+all 3 clips ok
+
+# cut clips (ffprobe)
+video/assets/r1-load-sample.mp4 10.000000 s cb83a1d063cfbd21
+video/assets/r2-review-panel.mp4 9.800000 s c4b0db332487aa61
+video/assets/r3-held.mp4 14.000000 s b44e2a75e684195a
+
+# render: bash video/render.sh (berat kolam makmal1 kerja 20261219t031107-28d7, then pakej video akhir/ukur on host)
+  V3 tempoh audio = video ± 0.5 s: LULUS
+  V4 -16.5 LUFS (sasaran -16.5 ± 0.5): LULUS
+  V5 puncak -3.3 dBTP (≤ -1.5): LULUS
+  V3 tempoh audio = video ± 0.5 s: LULUS
+  V4 -16.5 LUFS (sasaran -16.5 ± 0.5): LULUS
+  V5 puncak -3.3 dBTP (≤ -1.5): LULUS
+video/demo.mp4 sha256 cc518697ef31e004ee04c22dce52689cc8933a75c3b668e44a202e4b13c477e3 24421635 bytes 173.0 s 1920 x 1080 -16.5 LUFS -3.3 dBTP
+film-bingkai.png = frames at 42.5 45 49.5 51.8 67.5 69 72 76.5 77.2 96 101 104.5 s of video/demo.mp4
