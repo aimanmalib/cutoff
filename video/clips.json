@@ -1,0 +1,51 @@
+{
+  "_note": "Live screen recordings that replace three still scenes of the judge video (PELAN N5, PASTE §8.1). scripts/semak-rakaman.mjs writes video/CLIPS.md from this file and checks a delivered folder. Voice and captions stay as they are; each clip is cut to the seconds of its scene.",
+  "site": "one-atlas-asus.atlassian.net",
+  "size": { "width": 1920, "height": 1080 },
+  "fps": { "min": 24, "max": 60 },
+  "total": { "min": 20, "max": 45 },
+  "clips": [
+    {
+      "file": "r1-load-sample.mp4",
+      "scene": "decisions",
+      "replaces": "03-sample-loaded.png",
+      "seconds": { "min": 8, "max": 15 },
+      "zoom": 125,
+      "open": "Apps → Cutoff. If the strip offers «Remove sample» instead of «Load sample», remove the sample first (confirm, wait until it is gone), then reload the page",
+      "steps": [
+        "Start recording with the mouse pointer visible, resting near the strip.",
+        "Select «Load sample» and keep recording while it works. Do not scroll until the five work items are listed.",
+        "Stop two seconds after the list with the three decisions is complete."
+      ],
+      "visible": [{ "key": "sample.load" }, { "key": "sample.loaded", "with": { "project": "CUT" } }, { "key": "panel.outcome.complete" }, { "key": "panel.outcome.review" }, { "key": "panel.outcome.blocked" }]
+    },
+    {
+      "file": "r2-review-panel.mp4",
+      "scene": "review",
+      "replaces": "06-review-forest.png",
+      "seconds": { "min": 8, "max": 16 },
+      "zoom": 150,
+      "open": "The CUT board or the issue list, with CUT-3 in view",
+      "steps": [
+        "Start recording, then open CUT-3 with the pointer.",
+        "Open the Cutoff panel if it is not open yet («View app actions» → Cutoff) and wait for the decision.",
+        "Scroll slowly to the map of plot SCU-007 and hold still for two seconds once the forest share shows."
+      ],
+      "visible": [{ "key": "panel.outcome.review" }, { "key": "panel.map.heading" }, { "text": "SCU-007" }, { "key": "page.headline", "with": { "share": "100" } }]
+    },
+    {
+      "file": "r3-held.mp4",
+      "scene": "held",
+      "replaces": "10-held.png",
+      "seconds": { "min": 6, "max": 14 },
+      "zoom": 125,
+      "open": "/browse/CUT-4",
+      "steps": [
+        "Put the rule on the transition first: `node scripts/ukur-peraturan.mjs one-atlas-asus.atlassian.net CUT --hold=cutoff-not-blocked` (exit 0).",
+        "Start recording. Change the status of CUT-4 to Done (through In Progress if Done is not offered) with the pointer; keep recording until Jira's refusal has been on screen for two seconds. CUT-4 must not be Done.",
+        "Take the rule off straight after: the same command with `--release` (exit 0). Never leave it on."
+      ],
+      "visible": [{ "key": "workflow.held", "with": { "verdict": "Blocked" } }, { "text": "RPS-003" }]
+    }
+  ]
+}
