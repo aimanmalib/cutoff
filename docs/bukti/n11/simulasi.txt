@@ -1,0 +1,12 @@
+public-gate dry run · 2026-12-19 11:37 UTC · HEAD 097f7a2 · clone removed after the run
+internal notes tracked (CLAUDE.md/NEXT.md): none
+PASS asal                   origin aimanmalib/cutoff (on the clone)
+PASS keterlihatan           PRIVATE
+PASS gilap_fasa             lulus
+PASS gilap_readme           lulus
+PASS about                  lulus
+PASS laman                  https://cutoff.sasateguh.com
+PASS topik                  atlassian, checks, commodity, eudr, files, forge, geolocation, jira, plot, shipments
+PASS gitleaks               lulus
+PASS legasi (real folder)   legasi semak hk-2026-codegeist-2026: LULUS — status `dilepaskan` (tidak disekat)
+RESULT: all checks pass; visibility stays PRIVATE until hantar.awam opens it
