@@ -1,0 +1,5 @@
+way 1359980347 (MY · rubber) → https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map/ESA_WorldCover_10m_2020_v100_N00E108_Map.tif
+JRC 2020 forest share 99.2 % (forest) · WorldCover 2020 tree cover 100.0 % (682 / 682 px)
+open 7 req 2208 B 1960 ms · read 3 req 61265 B 800 ms · second outline in the tile (way 823586866) 3 req 16045 B 586 ms
+sample 740 outlines over 41 tiles (0 on a tile edge)
+wrote docs/bukti/jg12a/satu.json

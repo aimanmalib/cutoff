@@ -78,12 +78,20 @@ export interface RunResult {
   ms: string;
 }
 
-export async function run(root: string, opts: { fetchMissing: boolean; check: boolean; log: (m: string) => void }): Promise<RunResult> {
+export interface Drawn {
+  pulled: Record<string, string>;
+  excluded: Record<Excluded, number>;
+  outlines: Outline[];
+  drawn: Outline[];
+}
+
+/** Every country's outlines (cache, or one Overpass request each with fetchMissing) and the seeded sample. */
+export async function drawOutlines(fetchMissing: boolean, log: (m: string) => void): Promise<Drawn> {
   const pulled: Record<string, string> = {};
   const excluded: Record<Excluded, number> = { notClosed: 0, noGeometry: 0, noCommodity: 0, mixedCommodity: 0 };
   const outlines: Outline[] = [];
   for (const { iso } of config.countries) {
-    const answer = await country(iso, opts.fetchMissing, opts.log);
+    const answer = await country(iso, fetchMissing, log);
     pulled[iso] = answer.osm3s?.timestamp_osm_base ?? 'unknown';
     for (const way of answer.elements) {
       const o = outlineOf(config, iso, way);
@@ -91,7 +99,28 @@ export async function run(root: string, opts: { fetchMissing: boolean; check: bo
       else outlines.push(o);
     }
   }
-  const drawn = sample(outlines, config);
+  return { pulled, excluded, outlines, drawn: sample(outlines, config) };
+}
+
+/** The JRC screening the app runs, on one outline (file cache first; a miss asks the map). */
+export async function screenOutline(o: Outline, cache: ScreeningCache = fileCache()): Promise<ScreeningResult | null> {
+  const parsed = parseGeoJson(geoJsonOf(o));
+  const plot = parsed.ok ? parsed.plots[0] : undefined;
+  if (!plot) return null;
+  const r = await screenPlot(plot, {
+    rules: parseScreeningRules(rules.screening),
+    point: { defaultHa: rules.geometry.point.defaultHa, areaProperty: rules.geometry.point.areaProperty },
+    metresPerDegree: rules.geometry.metresPerDegree,
+    notice: sources.screening.notice,
+    fetch: fetch as unknown as FetchLike,
+    cache,
+  });
+  if (r && !r.cached) await sleep(config.screening.pauseMs);
+  return r;
+}
+
+export async function run(root: string, opts: { fetchMissing: boolean; check: boolean; log: (m: string) => void }): Promise<RunResult> {
+  const { pulled, excluded, outlines, drawn } = await drawOutlines(opts.fetchMissing, opts.log);
   const frame: Record<string, FrameCount> = {};
   for (const o of outlines) (frame[cellOf(o)] ??= { matched: 0, sampled: 0 }).matched++;
   for (const o of drawn) frame[cellOf(o)]!.sampled++;
@@ -99,24 +128,11 @@ export async function run(root: string, opts: { fetchMissing: boolean; check: bo
 
   const engine = defaultEngine();
   const decision = decisionRules(rules.decision, rules.screening.evidenceSharePct);
-  const screening = parseScreeningRules(rules.screening);
   const cache = fileCache();
   const rows: PlotRow[] = [];
   for (const [i, o] of drawn.entries()) {
     const report = checkOutline(engine, o, config);
-    const parsed = parseGeoJson(geoJsonOf(o));
-    const plot = parsed.ok ? parsed.plots[0] : undefined;
-    const r = plot
-      ? await screenPlot(plot, {
-          rules: screening,
-          point: { defaultHa: rules.geometry.point.defaultHa, areaProperty: rules.geometry.point.areaProperty },
-          metresPerDegree: rules.geometry.metresPerDegree,
-          notice: sources.screening.notice,
-          fetch: fetch as unknown as FetchLike,
-          cache,
-        })
-      : null;
-    if (r && !r.cached) await sleep(config.screening.pauseMs);
+    const r = await screenOutline(o, cache);
     rows.push(rowOf(o, report, r ? { status: r.status, signal: r.signal, forestShare: r.forestShare } : null, decision));
     if ((i + 1) % 50 === 0) opts.log(`checked + screened ${i + 1} / ${drawn.length}`);
   }

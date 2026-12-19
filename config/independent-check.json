@@ -1,0 +1,14 @@
+{
+  "_note": "PELAN JG12: a second, independent tree-cover read on the 740 OpenStreetMap outlines of N4 (scripts/real-data/banding-satu.mjs now; the full comparison in JG12b). Source = ESA WorldCover 10 m 2020 v100, cloud-optimised GeoTIFF tiles of tileDeg degrees on a public bucket, read by HTTP range requests (no account). A pixel counts as tree cover when its class equals treeClass. attribution + citation are the wording the ESA data-access page asks for (read 19 Dec 2026). Analysis script only: the Forge app never calls this source. Edit here, not in code.",
+  "worldcover": {
+    "baseUrl": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map/",
+    "fileTemplate": "ESA_WorldCover_10m_2020_v100_{tile}_Map.tif",
+    "tileDeg": 3,
+    "treeClass": 10,
+    "timeoutMs": 60000,
+    "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+    "attribution": "© ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium",
+    "citation": "Zanaga, D., Van De Kerchove, R., De Keersmaecker, W., Souverijns, N., Brockmann, C., Quast, R., Wevers, J., Grosu, A., Paccini, A., Vergnaud, S., Cartus, O., Santoro, M., Fritz, S., Georgieva, I., Lesiv, M., Carter, S., Herold, M., Li, Linlin, Tsendbazar, N.E., Ramoino, F., Arino, O., 2021. ESA WorldCover 10 m 2020 v100. https://doi.org/10.5281/zenodo.5571936",
+    "source": "https://esa-worldcover.org/en/data-access"
+  }
+}

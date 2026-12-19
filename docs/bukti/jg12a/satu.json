@@ -1,0 +1,108 @@
+{
+  "at": "2026-12-19T11:48:28.517Z",
+  "source": {
+    "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+    "attribution": "© ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium",
+    "citation": "Zanaga, D., Van De Kerchove, R., De Keersmaecker, W., Souverijns, N., Brockmann, C., Quast, R., Wevers, J., Grosu, A., Paccini, A., Vergnaud, S., Cartus, O., Santoro, M., Fritz, S., Georgieva, I., Lesiv, M., Carter, S., Herold, M., Li, Linlin, Tsendbazar, N.E., Ramoino, F., Arino, O., 2021. ESA WorldCover 10 m 2020 v100. https://doi.org/10.5281/zenodo.5571936",
+    "page": "https://esa-worldcover.org/en/data-access"
+  },
+  "outline": {
+    "wayId": 1359980347,
+    "country": "MY",
+    "commodity": "rubber"
+  },
+  "tile": "N00E108",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map/ESA_WorldCover_10m_2020_v100_N00E108_Map.tif",
+  "jrc": {
+    "signal": "forest",
+    "forestShare": 0.9916247906197655
+  },
+  "worldcover": {
+    "pixelsInside": 682,
+    "treePixels": 682,
+    "treeShare": 1,
+    "centrePixel": false,
+    "window": [
+      29705,
+      18185,
+      29746,
+      18226
+    ]
+  },
+  "grid": {
+    "origin": [
+      108,
+      3
+    ],
+    "resolution": [
+      0.00008333333333333333,
+      -0.00008333333333333333
+    ],
+    "width": 36000,
+    "height": 36000
+  },
+  "open": {
+    "bytes": 2208,
+    "requests": 7,
+    "ms": 1960
+  },
+  "read": {
+    "bytes": 61265,
+    "requests": 3,
+    "ms": 800
+  },
+  "second": {
+    "wayId": 823586866,
+    "bytes": 16045,
+    "requests": 3,
+    "ms": 586
+  },
+  "sample": {
+    "outlines": 740,
+    "tiles": 41,
+    "onTileEdge": 0,
+    "perTile": {
+      "N00E096": 4,
+      "N00E099": 10,
+      "N00E102": 39,
+      "N00E108": 33,
+      "N00E111": 21,
+      "N00E114": 3,
+      "N00E117": 1,
+      "N03E096": 14,
+      "N03E099": 134,
+      "N03E102": 23,
+      "N03E111": 2,
+      "N03E114": 3,
+      "N03E117": 21,
+      "N03W006": 244,
+      "N03W009": 15,
+      "N06E099": 14,
+      "N06E114": 1,
+      "N06W006": 5,
+      "S03E102": 7,
+      "S03E105": 8,
+      "S03E108": 15,
+      "S03E111": 33,
+      "S03E114": 5,
+      "S03E120": 13,
+      "S03E123": 1,
+      "S03E129": 1,
+      "S03E132": 1,
+      "S06E102": 15,
+      "S06E105": 5,
+      "S06E114": 4,
+      "S06E117": 1,
+      "S06E120": 1,
+      "S06E138": 1,
+      "S09E105": 5,
+      "S09E108": 2,
+      "S09E111": 1,
+      "S09E114": 5,
+      "S09E117": 1,
+      "S09E120": 8,
+      "S09E138": 4,
+      "S12E120": 16
+    }
+  }
+}
