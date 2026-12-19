@@ -7,17 +7,21 @@ import { join } from 'node:path';
 import { decode } from 'fast-png';
 import { describe, expect, it } from 'vitest';
 import { draftsIn, type ShotList } from '../../scripts/semak-syot.mjs';
+import { cutLength, type ClipList } from '../../scripts/semak-rakaman.mjs';
 
 const read = (p: string) => readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8');
 const list = JSON.parse(read('video/shots.json')) as ShotList;
 const film = JSON.parse(read('video/filem.json')) as { tempoh: number; suara: { id: string; mula: number }[] };
 const script = JSON.parse(read('video/skrip.json')) as { baris: { id: string; sari: string; baca?: string }[] };
 const tmpl = read('video/index.tmpl');
+const clips = (JSON.parse(read('video/clips.json')) as ClipList).clips;
+// What the film shows: every capture of the shot list, except those a live clip replaces (PELAN N5b), plus those clips.
+const shownFiles = [...list.shots.map((s) => s.file).filter((f) => !clips.some((c) => c.replaces === f)), ...clips.map((c) => c.file)].sort();
 const block = <T>(id: string) => JSON.parse(new RegExp(`id="${id}">([^<]+)<`).exec(tmpl)![1]!) as T;
 
 let start = 0;
 const scenes = list.scenes.map((s) => ({ ...s, start: (start += s.seconds) - s.seconds }));
-const sceneOf = (file: string) => scenes.find((s) => s.id === list.shots.find((x) => x.file === file)?.scene)!;
+const sceneOf = (file: string) => scenes.find((s) => s.id === (list.shots.find((x) => x.file === file) ?? clips.find((x) => x.file === file))?.scene)!;
 
 describe('the film', () => {
   it('has the scenes of the shot list, at the same seconds', () => {
@@ -36,11 +40,11 @@ describe('the film', () => {
   });
 
   it('shows every capture in its scene, with camera moves and clicks inside that scene', () => {
-    const shown = [...tmpl.matchAll(/data-shot="([\w.-]+)"><img src="assets\/([\w.-]+)"/g)];
-    expect(shown.map((m) => m[1]).sort()).toEqual(list.shots.map((s) => s.file).sort());
+    const shown = [...tmpl.matchAll(/data-shot="([\w.-]+)"><(?:img|video id="[\w-]+" class="clip") src="assets\/([\w.-]+)"/g)];
+    expect(shown.map((m) => m[1]).sort()).toEqual(shownFiles);
     for (const m of shown) expect(m[2]).toBe(m[1]);
     const camera = block<Record<string, { at: number; x: number; y: number; z: number }[]>>('camera');
-    expect(Object.keys(camera).sort()).toEqual(list.shots.map((s) => s.file).sort());
+    expect(Object.keys(camera).sort()).toEqual(shownFiles);
     const moves = [...Object.entries(camera), ...Object.entries(block<Record<string, { at: number }>>('clicks')).map(([f, c]) => [f, [c]] as const)];
     for (const [file, keys] of moves) {
       const { start: from, seconds } = sceneOf(file);
@@ -84,6 +88,23 @@ describe('the film', () => {
       expect(blue, `${file}: the click lands on the button`).toBeGreaterThan(49 / 2);
     }
   }, 60_000); // reads the capture PNGs: 5.9 s on the shared host at load 22 (17 Dec), so 5 s timed out
+
+  it('plays each live clip, silent, for exactly the seconds the still it replaces was on screen', () => {
+    const camera = block<Record<string, { at: number }[]>>('camera');
+    for (const c of clips) {
+      const cut = c.cut!;
+      const tag = new RegExp(`<video id="[\\w-]+" class="clip" src="assets/${c.file.replace('.', '\\.')}" data-start="([\\d.]+)" data-duration="([\\d.]+)" data-track-index="\\d+" muted playsinline>`).exec(tmpl);
+      expect(tag, c.file).not.toBeNull();
+      expect(Number(tag![1]), c.file).toBe(cut.at);
+      expect(Number(tag![2]), c.file).toBe(cutLength({ ...c, cut }));
+      expect(camera[c.file]![0]!.at, `${c.file} starts with its scene`).toBe(sceneOf(c.file).start);
+      expect(camera[c.replaces], `${c.replaces} is no longer in the film`).toBeUndefined();
+      // the still came off when the next capture of the scene came up, or at the end of the scene
+      const later = Object.entries(camera).filter(([f, k]) => f !== c.file && sceneOf(f) === sceneOf(c.file) && k[0]!.at > cut.at).map(([, k]) => k[0]!.at);
+      expect(cut.at + cutLength({ ...c, cut }), c.file).toBeCloseTo(Math.min(sceneOf(c.file).start + sceneOf(c.file).seconds, ...later), 6);
+      for (const p of cut.parts) expect(p.to, c.file).toBeGreaterThan(p.from);
+    }
+  });
 
   it('never says the claim the product may not make, and says what Cutoff does not do', () => {
     const words = [...script.baris.flatMap((b) => [b.sari, b.baca ?? '']), tmpl, read('video/filem.json')].join(' ');

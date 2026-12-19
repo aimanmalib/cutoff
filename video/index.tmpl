@@ -20,7 +20,8 @@
       .tanda svg { width: 30px; height: 30px; }
       .bingkai { position: absolute; left: 240px; top: 144px; width: 1440px; height: 810px; border-radius: 14px; overflow: hidden; background: #fff; outline: 3px solid var(--dakwat); }
       .syot { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; transform-origin: 0 0; }
-      .syot img { display: block; width: 1440px; height: 810px; }
+      .syot img, .syot video { display: block; width: 1440px; height: 810px; }
+      .lapis { background: transparent; outline: 0; z-index: 10; }
       .tekan { position: absolute; width: 56px; height: 56px; margin: -28px 0 0 -28px; border: 5px solid var(--aksen); border-radius: 50%; opacity: 0; }
       /* frame 0: the date and the file that is already wrong */
       .buka-tarikh { position: absolute; left: 120px; top: 172px; font: 600 64px/1 var(--fon-mono); color: var(--aksen-teks, #b32100); }
@@ -70,7 +71,6 @@
       <div id="s-decisions" class="clip scene" data-start="42" data-duration="10" data-track-index="1" data-track-kind="graphics">
         <div class="kepala"><div class="h">Five shipments, one decision each</div></div>
         <div class="bingkai">
-          <div class="syot" data-shot="03-sample-loaded.png"><img src="assets/03-sample-loaded.png" alt="" /></div>
         </div>
       </div>
       <div id="s-blocked" class="clip scene" data-start="52" data-duration="15" data-track-index="1" data-track-kind="graphics">
@@ -84,7 +84,6 @@
       <div id="s-review" class="clip scene" data-start="67" data-duration="16" data-track-index="1" data-track-kind="graphics">
         <div class="kepala"><div class="h">Cocoa beans, 61 t</div><div class="tanda"><svg viewBox="0 0 30 30"><path d="M15 4L27 26H3z" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>Needs review</div></div>
         <div class="bingkai">
-          <div class="syot" data-shot="06-review-forest.png"><img src="assets/06-review-forest.png" alt="" /></div>
           <div class="syot" data-shot="07-review-reasons.png"><img src="assets/07-review-reasons.png" alt="" /></div>
         </div>
       </div>
@@ -97,7 +96,6 @@
       <div id="s-held" class="clip scene" data-start="95" data-duration="14" data-track-index="1" data-track-kind="graphics">
         <div class="kepala"><div class="h">Jira holds the blocked shipment</div></div>
         <div class="bingkai">
-          <div class="syot" data-shot="10-held.png"><img src="assets/10-held.png" alt="" /></div>
         </div>
       </div>
       <div id="s-rovo" class="clip scene" data-start="109" data-duration="16" data-track-index="1" data-track-kind="graphics">
@@ -131,25 +129,32 @@
         <div class="tutup-f">{{forge}}</div>
         <div class="halus">{{atribusi}}</div>
       </div>
+      <!-- Live clips (video/clips.json, PELAN N5b): a <video> may not sit inside a timed scene (hyperframes check), so they lie
+           here over the frame of their scene, outside the scenes; each shows only for its own seconds. -->
+      <div class="bingkai lapis">
+        <div class="syot" data-shot="r1-load-sample.mp4"><video id="v-r1" class="clip" src="assets/r1-load-sample.mp4" data-start="42" data-duration="10" data-track-index="2" muted playsinline></video></div>
+        <div class="syot" data-shot="r2-review-panel.mp4"><video id="v-r2" class="clip" src="assets/r2-review-panel.mp4" data-start="67" data-duration="9.8" data-track-index="2" muted playsinline></video></div>
+        <div class="syot" data-shot="r3-held.mp4"><video id="v-r3" class="clip" src="assets/r3-held.mp4" data-start="95" data-duration="14" data-track-index="2" muted playsinline></video></div>
+      </div>
       <div id="captions" data-track-kind="captions">
         <!--SARI-->
       </div>
       <!--SUARA-->
     </div>
-    <!-- Camera: for each capture, when it comes up (film seconds) and where it looks: x, y = the point of the picture to
+    <!-- Camera: for each capture or clip (video/clips.json, PELAN N5b), when it comes up (film seconds) and where it looks: x, y = the point of the picture to
          centre (0 to 1), z = zoom. Tuned on the captures from Jira (PELAN J3); 11 to 13 are still stand-ins, so they stay whole. -->
     <script type="application/json" id="camera">
       {
         "01-paste.png": [{ "at": 12, "x": 0.5, "y": 0.5, "z": 1 }, { "at": 14.2, "x": 0.27, "y": 0.45, "z": 2.1 }, { "at": 16.8, "x": 0.27, "y": 0.72, "z": 2.1 }, { "at": 18.6, "x": 0.27, "y": 0.9, "z": 2.1 }],
         "02-forest-map.png": [{ "at": 24, "x": 0.5, "y": 0.5, "z": 1 }, { "at": 27.5, "x": 0.56, "y": 0.66, "z": 1.6 }, { "at": 32.6, "x": 0.7, "y": 0.62, "z": 2.3 }, { "at": 36.8, "x": 0.7, "y": 0.74, "z": 2.3 }],
-        "03-sample-loaded.png": [{ "at": 42, "x": 0.5, "y": 0.5, "z": 1 }, { "at": 43.6, "x": 0.27, "y": 0.48, "z": 1.85 }, { "at": 45.6, "x": 0.3, "y": 0.55, "z": 2.2 }],
+        "r1-load-sample.mp4": [{ "at": 42, "x": 0.5, "y": 0.5, "z": 1 }, { "at": 43.2, "x": 0.27, "y": 0.45, "z": 1.9 }, { "at": 47.4, "x": 0.27, "y": 0.53, "z": 1.9 }],
         "04-blocked.png": [{ "at": 52, "x": 0.5, "y": 0.5, "z": 1 }, { "at": 53.8, "x": 0.32, "y": 0.42, "z": 1.6 }, { "at": 56, "x": 0.325, "y": 0.5, "z": 1.7 }, { "at": 58.4, "x": 0.325, "y": 0.66, "z": 1.7 }],
         "05-blocked-source.png": [{ "at": 60.2, "x": 0.32, "y": 0.48, "z": 1.6 }, { "at": 61.4, "x": 0.325, "y": 0.47, "z": 1.7 }],
         "16-blocked-dark.png": [{ "at": 62.4, "x": 0.32, "y": 0.42, "z": 1.6 }, { "at": 63.6, "x": 0.325, "y": 0.53, "z": 1.7 }],
-        "06-review-forest.png": [{ "at": 67, "x": 0.5, "y": 0.5, "z": 1 }, { "at": 69.4, "x": 0.33, "y": 0.4, "z": 1.6 }, { "at": 73.2, "x": 0.3, "y": 0.38, "z": 1.9 }],
+        "r2-review-panel.mp4": [{ "at": 67, "x": 0.5, "y": 0.5, "z": 1 }, { "at": 68.2, "x": 0.3, "y": 0.5, "z": 1.6 }, { "at": 69.6, "x": 0.3, "y": 0.4, "z": 1.6 }],
         "07-review-reasons.png": [{ "at": 76.8, "x": 0.32, "y": 0.8, "z": 1.6 }],
         "08-follow-up.png": [{ "at": 83, "x": 0.5, "y": 0.5, "z": 1 }, { "at": 84.8, "x": 0.32, "y": 0.45, "z": 1.7 }, { "at": 90.6, "x": 0.32, "y": 0.8, "z": 1.7 }],
-        "10-held.png": [{ "at": 95, "x": 0.5, "y": 0.5, "z": 1 }, { "at": 98.4, "x": 0.22, "y": 0.68, "z": 1.8 }],
+        "r3-held.mp4": [{ "at": 95, "x": 0.5, "y": 0.5, "z": 1 }, { "at": 96.4, "x": 0.68, "y": 0.3, "z": 1.6 }, { "at": 102.6, "x": 0.17, "y": 0.85, "z": 1.8 }],
         "11-rovo-blocked.png": [{ "at": 109, "x": 0.5, "y": 0.5, "z": 1 }, { "at": 110.2, "x": 0.5, "y": 0.4, "z": 1.75 }],
         "12-rovo-ready.png": [{ "at": 113.6, "x": 0.5, "y": 0.38, "z": 1.75 }, { "at": 115.3, "x": 0.495, "y": 0.36, "z": 1.95 }],
         "09-related-work.png": [{ "at": 125, "x": 0.5, "y": 0.5, "z": 1 }, { "at": 126.8, "x": 0.32, "y": 0.38, "z": 1.7 }, { "at": 128.4, "x": 0.285, "y": 0.4, "z": 2 }],

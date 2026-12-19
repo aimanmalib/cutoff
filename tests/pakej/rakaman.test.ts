@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { clipProblems, clipsDoc, problemsIn, type ClipList, type Probe } from '../../scripts/semak-rakaman.mjs';
+import { clipProblems, clipsDoc, cutArgs, cutEnd, cutLength, problemsIn, type ClipList, type Probe } from '../../scripts/semak-rakaman.mjs';
 
 const read = (f: string) => JSON.parse(readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8'));
 const list = read('video/clips.json') as ClipList;
@@ -13,7 +13,7 @@ const probe = (sec: number, over: Partial<NonNullable<Probe['streams']>[number]>
   streams: [{ codec_type: 'video', width: list.size.width, height: list.size.height, avg_frame_rate: '30/1', ...over }],
   format: { duration: String(sec) },
 });
-const fits = (c: ClipList['clips'][number]) => (c.seconds.min + c.seconds.max) / 2;
+const fits = (c: ClipList['clips'][number]) => (c.cut ? cutEnd({ ...c, cut: c.cut }) : (c.seconds.min + c.seconds.max) / 2);
 
 describe('clip list', () => {
   it('video/CLIPS.md is the document the list writes (run node scripts/semak-rakaman.mjs)', () => {
@@ -37,8 +37,40 @@ describe('clip list', () => {
   });
 });
 
+describe('cuts (N5b)', () => {
+  const cut = list.clips.map((c) => ({ ...c, cut: c.cut! }));
+  it('every clip has a cut whose length the film can hold', () => {
+    for (const c of cut) {
+      expect(c.cut.parts.length, c.file).toBeGreaterThan(0);
+      const scene = shots.scenes.find((s) => s.id === c.scene)!;
+      expect(cutLength(c), c.file).toBeLessThanOrEqual(scene.seconds);
+      for (const p of c.cut.parts) expect(p.hold ?? 0, c.file).toBeGreaterThanOrEqual(0);
+    }
+    const total = cut.reduce((n, c) => n + cutLength(c), 0);
+    expect(total).toBeGreaterThanOrEqual(list.total.min);
+    expect(total).toBeLessThanOrEqual(list.total.max);
+  });
+  it('a longer recording is fine when it reaches the end of the cut; a shorter one is named', () => {
+    const c = cut[1]!;
+    expect(clipProblems(c.file, probe(cutEnd(c) + 3), c, list)).toEqual([]);
+    expect(clipProblems(c.file, probe(cutEnd(c) - 1), c, list)).toEqual([`${c.file} lasts ${cutEnd(c) - 1} s, the cut reads up to ${cutEnd(c)} s`]);
+  });
+  it('ffmpeg trims each part, holds its last frame, joins them silent at the film size', () => {
+    const c = { ...cut[0]!, cut: { at: 0, parts: [{ from: 1, to: 3, hold: 0.5 }, { from: 7, to: 8 }] } };
+    const args = cutArgs('in.mp4', 'out.mp4', c, list);
+    const graph = args[args.indexOf('-filter_complex') + 1]!;
+    expect(graph).toBe(
+      '[0:v]trim=start=1:end=3,setpts=PTS-STARTPTS,fps=30,tpad=stop_mode=clone:stop_duration=0.5[p0];' +
+        '[0:v]trim=start=7:end=8,setpts=PTS-STARTPTS,fps=30,tpad=stop_mode=clone:stop_duration=0[p1];' +
+        `[p0][p1]concat=n=2:v=1:a=0,scale=${list.size.width}:${list.size.height},format=yuv420p[v]`,
+    );
+    expect(args).toContain('-an');
+    expect(args.slice(-3)).toEqual(['-t', '3.5', 'out.mp4']);
+  });
+});
+
 describe('one clip', () => {
-  const c = list.clips[0]!;
+  const c = { ...list.clips[0]!, cut: undefined };
   it('a clip of the right size, rate and length has no problems', () => {
     expect(clipProblems(c.file, probe(fits(c)), c, list)).toEqual([]);
   });
@@ -78,8 +110,9 @@ describe('delivered clips', () => {
 
   it('clips that each fit but together are too short are one problem', () => {
     deliver(lines);
+    const uncut = { ...list, clips: list.clips.map((c) => ({ ...c, cut: undefined })) };
     const short = (path: string) => probe(list.clips.find((c) => path.endsWith(c.file))!.seconds.min);
     const min = list.clips.reduce((n, c) => n + c.seconds.min, 0);
-    expect(problemsIn(folder, list, short)).toEqual(min < list.total.min ? [`the clips last ${min} s together, not ${list.total.min}–${list.total.max} s`] : []);
+    expect(problemsIn(folder, uncut, short)).toEqual(min < list.total.min ? [`the clips last ${min} s together, not ${list.total.min}–${list.total.max} s`] : []);
   });
 });

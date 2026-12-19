@@ -1,10 +1,10 @@
 {
  "enjin": "pakej-juri",
- "versi": "ba6a00c5dc6a",
- "masa": "2026-12-17T12:45:01Z",
+ "versi": "15e597a0ee08",
+ "masa": "2026-12-19T03:22:22Z",
  "mp4": "video/demo.mp4",
- "sha256_mp4": "b8f4021a7a5c36c74844bbba89c4f8ebe0c566fcfd9fda208d5d0e29c6521c74",
- "bait_mp4": 23475002,
+ "sha256_mp4": "cc518697ef31e004ee04c22dce52689cc8933a75c3b668e44a202e4b13c477e3",
+ "bait_mp4": 24421635,
  "ukur": {
   "fail": "video/demo.mp4",
   "tempoh_video": 173.0,
