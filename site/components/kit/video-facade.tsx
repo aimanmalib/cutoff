@@ -32,13 +32,14 @@ export function VideoFacade({
           data-video-facade
         >
           <img src={poster.src} width={poster.width} height={poster.height} alt={poster.alt} loading="lazy" className="absolute inset-0 size-full object-cover" />
-          <span className="absolute bottom-4 left-4 flex items-center gap-3 rounded-full bg-primary py-2 pr-5 pl-2 font-semibold text-primary-foreground shadow-frame transition-transform group-hover:scale-105 group-focus-visible:ring-4 group-focus-visible:ring-ring motion-reduce:transition-none sm:bottom-6 sm:left-6">
+          {/* Below sm only the round button shows, so the poster stays readable on a phone; the words stay for screen readers. */}
+          <span className="absolute bottom-3 left-3 flex items-center gap-3 rounded-full bg-primary p-1.5 font-semibold text-primary-foreground shadow-frame transition-transform group-hover:scale-105 group-focus-visible:ring-4 group-focus-visible:ring-ring motion-reduce:transition-none sm:bottom-6 sm:left-6 sm:py-2 sm:pr-5 sm:pl-2">
             <span aria-hidden="true" className="flex size-9 items-center justify-center rounded-full bg-primary-foreground text-primary">
               <svg viewBox="0 0 24 24" className="ml-0.5 size-4" fill="currentColor">
                 <path d="M7 4.5v15l12.5-7.5Z" />
               </svg>
             </span>
-            {play}
+            <span className="max-sm:sr-only">{play}</span>
           </span>
         </button>
       )}

@@ -69,7 +69,10 @@ export default async function Home() {
                   </div>
                 </div>
                 <figure className="mt-4 overflow-hidden rounded-lg border bg-background sm:ml-10">
-                  <img src={shot.src} width={shot.width} height={shot.height} alt={t(`home.answerShot.${shot.answer}`)} loading="lazy" className="block h-auto w-full" />
+                  {/* The picture opens at full size: on a phone the panel text is too small to read in the column. */}
+                  <a href={shot.src} className="block focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">
+                    <img src={shot.src} width={shot.width} height={shot.height} alt={t(`home.answerShot.${shot.answer}`)} loading="lazy" className="block h-auto w-full" />
+                  </a>
                   <figcaption className="border-t px-3 py-2 font-mono text-xs text-muted-foreground">{shot.issue}</figcaption>
                 </figure>
               </li>
