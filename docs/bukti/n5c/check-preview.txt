@@ -1,0 +1,10 @@
+# N5c 20 Dis 2026 ~04:47 UTC: laman v0.2.20 (b655e78), `ujian-pelayar.sh node site/scripts/check-preview.mjs https://cutoff.sasateguh.com docs/bukti/n5c/laman` rc 0 (pemain membuka embed id kit.config.json = v98fnBvDgAw selepas tekan).
+# meta-awam (dalam deploy.sh) rc 0: «LULUS https://cutoff.sasateguh.com/  (og:image 67 KB)».
+ujian-pelayar: menunggu ujian pelayar sesi lain (1 slot, ≤ 8 min)…
+ujian-pelayar: tiada slot selepas 8 min — jalan juga (direkod slot 0 dalam state/pelayar.jsonl)
+waiting page: 324 closed texts looked for in 3 pages, their page data and 12 scripts; 0 leaks
+182 checks, 0 problems
+# Pemerhatian: tangkapan video-* selepas «tekan main» memapar «Sign in to confirm you're not a bot» — YouTube menyekat MAIN dari IP pusat data hos
+# (17 Dis J3u memapar pemain). Ujian 20 Dis ~05:05 UTC WebKit, iframe youtube-nocookie dalam halaman https://cutoff.sasateguh.com/ (asal sama juri):
+#   v98fnBvDgAw | «AI Cutoff: check the plot files behind every EU-bound shipment Aiman Malib Watch on» = embed sah, tajuk + saluran betul.
+# Main sebenar dari rangkaian juri disahkan pada N12 / butir video-awam k-d8923d49 (pelayar wakil), bukan dari hos.
