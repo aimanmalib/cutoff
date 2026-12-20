@@ -1,0 +1,12 @@
+https://youtu.be/v98fnBvDgAw
+sha256 cc518697ef31e004ee04c22dce52689cc8933a75c3b668e44a202e4b13c477e3 (sha256sum ~/cutoff/video/demo.mp4 disemak SEBELUM muat naik = nilai butir N5b)
+tempoh fail 173.0 s (ffprobe), 24 421 635 bait; Studio memapar 2:54
+dimuat naik 2026-12-20 ~04:16 UTC; Save «Video published» 2026-12-20T04:19:14Z; youtube_kunci siap 2026-12-20T04:19:45Z
+keterlihatan: Unlisted — saluran «Aiman Malib» (UCllumhrszJtXhjinyCBY61A), sama dengan So7Q5tIyGhE; oEmbed 200; Studio /video/v98fnBvDgAw/edit «Visibility Unlisted», tiada «draft state»
+tajuk: Cutoff: check the plot files behind every EU-bound shipment
+huraian: sama tepat dengan So7Q5tIyGhE (507 aksara, dibaca dari Studio)
+Not made for kids (aria-checked true) · altered/synthetic content = Yes (suara vp, JANA.json) · bahasa English · sari kata EN ~/cutoff/video/demo.srt («English by you») · «Checks complete. No issues found.» sebelum Save
+So7Q5tIyGhE TIDAK dipadam / diubah. Repo cutoff tidak disunting.
+Nota: youtube_kunci siap (wajib selepas muat naik, D544) MENAMBAH URL baharu ke hujung hantar.json youtube[] (komit 4a53f4d46) — susunan / buang So7Q5tIyGhE = kerja pembina N5c.
+tangkapan: studio-unlisted.png (folder ini) + ~/portal/uploads/hackathon-2026-codegeist-2026-cutoff-video-n5b-studio.png
+oleh sesi:tangan-2026-codegeist-2026-202612200408

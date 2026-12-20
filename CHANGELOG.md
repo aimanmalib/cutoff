@@ -5,6 +5,10 @@ Forge production versions judges install; the site versions are the images behin
 
 ## [Unreleased]
 
+- The demo video is now the cut with three live screen recordings in place of still scenes (Load sample, a work item's
+  decision and map, Jira refusing Done on a Blocked shipment): https://youtu.be/v98fnBvDgAw, same 173 s and voice. Both
+  READMEs, the submission text and demo site v0.2.20 (20 December) link it.
+
 - Cutoff's forest screening checked against a second, independently made map (ESA WorldCover 2020) on the 740 OpenStreetMap
   plantation outlines, with the method and threshold committed before the run: the second map sees tree cover on 41 of the 42
   outlines Cutoff flags as forest (`docs/INDEPENDENT-CHECK.md`). Demo site v0.2.19 (19 December) serves the page from the

@@ -159,7 +159,7 @@ Each line: the file to upload, then its caption. The files are cut from real Jir
 
 ## Demo video
 
-https://youtu.be/So7Q5tIyGhE
+https://youtu.be/v98fnBvDgAw
 
 ## Submitter
 

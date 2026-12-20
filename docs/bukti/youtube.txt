@@ -1,7 +1,7 @@
-https://youtu.be/So7Q5tIyGhE
+https://youtu.be/v98fnBvDgAw
 # Cutoff: check the plot files behind every EU-bound shipment — Unlisted, saluran «Aiman Malib» (UCllumhrszJtXhjinyCBY61A)
-# fail video/demo.mp4 sha256 b8f4021a7a5c36c74844bbba89c4f8ebe0c566fcfd9fda208d5d0e29c6521c74 (= video/JANA.json sha256_mp4; 173.0 s, 1920x1080; Studio 2:54)
+# fail video/demo.mp4 sha256 cc518697ef31e004ee04c22dce52689cc8933a75c3b668e44a202e4b13c477e3 (= video/JANA.json sha256_mp4; 173.0 s, 24 421 635 bait; Studio 2:54)
 # sari kata EN dari video/demo.srt («English by you») · Not made for kids · altered/synthetic content = Yes (suara vp) · bahasa English
-# dimuat naik 17 Dis 2026 ~20:50 UTC oleh sesi:tangan-2026-codegeist-2026-202612172038 (wakil k-58520cca); oEmbed 200 + Studio «Visibility Unlisted», tiada draf
-# Menggantikan nt3F-qoWxM8 (76 s, 14 Dis; dibiar Unlisted, tidak dipadam). J3u disahkan 17 Dis 22:00 UTC: sha256sum video/demo.mp4 = catatan wakil, oEmbed 200.
+# dimuat naik 20 Dis 2026 ~04:16 UTC oleh sesi:tangan-2026-codegeist-2026-202612200408 (wakil k-b033b9ec); oEmbed 200 + Studio «Visibility Unlisted», tiada draf
+# Menggantikan So7Q5tIyGhE (173 s, 17 Dis, tangkapan pegun pada babak 03/06/10; dibiar Unlisted, tidak dipadam). N5c disahkan 20 Dis 04:40 UTC: sha256sum video/demo.mp4 = catatan wakil = JANA.json.
 # Tukar Public sebelum Submit (peraturan: «made publicly visible on YouTube»).

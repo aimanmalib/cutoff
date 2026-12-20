@@ -5,7 +5,7 @@
 <p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-181818" alt="License: MIT"></a> <img src="https://img.shields.io/badge/Atlassian%20Forge-Jira%20app-181818" alt="Atlassian Forge Jira app"> <img src="https://img.shields.io/badge/Codegeist%202026-Apps%20for%20Specialized%20Industries-ff2f00" alt="Codegeist 2026: Apps for Specialized Industries"></p>
 
 <p align="center"><b>Check the plot files behind an EU-bound commodity shipment, in Jira.</b> · <i>Semak fail plot di sebalik penghantaran komoditi ke EU, dalam Jira.</i><br>
-<a href="https://cutoff.sasateguh.com"><b>live demo</b></a> · <a href="https://youtu.be/So7Q5tIyGhE">▶︎ video, 173 s</a> · <a href="docs/JUDGES.md">guide for judges</a> · <a href="docs/deck.pdf">slides (PDF)</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
+<a href="https://cutoff.sasateguh.com"><b>live demo</b></a> · <a href="https://youtu.be/v98fnBvDgAw">▶︎ video, 173 s</a> · <a href="docs/JUDGES.md">guide for judges</a> · <a href="docs/deck.pdf">slides (PDF)</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 Screening a 5 ha plot against the 2020 forest map took 1.2 s (p95 of 20 plots, run inside Forge), and 40 ms from the cache.
@@ -117,7 +117,7 @@ npx forge install -e development # choose your Jira site
 | Design | One decision first, then the reasons; a word and a shape for each decision, never colour alone; both Jira themes |
 | Potential Impact | The regulation applies from 30 December 2026, and plot locations are part of what it asks for; the same engine run on real mapped plantation outlines ([`docs/REAL-DATA.md`](docs/REAL-DATA.md)) |
 | Innovation/Idea | The official forest map under each plot, inside the work item where the shipment is already tracked |
-| Presentation | The [video](https://youtu.be/So7Q5tIyGhE), the [slides](docs/deck.pdf) and [`docs/JUDGES.md`](docs/JUDGES.md) |
+| Presentation | The [video](https://youtu.be/v98fnBvDgAw), the [slides](docs/deck.pdf) and [`docs/JUDGES.md`](docs/JUDGES.md) |
 
 ## Tests and results
 
