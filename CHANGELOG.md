@@ -3,7 +3,12 @@
 All notable changes to Cutoff, the Jira app, and to its demo site. Dates are UTC. The app versions are the
 Forge production versions judges install; the site versions are the images behind `cutoff.sasateguh.com`.
 
-## [Unreleased]
+## [1.0.0] 2026-12-21
+
+The version tagged `v1.0.0` for Codegeist 2026 judging. The production app judges install is the build deployed on
+19 December from commit 7e0cbf2 (later commits change only the measurement scripts under `src/real-data/` and the docs,
+not the app); the demo site is v0.2.20.
+
 
 - The demo video is now the cut with three live screen recordings in place of still scenes (Load sample, a work item's
   decision and map, Jira refusing Done on a Blocked shipment): https://youtu.be/v98fnBvDgAw, same 173 s and voice. Both
