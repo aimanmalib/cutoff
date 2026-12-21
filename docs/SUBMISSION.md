@@ -148,7 +148,7 @@ atlassian-forge, jira, rovo, teamwork-graph, custom-ui, typescript, react, geojs
 
 Each line: the file to upload, then its caption. The files are cut from real Jira captures (`deck/potong.json` → `node scripts/potong-dek.mjs`).
 
-1. `docs/galeri/01-blocked.png` The Cutoff panel on a palm oil shipment: Blocked, because a point declares 6 ha and another outline crosses itself. Each reason says who acts and cites its source.
+1. `docs/galeri/01-blocked.png` Blocked palm oil shipment: a point declares 6 ha and an outline crosses itself. Each reason says who acts and cites its source.
 2. `docs/galeri/02-forest-map.png` The Cutoff page after a pasted plot file: 30 % of the plot was forest on 31 December 2020, drawn over the forest pixels.
 3. `docs/galeri/03-needs-review.png` A cocoa shipment that needs review: the forest plot comes first, then the file problems, each with who acts.
 4. `docs/galeri/04-follow-up.png` Create follow-up tasks: the three sub-tasks are listed before anything is created.

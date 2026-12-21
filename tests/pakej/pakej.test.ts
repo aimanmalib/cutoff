@@ -97,6 +97,11 @@ describe('judge package records', () => {
     const named = lines.map((l) => l.match(/^\d+\. `docs\/galeri\/([\w-]+\.png)` \S/)?.[1]);
     expect(named).toEqual(list.map((c) => c.ke));
     expect(list.length).toBe(8);
+    // Devpost refuses to save the whole form when one caption is longer than 140 characters.
+    for (const l of lines) {
+      const caption = l.replace(/^\d+\. `[^`]+` /, '').trim();
+      expect(caption.length, caption).toBeLessThanOrEqual(140);
+    }
     // Image 1 is the consequence a buyer can count: a Blocked shipment.
     expect(captured.find((s) => s.file === list[0]!.dari)?.decision).toBe('blocked');
     for (const c of list) {
