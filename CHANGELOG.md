@@ -3,6 +3,14 @@
 All notable changes to Cutoff, the Jira app, and to its demo site. Dates are UTC. The app versions are the
 Forge production versions judges install; the site versions are the images behind `cutoff.sasateguh.com`.
 
+## [1.0.1] 2026-12-21
+
+The production app (commit 7e0cbf2) and the demo site (v0.2.20) are the same as in 1.0.0. One tooling fix:
+
+- The check that runs once the demo site turns public now reads the page list the site deploy verifies (`/`, `/try`,
+  `/judges`) instead of a removed page, so it no longer reports a correct public site as broken
+  (`scripts/semak-selepas-suis.sh --senarai` prints the list). A test checks that every listed page exists.
+
 ## [1.0.0] 2026-12-21
 
 The version tagged `v1.0.0` for Codegeist 2026 judging. The production app judges install is the build deployed on

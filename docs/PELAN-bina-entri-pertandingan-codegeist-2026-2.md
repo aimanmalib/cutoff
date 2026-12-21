@@ -53,7 +53,7 @@ App Forge di AKAR repo (`manifest.yml`, `package.json`, `src/`, `static/`), enji
 - **J8 ✅ (D134, 21 Dis 05:10 UTC):** `semak_hantar` rc 0 (GAGAL 0 · AMARAN 24; Cutoff = positif palsu / had didedahkan, `docs/bukti/j8/`);
   `HANTAR.md` dijana 04:52 UTC. Dibaiki: semakan selepas suis (kerja **#7553**, Sel 22 Dis 04:05 MYT) kini memeriksa «/» + `ALIVE_PATHS`, bukan
   `/stage` yang dibuang (amaran palsu dielak); butir bukti video **k-d8923d49** kini menunggu `bukti/video-awam/v98fnBvDgAw.txt` (dahulu id lama).
-  Log production: tiada lawatan panel sejak 19 Dis 05:49 UTC. Tiada kod app berubah; tag `v1.0.0` kekal. **Seterusnya: N12** (Sel 22 Dis
+  Log production: tiada lawatan panel sejak 19 Dis 05:49 UTC. Tiada kod app berubah; tag `v1.0.0` kekal + tag **`v1.0.1`** (skrip suis; CHANGELOG `[1.0.1]`). **Seterusnya: N12** (Sel 22 Dis
   04:00–12:00 MYT, bila k-d8923d49 ditutup: `node scripts/semak-akhir.mjs` rc 0 + butir wakil larian juri) · baca hasil #7553 selepas 04:05 MYT.
 - **J5 ✅ (D133, 21 Dis 05:10 UTC):** tag **`v1.0.0`** di origin (dc680fb → 64af8ba), dicipta dari klon `mktemp` bersih; CHANGELOG `[1.0.0] 2026-12-21`,
   package 1.0.0; gerbang Depot cc19pdr5nt hijau (e2e 46); `gilap readme` LULUS ⚠0. Kod app = production 7e0cbf2 (tiada deploy). Kod app berubah
