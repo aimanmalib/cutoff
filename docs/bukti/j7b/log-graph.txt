@@ -1,0 +1,19 @@
+# J7b — Forge production log, graph.* events, last 72 h (read 2026-12-21 ~04:30 UTC with: npx forge logs -e production --since 72h -n 1000)
+# graph.related summary (rows,errors → count):
+#        4 "rows":0,"errors":0
+#        5 "rows":0,"errors":2
+#       42 "rows":0,"errors":4
+#        1 "rows":3,"errors":0
+#        4 "rows":3,"errors":2
+# connector events + first/last graph.related lines:
+INFO    2026-12-18T13:33:56.252Z 8eb7c17f-0876-44cc-91cd-124e17f17cce {"event":"graph.connection","action":"CREATED","sync":{"connected":true,"sent":6,"rejected":0,"removed":0,"errors":[]}}
+INFO    2026-12-19T02:24:14.257Z c29e1b29-c91d-4621-9353-8b87c0171a5f {"event":"graph.remove","detail":{"connected":true,"sent":0,"rejected":0,"removed":6,"errors":[]}}
+INFO    2026-12-19T02:26:57.810Z e5d246da-9f8a-426e-b631-0601cdc3c8a5 {"event":"graph.sync","detail":{"connected":true,"sent":6,"rejected":0,"removed":0,"errors":[]}}
+INFO    2026-12-19T02:27:27.737Z 2a1b3c6f-b951-49c9-8330-189051f3c59e {"event":"graph.remove","detail":{"connected":true,"sent":0,"rejected":0,"removed":6,"errors":[]}}
+INFO    2026-12-19T02:28:18.969Z a943a2be-87b4-432c-944e-f83253607a2e {"event":"graph.sync","detail":{"connected":true,"sent":6,"rejected":0,"removed":0,"errors":[]}}
+INFO    2026-12-18T12:26:19.814Z edb600a6-fbf3-44b0-91b0-ffb3fb3f17c5 {"event":"graph.related","status":200,"rows":0,"errors":0,"ms":143}
+INFO    2026-12-18T13:56:28.997Z 66a65315-c7aa-4711-b5c5-1528dd86f337 {"event":"graph.related","status":200,"rows":3,"errors":0,"ms":404}
+INFO    2026-12-18T13:58:05.660Z 5f708a33-6a2c-4321-9269-e652bba0bfe8 {"event":"graph.related","status":200,"rows":0,"errors":0,"ms":99}
+INFO    2026-12-18T22:31:49.152Z 47c4c1c6-1a12-4de5-80e2-6dd4bae91c16 {"event":"graph.related","status":200,"rows":0,"errors":0,"ms":164}
+INFO    2026-12-18T22:32:04.037Z 00c54057-77ee-45f2-aee8-0b2ce8223505 {"event":"graph.related","status":200,"rows":0,"errors":0,"ms":166}
+INFO    2026-12-19T05:50:01.069Z 6953a957-90c8-4799-89c0-773f10d79db2 {"event":"graph.related","status":200,"rows":0,"errors":4,"ms":82,"details":[{"path":"","message":"An operation is not implemented: In evaluation not implemented yet","code":"OperationNotSup
