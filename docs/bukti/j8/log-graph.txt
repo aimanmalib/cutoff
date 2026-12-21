@@ -1,0 +1,9 @@
+# J8 — Forge production log, last 48 h (read 2026-12-21 ~04:57 UTC with: npx forge logs -e production --since 48h -n 1000)
+# 7 lines; one panel visit (19 Dec 05:49 UTC, agent-lane N1j check); none since. graph.related: one request id, 3 attempts, each rows 0 errors 4.
+INFO    2026-12-19T05:49:55.498Z db6dbb89-38c6-4ea8-86d3-a8a683b65cf1 {"event":"resolver.hello","moduleKey":"cutoff-shipment-panel","app":"cutoff","node":"v22.24.0","at":"2026-12-19T05:49:55.482Z"}
+INFO    2026-12-19T05:49:56.554Z d17c437d-b338-4ba8-b644-7ecc67c06ffa {"event":"shipment.call","key":"shipment.panel","error":null}
+INFO    2026-12-19T05:49:57.361Z 89ae2d02-69e9-43c1-973f-495acf5071d2 {"event":"shipment.call","key":"shipment.geometry","error":null}
+INFO    2026-12-19T05:49:57.911Z 6953a957-90c8-4799-89c0-773f10d79db2 {"event":"graph.related","status":200,"rows":0,"errors":4,"ms":71,"details":[{"path":"","message":"An operation is not implemented: In evaluation not implemented yet","code":"OperationNotSupported"},{"path":"graphStore.cypherQueryV2","message":"The field at pa
+INFO    2026-12-19T05:49:59.486Z 6953a957-90c8-4799-89c0-773f10d79db2 {"event":"graph.related","status":200,"rows":0,"errors":4,"ms":74,"details":[{"path":"","message":"An operation is not implemented: In evaluation not implemented yet","code":"OperationNotSupported"},{"path":"graphStore.cypherQueryV2","message":"The field at pa
+INFO    2026-12-19T05:50:01.069Z 6953a957-90c8-4799-89c0-773f10d79db2 {"event":"graph.related","status":200,"rows":0,"errors":4,"ms":82,"details":[{"path":"","message":"An operation is not implemented: In evaluation not implemented yet","code":"OperationNotSupported"},{"path":"graphStore.cypherQueryV2","message":"The field at pa
+INFO    2026-12-19T05:50:01.070Z 6953a957-90c8-4799-89c0-773f10d79db2 {"event":"shipment.call","key":"shipment.related","error":null}

@@ -1,6 +1,7 @@
 // The last check before Submit (PELAN N12a) on fixtures: an Unlisted video, a stale install, a dead link or a rejected
 // preview token keeps rc ≠ 0; only a run where every line passes returns 0. No network, no host paths.
-import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   githubRepo,
@@ -118,5 +119,21 @@ describe('semak-akhir run', () => {
     const { rows, rc } = await semak(cfg, world({ status, ghPrivate: true }).deps, { sebelumAwam: true });
     expect(rc).toBe(0);
     expect(rows.find((r) => r.status === 'TUNGGU')?.butir).toContain('o/r');
+  });
+});
+
+// The switch check (W1h, queued for site.publicAt) found /stage on 21 Dec: the page was removed on 13 Dec, so the queued
+// run would have warned about a good public site. Its pages now come from the deploy's ALIVE_PATHS; each one must exist.
+describe('switch check after site.publicAt', () => {
+  const script = new URL('../scripts/semak-selepas-suis.sh', import.meta.url);
+  it('checks only pages the site has, taken from the deploy list', () => {
+    const text = readFileSync(script, 'utf8');
+    expect(text).toContain('ALIVE_PATHS');
+    const pages = execFileSync('bash', [script.pathname, '--senarai'], { encoding: 'utf8' }).trim().split('\n');
+    expect(pages[0]).toBe('/');
+    expect(pages.length).toBeGreaterThan(1);
+    for (const p of pages.slice(1)) {
+      expect(existsSync(new URL(`../site/app/(site)${p}/page.tsx`, import.meta.url)), p).toBe(true);
+    }
   });
 });
