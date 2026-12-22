@@ -46,3 +46,7 @@ LULUS   forge      sunclaim one-atlas-asus.atlassian.net — production v2 Up-to
 LULUS   forge      sunclaim sasateguh-dev.atlassian.net — production v2 Up-to-date
 rc 0: LULUS 30 · GAGAL 0 · TUNGGU 6 · LANGKAU 0
 exit 0
+
+Deploy script from the same shell: scripts/forge-deploy.sh development deployed bdc54f9 (rc 0). Production untouched.
+Full gate on Depot, commit bdc54f9 (run gstr33cm9m): 611 unit tests in 49 files, 32 and 46 browser tests, all passed, none skipped.
+scripts/forge-undur.sh: same picker, syntax checked, not run (a rollback was not needed).
