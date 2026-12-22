@@ -221,6 +221,11 @@ rows plus «In evaluation not implemented yet» for the linked group, which was 
 for the incomplete groups only and keeps the groups already read (production 7ba5bb1).
 Notes and log: `docs/bukti/j2h/catatan-j2j.txt`, `docs/bukti/j2h/j2j-log.txt`.
 
+The same search on the second site, sasateguh-dev, did not list the document. The connector was connected there on 22 Dec 2026 at
+05:58 UTC, and the six documents were last sent at 07:57 UTC, 0 rejected. At 11:02 and 11:23 UTC, with no filter, Rovo Search
+returned one result, the Jira work item CUT-5. That site has no *Ask Rovo* button in its top bar. The cause is not known.
+Notes: `docs/bukti/w2/search.txt`, `docs/bukti/w2/search-no-filter.png`.
+
 Since 19 December the platform has answered the hierarchy query with «not implemented» every time, so the panel now reads the
 sub-tasks from `jiraSpaceWorkItems` when that happens. On 22 December the app's own code ran three times for CUT-3 in development on
 one-atlas-asus: CUT-6, CUT-7 and CUT-8 with their status each time, in 518 to 1412 ms. Notes: `docs/bukti/v11/development.txt`. The production panel (commit 9118ea2) showed the same three with

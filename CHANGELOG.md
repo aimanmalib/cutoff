@@ -18,6 +18,8 @@ Forge production versions judges install; the site versions are the images behin
   per repo.
 - The submission text says the sub-tasks in *Related work* were read on the production app, with the panel text saved in
   `docs/bukti/w2/`. The judges' guide says to clear a *Jira* filter in Rovo Search, because it hides the plot set documents.
+- The judges' guide and the testing instructions say that Rovo Search listed the plot set documents on one of our two sites
+  only. On the other they were still missing three hours after Cutoff sent them (`docs/bukti/w2/search.txt`).
 
 ## [1.1.0] 2026-12-22
 

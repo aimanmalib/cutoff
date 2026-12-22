@@ -6,8 +6,15 @@ Rovo Search on the second site (sasateguh-dev, production app installed 21 Dec 2
 06:29:40  Search «Goldleaf Farmers Group»: 1 result, CUT-5.
 06:38:36  The same search: 1 result, CUT-5 (search-minute-40-jira-filter.png).
 
-Not a measurement of when the documents are listed. Both searches opened with the filter App = Jira (the Jira tab is selected and
-the filter chip shows 1), and that filter hides the plot set documents, which are not Jira work items. Minutes 5 and 20 were not
-read, and minute 10 opened a different page. No text for judges uses these two results. The search is repeated without the filter.
+The two searches above opened with the filter App = Jira (the filter chip shows 1), so they were repeated without it.
+Minutes 5 and 20 were not read, and minute 10 opened a different page.
+
+07:57:09  Remove sample: 6 documents removed. 07:57:28 Load sample: 6 documents sent, 0 rejected (log-graph.txt).
+11:02:56  «Clear filters», then All: All 1, Jira 1, no Cutoff row, also under «Show more». The one result is CUT-5.
+11:07:30  Connections page: Cutoff connected.
+11:23:48  The same, filter cleared again: All 1, Jira 1. The one result is CUT-5 (search-no-filter.png).
+
+Not listed 5 h 25 min after Connect and 3 h 26 min after the documents were last sent. All was 1 with and without the filter, so
+the filter was not what hid them. The top bar of this site has no «Ask Rovo» button. Why they are not listed is not known.
 
 On one-atlas-asus the same search without a filter listed the plot set first at 06:40:17 (All 16, Jira 1, Confluence 14, Cutoff 1).

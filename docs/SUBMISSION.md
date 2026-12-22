@@ -197,9 +197,9 @@ About 10 minutes. The full guide with the numbers you should see is at https://c
 Optional: ask the Rovo agent *Cutoff* «Which shipments are blocked and why?». An org admin can connect the Teamwork Graph
 connector under Atlassian Administration → Apps → Sites → your site → Connected apps → Cutoff → View app details → Connections →
 Connect (nothing to fill in), then search Rovo Search for `Goldleaf Farmers Group`. Rovo Search does not list the documents at
-once: on our production site they appeared 18 minutes after Connect (18 December 2026). The Connections page shows *Connected*
-straight away. **Remove sample** on the Cutoff page says exactly what it removes
-before it does.
+once: on one of our two sites they appeared 18 minutes after Connect (18 December 2026). On the other, which has no *Ask Rovo*
+button, they were still not listed three hours after Cutoff sent them (22 December 2026), although the Connections page showed
+*Connected*. **Remove sample** on the Cutoff page says exactly what it removes before it does.
 
 ## App ID
 

@@ -90,7 +90,7 @@ and once a site admin turns the tools on (Atlassian Administration → Apps → 
 an MCP client can connect to `https://mcp.atlassian.com/forge/53d66154-57cb-447f-8878-432a2ab10fe3` and sign in as you.
 Creating sub-tasks is not one of its tools; it stays with the agent, which asks first.
 
-## Optional: Teamwork Graph (3 minutes of clicks, org admin; Rovo Search needs about 20 minutes)
+## Optional: Teamwork Graph (3 minutes of clicks, org admin; Rovo Search lists the documents later)
 
 Cutoff ships a Teamwork Graph connector, *Cutoff*, that sends one searchable document per plot set: supplier,
 commodity, country, plot count, area and the set's verdict. It never sends coordinates, plot names or people.
@@ -100,9 +100,12 @@ commodity, country, plot count, area and the set's verdict. It never sends coord
 2. Cutoff sends the plot sets it already holds right away; later sets are sent when they are saved.
 3. In Rovo Search, search for `Goldleaf Farmers Group`. Expected: the document *Plot set Goldleaf Farmers Group
    (sample): cocoa, GH (Blocked)*; it opens the Cutoff page. With the sample loaded there are six such documents.
-   Rovo Search does not list them at once: on our production site they appeared 18 minutes after Connect
+   Rovo Search does not list them at once: on one of our two sites they appeared 18 minutes after Connect
    (18 December 2026). The Connections page shows *Connected* straight away. If the results open with a *Jira* filter,
    select **Clear filters**: the filter hides everything that is not a Jira work item.
+4. If they are not listed, that can be the site. On our second site, which has no *Ask Rovo* button in the top bar, Rovo
+   Search still found only the Jira work item, with no filter, three hours after Cutoff sent the six documents
+   (22 December 2026). The page showed *Connected* and no document was rejected. We do not know why they are not listed there.
 
 **Remove sample** also removes the sample documents from the graph. Disconnecting removes every Cutoff document.
 Details: [data scope, permissions, sync and deletion](CONNECTOR.md).

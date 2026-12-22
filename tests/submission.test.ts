@@ -72,6 +72,13 @@ describe('docs/SUBMISSION.md', () => {
     const last = field('Bonus prize write-up').split(/\n\s*\n/).at(-1)!.replace(/\s+/g, ' ');
     expect(last).toMatch(/^Checked on the production app on 18 December 2026: /);
     expect(last).toContain('Rovo Search listed *Plot set Goldleaf Farmers Group* 18 minutes later');
+    // VW2c (D156): the second site never listed it, so the steps a judge follows must not promise it on every site.
+    const flat = (t: string) => t.replace(/\s+/g, ' ');
+    expect(flat(read('docs/bukti/w2/search.txt'))).toContain('Not listed 5 h 25 min after Connect and 3 h 26 min after the documents were last sent.');
+    for (const steps of [flat(field('Testing instructions')), flat(read('docs/JUDGES.md'))]) {
+      expect(steps).toContain('on one of our two sites they appeared 18 minutes after Connect (18 December 2026)');
+      expect(steps).toMatch(/has no \*Ask Rovo\* button.*still.*three hours after Cutoff sent (them|the six documents) \(22 December 2026\)/);
+    }
   });
 
   // V3 (D141): since 19 December the platform answers the Related work read with «not implemented», so no text the judges read
