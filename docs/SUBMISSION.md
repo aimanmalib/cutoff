@@ -63,8 +63,8 @@ in English and Bahasa Melayu, in the light or dark theme Jira is using.
 
 - A Forge resolver has 25 seconds; the slowest case for the map service with retries is longer. The page now screens one plot per
   call and shows progress, with the time budget in config.
-- The Teamwork Graph endpoint refuses API tokens, so the *Related work* query cannot be tried from a script. We checked it against
-  the live schema with graphql-js, with a negative control, and it runs as the signed-in user inside the app.
+- The Teamwork Graph endpoint refuses API tokens, so a script cannot try the *Related work* queries. We checked them against the
+  live schema and ran the app's own code from a temporary web trigger in development.
 - Jira does not open app panels by itself. It keeps a panel a user added as an issue property, so *Load sample* now writes that
   property on its five work items; the judges' guide still says where the *View app actions* icon is.
 
@@ -119,7 +119,7 @@ Data scope, permissions, sync and deletion are written down in `docs/CONNECTOR.m
 Checked on the production app on 18 December 2026: the connector showed *Connected*, six plot set documents were sent, and Rovo
 Search listed *Plot set Goldleaf Farmers Group* 18 minutes later. On CUT-3, *Related work* listed the three follow-up sub-tasks
 from the Teamwork Graph API. Since 19 December 2026 Teamwork Graph has answered that read with "not implemented" on our
-production site. The panel says the read is not offered on this site yet, and the sub-tasks stay on the work item.
+production site, so the panel now asks `jiraSpaceWorkItems` too. On 22 December that listed the same three in development.
 
 ### For judges: criteria and evidence
 
@@ -244,7 +244,7 @@ Data scope, permissions, sync and deletion are written down in `docs/CONNECTOR.m
 Checked on the production app on 18 December 2026: the connector showed *Connected*, six plot set documents were sent, and Rovo
 Search listed *Plot set Goldleaf Farmers Group* 18 minutes later. On CUT-3, *Related work* listed the three follow-up sub-tasks
 from the Teamwork Graph API. Since 19 December 2026 Teamwork Graph has answered that read with "not implemented" on our
-production site. The panel says the read is not offered on this site yet, and the sub-tasks stay on the work item.
+production site, so the panel now asks `jiraSpaceWorkItems` too. On 22 December that listed the same three in development.
 
 ## Forge experience
 

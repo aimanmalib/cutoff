@@ -22,6 +22,7 @@ const config: RelatedConfig = {
   attempts: 3,
   retryDelayMs: 0,
   notSupported: { codes: ['OperationNotSupported'], messages: ['not implemented'] },
+  project: { operation: 'cutoff_testProject', first: 5, group: 'children' },
 };
 const caller: ship.Caller = { accountId: 'u1', moduleKey: 'cutoff-shipment-panel', issueId: '10003', issueKey: 'CUT-3', locale: 'en_US', cloudId: 'c0ffee' };
 const node = (key: unknown, extra: Record<string, unknown> = {}) => ({ node: { id: `ari:x/${String(key)}`, key, summary: `Fix ${String(key)}`, status: { name: 'In Progress', statusCategory: { key: 'indeterminate' } }, ...extra } });

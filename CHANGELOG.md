@@ -3,6 +3,14 @@
 All notable changes to Cutoff, the Jira app, and to its demo site. Dates are UTC. The app versions are the
 Forge production versions judges install; the site versions are the images behind `cutoff.sasateguh.com`.
 
+## [1.1.0] 2026-12-22
+
+- *Related work* lists a shipment's sub-tasks again. Teamwork Graph has answered the hierarchy query with «not implemented»
+  on our production site since 19 December, so the panel then reads the sub-tasks from a second Teamwork Graph query, the
+  project's 25 most recently updated work items. A sub-task that is not among them is named as not read, and linked,
+  blocking and parent work is still shown as not offered. No new permission. Measured in development on 22 December: three
+  of three sub-tasks with their status, in three runs (`docs/bukti/v11/`).
+
 ## [1.0.2] 2026-12-22
 
 The production app (commit 7e0cbf2) and the demo site (v0.2.20) are the same as in 1.0.0. Tooling and evidence only:

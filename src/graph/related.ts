@@ -1,9 +1,11 @@
 // «Related work» on the shipment panel (PELAN R2, PRD §4.3 e, §5.6): reads the Teamwork Graph API with the curated query
 // `jiraWorkItemHierarchy` (one aliased field per group in config/rules.json → graph.related) and lists the work items around
-// this shipment: the follow-up sub-tasks Cutoff created, and anything linked, blocking or blocked. Pure: no Forge import;
+// this shipment: the follow-up sub-tasks Cutoff created, and anything linked, blocking or blocked. While the platform does not
+// offer that query, the sub-tasks are read from the project's list instead (src/graph/project-read.ts, V11). Pure: no Forge import;
 // src/index.ts passes `request` = api.asUser().requestTeamworkGraph, so every row is what the signed-in user may see.
 // The connector (src/graph/sync.ts) writes into the graph; this module only reads from it.
 import type { Caller } from '../shipment-api.js';
+import { projectConfig, readFromProject, type Family, type ProjectReadConfig } from './project-read.js';
 
 /** The kinds the curated query accepts (Teamwork Graph schema, enum JiraWorkItemHierarchyKind). */
 export const HIERARCHY_KINDS = ['CHILD', 'PARENT', 'BLOCKS', 'BLOCKED_BY', 'LINKED'] as const;
@@ -23,6 +25,8 @@ export interface RelatedConfig {
   retryDelayMs: number;
   /** Errors that mean «this read is not offered yet» (N1), not «something failed»: logged, never a warning on the panel. */
   notSupported: { codes: string[]; messages: string[] };
+  /** The read used for sub-tasks while the hierarchy query is not offered (V11). */
+  project: ProjectReadConfig;
 }
 
 export interface GraphQlReply {
@@ -40,6 +44,8 @@ export type TwgRequest = (query: string, variables: Record<string, unknown>, ope
 export interface RelatedDeps {
   config: RelatedConfig;
   request: TwgRequest;
+  /** Project id and sub-task keys of the work item from Jira, as the user; without it there is no second read. */
+  family?: (issueKey: string) => Promise<Family>;
 }
 
 export type StatusCategory = 'new' | 'indeterminate' | 'done';
@@ -58,6 +64,8 @@ export interface RelatedGroup {
   incomplete: boolean;
   /** The only errors for this group were «not supported» ones (config notSupported): not a warning, only in the log. */
   unsupported: boolean;
+  /** Set when the rows came from the project's list: how many work items it was asked for, and the sub-tasks not among them. */
+  fromProject?: { first: number; notRead: string[] };
 }
 export type RelatedState =
   | { state: 'ok'; issueKey: string | null; groups: RelatedGroup[] }
@@ -95,7 +103,7 @@ export function relatedConfig(raw: unknown): RelatedConfig {
   const words = (v: unknown, name: string): string[] =>
     Array.isArray(v) && v.every((w) => typeof w === 'string' && w.trim().length > 0 && w.length <= MAX_PATTERN) ? [...v] : bad(`notSupported.${name} must list words of 1–${MAX_PATTERN} characters`);
   const notSupported = { codes: words(ns.codes, 'codes'), messages: words(ns.messages, 'messages') };
-  return { operation: r.operation!, first: r.first!, groups: r.groups!.map((g) => ({ key: g.key, kinds: [...g.kinds] })), attempts: r.attempts!, retryDelayMs: r.retryDelayMs!, notSupported };
+  return { operation: r.operation!, first: r.first!, groups: r.groups!.map((g) => ({ key: g.key, kinds: [...g.kinds] })), attempts: r.attempts!, retryDelayMs: r.retryDelayMs!, notSupported, project: projectConfig(r.project, r.groups!, MAX_FIRST, OPERATION, bad) };
 }
 
 /** Jira work item ARI (the curated queries take an ARI, not a key). */
@@ -112,9 +120,9 @@ export function relatedQuery(config: RelatedConfig): string {
   return `query ${config.operation}($id: ID!, $first: Int) {\n${fields.join('\n')}\n}`;
 }
 
-const rec = (v: unknown): Record<string, unknown> => (v && typeof v === 'object' ? (v as Record<string, unknown>) : {});
+export const rec = (v: unknown): Record<string, unknown> => (v && typeof v === 'object' ? (v as Record<string, unknown>) : {});
 const str = (v: unknown, max: number): string | null => (typeof v === 'string' && v.trim() ? v.trim().slice(0, max) : null);
-const clip = (s: string): string => (s.length > MAX_ERROR ? `${s.slice(0, MAX_ERROR - 1)}…` : s);
+export const clip = (s: string): string => (s.length > MAX_ERROR ? `${s.slice(0, MAX_ERROR - 1)}…` : s);
 
 /** Reads one aliased connection; rows without a usable key are dropped, the work item itself and repeats too. */
 export function readGroup(raw: unknown, self: string | null): Pick<RelatedGroup, 'items' | 'more'> {
@@ -138,7 +146,7 @@ export function readGroup(raw: unknown, self: string | null): Pick<RelatedGroup,
   return { items, more: rec(conn.pageInfo).hasNextPage === true };
 }
 
-const errorText = (errors: GraphQlReply['errors']): string | null => {
+export const errorText = (errors: GraphQlReply['errors']): string | null => {
   const first = Array.isArray(errors) ? errors.find((e) => typeof e?.message === 'string') : undefined;
   return first ? clip(String(first.message)) : null;
 };
@@ -174,7 +182,7 @@ export async function relatedWork(_payload: unknown, caller: Caller, related: Re
   if (!caller.issueId) return off('no work item in the context');
   if (!caller.cloudId) return off('no site in the context');
   if (!related) return off('Teamwork Graph is not available here');
-  const { config, request } = related;
+  const { config, request, family } = related;
   // One request for `groups` (a subset of the config, in config order). Unavailable = nothing at all could be read.
   const ask = async (groups: RelatedConfig['groups']): Promise<RelatedState> => {
     const asked = { ...config, groups };
@@ -199,7 +207,8 @@ export async function relatedWork(_payload: unknown, caller: Caller, related: Re
   // group came back empty, which is how a whole reply lost to that error looked on 18 Dec (D101: the next try had the rows).
   let state = await ask(config.groups);
   for (let n = 1; n < config.attempts; n++) {
-    const lost = state.state === 'ok' && state.groups.every((g) => g.items.length === 0) && state.groups.some((g) => g.unsupported);
+    // With a second read to turn to, an empty «not supported» reply goes straight there instead of being asked again.
+    const lost = !family && state.state === 'ok' && state.groups.every((g) => g.items.length === 0) && state.groups.some((g) => g.unsupported);
     const done = new Set(state.state === 'ok' ? state.groups.filter((g) => !g.incomplete && !(lost && g.unsupported)).map((g) => g.key) : []);
     const missing = config.groups.filter((g) => !done.has(g.key));
     if (missing.length === 0) break;
@@ -215,7 +224,12 @@ export async function relatedWork(_payload: unknown, caller: Caller, related: Re
       state = { ...state, groups: state.groups.map(better) };
     }
   }
-  return state;
+  // V11: the hierarchy query is not offered for the sub-tasks, so read them from the project's list.
+  if (state.state !== 'ok' || !family || !issueKey) return state;
+  const at = state.groups.findIndex((g) => g.key === config.project.group && g.unsupported && g.items.length === 0);
+  if (at < 0) return state;
+  const instead = await readFromProject({ config, request, family }, caller.cloudId, issueKey);
+  return { ...state, groups: state.groups.map((g, i) => (i === at ? instead : g)) };
 }
 
 /** Errors of a reply for the log line: where, what and the code. Resource ids and addresses are taken out of the text. */

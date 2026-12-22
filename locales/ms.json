@@ -165,6 +165,8 @@
       "incomplete": "Teamwork Graph tidak dapat membaca semuanya bagi: {groups}. Pilih Muat semula untuk bertanya lagi.",
       "notOffered": "Teamwork Graph belum menawarkan bacaan ini di tapak ini ({groups}). Sub-tugas dan pautan pada work item itu sendiri tidak terjejas.",
       "more": "Teamwork Graph ada lagi; memaparkan {count} yang pertama.",
+      "fromProject": "Jira menamakan sub-tugas. Statusnya dari senarai Teamwork Graph bagi projek ini.",
+      "notRead": "Bukan antara {count} work item projek yang paling baru dikemas kini, jadi tidak dibaca: {keys}.",
       "unavailable": "Teamwork Graph tidak menjawab: {error}. Bahagian lain panel ini tidak terjejas.",
       "refresh": "Muat semula",
       "noStatus": "Tiada status",

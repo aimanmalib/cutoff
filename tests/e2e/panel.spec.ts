@@ -208,6 +208,29 @@ test('Related work, English 320 px: a read Teamwork Graph does not offer on the 
   await shot(page, 'related-not-offered-en-320', info.project.name);
 });
 
+test('Related work, Malay dark 320 px: sub-tasks from the project list, the one not read is named, links are not offered', async ({ page }, info) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  // V11: the hierarchy query is not offered, so the sub-tasks come from the project's list of recent work items.
+  await page.route('**/__invoke', async (route) => {
+    if ((route.request().postDataJSON() as { functionKey?: string }).functionKey !== 'shipment.related') return route.continue();
+    const real = (await (await route.fetch()).json()) as { data?: unknown };
+    const base = { more: false, incomplete: false };
+    const items = ['CUT-6', 'CUT-7'].map((key) => ({ key, summary: 'Baiki poligon yang garisnya bersilang', status: 'To Do', category: 'new' }));
+    const groups = [{ ...base, key: 'children', items, unsupported: false, fromProject: { first: 25, notRead: ['CUT-8', 'CUT-9'] } }, { ...base, key: 'linked', items: [], unsupported: true }];
+    const reply = { state: 'ok', issueKey: 'CUT-3', groups };
+    await route.fulfill({ json: 'data' in real ? { ...real, data: reply } : reply });
+  });
+  await page.goto(`/panel/?lang=ms&theme=dark&issue=${60000 + Math.floor(Math.random() * 9000)}`);
+  await expect(page.getByTestId('related-children').locator('li')).toHaveCount(2);
+  await expect(page.getByTestId('related-work')).toContainText(ms.panel.related.fromProject);
+  await expect(page.getByTestId('related-not-read')).toHaveText(fillT(ms.panel.related.notRead, { count: '25', keys: 'CUT-8, CUT-9' }));
+  await expect(page.getByTestId('related-partly')).toHaveText(fillT(ms.panel.related.notOffered, { groups: ms.panel.related.groups.linked }));
+  await expect(page.getByTestId('related-incomplete')).toHaveCount(0);
+  await noSideScroll(page);
+  await page.getByTestId('related-partly').scrollIntoViewIfNeeded();
+  await shot(page, 'related-project-ms-dark-320', info.project.name);
+});
+
 test('admin page: settings save and appear in the activity list', async ({ page }, info) => {
   await page.goto('/admin/');
   const pct = page.getByLabel(en.admin.threshold);

@@ -56,6 +56,13 @@ curated query `jiraWorkItemHierarchy` for the work item, one aliased group per e
 items and their status: scopes `read:graph:issue:jira` and `read:graph:issue-status:jira`. Nothing is stored. If the
 graph does not answer, that section says so and the rest of the panel is unchanged. Code: `src/graph/related.ts`.
 
+Since 19 December 2026 Teamwork Graph has answered that query with «not implemented» on our production site. While it does,
+the panel makes a second read for the sub-tasks: Jira says which work items are sub-tasks, and the curated query
+`jiraSpaceWorkItems` gives their summary and status from the project's list, most recently updated first (25 work items,
+`config/rules.json` → `graph.related.project`). A sub-task further down that list is named as not read. Both requests run
+as the signed-in user with the same scopes. Linked, blocking and parent work has no second read; the panel says so. Code:
+`src/graph/project-read.ts`.
+
 ## Code
 
 `src/graph/document.ts` (document shape), `src/graph/sync.ts` (send, remove, connection events), wiring in

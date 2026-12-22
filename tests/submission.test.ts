@@ -78,9 +78,12 @@ describe('docs/SUBMISSION.md', () => {
   // may promise that list without saying so.
   it('says that the Related work read is not answered now, and promises it nowhere (V3)', () => {
     const flat = (t: string) => t.replace(/\s+/g, ' ');
-    const said = 'Since 19 December 2026 Teamwork Graph has answered that read with "not implemented" on our production site.';
+    const said = 'Since 19 December 2026 Teamwork Graph has answered that read with "not implemented" on our production site';
     expect(flat(field('About the project'))).toContain(said);
     expect(flat(field('Bonus prize write-up'))).toContain(said);
+    // V11 (D150): the second read is named with where it was measured, and the measurement is in the repo.
+    for (const f of ['About the project', 'Bonus prize write-up']) expect(flat(field(f))).toContain('so the panel now asks `jiraSpaceWorkItems` too. On 22 December that listed the same three in development.');
+    expect(read('docs/bukti/v11/development.txt').match(/group children: CUT-8 \(To Do\), CUT-7 \(To Do\), CUT-6 \(To Do\)/g)).toHaveLength(3);
     for (const page of ['docs/SUBMISSION.md', 'docs/JUDGES.md']) {
       expect(flat(read(page)), page).not.toMatch(/\*Related work\*[^.]*needs no wait|come back through the graph/);
     }

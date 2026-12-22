@@ -241,6 +241,12 @@
           "not implemented"
         ]
       },
+      "project": {
+        "_note": "V11 (D150): second read, used only while Teamwork Graph answers the hierarchy query with a notSupported error (src/graph/project-read.ts). Curated query jiraSpaceWorkItems lists the project's work items, most recently updated first; Jira says which of them are sub-tasks. first = work items asked for (the API refuses more than 25); a sub-task further down is named on the panel as not read. group = the group these rows stand in for. Same scopes as above. Edit here, not in code.",
+        "operation": "cutoff_projectWorkItems",
+        "first": 25,
+        "group": "children"
+      },
       "first": 10,
       "groups": [
         {

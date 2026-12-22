@@ -32,12 +32,15 @@ export function RelatedWork({ s, lang, state }: { s: Strings; lang: string; stat
   // `state` changes after every panel action (sub-tasks created, set linked), so the list follows them.
   useEffect(() => void ask(), [ask, state]);
 
-  const groups = reply?.state === 'ok' ? reply.groups.filter((g) => g.items.length > 0) : [];
+  const groups = reply?.state === 'ok' ? reply.groups.filter((g) => g.items.length > 0 || (g.fromProject?.notRead.length ?? 0) > 0) : [];
   const label = (g: string) => (t.groups as Record<string, string>)[g] ?? g;
   const missing = reply?.state === 'ok' ? reply.groups.filter((g) => g.incomplete) : [];
   // Groups Teamwork Graph does not offer on this site (N1j): named as such, never called «no work items».
   const notOffered = reply?.state === 'ok' ? reply.groups.filter((g) => g.unsupported && g.items.length === 0) : [];
-  const names = (list: { key: string }[]) => new Intl.ListFormat(lang, { type: 'unit' }).format(list.map((g) => label(g.key)));
+  const list = (words: string[]) => new Intl.ListFormat(lang, { type: 'unit' }).format(words);
+  const names = (of: { key: string }[]) => list(of.map((g) => label(g.key)));
+  // The hierarchy query is not offered but the project's list was read (V11): say so for the groups it cannot stand in for.
+  const partly = notOffered.length > 0 && groups.some((g) => g.fromProject);
   const num = new Intl.NumberFormat(lang);
   return (
     <section className="cutoff-related" aria-labelledby="cutoff-related-h" aria-busy={busy} data-testid="related-work">
@@ -74,14 +77,27 @@ export function RelatedWork({ s, lang, state }: { s: Strings; lang: string; stat
           {groups.map((g) => (
             <div key={g.key} className="cutoff-related-group">
               <h4 className="cutoff-related-label">{label(g.key)}</h4>
-              <ul className="cutoff-rows" data-testid={`related-${g.key}`}>
-                {g.items.map((item) => (
-                  <Row key={item.key} s={s} item={item} />
-                ))}
-              </ul>
+              {g.items.length > 0 && (
+                <ul className="cutoff-rows" data-testid={`related-${g.key}`}>
+                  {g.items.map((item) => (
+                    <Row key={item.key} s={s} item={item} />
+                  ))}
+                </ul>
+              )}
+              {g.fromProject && g.items.length > 0 && <p className="cutoff-hint">{t.fromProject}</p>}
+              {g.fromProject && g.fromProject.notRead.length > 0 && (
+                <p className="cutoff-hint" role="status" data-testid="related-not-read">
+                  {fill(t.notRead, { count: num.format(g.fromProject.first), keys: list(g.fromProject.notRead) })}
+                </p>
+              )}
               {g.more && <p className="cutoff-hint">{fill(t.more, { count: num.format(g.items.length) })}</p>}
             </div>
           ))}
+          {partly && (
+            <p className="cutoff-hint" data-testid="related-partly">
+              {fill(t.notOffered, { groups: names(notOffered) })}
+            </p>
+          )}
         </>
       )}
       {missing.length > 0 && (

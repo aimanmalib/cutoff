@@ -55,6 +55,15 @@ export async function subtasksOf(request: RequestJira, issueKey: string): Promis
   return (out.fields?.subtasks ?? []).filter((t) => t.key && typeof t.fields?.summary === 'string').map((t) => ({ key: t.key!, summary: t.fields!.summary! }));
 }
 
+/** The project a work item is in and the keys of its sub-tasks, read as the user («Related work», src/graph/project-read.ts). */
+export async function familyOf(request: RequestJira, issueKey: string): Promise<{ projectId: string; subtasks: string[] }> {
+  const res = await request(`/rest/api/3/issue/${encodeURIComponent(issueKey)}?fields=project,subtasks`);
+  if (!res.ok) throw new Error(`work item ${issueKey}: HTTP ${res.status}`);
+  const { fields } = (await res.json()) as { fields?: { project?: { id?: string }; subtasks?: { key?: string }[] } };
+  if (!fields?.project?.id) throw new Error(`work item ${issueKey}: no project`);
+  return { projectId: String(fields.project.id), subtasks: (fields.subtasks ?? []).flatMap((t) => (t.key ? [t.key] : [])) };
+}
+
 /** Display names for account ids (GET /rest/api/3/user/bulk, scope read:jira-user), as the signed-in user may see them. */
 export async function displayNames(request: RequestJira, accountIds: readonly string[]): Promise<Record<string, string>> {
   if (accountIds.length === 0) return {};

@@ -1,0 +1,23 @@
+V11: the app's own «Related work» code on one-atlas-asus, development, 22 Dec 2026 (UTC)
+A temporary web trigger (never committed) ran relatedWork() from src/graph/related.ts three times for CUT-3, acting for the account that
+installed the app (allowImpersonation in the temporary manifest only). Jira lists the sub-tasks of CUT-3 as CUT-6, CUT-7 and CUT-8.
+The development installation was removed afterwards (forge install list: production only, version 3, on both sites).
+Not covered here: the panel on the production app, which needs a signed-in browser.
+
+run 1  2026-12-22T07:28:11.260Z  1412 ms
+  cutoff_relatedWork: HTTP 200, 738 ms, An operation is not implemented: In evaluation not implemented yet | The field at path '/graphStore/cypherQueryV2' was declared as a non null type, but the cod
+  cutoff_projectWorkItems: HTTP 200, 450 ms, no errors
+  group children: CUT-8 (To Do), CUT-7 (To Do), CUT-6 (To Do); not offered: false; incomplete: false; not read: none
+  group linked: no rows; not offered: true; incomplete: false
+
+run 2  2026-12-22T07:28:12.672Z  664 ms
+  cutoff_relatedWork: HTTP 200, 81 ms, An operation is not implemented: In evaluation not implemented yet | The field at path '/graphStore/cypherQueryV2' was declared as a non null type, but the cod
+  cutoff_projectWorkItems: HTTP 200, 421 ms, no errors
+  group children: CUT-8 (To Do), CUT-7 (To Do), CUT-6 (To Do); not offered: false; incomplete: false; not read: none
+  group linked: no rows; not offered: true; incomplete: false
+
+run 3  2026-12-22T07:28:13.336Z  518 ms
+  cutoff_relatedWork: HTTP 200, 76 ms, An operation is not implemented: In evaluation not implemented yet | The field at path '/graphStore/cypherQueryV2' was declared as a non null type, but the cod
+  cutoff_projectWorkItems: HTTP 200, 253 ms, no errors
+  group children: CUT-8 (To Do), CUT-7 (To Do), CUT-6 (To Do); not offered: false; incomplete: false; not read: none
+  group linked: no rows; not offered: true; incomplete: false

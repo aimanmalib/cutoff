@@ -221,6 +221,10 @@ rows plus «In evaluation not implemented yet» for the linked group, which was 
 for the incomplete groups only and keeps the groups already read (production 7ba5bb1).
 Notes and log: `docs/bukti/j2h/catatan-j2j.txt`, `docs/bukti/j2h/j2j-log.txt`.
 
+Since 19 December the platform has answered the hierarchy query with «not implemented» every time, so the panel now reads the
+sub-tasks from `jiraSpaceWorkItems` when that happens. On 22 December the app's own code ran three times for CUT-3 in development on
+one-atlas-asus: CUT-6, CUT-7 and CUT-8 with their status each time, in 518 to 1412 ms. Notes: `docs/bukti/v11/development.txt`.
+
 ## R1 — workflow rules on the loaded sample (PELAN C9h a2, production 3.3.0)
 
 `scripts/ukur-peraturan.mjs` puts one Cutoff rule at a time on the «Done» transition of the sample project CUT on

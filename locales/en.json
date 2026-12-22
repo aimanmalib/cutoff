@@ -165,6 +165,8 @@
       "incomplete": "Teamwork Graph could not read everything for: {groups}. Select Refresh to ask again.",
       "notOffered": "Teamwork Graph does not offer this read on this site yet ({groups}). The sub-tasks and links on the work item itself are not affected.",
       "more": "Teamwork Graph has more; showing the first {count}.",
+      "fromProject": "Jira names the sub-tasks. Their status comes from the Teamwork Graph list of this project.",
+      "notRead": "Not among the {count} most recently updated work items in the project, so not read: {keys}.",
       "unavailable": "Teamwork Graph did not answer: {error}. The rest of this panel is not affected.",
       "refresh": "Refresh",
       "noStatus": "No status",

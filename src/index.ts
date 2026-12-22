@@ -15,7 +15,7 @@ import { migrate, schemaGuard, type RunnerLike } from './storage/migrate.js';
 import { MIGRATIONS } from './storage/schema.js';
 import { sqlShipmentStore } from './storage/shipment-store.js';
 import { TASK_LOCALES, taskText } from './follow-up-text.js';
-import { createSubtasks, displayNames, isSubtask, subtasksOf, type RequestJira } from './jira.js';
+import { createSubtasks, displayNames, familyOf, isSubtask, subtasksOf, type RequestJira } from './jira.js';
 import * as shipment from './shipment-api.js';
 import { shipmentConfig } from './shipment-config.js';
 import sampleConfig from '../config/sample.json' with { type: 'json' };
@@ -83,7 +83,7 @@ const twgRequest: TwgRequest = async (query, variables, operation) => {
   const res = await asUser().requestTeamworkGraph(query, variables, operation);
   const reply = (await res.json().catch(() => ({ errors: [{ message: `HTTP ${res.status}` }] }))) as GraphQlReply;
   const errors = Array.isArray(reply.errors) ? reply.errors.length : 0;
-  console.log(JSON.stringify({ event: 'graph.related', status: res.status, rows: rowCount(reply), errors, ms: Date.now() - started, ...(errors ? { details: errorDetails(reply) } : {}) }));
+  console.log(JSON.stringify({ event: 'graph.related', operation, status: res.status, rows: rowCount(reply), errors, ms: Date.now() - started, ...(errors ? { details: errorDetails(reply) } : {}) }));
   return res.ok || reply.data ? reply : { errors: reply.errors ?? [{ message: `HTTP ${res.status}` }] };
 };
 
@@ -97,7 +97,7 @@ const shipmentDeps = (): shipment.ShipmentDeps => ({
   taskLocales: TASK_LOCALES,
   people: (ids) => displayNames(asUserRequest, ids),
   ready: ensureSchema,
-  related: { config: related, request: twgRequest },
+  related: { config: related, request: twgRequest, family: (issueKey) => familyOf(asUserRequest, issueKey) },
 });
 
 interface ForgeContext {
