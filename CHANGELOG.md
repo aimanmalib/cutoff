@@ -8,6 +8,9 @@ Forge production versions judges install; the site versions are the images behin
 - The Forge CLI refuses to run on a Node version outside its own range. The last check before Submit, the deploy script and
   the rollback script now read that range and use the newest installed Node that fits it (`scripts/node-forge.mjs`), or name
   the version they need. Before this, the check reported three correct installs as failed. The app is unchanged.
+- The same check no longer reports good links as failed on a busy computer. It asked GitHub whether a repo is private with a
+  call that stopped everything else for seconds, so links loading beside it timed out. The call now runs beside them, once
+  per repo.
 
 ## [1.1.0] 2026-12-22
 

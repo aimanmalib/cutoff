@@ -18,5 +18,6 @@
     "masaMaksS": 300,
     "serentak": 3
   },
-  "http": { "masaMaksS": 20, "lompatMaks": 6, "serentak": 8 }
+  "http": { "masaMaksS": 20, "lompatMaks": 6, "serentak": 8 },
+  "gh": { "masaMaksS": 30 }
 }

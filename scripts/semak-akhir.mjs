@@ -9,7 +9,7 @@
 // rc 0 only when nothing failed. Values: config/semak-akhir.json.
 //   node scripts/semak-akhir.mjs [--sebelum-awam]
 //   --sebelum-awam: a GitHub link to a repo that is still private is TUNGGU (the repo opens at hantar.awam), not GAGAL.
-import { execFile, spawnSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import path from 'node:path';
@@ -99,7 +99,8 @@ const short = (u) => (u.length > 90 ? `${u.slice(0, 87)}…` : u);
 
 /**
  * All checks. deps (injected so tests run on fixtures): read(path) → string | null, fetchUrl(url, preview) →
- * { status, granted }, forgeList(folder) → { code, out, sebab? } (may be a promise; sebab names why it could not run), ghPrivate(ownerRepo) → boolean | null, now (Date).
+ * { status, granted }, forgeList(folder) → { code, out, sebab? } (may be a promise; sebab names why it could not run), ghPrivate(ownerRepo) →
+ * boolean | null (may be a promise; asked once per repo), now (Date).
  */
 export async function semak(cfg, deps, opts = {}) {
   const rows = [];
@@ -152,6 +153,11 @@ export async function semak(cfg, deps, opts = {}) {
     if (res.status === 200 && res.granted) add('LULUS', 'pratonton', host, 'token diterima (kuki diberi)');
     else add('GAGAL', 'pratonton', host, res.error ?? `token tidak diterima (HTTP ${res.status}, kuki ${res.granted ? 'ada' : 'tiada'})`);
   }
+  const asked = new Map(); // owner/repo → the one answer every link to that repo waits for
+  const isPrivate = (gh) => {
+    if (!asked.has(gh)) asked.set(gh, deps.ghPrivate(gh));
+    return asked.get(gh);
+  };
   const checkUrl = async ([u, from]) => {
     const row = (status, butir) => ({ status, jenis: 'http', sasaran: short(u), butir: `${from}: ${butir}` });
     let host = null;
@@ -171,7 +177,7 @@ export async function semak(cfg, deps, opts = {}) {
     }
     const gh = githubRepo(u);
     if (res.status === 200) return row('LULUS', `200${preview ? ' (pratonton)' : ''}`);
-    if (gh && deps.ghPrivate(gh) === true)
+    if (gh && (await isPrivate(gh)) === true)
       return row(opts.sebelumAwam ? 'TUNGGU' : 'GAGAL', `${res.status}, repo ${gh} masih private`);
     return row('GAGAL', `HTTP ${res.status}`);
   };
@@ -273,10 +279,14 @@ function forgeList(folder, forge) {
   });
 }
 
-function ghPrivate(ownerRepo) {
-  const r = spawnSync('gh', ['api', `repos/${ownerRepo}`, '--jq', '.private'], { encoding: 'utf8', timeout: 30_000 });
-  if (r.status !== 0) return null;
-  return r.stdout.trim() === 'true';
+/** Is the repo private? null when gh cannot say. Never blocks: other links are being timed while gh runs. */
+export function ghPrivate(ownerRepo, gh, cmd = 'gh') {
+  return new Promise((resolve) => {
+    const opts = { encoding: 'utf8', timeout: gh.masaMaksS * 1000 };
+    execFile(cmd, ['api', `repos/${ownerRepo}`, '--jq', '.private'], opts, (err, stdout) =>
+      resolve(err ? null : stdout.trim() === 'true'),
+    ).stdin?.end();
+  });
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -287,7 +297,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       read: readOrNull,
       fetchUrl: (u, p) => fetchUrl(u, p, cfg.http),
       forgeList: (f) => forgeList(f, cfg.forge),
-      ghPrivate,
+      ghPrivate: (r) => ghPrivate(r, cfg.gh),
       now: new Date(),
     },
     { sebelumAwam: process.argv.includes('--sebelum-awam') },

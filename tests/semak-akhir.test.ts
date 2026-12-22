@@ -1,9 +1,12 @@
 // The last check before Submit (PELAN N12a) on fixtures: an Unlisted video, a stale install, a dead link or a rejected
 // preview token keeps rc ≠ 0; only a run where every line passes returns 0. No network, no host paths.
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  ghPrivate,
   githubRepo,
   installStatus,
   mapLimited,
@@ -137,6 +140,40 @@ describe('semak-akhir run', () => {
     const { rows, rc } = await semak(cfg, world({ status, ghPrivate: true }).deps, { sebelumAwam: true });
     expect(rc).toBe(0);
     expect(rows.find((r) => r.status === 'TUNGGU')?.butir).toContain('o/r');
+  });
+  it('asks gh once per repo, and waits for its answer', async () => {
+    const links = ['o/r/blob/main/a.md', 'o/r/blob/main/b.md', 'o/r', 'o/other'].map((p) => `https://github.com/${p}`);
+    const { deps } = world({ files: { 'cutoff/docs/SUBMISSION.md': links.join('\n') }, status: Object.fromEntries(links.map((u) => [u, 404])) });
+    const asked: string[] = [];
+    const ask = async (r: string) => {
+      asked.push(r);
+      await new Promise((done) => setTimeout(done, 5));
+      return true;
+    };
+    const { rows, rc } = await semak(cfg, { ...deps, ghPrivate: ask }, { sebelumAwam: true });
+    expect(asked.sort()).toEqual(['o/other', 'o/r']);
+    expect(rows.filter((r) => r.status === 'TUNGGU')).toHaveLength(links.length);
+    expect(rc).toBe(0);
+  });
+  // 22 Dec: a synchronous gh call froze the event loop for seconds, so links loading beside it timed out as GAGAL.
+  it('a slow gh does not stop the other links', async () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'cutoff-gh-'));
+    try {
+      const gh = path.join(dir, 'gh');
+      writeFileSync(gh, '#!/bin/sh\nsleep 0.3\necho true\n', { mode: 0o755 });
+      let answered = false;
+      const answer = Promise.resolve(ghPrivate('o/r', cfg.gh, gh)).then((v) => {
+        answered = true;
+        return v;
+      });
+      await new Promise((done) => setTimeout(done, 1));
+      expect(answered).toBe(false);
+      expect(await answer).toBe(true);
+      writeFileSync(gh, '#!/bin/sh\nexit 1\n', { mode: 0o755 });
+      expect(await ghPrivate('o/r', cfg.gh, gh)).toBeNull();
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
 

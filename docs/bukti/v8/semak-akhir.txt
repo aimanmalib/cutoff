@@ -50,3 +50,55 @@ exit 0
 Deploy script from the same shell: scripts/forge-deploy.sh development deployed bdc54f9 (rc 0). Production untouched.
 Full gate on Depot, commit bdc54f9 (run gstr33cm9m): 611 unit tests in 49 files, 32 and 46 browser tests, all passed, none skipped.
 scripts/forge-undur.sh: same picker, syntax checked, not run (a rollback was not needed).
+
+SECOND FIX, 09:31 (D152). On a busy host the reviewer got rc 1 three times (09:17-09:26, 1 to 6 false http GAGAL lines): the
+private-repo question to gh blocked the event loop 4-9 s per call, so links loading beside it passed their 20 s limit.
+gh now runs asynchronously, once per repo; the 20 s limit is unchanged. Three runs in a row, same default shell (v22.23.1):
+
+run 1, 09:31:38, host load 48.78: node scripts/semak-akhir.mjs --sebelum-awam
+rc 0: LULUS 30 · GAGAL 0 · TUNGGU 6 · LANGKAU 0
+exit 0
+
+run 2, 09:31:56, host load 45.66: node scripts/semak-akhir.mjs --sebelum-awam
+rc 0: LULUS 30 · GAGAL 0 · TUNGGU 6 · LANGKAU 0
+exit 0
+
+run 3, 09:32:13, host load 46.63: node scripts/semak-akhir.mjs --sebelum-awam
+LULUS   http       https://cutoff.sasateguh.com/judges — cutoff: 200
+TUNGGU  http       https://github.com/aimanmalib/cutoff/blob/main/docs/REAL-DATA.md — cutoff: 404, repo aimanmalib/cutoff masih private
+LULUS   http       https://cutoff.sasateguh.com/deck — cutoff: 200
+LULUS   http       https://cutoff.sasateguh.com — cutoff: 200
+LULUS   http       https://cutoff.sasateguh.com/try — cutoff: 200
+LULUS   http       https://youtu.be/v98fnBvDgAw — cutoff: 200
+LULUS   http       https://developer.atlassian.com/console/install/53d66154-57cb-447f-8878-432a2ab10fe3?si… — cutoff: 200
+LULUS   http       https://linkproof.sasateguh.com/judges#optional-mcp-client — linkproof: 200
+LULUS   http       https://linkproof.sasateguh.com/judges#numbers-you-should-see — linkproof: 200
+LULUS   http       https://linkproof.sasateguh.com/ — linkproof: 200
+LULUS   http       https://linkproof.sasateguh.com/#check — linkproof: 200
+LULUS   http       https://linkproof.sasateguh.com/judges#steps — linkproof: 200
+LULUS   http       https://linkproof.sasateguh.com/judges — linkproof: 200
+LULUS   http       https://linkproof.sasateguh.com — linkproof: 200
+LULUS   http       https://linkproof.sasateguh.com/demo/ — linkproof: 200
+LULUS   http       https://youtu.be/pxm0ZPPHPS0 — linkproof: 200
+TUNGGU  http       https://github.com/aimanmalib/sunclaim/blob/main/docs/ROUTING.md — sunclaim: 404, repo aimanmalib/sunclaim masih private
+TUNGGU  http       https://github.com/aimanmalib/sunclaim/blob/main/docs/TEST-RESULTS.md — sunclaim: 404, repo aimanmalib/sunclaim masih private
+TUNGGU  http       https://github.com/aimanmalib/sunclaim/blob/main/docs/SOURCES.md — sunclaim: 404, repo aimanmalib/sunclaim masih private
+TUNGGU  http       https://github.com/aimanmalib/sunclaim/blob/main/docs/bukti/s1-tugasan/rest.md — sunclaim: 404, repo aimanmalib/sunclaim masih private
+LULUS   http       https://sunclaim.sasateguh.com — sunclaim: 200
+TUNGGU  http       https://github.com/aimanmalib/sunclaim/blob/main/docs/JUDGES.md — sunclaim: 404, repo aimanmalib/sunclaim masih private
+LULUS   http       https://youtu.be/RM-FRywo0pQ — sunclaim: 200
+LULUS   http       https://sunclaim.sasateguh.com/try — sunclaim: 200
+LULUS   http       https://sunclaim.sasateguh.com/judges — sunclaim: 200
+LULUS   http       https://developer.atlassian.com/console/install/c9c17051-63c0-47b9-90cf-adeeb4aa2273?si… — sunclaim: 200
+LULUS   http       https://linkproof.sasateguh.com/demo/good/ — hantar.url: 200
+LULUS   video      v98fnBvDgAw — "isUnlisted":false
+LULUS   video      pxm0ZPPHPS0 — "isUnlisted":false
+LULUS   video      RM-FRywo0pQ — "isUnlisted":false
+LULUS   forge      cutoff one-atlas-asus.atlassian.net — production v3 Up-to-date
+LULUS   forge      cutoff sasateguh-dev.atlassian.net — production v3 Up-to-date
+LULUS   forge      linkproof one-atlas-asus.atlassian.net — production v2 Up-to-date
+LULUS   forge      linkproof sasateguh-dev.atlassian.net — production v2 Up-to-date
+LULUS   forge      sunclaim one-atlas-asus.atlassian.net — production v2 Up-to-date
+LULUS   forge      sunclaim sasateguh-dev.atlassian.net — production v2 Up-to-date
+rc 0: LULUS 30 · GAGAL 0 · TUNGGU 6 · LANGKAU 0
+exit 0
