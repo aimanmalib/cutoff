@@ -28,3 +28,23 @@ Selepas (4a53323), gerbang penuh Depot run qjnjtztg4b, binaan production: rc 0; 
 ✓  36 [chromium-1440] › tests/e2e/hero.spec.ts:26:1 › hero: every example is answered in place, with its plot drawn (534ms)
 ✓  37 [chromium-1440] › tests/e2e/hero.spec.ts:42:1 › hero: when the engine does not load it says so (194ms)
 -  38 [chromium-1440] › tests/e2e/hero.spec.ts:48:1 › hero: the notice strip is one line on a phone, in both languages, and 320 px holds
+
+V7 pembaikan, 22 Dis 2026 12:17 UTC: ujian «every plot is really drawn, measured in ink» atas plot-map.tsx lama (80470aa), WebKit iPhone 13, next dev. MERAH pada dua contoh sahaja:
+  ✘  1 [webkit-iphone13] › tests/e2e/hero.spec.ts:43:1 › hero: every plot is really drawn, measured in ink (39.3s)
+  Error: swapped: share of the picture that is ink
+  Expected: > 0.002
+  Received:   0
+  Error: swapped: the outline fills its picture
+  Expected: > 0.4
+  Received:   0
+  Error: crossing: share of the picture that is ink
+  Expected: > 0.002
+  Received:   0
+  Error: crossing: the outline fills its picture
+  Expected: > 0.4
+  Received:   0
+  1 failed
+SVG yang sama dilukis berasingan dalam WebKit (118 px): darjah mentah = dakwat 0.0000 (swapped) dan 0.0000 (crossing); bingkai 100 unit = 0.0144 dan 0.0250.
+Selepas (874c99e), gerbang penuh Depot run zscl7r57jp, binaan production: rc 0; vitest 613, e2e app 32, laman 55 lulus, 1 dilangkau.
+  ✓  10 [webkit-iphone13] › tests/e2e/hero.spec.ts:43:1 › hero: every plot is really drawn, measured in ink (1.9s)
+  ✓  38 [chromium-1440] › tests/e2e/hero.spec.ts:43:1 › hero: every plot is really drawn, measured in ink (1.0s)
