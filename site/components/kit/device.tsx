@@ -20,17 +20,20 @@ export function BrowserFrame({
   label,
   address,
   children,
+  barClassName,
   className,
 }: {
   label: string;
   address: string;
+  /** For the bar with the address: hide it on a phone, where the product needs no picture of a browser. */
+  barClassName?: string;
   children: ReactNode;
   className?: string;
 }) {
   return (
     <figure className={cn("w-full min-w-0", className)}>
       <div className="overflow-hidden rounded-xl border border-foreground bg-background shadow-frame">
-        <div className="flex items-center gap-3 border-b border-foreground bg-secondary px-4 py-2.5">
+        <div className={cn("flex items-center gap-3 border-b border-foreground bg-secondary px-4 py-2.5", barClassName)}>
           <span aria-hidden="true" className="flex gap-1.5">
             <i className="size-2.5 rounded-full bg-foreground" />
             <i className="size-2.5 rounded-full border border-foreground" />

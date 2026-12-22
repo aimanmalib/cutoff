@@ -5,6 +5,7 @@
   },
   "notice": {
     "text": "Entry for {event}. The checker on this site runs the same engine as the Jira app; its forest map is one recorded window of the JRC 2020 map.",
+    "short": "Entry for {event}",
     "slides": "Slides",
     "video": "Demo video",
     "source": "Source code"
@@ -21,9 +22,12 @@
     "lead": "From 30 December 2026, cocoa, coffee, palm oil, rubber, soya, wood and cattle sold into the EU need the coordinates of the land they came from. {name} checks those files inside Jira and puts one answer on the shipment, with the reason and who has to act.",
     "primary": "Check a plot file",
     "secondary": "Read the judges' guide",
-    "proof": "Runs in your browser with the app's own engine. Nothing is uploaded.",
+    "proof": "Runs in your browser with the app's own engine, on one recorded window of the 2020 forest map. Nothing is uploaded.",
+    "checkerLabel": "The checker with five sample files. Pick one and the answer changes.",
     "checksTitle": "Thirteen checks before the forest map",
     "checksLead": "Each check quotes its source and says how to fix the file. Thresholds live in one config file an admin can change.",
+    "mapTitle": "Then the 2020 forest map",
+    "mapLead": "A plot that passes the checks is counted square by square on the JRC map of 2020. This one was drawn over a forest edge, so a person has to look at it.",
     "answersTitle": "Three answers on the work item",
     "answersLead": "Every shipment in Jira gets one of three answers. The panel lists each reason with the plot, the check, the source and who acts.",
     "answers": {

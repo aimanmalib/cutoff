@@ -8,7 +8,7 @@ import answerShots from "../../data/answer-shots.json";
 const appEn = tryData.texts.en;
 const examples = tryData.examples as { id: string; label: string; expected: { decision: string; checks: string[]; forestPercent: number | null } }[];
 
-test("first screen: one sentence names the problem, one primary action, the forest map counting a plot", async ({ page }) => {
+test("first screen: one sentence names the problem, one primary action; further down the forest map counts a plot", async ({ page }) => {
   const log = watch(page);
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(en.home.title);
@@ -16,6 +16,9 @@ test("first screen: one sentence names the problem, one primary action, the fore
   await expect(primary).toBeVisible();
   const box = await primary.boundingBox();
   expect(box!.y + box!.height, "primary action sits on the first screen").toBeLessThanOrEqual(page.viewportSize()!.height);
+  // The forest map waits for the reader: nothing is counted before its section is on screen.
+  await expect(page.getByTestId("world")).toHaveAttribute("data-done", "false");
+  await page.getByTestId("world").scrollIntoViewIfNeeded();
   await expect(page.getByTestId("world")).toHaveAttribute("data-done", "true");
   await expect(page.locator("[data-testid=world] [data-stamp]")).toBeVisible();
   // thirteen checks, titles from the app's own locales

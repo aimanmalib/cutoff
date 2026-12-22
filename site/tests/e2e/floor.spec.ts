@@ -67,6 +67,8 @@ test("floor: the stamp landing never widens the page at 320 px (measured on ever
   });
   const widest = () => page.evaluate(() => (window as unknown as { widest: number }).widest);
   await page.goto("/");
+  await expect(page.locator("[data-testid=hero-check] [data-stamp]")).toBeVisible();
+  await page.getByTestId("world").scrollIntoViewIfNeeded();
   await expect(page.locator("[data-testid=world] [data-stamp]")).toBeVisible();
   await page.waitForTimeout(1000);
   expect(await widest(), "home").toBe(0);

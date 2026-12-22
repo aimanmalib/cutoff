@@ -1,0 +1,20 @@
+V7, 22 Dis 2026: tests/e2e/hero.spec.ts atas laman hidup v0.2.22 (halaman lama), 10:30 UTC. Dijangka MERAH.
+✘  1 [webkit-iphone13] › tests/e2e/hero.spec.ts:9:1 › hero: the answer is stamped inside the first screen, without scrolling (16.6s)
+✘  2 [webkit-iphone13] › tests/e2e/hero.spec.ts:26:1 › hero: every example is answered in place, with its plot drawn (16.9s)
+✘  3 [webkit-iphone13] › tests/e2e/hero.spec.ts:42:1 › hero: when the engine does not load it says so (11.7s)
+✘  4 [webkit-iphone13] › tests/e2e/hero.spec.ts:48:1 › hero: the notice strip is one line on a phone, in both languages, and 320 px holds (8.9s)
+✘  5 [chromium-1440] › tests/e2e/hero.spec.ts:9:1 › hero: the answer is stamped inside the first screen, without scrolling (9.3s)
+✘  6 [chromium-1440] › tests/e2e/hero.spec.ts:26:1 › hero: every example is answered in place, with its plot drawn (12.6s)
+✘  7 [chromium-1440] › tests/e2e/hero.spec.ts:42:1 › hero: when the engine does not load it says so (14.7s)
+-  8 [chromium-1440] › tests/e2e/hero.spec.ts:48:1 › hero: the notice strip is one line on a phone, in both languages, and 320 px holds
+Error: expect(locator).toHaveText(expected) failed
+- Expect "toHaveText" getByTestId('hero-check').locator('[data-stamp]') with timeout 5000ms
+- waiting for getByTestId('hero-check').locator('[data-stamp]')
+Error: expect(locator).toHaveAttribute(expected) failed
+- Expect "toHaveAttribute" getByTestId('hero-check') with timeout 5000ms
+- waiting for getByTestId('hero-check')
+- Expect "toHaveText" getByTestId('hero-check').getByRole('alert') with timeout 5000ms
+- waiting for getByTestId('hero-check').getByRole('alert')
+7 failed
+1 skipped
+Jalur notis lama pada iPhone 13: 3.01 baris (had ujian < 1.5).

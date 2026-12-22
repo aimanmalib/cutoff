@@ -5,6 +5,9 @@ Forge production versions judges install; the site versions are the images behin
 
 ## [Unreleased]
 
+- The first screen of the demo site is now the checker itself. It arrives with the first sample file answered, and the
+  other four are one tap away. On an iPhone 13 the answer is visible without scrolling. The forest map that used to be
+  there has its own section further down and starts counting when the reader reaches it.
 - The Forge CLI refuses to run on a Node version outside its own range. The last check before Submit, the deploy script and
   the rollback script now read that range and use the newest installed Node that fits it (`scripts/node-forge.mjs`), or name
   the version they need. Before this, the check reported three correct installs as failed. The app is unchanged.

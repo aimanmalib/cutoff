@@ -5,29 +5,8 @@ import { Stamp } from "@/components/kit/stamp";
 import type { CheckResult, Kit, Reason, Result } from "@/lib/engine";
 import { useTryData } from "./data";
 import { VerdictMark } from "./verdict-mark";
-import { PlotMap, PlotShape } from "./plot-map";
+import { PlotFigure, pct } from "./plot-figure";
 import { checkTitle, citeDoc, citeShort, reasonText } from "./texts";
-
-const pct = (share: number) => (share * 100 < 1 && share > 0 ? (Math.round(share * 1000) / 10).toString() : Math.round(share * 100).toString());
-
-/** Raw outlines from the pasted text, for plots the map cannot draw (blocked geometry or outside the window). */
-export function outlinesOf(text: string): [number, number][][][] {
-  try {
-    const json = JSON.parse(text);
-    const features = json.type === "FeatureCollection" ? json.features : json.type === "Feature" ? [json] : [{ geometry: json }];
-    return features.map((f: { geometry?: { type?: string; coordinates?: unknown } }) => {
-      const g = f.geometry ?? {};
-      const c = g.coordinates as never;
-      if (g.type === "Point") return [[c]];
-      if (g.type === "MultiPoint" || g.type === "LineString") return [c];
-      if (g.type === "Polygon") return c;
-      if (g.type === "MultiPolygon") return (c as [number, number][][][]).flat();
-      return [];
-    });
-  } catch {
-    return [];
-  }
-}
 
 function resultFor(result: Result, r: Reason): CheckResult | undefined {
   const pool = r.plotIndex === undefined ? result.report.file : result.report.plots.find((p) => p.index === r.plotIndex)?.results ?? [];
@@ -83,7 +62,6 @@ export function Results({ kit, result, text, run }: { kit: Kit; result: Result; 
   const { t } = useT();
   const { texts, notice, attribution } = useTryData();
   const { decision, report, screening } = result;
-  const outlines = outlinesOf(text);
   return (
     // The stamp lands from a larger size: clipped at the screen edge on a narrow screen, so the page never widens.
     <section aria-labelledby="answer" data-decision={decision.outcome} className="max-lg:-mx-5 max-lg:overflow-x-clip max-lg:px-5">
@@ -116,11 +94,7 @@ export function Results({ kit, result, text, run }: { kit: Kit; result: Result; 
           return (
             <li key={plot.index} className="grid gap-4 border-t pt-6 sm:grid-cols-3" data-plot={plot.label}>
               <div className="max-w-56 sm:col-span-1">
-                {s ? (
-                  <PlotMap key={run} kit={kit} area={s.area} label={t("check.mapLabel", { label: plot.label })} />
-                ) : (
-                  <PlotShape points={outlines[plot.index] ?? []} label={t("check.shapeLabel", { label: plot.label })} />
-                )}
+                <PlotFigure key={run} kit={kit} screened={s} index={plot.index} plotLabel={plot.label} text={text} />
               </div>
               <div className="min-w-0 sm:col-span-2">
                 <p className="font-mono text-lg font-semibold">{plot.label}</p>

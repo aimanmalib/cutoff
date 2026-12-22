@@ -25,6 +25,7 @@ dikira hutan atau bukan. Itulah dunia laman — bukan ilustrasi, tetapi pengiraa
   «x % forest on 31 Dec 2020». Satu momen tanpa diminta; selepas itu gerak hanya menjawab tindakan.
 - Bingkai peranti (kit `BrowserFrame` desktop, `PhoneFrame` telefon) memaparkan PANEL APP SEBENAR di sebelah grid: keputusan
   penghantaran turun sebagai `Stamp` bila kiraan tamat. Tangkapan terang + gelap dari Jira sebenar menggantikan rekaan sebaik ada (C6+).
+- **Dipinda D154 (22 Dis):** wira laman = pemeriksa hidup (`HeroCheck`), dan grid piksel di atas turun ke bahagian peta hutan. Baris di bawah = sejarah.
 - Konflik di wira, bukan pengakhiran gembira (kit DESIGN «hero rests on the conflict»): plot yang dihantar sebagai TITIK padahal
   6 ha, atau poligon yang menindih hutan 2020 — dengan tarikh **30 Dec 2026** di sisinya (PRD §10 V7 bingkai 0).
 - Gerak: `transform`/`opacity` sahaja; grid piksel = SVG atau kanvas 2D statik dengan lapisan legap (TIADA `AdditiveBlending`,

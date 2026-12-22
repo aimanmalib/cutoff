@@ -11,7 +11,8 @@ const linkClass = "inline-flex min-h-touch min-w-touch items-center font-semibol
 /**
  * The event strip: what this build is, what is simulated, and the three things a judge looks for (slides, video, source).
  * Links appear only when set in kit.config.json. They leave the site, so they do not compete with the one primary action.
- * Not sticky, no glass.
+ * On a phone it is one line: the answer of the checker has to fit on the first screen, and the checker itself says what is
+ * recorded (home.proof). Not sticky, no glass.
  */
 export async function NoticeBar() {
   const { t } = await getT();
@@ -23,7 +24,8 @@ export async function NoticeBar() {
   return (
     <div className="bg-foreground text-background">
       <p className="mx-auto max-w-content px-5 py-2.5 text-sm sm:px-8" data-testid="notice">
-        {t("notice.text")}
+        <span className="max-sm:hidden">{t("notice.text")}</span>
+        <span className="sm:hidden">{t("notice.short")}</span>
         {links.map((link) => (
           <a key={link.label} href={link.href} className="ml-3 font-semibold whitespace-nowrap underline underline-offset-4">
             {link.label}

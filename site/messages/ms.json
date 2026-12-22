@@ -5,6 +5,7 @@
   },
   "notice": {
     "text": "Penyertaan {event}. Penyemak di laman ini memakai enjin yang sama dengan app Jira; peta hutannya ialah satu tetingkap rakaman peta JRC 2020.",
+    "short": "Penyertaan {event}",
     "slides": "Slaid",
     "video": "Video demo",
     "source": "Kod sumber"
@@ -21,9 +22,12 @@
     "lead": "Mulai 30 Disember 2026, koko, kopi, minyak sawit, getah, soya, kayu dan lembu yang dijual ke EU perlukan koordinat tanah asalnya. {name} menyemak fail itu di dalam Jira dan meletakkan satu jawapan pada penghantaran, dengan sebab dan siapa perlu bertindak.",
     "primary": "Semak fail plot",
     "secondary": "Baca panduan juri",
-    "proof": "Berjalan dalam pelayar anda dengan enjin app sendiri. Tiada apa dimuat naik.",
+    "proof": "Berjalan dalam pelayar anda dengan enjin app sendiri, atas satu tetingkap rakaman peta hutan 2020. Tiada apa dimuat naik.",
+    "checkerLabel": "Penyemak dengan lima fail contoh. Pilih satu dan jawapannya berubah.",
     "checksTitle": "Tiga belas semakan sebelum peta hutan",
     "checksLead": "Setiap semakan memetik sumbernya dan memberitahu cara membaiki fail. Ambang disimpan dalam satu fail config yang boleh diubah admin.",
+    "mapTitle": "Kemudian peta hutan 2020",
+    "mapLead": "Plot yang lulus semakan dikira petak demi petak pada peta JRC 2020. Plot ini dilukis merentasi pinggir hutan, jadi seseorang perlu menelitinya.",
     "answersTitle": "Tiga jawapan pada work item",
     "answersLead": "Setiap penghantaran dalam Jira mendapat satu daripada tiga jawapan. Panel menyenaraikan setiap sebab dengan plot, semakan, sumber dan siapa bertindak.",
     "answers": {

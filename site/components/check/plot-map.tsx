@@ -110,9 +110,10 @@ export function PlotShape({ points, label }: { points: [number, number][][]; lab
   if (all.length === 0) return null;
   const xs = all.map((p) => p[0]), ys = all.map((p) => -p[1]);
   const x0 = Math.min(...xs), y0 = Math.min(...ys);
-  const span = Math.max(Math.max(...xs) - x0, Math.max(...ys) - y0) || 1;
-  const pad = span * PAD;
-  const view = span + 2 * pad;
+  const extent = Math.max(Math.max(...xs) - x0, Math.max(...ys) - y0);
+  const span = extent || 1;
+  const pad = extent ? span * PAD : span / 2; // a single point has no size: it sits in the middle
+  const view = extent + 2 * pad;
   return (
     <svg viewBox={`0 0 ${view} ${view}`} role="img" aria-label={label} className="block aspect-square w-full rounded-lg border bg-secondary">
       {points.map((ring, i) => (
