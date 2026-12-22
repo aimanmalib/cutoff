@@ -55,11 +55,28 @@ export function renderBandingBlock(f: BandingFile): string {
 
 export const withBandingBlock = (doc: string, block: string) => withBlock(doc, block, BANDING_START, BANDING_END);
 
-/** The one measured sentence in docs/SUBMISSION.md (About) and docs/JUDGES.md, rendered from the run. */
-export function bandingSentence(f: BandingFile): string {
+/** What both languages quote: outlines compared, seen as trees by the second map, flagged by Cutoff, and flagged by both. */
+function bandingCounts(f: BandingFile) {
   const a = f.table.all;
+  return { compared: n(a.compared), trees: n(a.both + a.worldcoverOnly), flags: n(a.both + a.cutoffOnly), both: n(a.both) };
+}
+
+/** The one measured passage in docs/SUBMISSION.md (About), docs/JUDGES.md, docs/INDEPENDENT-CHECK.md and README.md. */
+export function bandingSentence(f: BandingFile): string {
+  const c = bandingCounts(f);
   return (
-    `A second map from another team (ESA WorldCover 2020, method frozen before the run) sees tree cover on ${n(a.both)} of the ` +
-    `${n(a.both + a.cutoffOnly)} outlines Cutoff flags as forest, and on ${n(a.worldcoverOnly)} it clears, because it counts plantations as trees.`
+    `We ran a second map from another team over the same ${c.compared} outlines (ESA WorldCover 2020, method frozen before the run). ` +
+    `It sees tree cover on ${c.trees} of them, because it counts plantation trees as trees. The JRC forest map does not, and flags ${c.flags}. ` +
+    `WorldCover sees tree cover on ${c.both} of those ${c.flags}.`
+  );
+}
+
+/** The same passage in Bahasa Melayu (README.ms.md). */
+export function bandingSentenceMs(f: BandingFile): string {
+  const c = bandingCounts(f);
+  return (
+    `Kami menjalankan peta kedua daripada pasukan lain ke atas ${c.compared} garis luar yang sama (ESA WorldCover 2020, kaedah dibekukan sebelum larian). ` +
+    `Peta itu melihat litupan pokok pada ${c.trees} daripadanya, kerana ia mengira pokok ladang sebagai pokok. Peta hutan JRC tidak, dan menanda ${c.flags}. ` +
+    `WorldCover melihat litupan pokok pada ${c.both} daripada ${c.flags} itu.`
   );
 }

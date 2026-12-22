@@ -73,6 +73,11 @@ pengeluar, enjin yang sama menjawab Blocked bagi 0, Needs review bagi 48 dan Evi
 hutan pada peta 2020. Ini garis luar yang dipetakan, bukan plot yang diisytiharkan pembekal. Kaedah, kiraan setiap semakan dan
 atribusi (© OpenStreetMap contributors, ODbL): [`docs/REAL-DATA.md`](docs/REAL-DATA.md).
 
+Kami menjalankan peta kedua daripada pasukan lain ke atas 740 garis luar yang sama (ESA WorldCover 2020, kaedah dibekukan
+sebelum larian). Peta itu melihat litupan pokok pada 733 daripadanya, kerana ia mengira pokok ladang sebagai pokok. Peta hutan
+JRC tidak, dan menanda 42. WorldCover melihat litupan pokok pada 41 daripada 42 itu. Kaedah dan setiap garis luar:
+[`docs/INDEPENDENT-CHECK.md`](docs/INDEPENDENT-CHECK.md).
+
 ## Had
 
 - Cutoff tidak membuat keputusan pematuhan. Keputusan hutan ialah isyarat saringan dari satu peta rasmi, untuk disemak oleh manusia.

@@ -5,7 +5,7 @@ import independent from '../config/independent-check.json' with { type: 'json' }
 import rules from '../config/rules.json' with { type: 'json' };
 import realData from '../data/real-data/ringkasan.json' with { type: 'json' };
 import { compareTable, pairOf, type CompareRow } from '../src/real-data/banding.js';
-import { bandingSentence, renderBandingBlock, type BandingFile } from '../src/real-data/banding-report.js';
+import { bandingSentence, bandingSentenceMs, renderBandingBlock, type BandingFile } from '../src/real-data/banding-report.js';
 
 // PELAN JG12b: the comparison with a second, independent tree-cover source is frozen before the full run (method + threshold
 // committed first). These tests lock the frozen rule on a small fixture, so a changed threshold or pairing goes red.
@@ -94,11 +94,14 @@ describe('committed run (data/real-data/banding-bebas.json, docs/INDEPENDENT-CHE
     expect(doc).toContain(renderBandingBlock(run));
   });
 
-  it('puts the same measured sentence in About and in the judges\' guide', () => {
+  const flat = (p: string) => readFileSync(`${root}${p}`, 'utf8').replace(/\s+/g, ' ');
+
+  it('puts the same measured passage in About, the judges\' guide, the method page and both READMEs (V2)', () => {
     const sentence = bandingSentence(run);
     const submission = readFileSync(`${root}docs/SUBMISSION.md`, 'utf8');
     const about = submission.split('\n## About the project\n')[1]!.split('\n## ')[0]!;
     expect(about.replace(/\s+/g, ' ')).toContain(sentence);
-    expect(readFileSync(`${root}docs/JUDGES.md`, 'utf8').replace(/\s+/g, ' ')).toContain(sentence);
+    for (const p of ['docs/JUDGES.md', 'docs/INDEPENDENT-CHECK.md', 'README.md']) expect(flat(p), p).toContain(sentence);
+    expect(flat('README.ms.md')).toContain(bandingSentenceMs(run));
   });
 });

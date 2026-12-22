@@ -68,6 +68,10 @@ Not compared (0): none.
 
 ### Reading the result (written after the run)
 
+We ran a second map from another team over the same 740 outlines (ESA WorldCover 2020, method frozen before the run). It sees
+tree cover on 733 of them, because it counts plantation trees as trees. The JRC forest map does not, and flags 42. WorldCover
+sees tree cover on 41 of those 42.
+
 - **Cutoff's forest flags hold up.** Of the 42 outlines Cutoff flags as forest, the second map sees tree cover on 41. The one it
   does not (way 549103677, oil palm in Indonesia) has a JRC forest share of 3.8 %, close to the threshold, and no WorldCover tree
   pixel inside it. Cutoff would ask for evidence on it; a reviewer would look at the map and decide.

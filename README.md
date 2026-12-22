@@ -131,6 +131,10 @@ npx forge install -e development # choose your Jira site
   countries, the same engine answered Blocked for 0, Needs review for 48 and Evidence complete for 692; 42 (5.7 %) overlap forest
   on the 2020 map. These are mapped outlines, not plots declared by suppliers. Method, per-check counts and attribution
   (© OpenStreetMap contributors, ODbL): [`docs/REAL-DATA.md`](docs/REAL-DATA.md).
+- We ran a second map from another team over the same 740 outlines (ESA WorldCover 2020, method frozen before the run). It
+  sees tree cover on 733 of them, because it counts plantation trees as trees. The JRC forest map does not, and flags 42.
+  WorldCover sees tree cover on 41 of those 42. Method and every outline:
+  [`docs/INDEPENDENT-CHECK.md`](docs/INDEPENDENT-CHECK.md).
 - `bash scripts/gerbang-ujian.sh` is the full gate: types, unit tests, language files, manifest, then browser tests of the app and the
   site in WebKit (iPhone 13) and Chromium. CI runs it, and checks the script itself under bash 3.2, the shell macOS ships.
 - Forest screening from the Forge runtime, 13 December 2026, 20 plots of 5 ha: 20 of 20 answered. Method and figures:

@@ -62,9 +62,10 @@ the 2020 forest answers were read from the JRC map once, dated, and **Re-run liv
 <!-- numbers:end -->
 
 **How far to trust the forest map.** Cutoff screens plots against one forest map, so we checked that map on 740 plantation
-outlines mapped on OpenStreetMap. A second map from another team (ESA WorldCover 2020, method frozen before the run) sees tree
-cover on 41 of the 42 outlines Cutoff flags as forest, and on 692 it clears, because it counts plantations as trees. Method,
-threshold and every outline: [INDEPENDENT-CHECK.md](INDEPENDENT-CHECK.md).
+outlines mapped on OpenStreetMap. We ran a second map from another team over the same 740 outlines (ESA WorldCover 2020,
+method frozen before the run). It sees tree cover on 733 of them, because it counts plantation trees as trees. The JRC forest
+map does not, and flags 42. WorldCover sees tree cover on 41 of those 42. Method, threshold and every outline:
+[INDEPENDENT-CHECK.md](INDEPENDENT-CHECK.md).
 
 ## Optional: Rovo (2 minutes)
 
