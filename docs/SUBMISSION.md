@@ -65,8 +65,6 @@ in English and Bahasa Melayu, in the light or dark theme Jira is using.
   call and shows progress, with the time budget in config.
 - The Teamwork Graph endpoint refuses API tokens, so the *Related work* query cannot be tried from a script. We checked it against
   the live schema with graphql-js, with a negative control, and it runs as the signed-in user inside the app.
-- Jira answers 404 to a bulk read for a moment after a project comes back from the trash, which broke *Load sample* after
-  *Remove sample*. A short retry, set in config, fixed it.
 - Jira does not open app panels by itself. It keeps a panel a user added as an issue property, so *Load sample* now writes that
   property on its five work items; the judges' guide still says where the *View app actions* icon is.
 
@@ -116,14 +114,14 @@ Cutoff both connects data into the graph and consumes data from the Teamwork Gra
   people. It mirrors the app, so removing a plot set removes its document. An org admin connects it under Connected apps, with no
   outside configuration, so a plot set can be found in Rovo Search by its supplier name.
 - **From the graph:** the shipment panel shows *Related work*: the sub-tasks Cutoff created, with their Jira status, read through
-  the curated query `jiraWorkItemHierarchy` as the signed-in user, so it only lists what that person can see. The follow-up tasks a decision creates come back through the graph, which closes the loop from
-  reason to work.
+  the curated query `jiraWorkItemHierarchy` as the signed-in user, so it only lists what that person can see.
 
 Data scope, permissions, sync and deletion are written down in `docs/CONNECTOR.md` in the repository.
 
 Checked on the production app on 18 December 2026: the connector showed *Connected*, six plot set documents were sent, and Rovo
 Search listed *Plot set Goldleaf Farmers Group* 18 minutes later. On CUT-3, *Related work* listed the three follow-up sub-tasks
-from the Teamwork Graph API.
+from the Teamwork Graph API. Since 19 December 2026 Teamwork Graph has answered that read with "not implemented" on our
+production site. The panel says the read is not offered on this site yet, and the sub-tasks stay on the work item.
 
 ### For judges: criteria and evidence
 
@@ -200,7 +198,7 @@ Optional: ask the Rovo agent *Cutoff* «Which shipments are blocked and why?». 
 connector under Atlassian Administration → Apps → Sites → your site → Connected apps → Cutoff → View app details → Connections →
 Connect (nothing to fill in), then search Rovo Search for `Goldleaf Farmers Group`. Rovo Search does not list the documents at
 once: on our production site they appeared 18 minutes after Connect (18 December 2026). The Connections page shows *Connected*
-straight away, and *Related work* in the panel needs no wait. **Remove sample** on the Cutoff page says exactly what it removes
+straight away. **Remove sample** on the Cutoff page says exactly what it removes
 before it does.
 
 ## App ID
@@ -239,14 +237,14 @@ Cutoff both connects data into the graph and consumes data from the Teamwork Gra
   people. It mirrors the app, so removing a plot set removes its document. An org admin connects it under Connected apps, with no
   outside configuration, so a plot set can be found in Rovo Search by its supplier name.
 - **From the graph:** the shipment panel shows *Related work*: the sub-tasks Cutoff created, with their Jira status, read through
-  the curated query `jiraWorkItemHierarchy` as the signed-in user, so it only lists what that person can see. The follow-up tasks a decision creates come back through the graph, which closes the loop from
-  reason to work.
+  the curated query `jiraWorkItemHierarchy` as the signed-in user, so it only lists what that person can see.
 
 Data scope, permissions, sync and deletion are written down in `docs/CONNECTOR.md` in the repository.
 
 Checked on the production app on 18 December 2026: the connector showed *Connected*, six plot set documents were sent, and Rovo
 Search listed *Plot set Goldleaf Farmers Group* 18 minutes later. On CUT-3, *Related work* listed the three follow-up sub-tasks
-from the Teamwork Graph API.
+from the Teamwork Graph API. Since 19 December 2026 Teamwork Graph has answered that read with "not implemented" on our
+production site. The panel says the read is not offered on this site yet, and the sub-tasks stay on the work item.
 
 ## Forge experience
 

@@ -74,6 +74,18 @@ describe('docs/SUBMISSION.md', () => {
     expect(last).toContain('Rovo Search listed *Plot set Goldleaf Farmers Group* 18 minutes later');
   });
 
+  // V3 (D141): since 19 December the platform answers the Related work read with «not implemented», so no text the judges read
+  // may promise that list without saying so.
+  it('says that the Related work read is not answered now, and promises it nowhere (V3)', () => {
+    const flat = (t: string) => t.replace(/\s+/g, ' ');
+    const said = 'Since 19 December 2026 Teamwork Graph has answered that read with "not implemented" on our production site.';
+    expect(flat(field('About the project'))).toContain(said);
+    expect(flat(field('Bonus prize write-up'))).toContain(said);
+    for (const page of ['docs/SUBMISSION.md', 'docs/JUDGES.md']) {
+      expect(flat(read(page)), page).not.toMatch(/\*Related work\*[^.]*needs no wait|come back through the graph/);
+    }
+  });
+
   // JG7c: the form has no write-up field, so About carries the bonus write-up (moved word for word, the original section stays
   // for the sheet) and a map from each official criterion to evidence that already exists.
   it('carries the bonus write-up and the criteria map at the end of About, within 1500 words (JG7c)', () => {
