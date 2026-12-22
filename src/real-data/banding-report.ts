@@ -80,3 +80,9 @@ export function bandingSentenceMs(f: BandingFile): string {
     `WorldCover melihat litupan pokok pada ${c.both} daripada ${c.flags} itu.`
   );
 }
+
+/** The finding in one line, for the Innovation/Idea row of docs/SUBMISSION.md and README.md. */
+export function bandingFinding(f: BandingFile): string {
+  const c = bandingCounts(f);
+  return `A general tree-cover map sees trees on ${c.trees} of our ${c.compared} test outlines; this map flags ${c.flags}.`;
+}

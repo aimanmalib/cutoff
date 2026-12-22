@@ -129,7 +129,8 @@ production site. The panel says the read is not offered on this site yet, and th
 - **Design:** gallery images 1 and 7: one decision first, then its reasons, in the light and dark Jira themes.
 - **Potential Impact:** the same engine on real mapped plantation outlines:
   https://github.com/aimanmalib/cutoff/blob/main/docs/REAL-DATA.md
-- **Innovation/Idea:** gallery image 2: the 2020 forest map drawn under the plot, inside the Jira work item.
+- **Innovation/Idea:** gallery image 2: the 2020 forest map drawn under the plot, inside the Jira work item. A general
+  tree-cover map sees trees on 733 of our 740 test outlines; this map flags 42.
 - **Presentation:** the demo video, and one slide per criterion at https://cutoff.sasateguh.com/deck.
 
 ## Built with

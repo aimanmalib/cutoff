@@ -5,7 +5,7 @@ import independent from '../config/independent-check.json' with { type: 'json' }
 import rules from '../config/rules.json' with { type: 'json' };
 import realData from '../data/real-data/ringkasan.json' with { type: 'json' };
 import { compareTable, pairOf, type CompareRow } from '../src/real-data/banding.js';
-import { bandingSentence, bandingSentenceMs, renderBandingBlock, type BandingFile } from '../src/real-data/banding-report.js';
+import { bandingFinding, bandingSentence, bandingSentenceMs, renderBandingBlock, type BandingFile } from '../src/real-data/banding-report.js';
 
 // PELAN JG12b: the comparison with a second, independent tree-cover source is frozen before the full run (method + threshold
 // committed first). These tests lock the frozen rule on a small fixture, so a changed threshold or pairing goes red.
@@ -103,5 +103,16 @@ describe('committed run (data/real-data/banding-bebas.json, docs/INDEPENDENT-CHE
     expect(about.replace(/\s+/g, ' ')).toContain(sentence);
     for (const p of ['docs/JUDGES.md', 'docs/INDEPENDENT-CHECK.md', 'README.md']) expect(flat(p), p).toContain(sentence);
     expect(flat('README.ms.md')).toContain(bandingSentenceMs(run));
+  });
+
+  it('names the finding in the Innovation/Idea row of About and README (V16)', () => {
+    const row = (p: string, start: string, end: string) => {
+      const t = flat(p);
+      const i = t.indexOf(start);
+      expect(i, `${p}: ${start}`).toBeGreaterThan(-1);
+      return t.slice(i, t.indexOf(end, i));
+    };
+    expect(row('docs/SUBMISSION.md', '- **Innovation/Idea:**', '- **Presentation:**')).toContain(bandingFinding(run));
+    expect(row('README.md', '| Innovation/Idea |', '| Presentation |')).toContain(bandingFinding(run));
   });
 });

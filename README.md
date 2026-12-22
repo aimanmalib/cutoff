@@ -116,12 +116,12 @@ npx forge install -e development # choose your Jira site
 | Technological Implementation | `engine/` and its golden files in `tests/emas/`, the forest pixel count in `src/screening/`, Forge SQL, five Rovo actions (four also served as a Forge MCP server), the graph connector, two workflow rules |
 | Design | One decision first, then the reasons; a word and a shape for each decision, never colour alone; both Jira themes |
 | Potential Impact | The regulation applies from 30 December 2026, and plot locations are part of what it asks for; the same engine run on real mapped plantation outlines ([`docs/REAL-DATA.md`](docs/REAL-DATA.md)) |
-| Innovation/Idea | The official forest map under each plot, inside the work item where the shipment is already tracked |
+| Innovation/Idea | The official forest map under each plot, inside the work item where the shipment is already tracked. A general tree-cover map sees trees on 733 of our 740 test outlines; this map flags 42. |
 | Presentation | The [video](https://youtu.be/v98fnBvDgAw), the [slides](docs/deck.pdf) and [`docs/JUDGES.md`](docs/JUDGES.md) |
 
 ## Tests and results
 
-- `npx vitest run`: 581 tests in 47 files pass on 21 December 2026. A run on a clean copy of the repo printed «Test Files 47 passed (47)» and «Tests 581 passed (581)». They cover the engine, the forest pixel count, storage, decisions,
+- `npx vitest run`: 584 tests in 47 files pass on 22 December 2026. A run on a clean copy of the repo printed «Test Files 47 passed (47)» and «Tests 584 passed (584)». They cover the engine, the forest pixel count, storage, decisions,
   the sample data, the Rovo answers and MCP tools, the connector and the workflow rules.
 - `tests/emas/` holds one plot file for each way a file can fail, with the expected answer beside it.
 - Engine accuracy, measured by `node scripts/ukur-ketepatan.mjs` on seeded synthetic plots in 20 producing countries: 31 / 32 ways
