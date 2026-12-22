@@ -86,6 +86,21 @@ describe('docs/SUBMISSION.md', () => {
     }
   });
 
+  // V17 (D142): the judges' guide quotes the app, so a renamed label or button goes red here.
+  it('quotes the panel and the check result in the judges\' guide exactly as the app shows them (V17)', () => {
+    const en = JSON.parse(read('locales/en.json')) as {
+      panel: { actor: { compliance: string }; evidence: { open: string } };
+      checks: { G13: { noPeriod: { reason: string } } };
+      page: { file: { example: string }; summary: { file: string } };
+    };
+    const guide = read('docs/JUDGES.md').replace(/\s+/g, ' ');
+    const step = (n: number) => guide.slice(guide.indexOf(` ${n}. **`), guide.indexOf(n === 6 ? 'Sample plots are' : ` ${n + 1}. **`));
+    expect(step(4)).toContain(`the panel says «${en.panel.actor.compliance}» and offers **${en.panel.evidence.open}**`);
+    expect(step(4)).not.toContain('named reviewer');
+    expect(step(6)).toContain(`*${en.page.file.example}* does not fill in production dates, so *${en.page.summary.file}* also says`);
+    expect(step(6)).toContain(`«${en.checks.G13.noPeriod.reason}»`);
+  });
+
   // JG7c: the form has no write-up field, so About carries the bonus write-up (moved word for word, the original section stays
   // for the sheet) and a map from each official criterion to evidence that already exists.
   it('carries the bonus write-up and the criteria map at the end of About, within 1500 words (JG7c)', () => {

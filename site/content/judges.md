@@ -20,15 +20,17 @@ Install it on a Jira Cloud site where you are a Jira admin (the app asks for per
    reason shows the check, the quoted source, and who acts (the supplier).
 4. **Open the shipment that needs review.** Select the 61 t cocoa shipment. The panel leads with the plot that sits inside a
    protected forest that was forest on 31 December 2020 (JRC Global Forest Cover 2020, 10 m): its map opens on that plot,
-   drawn over the forest pixels, and the panel asks a named reviewer for evidence. Two suppliers claim the same land, and
-   one file has only five decimal digits.
+   drawn over the forest pixels. Beside that reason the panel says «Compliance acts» and offers **Record evidence**; a
+   person's name appears only after someone has recorded evidence. Two suppliers claim the same land, and one file has only
+   five decimal digits.
    Select **Create follow-up tasks**: Cutoff shows the sub-tasks first, then creates them after you confirm; each sub-task
    says who acts and how to fix it.
 5. **Export a clean shipment.** Open the soya shipment (`Evidence complete`) and select **Export**: one clean GeoJSON file
    per country of production and an evidence summary you can print. Cutoff never submits anything anywhere.
 6. **Try your own polygon.** Back on the Cutoff page, paste any GeoJSON polygon (or select *Use an example plot*) and
    select **Check plots**. Within seconds you see the share of the plot that was forest in 2020, drawn on the map, and
-   what is wrong with the geometry.
+   what is wrong with the geometry. *Use an example plot* does not fill in production dates, so *File checks* also says
+   «No date or time range of production is recorded for this plot set.» That is the expected result.
 
 Sample plots are synthetic shapes. They do not represent real farms or companies.
 
