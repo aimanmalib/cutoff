@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { expect, type Page, type Request } from "@playwright/test";
+import { expect, type Locator, type Page, type Request } from "@playwright/test";
 
 const read = (file: string) => JSON.parse(readFileSync(join(__dirname, "..", "..", file), "utf8"));
 export const en = read("messages/en.json");
@@ -91,4 +91,35 @@ export async function expectFloor(page: Page) {
   expect(result.wide, `horizontal overflow of ${result.overflow}px`).toEqual([]);
   expect(result.overflow, "horizontal overflow in px").toBeLessThanOrEqual(0);
   expect(result.small, "touch targets under 44 px").toEqual([]);
+}
+
+/**
+ * What the reader sees of a drawing: near-black pixels in its screenshot. `share` = part of the picture that is ink,
+ * `spread` = longer side of the ink's bounding box over the picture's width. An <svg> can be «visible» and still blank.
+ * The screenshot is decoded on an empty page, so the site's own content policy stays out of it.
+ */
+export async function inkOf(drawing: Locator) {
+  const png = (await drawing.screenshot()).toString("base64");
+  const blank = await drawing.page().context().newPage();
+  try {
+    return await blank.evaluate(async (src) => {
+      const image = new Image();
+      image.src = src;
+      await image.decode();
+      const { width, height } = image;
+      const context = Object.assign(document.createElement("canvas"), { width, height }).getContext("2d")!;
+      context.drawImage(image, 0, 0);
+      const { data } = context.getImageData(0, 0, width, height);
+      let count = 0, x0 = width, y0 = height, x1 = 0, y1 = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        if (Math.max(data[i]!, data[i + 1]!, data[i + 2]!) > 90) continue;
+        const x = (i / 4) % width, y = Math.floor(i / 4 / width);
+        count++;
+        x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y);
+      }
+      return { share: count / (width * height), spread: count ? Math.max(x1 - x0, y1 - y0) / width : 0 };
+    }, `data:image/png;base64,${png}`);
+  } finally {
+    await blank.close();
+  }
 }

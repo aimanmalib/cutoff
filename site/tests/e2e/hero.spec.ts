@@ -1,9 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
-import { en, expectFloor, fill, ms, tryData, watch } from "./helpers";
+import { en, expectFloor, fill, inkOf, ms, tryData, watch } from "./helpers";
 
 // The first screen is the checker itself: the answer of the first example is stamped on arrival, inside the first
 // viewport on a phone, and every example answers in place. Expected answers come from data/try.json (same engine).
-const examples = tryData.examples as { id: string; label: string; expected: { decision: string; forestPercent: number | null } }[];
+const examples = tryData.examples as { id: string; label: string; text: string; expected: { decision: string; forestPercent: number | null } }[];
 const hero = (page: Page) => page.getByTestId("hero-check");
 
 test("hero: the answer is stamped inside the first screen, without scrolling", async ({ page }) => {
@@ -37,6 +37,20 @@ test("hero: every example is answered in place, with its plot drawn", async ({ p
   }
   await expect(page).toHaveURL(/\/$/);
   log.expectClean();
+});
+
+// Regression: WebKit left «Swapped lat/lon» and «Crossing outline» as empty grey boxes while the <svg> counted as visible.
+test("hero: every plot is really drawn, measured in ink", async ({ page }) => {
+  await page.goto("/");
+  await expect(hero(page)).toHaveAttribute("data-live", "true");
+  for (const ex of examples) {
+    await hero(page).getByText(en.check.example[ex.id], { exact: true }).click();
+    await expect(hero(page).getByText(ex.label, { exact: true })).toBeVisible();
+    const ink = await inkOf(hero(page).getByRole("img"));
+    expect.soft(ink.share, `${ex.id}: share of the picture that is ink`).toBeGreaterThan(0.002);
+    const isPoint = JSON.parse(ex.text).features[0].geometry.type === "Point";
+    if (!isPoint) expect.soft(ink.spread, `${ex.id}: the outline fills its picture`).toBeGreaterThan(0.4);
+  }
 });
 
 test("hero: when the engine does not load it says so", async ({ page }) => {

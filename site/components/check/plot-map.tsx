@@ -104,6 +104,9 @@ export function PlotMap({ kit, area, label }: { kit: Kit; area: Area; label: str
   );
 }
 
+/** Side of the outline's own drawing, in its units. WebKit draws nothing in a viewBox measured in raw degrees (about 0.003 wide). */
+const SHAPE_SIDE = 100;
+
 /** Outline only, for a plot the recorded window does not cover (or whose geometry is blocked). */
 export function PlotShape({ points, label }: { points: [number, number][][]; label: string }) {
   const all = points.flat();
@@ -113,20 +116,22 @@ export function PlotShape({ points, label }: { points: [number, number][][]; lab
   const extent = Math.max(Math.max(...xs) - x0, Math.max(...ys) - y0);
   const span = extent || 1;
   const pad = extent ? span * PAD : span / 2; // a single point has no size: it sits in the middle
-  const view = extent + 2 * pad;
+  const scale = SHAPE_SIDE / (extent + 2 * pad);
+  const at = ([lon, lat]: [number, number]) => [(lon - x0 + pad) * scale, (-lat - y0 + pad) * scale] as const;
+  const dot = all.length === 1 ? at(all[0]!) : null;
   return (
-    <svg viewBox={`0 0 ${view} ${view}`} role="img" aria-label={label} className="block aspect-square w-full rounded-lg border bg-secondary">
+    <svg viewBox={`0 0 ${SHAPE_SIDE} ${SHAPE_SIDE}`} role="img" aria-label={label} className="block aspect-square w-full rounded-lg border bg-secondary">
       {points.map((ring, i) => (
         <polyline
           key={i}
-          points={ring.map(([x, y]) => `${x - x0 + pad},${-y - y0 + pad}`).join(" ")}
+          points={ring.map((p) => at(p).map((v) => v.toFixed(2)).join(",")).join(" ")}
           fill="none"
           stroke="currentColor"
-          strokeWidth={view / 120}
+          strokeWidth={SHAPE_SIDE / 120}
           strokeLinejoin="round"
         />
       ))}
-      {points.length === 1 && points[0]!.length === 1 && <circle cx={points[0]![0]![0] - x0 + pad} cy={-points[0]![0]![1] - y0 + pad} r={view / 30} fill="currentColor" />}
+      {dot && <circle cx={dot[0]} cy={dot[1]} r={SHAPE_SIDE / 30} fill="currentColor" />}
     </svg>
   );
 }
