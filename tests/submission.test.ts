@@ -118,6 +118,29 @@ describe('docs/SUBMISSION.md', () => {
     expect(about.replace(/[#*`]/g, '').split(/\s+/).filter(Boolean).length).toBeLessThanOrEqual(1500);
   });
 
+  // The claim rests on one dated search. A later search that finds a listing makes the sentence false, so it must go red here.
+  it('claims no Marketplace listing only while the saved search found none, on the date it was made (VW5)', () => {
+    const found = read('docs/bukti/w5/kiraan.txt');
+    const iso = found.match(/^Read at: (\d{4}-\d{2}-\d{2}) /m)![1]!;
+    const day = (locale: string) =>
+      new Date(`${iso}T00:00:00Z`).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    expect(found).toMatch(/^Listings with either word in the name or tagline: 0$/m);
+    for (const word of ['EUDR', 'deforestation']) {
+      expect((JSON.parse(read(`docs/bukti/w5/api-${word}.json`)) as { count: number }).count, word).toBe(0);
+    }
+    const flat = (s: string) => s.replace(/\s+/g, ' ');
+    const en =
+      `On ${day('en-GB')} we searched the Atlassian Marketplace for "EUDR" and "deforestation": ` +
+      'no listing had either word in its name or tagline.';
+    const about = field('About the project');
+    expect(flat(about.slice(about.indexOf('- **Innovation/Idea:**'), about.indexOf('- **Presentation:**')))).toContain(en);
+    expect(read('README.md').split('\n').find((l) => l.startsWith('| Innovation/Idea |'))).toContain(en);
+    expect(flat(read('README.ms.md'))).toContain(
+      `Pada ${day('ms-MY')} kami mencari "EUDR" dan "deforestation" di Atlassian Marketplace: ` +
+        'tiada penyenaraian membawa mana-mana kata itu dalam nama atau tagline.',
+    );
+  });
+
   it('ticks the three eligibility boxes and the terms box with the form wording (JG3, PRD §9)', () => {
     const boxes = field('Eligibility checkboxes').split('\n').filter((l) => l.startsWith('- ['));
     expect(boxes).toHaveLength(4);

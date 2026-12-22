@@ -1,0 +1,15 @@
+Atlassian Marketplace search: listings with "EUDR" or "deforestation" in the name or tagline
+Read at: 2026-12-22 05:29 UTC
+
+Public API, https://marketplace.atlassian.com/rest/2/addons?limit=50&text=<word>
+  EUDR: count 0
+  deforestation: count 0
+  geojson: count 4 (control)
+
+Web search, https://marketplace.atlassian.com/search?query=<word>&pageNumber=1..20
+The web search is loose: it returns hundreds of unrelated apps for any word, so names and taglines are matched here.
+  EUDR: 347 results reported, 336 unique apps read, pages without results: 20
+  deforestation: 320 results reported, 328 unique apps read, pages without results: 20
+
+Unique apps read over both searches: 656
+Listings with either word in the name or tagline: 0

@@ -78,6 +78,9 @@ sebelum larian). Peta itu melihat litupan pokok pada 733 daripadanya, kerana ia 
 JRC tidak, dan menanda 42. WorldCover melihat litupan pokok pada 41 daripada 42 itu. Kaedah dan setiap garis luar:
 [`docs/INDEPENDENT-CHECK.md`](docs/INDEPENDENT-CHECK.md).
 
+Pada 22 Disember 2026 kami mencari "EUDR" dan "deforestation" di Atlassian Marketplace: tiada penyenaraian membawa mana-mana
+kata itu dalam nama atau tagline.
+
 ## Had
 
 - Cutoff tidak membuat keputusan pematuhan. Keputusan hutan ialah isyarat saringan dari satu peta rasmi, untuk disemak oleh manusia.

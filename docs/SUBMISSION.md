@@ -91,8 +91,6 @@ geometry checks are what stop a statement from being refused.
 - **Look past 2020:** a second map for clearing after 31 December 2020, shown beside the forest map for the same reviewer.
 - **Suppliers send their own files:** a request form in Jira Service Management, so the plot file arrives checked instead of by
   email.
-- **Re-check when the map changes:** when a new forest map version comes out, stored plot sets are screened again and any decision
-  that moves is flagged.
 
 ### Limits
 
@@ -130,7 +128,8 @@ production site. The panel says the read is not offered on this site yet, and th
 - **Potential Impact:** the same engine on real mapped plantation outlines:
   https://github.com/aimanmalib/cutoff/blob/main/docs/REAL-DATA.md
 - **Innovation/Idea:** gallery image 2: the 2020 forest map drawn under the plot, inside the Jira work item. A general
-  tree-cover map sees trees on 733 of our 740 test outlines; this map flags 42.
+  tree-cover map sees trees on 733 of our 740 test outlines; this map flags 42. On 22 December 2026 we searched the Atlassian
+  Marketplace for "EUDR" and "deforestation": no listing had either word in its name or tagline.
 - **Presentation:** the demo video, and one slide per criterion at https://cutoff.sasateguh.com/deck.
 
 ## Built with
