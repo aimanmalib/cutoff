@@ -18,3 +18,13 @@ Error: expect(locator).toHaveAttribute(expected) failed
 7 failed
 1 skipped
 Jalur notis lama pada iPhone 13: 3.01 baris (had ujian < 1.5).
+
+Selepas (4a53323), gerbang penuh Depot run qjnjtztg4b, binaan production: rc 0; vitest 613, e2e app 32, laman 28 + 53 (1 dilangkau: jalur telefon pada desktop).
+✓   8 [webkit-iphone13] › tests/e2e/hero.spec.ts:9:1 › hero: the answer is stamped inside the first screen, without scrolling (1.2s)
+✓   9 [webkit-iphone13] › tests/e2e/hero.spec.ts:26:1 › hero: every example is answered in place, with its plot drawn (740ms)
+✓  10 [webkit-iphone13] › tests/e2e/hero.spec.ts:42:1 › hero: when the engine does not load it says so (271ms)
+✓  11 [webkit-iphone13] › tests/e2e/hero.spec.ts:48:1 › hero: the notice strip is one line on a phone, in both languages, and 320 px holds (804ms)
+✓  35 [chromium-1440] › tests/e2e/hero.spec.ts:9:1 › hero: the answer is stamped inside the first screen, without scrolling (1.1s)
+✓  36 [chromium-1440] › tests/e2e/hero.spec.ts:26:1 › hero: every example is answered in place, with its plot drawn (534ms)
+✓  37 [chromium-1440] › tests/e2e/hero.spec.ts:42:1 › hero: when the engine does not load it says so (194ms)
+-  38 [chromium-1440] › tests/e2e/hero.spec.ts:48:1 › hero: the notice strip is one line on a phone, in both languages, and 320 px holds
