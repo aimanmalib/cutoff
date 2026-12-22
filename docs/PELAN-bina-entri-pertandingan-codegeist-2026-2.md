@@ -63,7 +63,7 @@ App Forge di AKAR repo (`manifest.yml`, `package.json`, `src/`, `static/`), enji
   ~~V11~~ ✅ (D150: production 9118ea2, app 1.1.0) →
   ~~V8~~ ✅ (D151 + D152: pemilih `scripts/node-forge.mjs`, `gh` tak segerak; CHANGELOG `[Unreleased]` ditutup oleh V7h) → ~~VW2b~~ ✅ (D153: T2b DITOLAK, ukurannya ditapis Jira) → ~~V7~~ ✅ (D154 + D155: wira = pemeriksa hidup, garis plot kelihatan dalam WebKit; belum dideploy) → ~~VW2c~~ ✅ (D156: tidak tersenarai di tapak kedua; arahan juri menyebutnya) → V7h → VW4b (kunci SUDAH ada) → VW4c → VW6 → V9 → V9h → V15 → N12c. Status baris V sudah disemak lawan sejarah: V1, V3, V17, V2, V16, V6 kekal ✅.
   **VW2c (D156):** tapak kedua tidak menyenaraikan dokumen walaupun tanpa penapis (5 j 25 min selepas Connect, 3 j 26 min selepas dokumen dihantar semula); punca tidak
-  diketahui. Testing instructions, JUDGES dan TEST-RESULTS menyebutnya; About TIDAK berubah (1487). JANGAN pakai T2a / T2b. Salinan laman /judges naik bersama V7h.
+  diketahui. Testing instructions, JUDGES dan TEST-RESULTS menyebutnya (tajuk JUDGES kekal «about 20 minutes», kini «on one of our two sites»; gerbang N2 memerlukannya); About TIDAK berubah (1487). JANGAN pakai T2a / T2b. Salinan laman /judges naik bersama V7h.
   `~/ops/codegeist/whisp.env` SUDAH wujud → VW4b mendahului V9 dan V15. k-ae240ce7 DITUTUP 06:51 UTC sebelum teks V11 dan VW2b, jadi VW6 mesti merekod butir baharu.
   **Garis potong (MYT):** VW4a tiada kunci 17:30 · app production 22:00 · VW4c dikomit 22:30 · VW6 direkod 22:30 (butir had Rab 00:30) ·
   laman Rab 02:00 · Devpost 03:00 · **N12c mendahului semuanya mulai Rab 01:05**. V7, V7h, V9, V9h kekal wajib. ➖ mesti membawa angka / ralat, tindakan, tarikh dan pemegang (D).

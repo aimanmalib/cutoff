@@ -79,6 +79,8 @@ describe('docs/SUBMISSION.md', () => {
       expect(steps).toContain('on one of our two sites they appeared 18 minutes after Connect (18 December 2026)');
       expect(steps).toMatch(/has no \*Ask Rovo\* button.*still.*three hours after Cutoff sent (them|the six documents) \(22 December 2026\)/);
     }
+    // The heading is what a judge plans by: it names the wait that was measured, and that it is not every site.
+    expect(read('docs/JUDGES.md')).toMatch(/^## Optional: Teamwork Graph \(.*about 20 minutes on one of our two sites\)$/m);
   });
 
   // V3 (D141): since 19 December the platform answers the Related work read with «not implemented», so no text the judges read
