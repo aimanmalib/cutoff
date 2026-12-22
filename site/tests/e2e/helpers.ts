@@ -94,7 +94,7 @@ export async function expectFloor(page: Page) {
 }
 
 /**
- * What the reader sees of a drawing: near-black pixels in its screenshot. `share` = part of the picture that is ink,
+ * What the reader sees of a drawing: dark neutral pixels in its screenshot (a thin line on a 1x screen is grey, forest is green). `share` = part of the picture that is ink,
  * `spread` = longer side of the ink's bounding box over the picture's width. An <svg> can be «visible» and still blank.
  * The screenshot is decoded on an empty page, so the site's own content policy stays out of it.
  */
@@ -112,7 +112,8 @@ export async function inkOf(drawing: Locator) {
       const { data } = context.getImageData(0, 0, width, height);
       let count = 0, x0 = width, y0 = height, x1 = 0, y1 = 0;
       for (let i = 0; i < data.length; i += 4) {
-        if (Math.max(data[i]!, data[i + 1]!, data[i + 2]!) > 90) continue;
+        const light = Math.max(data[i]!, data[i + 1]!, data[i + 2]!), dark = Math.min(data[i]!, data[i + 1]!, data[i + 2]!);
+        if (light > 170 || light - dark > 30) continue;
         const x = (i / 4) % width, y = Math.floor(i / 4 / width);
         count++;
         x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y);
