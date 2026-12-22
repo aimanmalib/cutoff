@@ -10,6 +10,7 @@ Forge production versions judges install; the site versions are the images behin
   project's 25 most recently updated work items. A sub-task that is not among them is named as not read, and linked,
   blocking and parent work is still shown as not offered. No new permission. Measured in development on 22 December: three
   of three sub-tasks with their status, in three runs (`docs/bukti/v11/`).
+- Deployed 22 December: production app on both Jira sites (commit 9118ea2) and demo site v0.2.22.
 
 ## [1.0.2] 2026-12-22
 

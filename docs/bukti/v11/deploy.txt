@@ -1,0 +1,9 @@
+V11 deploy, 22 Dec 2026 (UTC)
+Full gate on Depot, commit 9118ea2 (run ptlcj1bz4d): 593 unit tests in 48 files, 32 and 46 browser tests, all passed, none skipped.
+forge lint: No issues found.
+07:40 to 07:42  scripts/forge-deploy.sh production: deployed 9118ea24c9ef2783696e5ce4797a53060a13790e
+  forge install list: production, version 3, Up-to-date on one-atlas-asus.atlassian.net and sasateguh-dev.atlassian.net
+  undo: scripts/forge-undur.sh production (tag forge-production-sebelum = 7e0cbf2)
+07:44  site/deploy/deploy.sh v0.2.22: live, share card check passed;
+  sha256 of the served engine/cutoff-engine.js = the file in the repo (73f7d3a5f25571e9...)
+Not yet seen in a browser on production: delegate item k-87b02137.
