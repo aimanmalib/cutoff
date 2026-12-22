@@ -1,0 +1,104 @@
+# VW3: which Teamwork Graph reads are answered for this app (22 Dec 2026, 06:00–06:20 UTC)
+
+Site one-atlas-asus.atlassian.net, development environment only, installed beside production for the measurement and removed after it.
+How: a temporary development webtrigger (never committed) called the reads for work item CUT-3 with the same scopes as the shipped app.
+A webtrigger has no signed-in user, so the app acted for the account that installed it through offline user impersonation
+(allowImpersonation on the two graph scopes and read:jira-work, in the temporary manifest only). Five calls.
+Call 1 used the operation name `cutoff_w3`, which is too short: the refusals in call 1 are about that name, not about the reads.
+Calls 2 and 3 ran the same list of reads. Calls 4 and 5 repeated two reads, three times each, with the fields the panel shows.
+
+## Answered, with rows
+- jiraSpaceWorkItems (work items of the project, most recently updated first): 8 of 8, 318–641 ms, the eight items CUT-1 to CUT-8;
+  id, key, summary, status name, status category and webUrl were all filled in.
+- atlassianUserReportedJiraWorkItems and atlassianUserWorkItems: 2 of 2 each (rows also from projects that have nothing to do with Cutoff).
+
+## Answered, with no rows
+- jiraWorkItemGoals, jiraWorkItemComments, jiraWorkItemDevelopmentArtifacts, jiraWorkItemLinkedExternalDesigns,
+  jiraWorkItemLinkedExternalDeployments, jiraWorkItemLinkedExternalPullRequests, atlassianUserAssignedJiraWorkItems: 2 of 2 each.
+  Only that they answered is known. Whether an empty list means «none» or «a scope is missing» was not measured.
+
+## Not answered
+- jiraWorkItemHierarchy (the read *Related work* uses today): 0 of 10, HTTP 200 with OperationNotSupported «In evaluation not implemented yet».
+- jiraWorkItem (direct object query in the documentation): the field is not in the live schema.
+- getObjectByExternalId and getObjectIndexStatusByExternalId (@forge/teamwork-graph 5.4.2): HTTP 400 «Invalid connectionId format», or
+  «connectionId is required» without one. A connection exists only after an organisation admin presses Connect in the browser, so on a
+  fresh development installation these two could not be tried on a document the connector wrote. Their result there is unknown.
+- From a script with an API token: HTTP 401 «API tokens are not supported for TWG endpoint» (eight reads, 06:03 UTC).
+- Persisted Cypher queries: not tried; they need a query registered against the app first.
+
+## Installations afterwards (forge install list)
+│ 1702170e-dd52-4683-b15d-18459f31be58 │ production  │ Site         │ one-atlas-asus.atlassian.net: Jira │ 3       │ Up-to-date │
+│ 6305bc75-4dc1-43c0-8374-5059d963e2f1 │ production  │ Site         │ sasateguh-dev.atlassian.net: Jira  │ 3       │ Up-to-date │
+
+## Every read
+2026-12-22T06:10:14.224Z  call 1  362 ms  asUser() without a user, jiraWorkItemHierarchy => PROXY_ERR: Forge platform failed to process runtime HTTP request - 401 - AUTH_TYPE_UNAVAILABLE
+2026-12-22T06:10:14.606Z  call 1  560 ms  asUser(account) jiraWorkItemHierarchy CHILD (control) => HTTP 200, no data: You must set an operation name of the shape `[company]_[operation]` with company >= 3 chars and operation >= 4 chars and max length 100 [DataFetchingException]
+2026-12-22T06:10:14.626Z  call 1  501 ms  asUser(account) jiraWorkItem => HTTP 200, no data: Validation error (FieldUndefined@[jiraWorkItem]) : Field 'jiraWorkItem' in type 'Query' is undefined [ValidationError]
+2026-12-22T06:10:14.644Z  call 1  521 ms  asUser(account) jiraWorkItemGoals => HTTP 200, no data: You must set an operation name of the shape `[company]_[operation]` with company >= 3 chars and operation >= 4 chars and max length 100 [DataFetchingException]
+2026-12-22T06:10:14.645Z  call 1  475 ms  asUser(account) jiraWorkItemComments => HTTP 200, no data: You must set an operation name of the shape `[company]_[operation]` with company >= 3 chars and operation >= 4 chars and max length 100 [DataFetchingException]
+2026-12-22T06:10:14.646Z  call 1  480 ms  asUser(account) jiraWorkItemDevelopmentArtifacts => HTTP 200, no data: You must set an operation name of the shape `[company]_[operation]` with company >= 3 chars and operation >= 4 chars and max length 100 [DataFetchingException]
+2026-12-22T06:10:14.647Z  call 1  500 ms  asUser(account) jiraSpaceWorkItems => HTTP 200, no data: You must set an operation name of the shape `[company]_[operation]` with company >= 3 chars and operation >= 4 chars and max length 100 [DataFetchingException]
+2026-12-22T06:10:14.664Z  call 1  523 ms  asUser(account) atlassianUserReportedJiraWorkItems => HTTP 200, no data: You must set an operation name of the shape `[company]_[operation]` with company >= 3 chars and operation >= 4 chars and max length 100 [DataFetchingException]
+2026-12-22T06:10:14.665Z  call 1  564 ms  asUser(account) atlassianUserWorkItems => HTTP 200, no data: You must set an operation name of the shape `[company]_[operation]` with company >= 3 chars and operation >= 4 chars and max length 100 [DataFetchingException]
+2026-12-22T06:10:15.229Z  call 1  236 ms  getObjectByExternalId, no connection => Failed to get object by external ID: Bad Request - Invalid connectionId format
+2026-12-22T06:10:15.230Z  call 1  1 ms  getObjectIndexStatusByExternalId, no connection => ForgeTeamWorkGraphValidationError: connectionId is required
+2026-12-22T06:10:15.465Z  call 1  159 ms  getObjectByExternalId, unknown connection => Failed to get object by external ID: Bad Request - Invalid connectionId format
+2026-12-22T06:10:15.466Z  call 1  98 ms  getObjectIndexStatusByExternalId, unknown connection => Failed to get object index status by external ID: Bad Request - Invalid connectionId format
+2026-12-22T06:12:18.300Z  call 2  365 ms  asUser() without a user, jiraWorkItemHierarchy => PROXY_ERR: Forge platform failed to process runtime HTTP request - 401 - AUTH_TYPE_UNAVAILABLE
+2026-12-22T06:12:18.684Z  call 2  374 ms  asUser(account) jiraWorkItemHierarchy CHILD (control) => HTTP 200, no data: An operation is not implemented: In evaluation not implemented yet [OperationNotSupported]
+2026-12-22T06:12:18.699Z  call 2  281 ms  asUser(account) jiraWorkItem => HTTP 200, no data: Validation error (FieldUndefined@[jiraWorkItem]) : Field 'jiraWorkItem' in type 'Query' is undefined [ValidationError]
+2026-12-22T06:12:18.700Z  call 2  357 ms  asUser(account) jiraWorkItemGoals => HTTP 200, 0 rows
+2026-12-22T06:12:18.718Z  call 2  322 ms  asUser(account) jiraWorkItemComments => HTTP 200, 0 rows
+2026-12-22T06:12:18.720Z  call 2  379 ms  asUser(account) jiraWorkItemDevelopmentArtifacts => HTTP 200, 0 rows
+2026-12-22T06:12:18.737Z  call 2  360 ms  asUser(account) jiraWorkItemHierarchy PARENT, LINKED, BLOCKS, BLOCKED_BY => HTTP 200, no data: An operation is not implemented: In evaluation not implemented yet [OperationNotSupported]
+2026-12-22T06:12:18.738Z  call 2  323 ms  asUser(account) jiraWorkItemLinkedExternalDesigns => HTTP 200, 0 rows
+2026-12-22T06:12:18.739Z  call 2  299 ms  asUser(account) jiraWorkItemLinkedExternalDeployments => HTTP 200, 0 rows
+2026-12-22T06:12:18.740Z  call 2  379 ms  asUser(account) jiraWorkItemLinkedExternalPullRequests => HTTP 200, 0 rows
+2026-12-22T06:12:18.741Z  call 2  298 ms  asUser(account) atlassianUserAssignedJiraWorkItems => HTTP 200, 0 rows
+2026-12-22T06:12:18.742Z  call 2  641 ms  asUser(account) jiraSpaceWorkItems => HTTP 200, 8 rows (sample project: CUT-8, CUT-7, CUT-6, CUT-5, CUT-4, CUT-3, CUT-2, CUT-1)
+2026-12-22T06:12:18.742Z  call 2  656 ms  asUser(account) atlassianUserReportedJiraWorkItems => HTTP 200, 10 rows (sample project: CUT-1, CUT-2, CUT-3, CUT-4), 6 rows of other projects not listed here, more pages
+2026-12-22T06:12:18.743Z  call 2  556 ms  asUser(account) atlassianUserWorkItems => HTTP 200, 10 rows (sample project: CUT-1, CUT-2, CUT-3, CUT-4), 6 rows of other projects not listed here, more pages
+2026-12-22T06:12:19.398Z  call 2  120 ms  getObjectByExternalId, no connection => Failed to get object by external ID: Bad Request - Invalid connectionId format
+2026-12-22T06:12:19.399Z  call 2  1 ms  getObjectIndexStatusByExternalId, no connection => ForgeTeamWorkGraphValidationError: connectionId is required
+2026-12-22T06:12:19.518Z  call 2  84 ms  getObjectByExternalId, unknown connection => Failed to get object by external ID: Bad Request - Invalid connectionId format
+2026-12-22T06:12:19.519Z  call 2  109 ms  getObjectIndexStatusByExternalId, unknown connection => Failed to get object index status by external ID: Bad Request - Invalid connectionId format
+2026-12-22T06:15:09.420Z  call 3  101 ms  asUser() without a user, jiraWorkItemHierarchy => PROXY_ERR: Forge platform failed to process runtime HTTP request - 401 - AUTH_TYPE_UNAVAILABLE
+2026-12-22T06:15:09.521Z  call 3  248 ms  asUser(account) jiraWorkItemHierarchy CHILD (control) => HTTP 200, no data: An operation is not implemented: In evaluation not implemented yet [OperationNotSupported]
+2026-12-22T06:15:09.522Z  call 3  200 ms  asUser(account) jiraWorkItem => HTTP 200, no data: Validation error (FieldUndefined@[jiraWorkItem]) : Field 'jiraWorkItem' in type 'Query' is undefined [ValidationError]
+2026-12-22T06:15:09.522Z  call 3  243 ms  asUser(account) jiraWorkItemGoals => HTTP 200, 0 rows
+2026-12-22T06:15:09.523Z  call 3  268 ms  asUser(account) jiraWorkItemComments => HTTP 200, 0 rows
+2026-12-22T06:15:09.523Z  call 3  237 ms  asUser(account) jiraWorkItemDevelopmentArtifacts => HTTP 200, 0 rows
+2026-12-22T06:15:09.523Z  call 3  257 ms  asUser(account) jiraWorkItemHierarchy PARENT, LINKED, BLOCKS, BLOCKED_BY => HTTP 200, no data: An operation is not implemented: In evaluation not implemented yet [OperationNotSupported]
+2026-12-22T06:15:09.524Z  call 3  229 ms  asUser(account) jiraWorkItemLinkedExternalDesigns => HTTP 200, 0 rows
+2026-12-22T06:15:09.524Z  call 3  262 ms  asUser(account) jiraWorkItemLinkedExternalDeployments => HTTP 200, 0 rows
+2026-12-22T06:15:09.526Z  call 3  282 ms  asUser(account) jiraWorkItemLinkedExternalPullRequests => HTTP 200, 0 rows
+2026-12-22T06:15:09.526Z  call 3  319 ms  asUser(account) atlassianUserAssignedJiraWorkItems => HTTP 200, 0 rows
+2026-12-22T06:15:09.527Z  call 3  482 ms  asUser(account) jiraSpaceWorkItems => HTTP 200, 8 rows (sample project: CUT-8, CUT-7, CUT-6, CUT-5, CUT-4, CUT-3, CUT-2, CUT-1)
+2026-12-22T06:15:09.527Z  call 3  488 ms  asUser(account) atlassianUserReportedJiraWorkItems => HTTP 200, 10 rows (sample project: CUT-1, CUT-2, CUT-3, CUT-4), 6 rows of other projects not listed here, more pages
+2026-12-22T06:15:09.540Z  call 3  522 ms  asUser(account) atlassianUserWorkItems => HTTP 200, 10 rows (sample project: CUT-1, CUT-2, CUT-3, CUT-4), 6 rows of other projects not listed here, more pages
+2026-12-22T06:15:10.062Z  call 3  121 ms  getObjectByExternalId, no connection => Failed to get object by external ID: Bad Request - Invalid connectionId format
+2026-12-22T06:15:10.063Z  call 3  0 ms  getObjectIndexStatusByExternalId, no connection => ForgeTeamWorkGraphValidationError: connectionId is required
+2026-12-22T06:15:10.183Z  call 3  123 ms  getObjectByExternalId, unknown connection => Failed to get object by external ID: Bad Request - Invalid connectionId format
+2026-12-22T06:15:10.200Z  call 3  113 ms  getObjectIndexStatusByExternalId, unknown connection => Failed to get object index status by external ID: Bad Request - Invalid connectionId format
+2026-12-22T06:15:29.580Z  call 4  506 ms  asUser() without a user, jiraWorkItemHierarchy => PROXY_ERR: Forge platform failed to process runtime HTTP request - 401 - AUTH_TYPE_UNAVAILABLE
+2026-12-22T06:15:30.115Z  call 4  463 ms  asUser(account) jiraSpaceWorkItems, panel fields, run 1 => HTTP 200, 8 rows (sample project: CUT-8, CUT-7, CUT-6, CUT-5, CUT-4, CUT-3, CUT-2, CUT-1)
+2026-12-22T06:15:30.118Z  call 4  241 ms  asUser(account) jiraWorkItemHierarchy CHILD, panel fields, run 1 => HTTP 200, no data: An operation is not implemented: In evaluation not implemented yet [OperationNotSupported] | The field at path '/graphStore/cypherQueryV2' was declared as a non null type, but the code involved in retrieving data has wrongly returned a null va [NullValueInNonNullableField]
+2026-12-22T06:15:30.137Z  call 4  400 ms  asUser(account) jiraSpaceWorkItems, panel fields, run 2 => HTTP 200, 8 rows (sample project: CUT-8, CUT-7, CUT-6, CUT-5, CUT-4, CUT-3, CUT-2, CUT-1)
+2026-12-22T06:15:30.138Z  call 4  179 ms  asUser(account) jiraWorkItemHierarchy CHILD, panel fields, run 2 => HTTP 200, no data: An operation is not implemented: In evaluation not implemented yet [OperationNotSupported] | The field at path '/graphStore/cypherQueryV2' was declared as a non null type, but the code involved in retrieving data has wrongly returned a null va [NullValueInNonNullableField]
+2026-12-22T06:15:30.156Z  call 4  461 ms  asUser(account) jiraSpaceWorkItems, panel fields, run 3 => HTTP 200, 8 rows (sample project: CUT-8, CUT-7, CUT-6, CUT-5, CUT-4, CUT-3, CUT-2, CUT-1)
+2026-12-22T06:15:30.157Z  call 4  218 ms  asUser(account) jiraWorkItemHierarchy CHILD, panel fields, run 3 => HTTP 200, no data: An operation is not implemented: In evaluation not implemented yet [OperationNotSupported] | The field at path '/graphStore/cypherQueryV2' was declared as a non null type, but the code involved in retrieving data has wrongly returned a null va [NullValueInNonNullableField]
+2026-12-22T06:15:30.617Z  call 4  140 ms  getObjectByExternalId, no connection => Failed to get object by external ID: Bad Request - Invalid connectionId format
+2026-12-22T06:15:30.618Z  call 4  17 ms  getObjectIndexStatusByExternalId, no connection => ForgeTeamWorkGraphValidationError: connectionId is required
+2026-12-22T06:15:30.757Z  call 4  117 ms  getObjectByExternalId, unknown connection => Failed to get object by external ID: Bad Request - Invalid connectionId format
+2026-12-22T06:15:30.775Z  call 4  96 ms  getObjectIndexStatusByExternalId, unknown connection => Failed to get object index status by external ID: Bad Request - Invalid connectionId format
+2026-12-22T06:15:34.333Z  call 5  9 ms  asUser() without a user, jiraWorkItemHierarchy => PROXY_ERR: Forge platform failed to process runtime HTTP request - 401 - AUTH_TYPE_UNAVAILABLE
+2026-12-22T06:15:34.342Z  call 5  326 ms  asUser(account) jiraSpaceWorkItems, panel fields, run 1 => HTTP 200, 8 rows (sample project: CUT-8, CUT-7, CUT-6, CUT-5, CUT-4, CUT-3, CUT-2, CUT-1)
+2026-12-22T06:15:34.343Z  call 5  197 ms  asUser(account) jiraWorkItemHierarchy CHILD, panel fields, run 1 => HTTP 200, no data: An operation is not implemented: In evaluation not implemented yet [OperationNotSupported] | The field at path '/graphStore/cypherQueryV2' was declared as a non null type, but the code involved in retrieving data has wrongly returned a null va [NullValueInNonNullableField]
+2026-12-22T06:15:34.343Z  call 5  318 ms  asUser(account) jiraSpaceWorkItems, panel fields, run 2 => HTTP 200, 8 rows (sample project: CUT-8, CUT-7, CUT-6, CUT-5, CUT-4, CUT-3, CUT-2, CUT-1)
+2026-12-22T06:15:34.357Z  call 5  183 ms  asUser(account) jiraWorkItemHierarchy CHILD, panel fields, run 2 => HTTP 200, no data: An operation is not implemented: In evaluation not implemented yet [OperationNotSupported] | The field at path '/graphStore/cypherQueryV2' was declared as a non null type, but the code involved in retrieving data has wrongly returned a null va [NullValueInNonNullableField]
+2026-12-22T06:15:34.358Z  call 5  396 ms  asUser(account) jiraSpaceWorkItems, panel fields, run 3 => HTTP 200, 8 rows (sample project: CUT-8, CUT-7, CUT-6, CUT-5, CUT-4, CUT-3, CUT-2, CUT-1)
+2026-12-22T06:15:34.358Z  call 5  189 ms  asUser(account) jiraWorkItemHierarchy CHILD, panel fields, run 3 => HTTP 200, no data: An operation is not implemented: In evaluation not implemented yet [OperationNotSupported] | The field at path '/graphStore/cypherQueryV2' was declared as a non null type, but the code involved in retrieving data has wrongly returned a null va [NullValueInNonNullableField]
+2026-12-22T06:15:34.754Z  call 5  76 ms  getObjectByExternalId, no connection => Failed to get object by external ID: Bad Request - Invalid connectionId format
+2026-12-22T06:15:34.755Z  call 5  0 ms  getObjectIndexStatusByExternalId, no connection => ForgeTeamWorkGraphValidationError: connectionId is required
+2026-12-22T06:15:34.830Z  call 5  89 ms  getObjectByExternalId, unknown connection => Failed to get object by external ID: Bad Request - Invalid connectionId format
+2026-12-22T06:15:34.831Z  call 5  128 ms  getObjectIndexStatusByExternalId, unknown connection => Failed to get object index status by external ID: Bad Request - Invalid connectionId format
