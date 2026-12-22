@@ -54,7 +54,7 @@ Bahasa Inggeris dan Bahasa Melayu.
 
 ## Jalankan dari kod sumber
 
-Perlu Node 22.
+Perlu Node 22 (22.23.4 atau lebih baharu bagi Forge CLI).
 
 ```bash
 git clone https://github.com/aimanmalib/cutoff.git && cd cutoff

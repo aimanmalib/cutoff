@@ -16,12 +16,14 @@ current="$(git rev-parse -q --verify "refs/tags/forge-$env_name-kini^{commit}" |
 work="$(mktemp -d "${TMPDIR:-/tmp}/cutoff-undur.XXXXXX")"
 cleanup() { git worktree remove --force "$work" >/dev/null 2>&1 || rm -rf "$work"; }
 trap cleanup EXIT
+root="$PWD"
 git worktree add --detach "$work" "$target" >/dev/null
 (
   cd "$work"
   npm ci --no-audit --no-fund >/dev/null
   node scripts/bina.mjs
-  npx forge deploy -e "$env_name" --non-interactive
+  forge_node="$(node "$root/scripts/node-forge.mjs" "$work")" # the CLI refuses a node outside its engines range
+  PATH="$forge_node:$PATH" npx forge deploy -e "$env_name" --non-interactive
 )
 git tag -f "forge-$env_name-kini" "$target" >/dev/null
 [ -n "$current" ] && git tag -f "forge-$env_name-sebelum" "$current" >/dev/null

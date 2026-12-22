@@ -125,6 +125,12 @@ describe('semak-akhir run', () => {
     expect(after.calls.some((c) => c.preview)).toBe(false);
     expect(rows.some((r) => r.jenis === 'pratonton')).toBe(false);
   });
+  it('a Forge CLI that no installed node can run → GAGAL that names the version needed', async () => {
+    const { deps } = world();
+    const { rows, rc } = await semak(cfg, { ...deps, forgeList: () => ({ code: 1, out: '', sebab: 'needs ^22.23.4' }) });
+    expect(rc).toBe(1);
+    expect(rows.filter((r) => r.jenis === 'forge').map((r) => r.butir)).toEqual(['needs ^22.23.4']);
+  });
   it('a private GitHub repo fails, or waits with --sebelum-awam', async () => {
     const status = { 'https://github.com/o/r/blob/main/a.md': 404 };
     expect((await semak(cfg, world({ status, ghPrivate: true }).deps)).rc).toBe(1);

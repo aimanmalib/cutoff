@@ -17,8 +17,9 @@ fi
 if [ -n "$(git status --porcelain)" ]; then echo "working tree not clean: commit first so the deploy maps to one commit" >&2; exit 2; fi
 
 head_sha="$(git rev-parse HEAD)"
+forge_node="$(node scripts/node-forge.mjs .)" # the CLI refuses a node outside its engines range
 node scripts/bina.mjs
-npx forge deploy -e "$env_name" --non-interactive "$@"
+PATH="$forge_node:$PATH" npx forge deploy -e "$env_name" --non-interactive "$@"
 
 if prev="$(git rev-parse -q --verify "refs/tags/forge-$env_name-kini^{commit}")" && [ "$prev" != "$head_sha" ]; then
   git tag -f "forge-$env_name-sebelum" "$prev" >/dev/null

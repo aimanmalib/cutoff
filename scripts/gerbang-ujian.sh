@@ -23,7 +23,7 @@ if [ -f manifest.yml ]; then
   step "root: bundle app"; node scripts/bina.mjs
   step "root: manifest (offline)"; node scripts/semak-manifest.mjs
   # `forge lint` needs an Atlassian login once manifest.yml has app.id; CI has none, the host runs it with credentials loaded.
-  if [ -n "${FORGE_API_TOKEN:-}" ]; then step "root: forge lint"; npx forge lint; fi
+  if [ -n "${FORGE_API_TOKEN:-}" ]; then step "root: forge lint"; forge_node="$(node scripts/node-forge.mjs .)"; PATH="$forge_node:$PATH" npx forge lint; fi
 fi
 
 if [ "${GERBANG_TANPA_SITE:-0}" = "1" ]; then

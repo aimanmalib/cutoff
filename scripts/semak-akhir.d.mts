@@ -5,10 +5,11 @@ export interface Config {
   forge: { env: string; sites: string[]; kelayakan: string; masaMaksS: number; serentak: number };
   http: { masaMaksS: number; lompatMaks: number; serentak: number };
 }
+export interface ForgeList { code: number; out: string; sebab?: string }
 export interface Deps {
   read(p: string): string | null;
   fetchUrl(url: string, preview: { token: string; param: string } | null): Promise<{ status: number; granted: boolean }>;
-  forgeList(folder: string): { code: number; out: string } | Promise<{ code: number; out: string }>;
+  forgeList(folder: string): ForgeList | Promise<ForgeList>;
   ghPrivate(ownerRepo: string): boolean | null;
   now: Date;
 }

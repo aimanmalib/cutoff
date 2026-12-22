@@ -14,6 +14,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { forgeNodeBin } from './node-forge.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -98,7 +99,7 @@ const short = (u) => (u.length > 90 ? `${u.slice(0, 87)}…` : u);
 
 /**
  * All checks. deps (injected so tests run on fixtures): read(path) → string | null, fetchUrl(url, preview) →
- * { status, granted }, forgeList(folder) → { code, out } (may be a promise), ghPrivate(ownerRepo) → boolean | null, now (Date).
+ * { status, granted }, forgeList(folder) → { code, out, sebab? } (may be a promise; sebab names why it could not run), ghPrivate(ownerRepo) → boolean | null, now (Date).
  */
 export async function semak(cfg, deps, opts = {}) {
   const rows = [];
@@ -191,9 +192,9 @@ export async function semak(cfg, deps, opts = {}) {
 
   // (3) Production installs Up-to-date.
   for (const [i, r] of withManifest.entries()) {
-    const { code, out } = forgeResults[i];
+    const { code, out, sebab } = forgeResults[i];
     if (code !== 0) {
-      add('GAGAL', 'forge', r.nama, `forge install list rc ${code}`);
+      add('GAGAL', 'forge', r.nama, sebab ?? `forge install list rc ${code}`);
       continue;
     }
     for (const s of installStatus(out, cfg.forge.env, cfg.forge.sites)) add(s.status, 'forge', `${r.nama} ${s.site}`, s.butir);
@@ -258,8 +259,14 @@ function forgeEnv(file) {
 function forgeList(folder, forge) {
   const local = path.join(folder, 'node_modules/.bin/forge');
   const [cmd, args] = existsSync(local) ? [local, []] : ['npx', ['forge']];
+  const env = forgeEnv(forge.kelayakan);
+  try {
+    env.PATH = `${forgeNodeBin(folder)}${path.delimiter}${env.PATH ?? ''}`;
+  } catch (e) {
+    return { code: 1, out: '', sebab: e.message };
+  }
   return new Promise((resolve) => {
-    const opts = { cwd: folder, env: forgeEnv(forge.kelayakan), encoding: 'utf8', timeout: forge.masaMaksS * 1000 };
+    const opts = { cwd: folder, env, encoding: 'utf8', timeout: forge.masaMaksS * 1000 };
     execFile(cmd, [...args, 'install', 'list', '-e', forge.env], opts, (err, stdout) =>
       resolve({ code: err ? (Number.isInteger(err.code) ? err.code : 1) : 0, out: `${stdout ?? ''}` }),
     ).stdin?.end();

@@ -83,7 +83,7 @@ read. Thresholds live in [`config/rules.json`](config/rules.json), not in code.
 
 ## Run it from source
 
-You need Node 22. The Forge CLI comes with the dev dependencies.
+You need Node 22, and 22.23.4 or later for the Forge CLI, which comes with the dev dependencies.
 
 ```bash
 git clone https://github.com/aimanmalib/cutoff.git && cd cutoff
@@ -121,7 +121,7 @@ npx forge install -e development # choose your Jira site
 
 ## Tests and results
 
-- `npx vitest run`: 593 tests in 48 files pass on 22 December 2026. A run on a clean copy of the repo printed «Test Files 48 passed (48)» and «Tests 593 passed (593)». They cover the engine, the forest pixel count, storage, decisions,
+- `npx vitest run`: 611 tests in 49 files pass on 22 December 2026. A run on a clean copy of the repo printed «Test Files 49 passed (49)» and «Tests 611 passed (611)». They cover the engine, the forest pixel count, storage, decisions,
   the sample data, the Rovo answers and MCP tools, the connector and the workflow rules.
 - `tests/emas/` holds one plot file for each way a file can fail, with the expected answer beside it.
 - Engine accuracy, measured by `node scripts/ukur-ketepatan.mjs` on seeded synthetic plots in 20 producing countries: 31 / 32 ways

@@ -1,6 +1,6 @@
 # Contributing
 
-Use Node 22. `npm ci` installs everything, including the Forge CLI (`npx forge`), and `npm run pratonton` opens the app's screens at
+Use Node 22 (22.23.4 or later for the Forge CLI). `npm ci` installs everything, including the Forge CLI (`npx forge`), and `npm run pratonton` opens the app's screens at
 <http://127.0.0.1:4320/> without an Atlassian account.
 
 ## Where things go
