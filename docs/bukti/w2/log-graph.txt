@@ -1,0 +1,5 @@
+Forge production log, graph events, 22 Dec 2026 (read 10:08 UTC with: npx forge logs -e production --since 5h -n 500; Node 22.23.5)
+Connect was pressed on sasateguh-dev at 05:58:29 UTC. The second line is Load sample, pressed again at 07:57:24 UTC.
+
+INFO    2026-12-22T05:59:43.499Z 10125977-b6fc-4bca-aac4-267d0759e178 {"event":"graph.connection","action":"CREATED","sync":{"connected":true,"sent":6,"rejected":0,"removed":0,"errors":[]}}
+INFO    2026-12-22T07:57:28.416Z d23d60ed-4548-4536-b567-b2deb308c194 {"event":"graph.sync","detail":{"connected":true,"sent":6,"rejected":0,"removed":0,"errors":[]}}

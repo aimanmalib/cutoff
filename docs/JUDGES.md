@@ -101,7 +101,8 @@ commodity, country, plot count, area and the set's verdict. It never sends coord
 3. In Rovo Search, search for `Goldleaf Farmers Group`. Expected: the document *Plot set Goldleaf Farmers Group
    (sample): cocoa, GH (Blocked)*; it opens the Cutoff page. With the sample loaded there are six such documents.
    Rovo Search does not list them at once: on our production site they appeared 18 minutes after Connect
-   (18 December 2026). The Connections page shows *Connected* straight away.
+   (18 December 2026). The Connections page shows *Connected* straight away. If the results open with a *Jira* filter,
+   select **Clear filters**: the filter hides everything that is not a Jira work item.
 
 **Remove sample** also removes the sample documents from the graph. Disconnecting removes every Cutoff document.
 Details: [data scope, permissions, sync and deletion](CONNECTOR.md).

@@ -11,6 +11,8 @@ Forge production versions judges install; the site versions are the images behin
 - The same check no longer reports good links as failed on a busy computer. It asked GitHub whether a repo is private with a
   call that stopped everything else for seconds, so links loading beside it timed out. The call now runs beside them, once
   per repo.
+- The submission text says the sub-tasks in *Related work* were read on the production app, with the panel text saved in
+  `docs/bukti/w2/`. The judges' guide says to clear a *Jira* filter in Rovo Search, because it hides the plot set documents.
 
 ## [1.1.0] 2026-12-22
 

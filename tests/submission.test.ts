@@ -82,8 +82,12 @@ describe('docs/SUBMISSION.md', () => {
     expect(flat(field('About the project'))).toContain(said);
     expect(flat(field('Bonus prize write-up'))).toContain(said);
     // V11 (D150): the second read is named with where it was measured, and the measurement is in the repo.
-    for (const f of ['About the project', 'Bonus prize write-up']) expect(flat(field(f))).toContain('so the panel now asks `jiraSpaceWorkItems` too. On 22 December that listed the same three in development.');
-    expect(read('docs/bukti/v11/development.txt').match(/group children: CUT-8 \(To Do\), CUT-7 \(To Do\), CUT-6 \(To Do\)/g)).toHaveLength(3);
+    for (const f of ['About the project', 'Bonus prize write-up']) expect(flat(field(f))).toContain('so the panel now asks `jiraSpaceWorkItems` too. On 22 December that listed the same three in production.');
+    // VW2b (D153): «in production» rests on the text the production panel showed, saved word for word.
+    const panel = flat(read('docs/bukti/w2/production-panel.txt'));
+    expect(panel).toContain('Production app, commit 9118ea2');
+    for (const key of ['CUT-8', 'CUT-7', 'CUT-6']) expect(panel).toMatch(new RegExp(`${key} [^.]*? To Do`));
+    expect(panel).toContain('Their status comes from the Teamwork Graph list of this project.');
     for (const page of ['docs/SUBMISSION.md', 'docs/JUDGES.md']) {
       expect(flat(read(page)), page).not.toMatch(/\*Related work\*[^.]*needs no wait|come back through the graph/);
     }

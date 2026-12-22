@@ -119,7 +119,7 @@ Data scope, permissions, sync and deletion are written down in `docs/CONNECTOR.m
 Checked on the production app on 18 December 2026: the connector showed *Connected*, six plot set documents were sent, and Rovo
 Search listed *Plot set Goldleaf Farmers Group* 18 minutes later. On CUT-3, *Related work* listed the three follow-up sub-tasks
 from the Teamwork Graph API. Since 19 December 2026 Teamwork Graph has answered that read with "not implemented" on our
-production site, so the panel now asks `jiraSpaceWorkItems` too. On 22 December that listed the same three in development.
+production site, so the panel now asks `jiraSpaceWorkItems` too. On 22 December that listed the same three in production.
 
 ### For judges: criteria and evidence
 
@@ -244,7 +244,7 @@ Data scope, permissions, sync and deletion are written down in `docs/CONNECTOR.m
 Checked on the production app on 18 December 2026: the connector showed *Connected*, six plot set documents were sent, and Rovo
 Search listed *Plot set Goldleaf Farmers Group* 18 minutes later. On CUT-3, *Related work* listed the three follow-up sub-tasks
 from the Teamwork Graph API. Since 19 December 2026 Teamwork Graph has answered that read with "not implemented" on our
-production site, so the panel now asks `jiraSpaceWorkItems` too. On 22 December that listed the same three in development.
+production site, so the panel now asks `jiraSpaceWorkItems` too. On 22 December that listed the same three in production.
 
 ## Forge experience
 

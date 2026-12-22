@@ -1,0 +1,13 @@
+Rovo Search on the second site (sasateguh-dev, production app installed 21 Dec 2026), 22 Dec 2026, times in UTC
+
+05:55:32  Connections page: Cutoff not connected.
+05:58:29  Connect pressed once, Install accepted. 05:58:47 the page shows Connected.
+05:59:43  The app log: 6 plot set documents sent, 0 rejected (log-graph.txt).
+06:29:40  Search «Goldleaf Farmers Group»: 1 result, CUT-5.
+06:38:36  The same search: 1 result, CUT-5 (search-minute-40-jira-filter.png).
+
+Not a measurement of when the documents are listed. Both searches opened with the filter App = Jira (the Jira tab is selected and
+the filter chip shows 1), and that filter hides the plot set documents, which are not Jira work items. Minutes 5 and 20 were not
+read, and minute 10 opened a different page. No text for judges uses these two results. The search is repeated without the filter.
+
+On one-atlas-asus the same search without a filter listed the plot set first at 06:40:17 (All 16, Jira 1, Confluence 14, Cutoff 1).

@@ -1,0 +1,22 @@
+VW2b: «Related work» on CUT-3, one-atlas-asus. Production app, commit 9118ea2, read in a signed-in browser 2026-12-22T07:55:00Z
+after a reload without cache. Text exactly as shown (production-panel.png):
+
+Related work
+Refresh
+
+From Teamwork Graph: work items around CUT-3 that you can see.
+
+Sub-tasks
+CUT-8
+Review forest evidence for plots that were forest in 2020
+To Do
+CUT-7
+Fix G10 No overlap with other suppliers in the plot file
+To Do
+CUT-6
+Fix G3 Six decimal digits in the plot file
+To Do
+
+Jira names the sub-tasks. Their status comes from the Teamwork Graph list of this project.
+
+Teamwork Graph does not offer this read on this site yet (Linked, blocking and parent work). The sub-tasks and links on the work item itself are not affected.
