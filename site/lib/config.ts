@@ -13,7 +13,8 @@ export const config = kit as {
   event: string;
   defaultLocale: string;
   locales: string[];
-  theme: "light" | "dark";
+  /** "auto" follows the reader's device; both palettes come from design/tokens.json. */
+  theme: "auto" | "light" | "dark";
   accent: string;
   radius: number;
   currencySymbol: string;

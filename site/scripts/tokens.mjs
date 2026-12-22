@@ -1,7 +1,8 @@
 // Generates app/tokens.css (and the favicon app/icon.svg) from design/tokens.json (measured taste values) + kit.config.json (this entry's identity).
 //   node scripts/tokens.mjs           write app/tokens.css
 //   node scripts/tokens.mjs --check   exit 1 when app/tokens.css is stale (runs before every build)
-// Code reads tokens; code does not store values. One theme is emitted (kit.config.json "theme").
+// Code reads tokens; code does not store values. kit.config.json "theme": "auto" emits both palettes and follows the reader's
+// device (light first, dark under prefers-color-scheme); "light" or "dark" emits that one only.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -41,18 +42,50 @@ const fluid = (a, b) => {
 };
 const fonts = (list) => list.map((f) => (f.includes(" ") ? `"${f}"` : f)).join(", ");
 
-export function build(tokens, config) {
-  const theme = config.theme === "dark" ? "dark" : "light";
+const QUIET = 0.06; // ink in the quiet fill
+const HOVER = 0.9; // accent left in a pressed or hovered button; the rest is the lighter end of the palette, away from its dark text
+const STRIP_DARK = 0.12; // ink in the event strip on a dark page: a white strip there would outshine the headline
+
+/** One palette: its contrast checks and the variables whose value depends on it. */
+function palette(theme, tokens, config) {
   const c = tokens.color[theme];
   const accent = config.accent || tokens.color.accent;
   const onAccent = [c.text, c.background].sort((x, y) => contrast(y, accent) - contrast(x, accent))[0];
   const mutedText = mix(c.text, c.background, 0.68);
+  const dark = theme === "dark";
+  const lighter = dark ? c.text : c.background;
+  const strip = dark ? [c.text, mix(c.text, c.background, STRIP_DARK)] : [c.background, c.text];
   const checks = [
     ["text on background", contrast(c.text, c.background), BODY_CONTRAST_MIN],
     ["muted text on background", contrast(mutedText, c.background), BODY_CONTRAST_MIN],
+    ["muted text on quiet fill", contrast(mutedText, mix(c.text, c.background, QUIET)), BODY_CONTRAST_MIN],
+    ["text on event strip", contrast(...strip), BODY_CONTRAST_MIN],
     ["text on accent", contrast(onAccent, accent), BODY_CONTRAST_MIN],
+    ["text on accent under the pointer", contrast(onAccent, mix(accent, lighter, HOVER)), BODY_CONTRAST_MIN],
     ["accent on background (large text, UI)", contrast(accent, c.background), LARGE_CONTRAST_MIN],
+  ].map(([name, v, min]) => [`${theme}: ${name}`, v, min]);
+  const vars = [
+    `  --background: ${c.background};`,
+    `  --foreground: ${c.text};`,
+    `  --primary-foreground: ${onAccent}; /* ${contrast(onAccent, accent).toFixed(1)}:1 */`,
+    `  --primary-hover: color-mix(in srgb, var(--primary) ${HOVER * 100}%, ${dark ? "var(--foreground)" : "var(--background)"});`,
+    `  --accent: ${config.accent ? "color-mix(in oklab, var(--primary) 16%, var(--background))" : c.accentSoft};`,
+    `  --border: ${c.border};`,
+    `  --muted-foreground: color-mix(in srgb, var(--foreground) 68%, var(--background)); /* ${contrast(mutedText, c.background).toFixed(1)}:1 */`,
+    `  --strip: ${dark ? `color-mix(in srgb, var(--foreground) ${STRIP_DARK * 100}%, var(--background))` : "var(--foreground)"};`,
+    `  --strip-foreground: ${dark ? "var(--foreground)" : "var(--background)"}; /* ${contrast(...strip).toFixed(1)}:1 */`,
+    // Ink is light on a dark page, and a light shadow is a glow. The frame's own line carries the depth there.
+    `  --frame-shadow: ${dark ? "0 0 transparent" : "0 1.5rem 3.5rem -1.5rem color-mix(in oklab, var(--foreground) 42%, transparent)"};`,
   ];
+  return { checks, vars };
+}
+
+export function build(tokens, config) {
+  const themes = config.theme === "auto" ? ["light", "dark"] : [config.theme];
+  const [first, second] = themes.map((theme) => palette(theme, tokens, config));
+  const c = tokens.color[themes[0]]; // the icon and the share card keep the first palette
+  const accent = config.accent || tokens.color.accent;
+  const checks = [first, second].flatMap((p) => p?.checks ?? []);
   const failed = checks.filter(([, v, min]) => v < min);
   if (failed.length) throw new Error("contrast below floor: " + failed.map(([n, v, m]) => `${n} ${v.toFixed(2)} < ${m}`).join("; "));
 
@@ -76,28 +109,23 @@ export function build(tokens, config) {
     `  --content-max: ${rem(tokens.space.contentMax)};`,
     `  --touch-min: ${rem(44)}; /* WCAG 2.5.5 target size */`,
     `  --radius: ${rem(config.radius)};`,
-    `  --background: ${c.background};`,
-    `  --foreground: ${c.text};`,
     `  --primary: ${accent};`,
-    `  --primary-foreground: ${onAccent}; /* ${contrast(onAccent, accent).toFixed(1)}:1 */`,
-    `  --accent: ${config.accent ? "color-mix(in oklab, var(--primary) 16%, var(--background))" : c.accentSoft};`,
+    ...first.vars,
     "  --accent-foreground: var(--foreground);",
-    `  --border: ${c.border};`,
     "  --input: color-mix(in oklab, var(--foreground) 28%, var(--background));",
     "  --ring: var(--foreground);",
     "  --card: var(--background);",
     "  --card-foreground: var(--foreground);",
     "  --popover: var(--background);",
     "  --popover-foreground: var(--foreground);",
-    "  --secondary: color-mix(in oklab, var(--foreground) 6%, var(--background));",
+    `  --secondary: color-mix(in oklab, var(--foreground) ${QUIET * 100}%, var(--background));`,
     "  --secondary-foreground: var(--foreground);",
     "  --muted: color-mix(in oklab, var(--foreground) 4%, var(--background));",
-    `  --muted-foreground: color-mix(in srgb, var(--foreground) 68%, var(--background)); /* ${contrast(mutedText, c.background).toFixed(1)}:1 */`,
     "  --destructive: var(--primary);",
     "  --frame: var(--foreground);",
-    "  --frame-shadow: 0 1.5rem 3.5rem -1.5rem color-mix(in oklab, var(--foreground) 42%, transparent);",
-    `  color-scheme: ${theme};`,
+    `  color-scheme: ${themes.join(" ")};`,
     "}",
+    ...(second ? ["@media (prefers-color-scheme: dark) {", "  :root {", ...second.vars.map((line) => `  ${line}`), "  }", "}"] : []),
   ];
   // The favicon cannot read CSS variables, so it is generated from the same values.
   // Cutoff's mark: four 10 m map pixels, one of them flagged. It is the product's world (a plot counted pixel by pixel).

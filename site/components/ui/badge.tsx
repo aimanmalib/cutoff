@@ -1,4 +1,4 @@
-// shadcn/ui (MIT). Changed for this kit: token colours only, one theme.
+// shadcn/ui (MIT). Changed for this kit: token colours only.
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
@@ -9,11 +9,11 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground [a&]:hover:bg-primary/90",
+        default: "bg-primary text-primary-foreground [a&]:hover:bg-primary-hover",
         secondary:
           "bg-secondary text-secondary-foreground [a&]:hover:bg-secondary/90",
         destructive:
-          "bg-destructive text-primary-foreground [a&]:hover:bg-destructive/90",
+          "bg-destructive text-primary-foreground [a&]:hover:bg-primary-hover",
         outline:
           "border-input text-foreground",
         ghost: "[a&]:hover:bg-accent [a&]:hover:text-accent-foreground",

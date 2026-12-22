@@ -5,6 +5,11 @@ Forge production versions judges install; the site versions are the images behin
 
 ## [Unreleased]
 
+- The demo site follows the reader's device: on a dark one, every page uses the dark palette, and the forest map is drawn on
+  the dark page. The token script measures the same seven contrasts on both palettes (lowest for body text: 4.78:1 light,
+  5.16:1 dark), and a browser test measures every text on four pages in the dark, down to 320 px. The app is unchanged.
+- That test found a web address wider than a 320 px screen (`/judges/independent-check`, 19 px over). It now breaks.
+
 ## [1.1.1] 2026-12-22
 
 The production app (commit 9118ea2) is the same as in 1.1.0. Demo site v0.2.23, checks and texts:

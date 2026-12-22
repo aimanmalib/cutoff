@@ -1,4 +1,4 @@
-// shadcn/ui (MIT). Changed for this kit: every size is at least the touch floor, no colour outside tokens, one theme.
+// shadcn/ui (MIT). Changed for this kit: every size is at least the touch floor, no colour outside tokens.
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
@@ -9,9 +9,9 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
+        default: "bg-primary text-primary-foreground hover:bg-primary-hover",
         destructive:
-          "bg-destructive text-primary-foreground hover:bg-destructive/90 focus-visible:ring-destructive/20",
+          "bg-destructive text-primary-foreground hover:bg-primary-hover focus-visible:ring-destructive/20",
         outline:
           "border border-foreground bg-background hover:bg-secondary",
         secondary:

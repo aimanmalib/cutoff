@@ -53,16 +53,22 @@ Values are measured, not picked. Chain: `design/tokens.json` (values) + `kit.con
 → `npm run tokens` → `app/tokens.css` + `app/icon.svg` → mapped to Tailwind names in `app/globals.css`.
 Change the look by editing the two JSON files. Components contain no colour or size literal (`npm test` fails if one appears).
 
-| Role | Tailwind name | Light value | Use |
-|---|---|---|---|
-| Page | `background` | `#fffcf6` | page, cards, device screens |
-| Ink | `foreground` | `#181818` | text, rules, device bezels, selected state |
-| Accent | `primary` | `#ff2f00` | the one primary button, progress, the stamp. Never body text (3.6:1) |
-| Accent soft | `accent` | `#ffdfd4` | reserved for emphasis backgrounds |
-| Quiet fill | `secondary`, `muted` | ink 6 % / 4 % on page | chat bubbles, secondary badges |
-| Rule | `border`, `input` | `#e3e1db`, ink 28 % | table rows, field outlines |
+| Role | Tailwind name | Light | Dark | Use |
+|---|---|---|---|---|
+| Page | `background` | `#fffcf6` | `#0b1010` | page, cards, device screens |
+| Ink | `foreground` | `#181818` | `#fafafa` | text, rules, device bezels, selected state |
+| Accent | `primary` | `#ff2f00` | same | the one primary button, progress, the stamp. Never body text (3.6:1 light, 5.2:1 dark) |
+| Accent soft | `accent` | `#ffdfd4` | `#2d140e` | reserved for emphasis backgrounds |
+| Quiet fill | `secondary`, `muted` | ink 6 % / 4 % on page | same | chat bubbles, secondary badges |
+| Rule | `border`, `input` | `#e3e1db`, ink 28 % | `#282c2c`, ink 28 % | table rows, field outlines |
+| Event strip | `strip` | ink | ink 12 % on page | the line above the header; a white strip on a dark page would outshine the headline |
 
-One theme (`kit.config.json` → `theme`). One accent. Set `accent` to a hex to rebrand; text on the accent is chosen by measured contrast.
+**Two palettes, chosen by the reader's device** (`kit.config.json` → `theme: "auto"`; `"light"` or `"dark"` ships one only). There is no
+switch on the page: Jira's own panel follows its theme, and the site does the same. `npm run tokens` measures the same seven
+contrasts on both palettes and refuses to write a palette that fails one; `tests/e2e/dark.spec.ts` then measures every text on
+the rendered pages. What changes in the dark: frames keep their line and lose the shadow (a light shadow is a glow), and the
+forest map is its own image on the dark page (`public/world-dark.svg`, same pixels). What does not: the forest green (data),
+the screenshots of Jira, the icon and the share card. One accent. Set `accent` to a hex to rebrand; text on the accent is chosen by measured contrast.
 
 **Type.** Figtree for everything, Geist Mono for data only (money, clock, ids, links). Self-hosted in `public/fonts`, OFL.
 Seven sizes, fluid between phone (390 px) and desktop (1440 px): `text-7xl` hero · `text-3xl` page and section titles ·

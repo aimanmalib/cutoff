@@ -46,6 +46,27 @@ test("tokens.css and icon.svg match their sources", () => {
   assert.equal(readFileSync(join(root, "app/icon.svg"), "utf8"), icon, "run: npm run tokens");
 });
 
+test("both palettes ship: dark values under prefers-color-scheme, every contrast check run on each", () => {
+  const tokens = json("design/tokens.json");
+  const { css, checks } = build(tokens, json("kit.config.json"));
+  const shipped = readFileSync(join(root, "app/tokens.css"), "utf8");
+  assert.match(shipped, /color-scheme: light dark;/);
+  const [light, dark] = shipped.split("@media (prefers-color-scheme: dark)");
+  assert.ok(dark, "tokens.css has a dark block");
+  for (const [block, palette] of [[light, tokens.color.light], [dark, tokens.color.dark]]) {
+    assert.ok(block.includes(`--background: ${palette.background};`) && block.includes(`--foreground: ${palette.text};`) && block.includes(`--border: ${palette.border};`));
+  }
+  const names = (theme) => checks.filter(([n]) => n.startsWith(`${theme}: `)).map(([n]) => n.slice(theme.length + 2));
+  assert.ok(names("light").length > 0);
+  assert.deepEqual(names("dark"), names("light"));
+  // A dark palette that cannot be read stops the build, like a light one.
+  const faded = structuredClone(tokens);
+  faded.color.dark.text = faded.color.dark.border;
+  assert.throws(() => build(faded, json("kit.config.json")), /dark: text on background/);
+  assert.equal(css.includes("prefers-color-scheme"), true);
+  assert.equal(build(tokens, { ...json("kit.config.json"), theme: "light" }).css.includes("prefers-color-scheme"), false);
+});
+
 test("every language has the same message keys", () => {
   const config = json("kit.config.json");
   const base = keys(json(`messages/${config.defaultLocale}.json`)).sort();

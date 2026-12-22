@@ -44,7 +44,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       <body>
         <Providers locale={locale} locales={config.locales} messages={clientMessages} shared={sharedVars}>
           {children}
-          <Toaster theme={config.theme} />
+          <Toaster theme={config.theme === "auto" ? "system" : config.theme} />
         </Providers>
       </body>
     </html>

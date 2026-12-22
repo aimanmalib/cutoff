@@ -20,9 +20,10 @@ const mpd = rules.geometry.metresPerDegree;
 
 describe('waiting-page world (site/data/world.json)', () => {
   it('is not stale: the generator reproduces the committed files byte for byte', async () => {
-    const { world: json, svg } = buildWorld();
+    const { world: json, svg, svgDark } = buildWorld();
     expect(await readFile(new URL('../site/data/world.json', import.meta.url), 'utf8')).toBe(json);
     expect(await readFile(new URL('../site/public/world.svg', import.meta.url), 'utf8')).toBe(svg);
+    expect(await readFile(new URL('../site/public/world-dark.svg', import.meta.url), 'utf8')).toBe(svgDark);
   });
 
   it('counts the same pixels as the app: the engine plan for DEMO-PLOT-07 is the recorded image, and the share matches', async () => {

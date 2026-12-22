@@ -1,4 +1,4 @@
-// shadcn/ui (MIT). Changed for this kit: touch-floor height, token colours only, one theme.
+// shadcn/ui (MIT). Changed for this kit: touch-floor height, token colours only.
 import * as React from "react"
 import { cn } from "cn"
 

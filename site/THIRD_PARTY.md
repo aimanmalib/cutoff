@@ -35,6 +35,6 @@ Replaced during the event (14 Dec 2026, C13): the sample product is gone. Remove
 `components/kit/build-status.tsx`, `components/kit/stepper.tsx`, `data/demo.json`, `lib/money.ts`, `lib/run.ts`,
 `app/(site)/stage`, `app/(site)/dev`. Written for Cutoff: `app/(site)/page.tsx`, `app/(site)/try`, `app/(site)/judges`,
 `app/deck`, `components/check/`, `components/judges/`, `components/launch/`, `lib/engine.ts`, `lib/launch.ts`, `lib/gate.ts`,
-`proxy.ts`, `messages/`, `data/`, `content/`, `public/engine/`, `public/product/`, `public/world.svg`, `public/og.png`,
+`proxy.ts`, `messages/`, `data/`, `content/`, `public/engine/`, `public/product/`, `public/world.svg`, `public/world-dark.svg`, `public/og.png`,
 the e2e specs and this README. `public/engine/borders.json` is Natural Earth 1:50m (public domain, see the root
 `THIRD_PARTY.md`); `public/engine/forest-tile.bin` is derived from JRC GFC2020 v4 (EUPL 1.2, see `docs/DATA-SOURCES.md`).

@@ -88,7 +88,7 @@ function inline(text: string, install: ReactNode): ReactNode[] {
 export function Guide({ md, install }: { md: string; install: ReactNode }) {
   const blocks = parseGuide(md);
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 wrap-break-word">
       {blocks.map((b, k) => {
         if (b.kind === "h" && b.level === 1) return null; // the page prints its own h1
         if (b.kind === "h") return <h2 key={k} className="mt-8 text-3xl font-bold tracking-display">{inline(b.text, install)}</h2>;

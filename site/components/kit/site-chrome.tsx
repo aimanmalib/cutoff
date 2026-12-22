@@ -22,7 +22,7 @@ export async function NoticeBar() {
     { href: config.repo, label: t("notice.source") },
   ].filter((link) => link.href);
   return (
-    <div className="bg-foreground text-background">
+    <div className="bg-strip text-strip-foreground">
       <p className="mx-auto max-w-content px-5 py-2.5 text-sm sm:px-8" data-testid="notice">
         <span className="max-sm:hidden">{t("notice.text")}</span>
         <span className="sm:hidden">{t("notice.short")}</span>

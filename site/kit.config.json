@@ -12,7 +12,7 @@
     "en",
     "ms"
   ],
-  "theme": "light",
+  "theme": "auto",
   "accent": "",
   "radius": 14,
   "currencySymbol": "RM",

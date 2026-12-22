@@ -1,0 +1,54 @@
+V9, 22 Dis 2026: site/tests/e2e/dark.spec.ts atas laman hidup v0.2.23 (sebelum mod gelap), 15:50 UTC. Dijangka MERAH: latar rgb(255, 252, 246), bukan rgb(11, 16, 16).
+  12 failed
+    [webkit-iphone13] › tests/e2e/dark.spec.ts:63:3 › dark /: dark page, readable text, nothing sticks out, down to 320 px 
+    [webkit-iphone13] › tests/e2e/dark.spec.ts:63:3 › dark /try: dark page, readable text, nothing sticks out, down to 320 px 
+    [webkit-iphone13] › tests/e2e/dark.spec.ts:63:3 › dark /judges: dark page, readable text, nothing sticks out, down to 320 px 
+    [webkit-iphone13] › tests/e2e/dark.spec.ts:63:3 › dark /judges/independent-check: dark page, readable text, nothing sticks out, down to 320 px 
+    [webkit-iphone13] › tests/e2e/dark.spec.ts:74:1 › dark: every plot of the first screen is drawn in light ink, and the forest map is the dark one 
+    [webkit-iphone13] › tests/e2e/dark.spec.ts:91:1 › dark: the checker's answers, opened source and toast stay readable 
+    [chromium-1440] › tests/e2e/dark.spec.ts:63:3 › dark /: dark page, readable text, nothing sticks out, down to 320 px 
+    [chromium-1440] › tests/e2e/dark.spec.ts:63:3 › dark /try: dark page, readable text, nothing sticks out, down to 320 px 
+    [chromium-1440] › tests/e2e/dark.spec.ts:63:3 › dark /judges: dark page, readable text, nothing sticks out, down to 320 px 
+    [chromium-1440] › tests/e2e/dark.spec.ts:63:3 › dark /judges/independent-check: dark page, readable text, nothing sticks out, down to 320 px 
+    [chromium-1440] › tests/e2e/dark.spec.ts:74:1 › dark: every plot of the first screen is drawn in light ink, and the forest map is the dark one 
+    [chromium-1440] › tests/e2e/dark.spec.ts:91:1 › dark: the checker's answers, opened source and toast stay readable 
+  2 passed (7.6m)
+
+Selepas, gerbang penuh Depot run kbd2srt3k0 (binaan production), 16:29 UTC: rc 0.
+ Test Files  49 passed (49)
+Tests  613 passed (613)
+  32 passed (11.1s)
+✓   1 [webkit-iphone13] › tests/e2e/dark.spec.ts:63:3 › dark /: dark page, readable text, nothing sticks out, down to 320 px (948ms)
+✓   2 [webkit-iphone13] › tests/e2e/dark.spec.ts:63:3 › dark /try: dark page, readable text, nothing sticks out, down to 320 px (836ms)
+✓   3 [webkit-iphone13] › tests/e2e/dark.spec.ts:63:3 › dark /judges: dark page, readable text, nothing sticks out, down to 320 px (789ms)
+✓   4 [webkit-iphone13] › tests/e2e/dark.spec.ts:63:3 › dark /judges/independent-check: dark page, readable text, nothing sticks out, down to 320 px (804ms)
+✓   5 [webkit-iphone13] › tests/e2e/dark.spec.ts:74:1 › dark: every plot of the first screen is drawn in light ink, and the forest map is the dark one (5.6s)
+✓   6 [webkit-iphone13] › tests/e2e/dark.spec.ts:91:1 › dark: the checker's answers, opened source and toast stay readable (2.7s)
+✓   7 [webkit-iphone13] › tests/e2e/dark.spec.ts:105:1 › a light device keeps the light page (276ms)
+✓  36 [chromium-1440] › tests/e2e/dark.spec.ts:63:3 › dark /: dark page, readable text, nothing sticks out, down to 320 px (815ms)
+✓  37 [chromium-1440] › tests/e2e/dark.spec.ts:63:3 › dark /try: dark page, readable text, nothing sticks out, down to 320 px (710ms)
+✓  38 [chromium-1440] › tests/e2e/dark.spec.ts:63:3 › dark /judges: dark page, readable text, nothing sticks out, down to 320 px (673ms)
+✓  39 [chromium-1440] › tests/e2e/dark.spec.ts:63:3 › dark /judges/independent-check: dark page, readable text, nothing sticks out, down to 320 px (646ms)
+✓  40 [chromium-1440] › tests/e2e/dark.spec.ts:74:1 › dark: every plot of the first screen is drawn in light ink, and the forest map is the dark one (4.4s)
+✓  41 [chromium-1440] › tests/e2e/dark.spec.ts:91:1 › dark: the checker's answers, opened source and toast stay readable (2.5s)
+✓  42 [chromium-1440] › tests/e2e/dark.spec.ts:105:1 › a light device keeps the light page (184ms)
+  69 passed (1.6m)
+
+Dua larian merah di antaranya menemui kecacatan sebenar: alamat web 336 px (WebKit) / 339 px (Chromium) pada skrin 320 px di /judges/independent-check (sudah ada dalam v0.2.23),
+dan teks butang utama di bawah penunjuk 4.34:1 dalam gelap (kini 5.54:1).
+
+Kontras (npm run tokens):
+17.34:1  (floor 4.5)  light: text on background
+6.04:1  (floor 4.5)  light: muted text on background
+5.35:1  (floor 4.5)  light: muted text on quiet fill
+17.34:1  (floor 4.5)  light: text on event strip
+4.78:1  (floor 4.5)  light: text on accent
+5.15:1  (floor 4.5)  light: text on accent under the pointer
+3.62:1  (floor 3)  light: accent on background (large text, UI)
+18.36:1  (floor 4.5)  dark: text on background
+8.72:1  (floor 4.5)  dark: muted text on background
+7.67:1  (floor 4.5)  dark: muted text on quiet fill
+13.53:1  (floor 4.5)  dark: text on event strip
+5.16:1  (floor 4.5)  dark: text on accent
+5.54:1  (floor 4.5)  dark: text on accent under the pointer
+5.16:1  (floor 3)  dark: accent on background (large text, UI)
