@@ -3,6 +3,15 @@
 All notable changes to Cutoff, the Jira app, and to its demo site. Dates are UTC. The app versions are the
 Forge production versions judges install; the site versions are the images behind `cutoff.sasateguh.com`.
 
+## [1.0.2] 2026-12-22
+
+The production app (commit 7e0cbf2) and the demo site (v0.2.20) are the same as in 1.0.0. Tooling and evidence only:
+
+- The last check before Submit (`scripts/semak-akhir.mjs`) reads links and Forge install lists several at a time, so it takes
+  about a minute instead of more than 100 seconds. It checks the same things and prints them in the same order.
+- `docs/bukti/n12/` holds the last judge run on the production app (all six steps passed, with what differed from the guide)
+  and the output of that check. The first gallery caption in the submission text is shorter, to fit the form's limit.
+
 ## [1.0.1] 2026-12-21
 
 The production app (commit 7e0cbf2) and the demo site (v0.2.20) are the same as in 1.0.0. One tooling fix:

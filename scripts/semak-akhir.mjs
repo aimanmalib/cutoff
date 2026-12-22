@@ -9,7 +9,7 @@
 // rc 0 only when nothing failed. Values: config/semak-akhir.json.
 //   node scripts/semak-akhir.mjs [--sebelum-awam]
 //   --sebelum-awam: a GitHub link to a repo that is still private is TUNGGU (the repo opens at hantar.awam), not GAGAL.
-import { spawnSync } from 'node:child_process';
+import { execFile, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import path from 'node:path';
@@ -80,11 +80,25 @@ export function reposInHantar(hantar, repos) {
   return repos.filter((r) => text.includes(`${r.folder}/`) || text.includes(`"${r.folder}"`));
 }
 
+/** Runs fn over items with at most `limit` in flight; results keep the order of items. */
+export async function mapLimited(items, limit, fn) {
+  const out = new Array(items.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < items.length) {
+      const i = next++;
+      out[i] = await fn(items[i]);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  return out;
+}
+
 const short = (u) => (u.length > 90 ? `${u.slice(0, 87)}…` : u);
 
 /**
  * All checks. deps (injected so tests run on fixtures): read(path) → string | null, fetchUrl(url, preview) →
- * { status, granted }, forgeList(folder) → { code, out }, ghPrivate(ownerRepo) → boolean | null, now (Date).
+ * { status, granted }, forgeList(folder) → { code, out } (may be a promise), ghPrivate(ownerRepo) → boolean | null, now (Date).
  */
 export async function semak(cfg, deps, opts = {}) {
   const rows = [];
@@ -137,13 +151,13 @@ export async function semak(cfg, deps, opts = {}) {
     if (res.status === 200 && res.granted) add('LULUS', 'pratonton', host, 'token diterima (kuki diberi)');
     else add('GAGAL', 'pratonton', host, res.error ?? `token tidak diterima (HTTP ${res.status}, kuki ${res.granted ? 'ada' : 'tiada'})`);
   }
-  for (const [u, from] of urls) {
+  const checkUrl = async ([u, from]) => {
+    const row = (status, butir) => ({ status, jenis: 'http', sasaran: short(u), butir: `${from}: ${butir}` });
     let host = null;
     try {
       host = new URL(u).host;
     } catch {
-      add('GAGAL', 'http', short(u), `${from}: URL tidak sah`);
-      continue;
+      return row('GAGAL', 'URL tidak sah');
     }
     const site = sites.get(host);
     const before = site?.publicAt ? deps.now < new Date(site.publicAt) : false;
@@ -152,15 +166,21 @@ export async function semak(cfg, deps, opts = {}) {
     try {
       res = await deps.fetchUrl(u, preview);
     } catch (e) {
-      add('GAGAL', 'http', short(u), `${from}: ${e.message}`);
-      continue;
+      return row('GAGAL', e.message);
     }
     const gh = githubRepo(u);
-    if (res.status === 200) add('LULUS', 'http', short(u), `${from}: 200${preview ? ' (pratonton)' : ''}`);
-    else if (gh && deps.ghPrivate(gh) === true)
-      add(opts.sebelumAwam ? 'TUNGGU' : 'GAGAL', 'http', short(u), `${from}: ${res.status}, repo ${gh} masih private`);
-    else add('GAGAL', 'http', short(u), `${from}: HTTP ${res.status}`);
-  }
+    if (res.status === 200) return row('LULUS', `200${preview ? ' (pratonton)' : ''}`);
+    if (gh && deps.ghPrivate(gh) === true)
+      return row(opts.sebelumAwam ? 'TUNGGU' : 'GAGAL', `${res.status}, repo ${gh} masih private`);
+    return row('GAGAL', `HTTP ${res.status}`);
+  };
+  // The forge listings take the longest and do not depend on the links, so both groups run at the same time.
+  const withManifest = included.filter((r) => deps.read(path.join(tilde(r.folder), 'manifest.yml')) !== null);
+  const [urlRows, forgeResults] = await Promise.all([
+    mapLimited([...urls], cfg.http.serentak, checkUrl),
+    mapLimited(withManifest, cfg.forge.serentak, async (r) => deps.forgeList(tilde(r.folder))),
+  ]);
+  rows.push(...urlRows);
 
   // (2) Video visible to everyone.
   const ids = [...new Set([...urls.keys()].map(youtubeId).filter(Boolean))];
@@ -170,9 +190,8 @@ export async function semak(cfg, deps, opts = {}) {
   }
 
   // (3) Production installs Up-to-date.
-  for (const r of included) {
-    if (deps.read(path.join(tilde(r.folder), 'manifest.yml')) === null) continue;
-    const { code, out } = deps.forgeList(tilde(r.folder));
+  for (const [i, r] of withManifest.entries()) {
+    const { code, out } = forgeResults[i];
     if (code !== 0) {
       add('GAGAL', 'forge', r.nama, `forge install list rc ${code}`);
       continue;
@@ -239,13 +258,12 @@ function forgeEnv(file) {
 function forgeList(folder, forge) {
   const local = path.join(folder, 'node_modules/.bin/forge');
   const [cmd, args] = existsSync(local) ? [local, []] : ['npx', ['forge']];
-  const r = spawnSync(cmd, [...args, 'install', 'list', '-e', forge.env], {
-    cwd: folder,
-    env: forgeEnv(forge.kelayakan),
-    encoding: 'utf8',
-    timeout: forge.masaMaksS * 1000,
+  return new Promise((resolve) => {
+    const opts = { cwd: folder, env: forgeEnv(forge.kelayakan), encoding: 'utf8', timeout: forge.masaMaksS * 1000 };
+    execFile(cmd, [...args, 'install', 'list', '-e', forge.env], opts, (err, stdout) =>
+      resolve({ code: err ? (Number.isInteger(err.code) ? err.code : 1) : 0, out: `${stdout ?? ''}` }),
+    ).stdin?.end();
   });
-  return { code: r.status ?? 1, out: `${r.stdout ?? ''}` };
 }
 
 function ghPrivate(ownerRepo) {

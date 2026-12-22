@@ -1,5 +1,5 @@
 {
-  "_nota": "scripts/semak-akhir.mjs (PELAN N12a): what the last check before Submit reads. A repo is checked only when hantar.json names its folder; forge.sites must all show the env Up-to-date; a video passes only with a saved watch-page source that contains its id and \"isUnlisted\":false.",
+  "_nota": "scripts/semak-akhir.mjs (PELAN N12a): what the last check before Submit reads. A repo is checked only when hantar.json names its folder; forge.sites must all show the env Up-to-date; a video passes only with a saved watch-page source that contains its id and \"isUnlisted\":false; serentak = how many links / forge listings are read at the same time.",
   "entri": "~/hackathon/entri/2026-codegeist-2026",
   "hantar": "hantar.json",
   "buktiVideo": "bukti/video-awam",
@@ -15,7 +15,8 @@
     "env": "production",
     "sites": ["one-atlas-asus.atlassian.net", "sasateguh-dev.atlassian.net"],
     "kelayakan": "~/ops/codegeist/forge.env",
-    "masaMaksS": 300
+    "masaMaksS": 300,
+    "serentak": 3
   },
-  "http": { "masaMaksS": 20, "lompatMaks": 6 }
+  "http": { "masaMaksS": 20, "lompatMaks": 6, "serentak": 8 }
 }

@@ -1,0 +1,43 @@
+N12 final machine check before Submit, all three submissions of the entry.
+GitHub links wait (TUNGGU) because the repositories are still private; they open on 22 December, 04:00-05:00 UTC.
+Install links are cut at 90 characters by the script. Run again without the flag once the repositories are open.
+
+2026-12-22 00:49 UTC: node scripts/semak-akhir.mjs --sebelum-awam
+LULUS   http       https://cutoff.sasateguh.com/judges — cutoff: 200
+TUNGGU  http       https://github.com/aimanmalib/cutoff/blob/main/docs/REAL-DATA.md — cutoff: 404, repo aimanmalib/cutoff masih private
+LULUS   http       https://cutoff.sasateguh.com/deck — cutoff: 200
+LULUS   http       https://cutoff.sasateguh.com — cutoff: 200
+LULUS   http       https://cutoff.sasateguh.com/try — cutoff: 200
+LULUS   http       https://youtu.be/v98fnBvDgAw — cutoff: 200
+LULUS   http       https://developer.atlassian.com/console/install/53d66154-57cb-447f-8878-432a2ab10fe3?si… — cutoff: 200
+LULUS   http       https://linkproof.sasateguh.com/judges#optional-mcp-client — linkproof: 200
+LULUS   http       https://linkproof.sasateguh.com/judges#numbers-you-should-see — linkproof: 200
+LULUS   http       https://linkproof.sasateguh.com/ — linkproof: 200
+LULUS   http       https://linkproof.sasateguh.com/#check — linkproof: 200
+LULUS   http       https://linkproof.sasateguh.com/judges#steps — linkproof: 200
+LULUS   http       https://linkproof.sasateguh.com/judges — linkproof: 200
+LULUS   http       https://linkproof.sasateguh.com — linkproof: 200
+LULUS   http       https://linkproof.sasateguh.com/demo/ — linkproof: 200
+LULUS   http       https://youtu.be/WpeEOvH7PKU — linkproof: 200
+TUNGGU  http       https://github.com/aimanmalib/sunclaim/blob/main/docs/ROUTING.md — sunclaim: 404, repo aimanmalib/sunclaim masih private
+TUNGGU  http       https://github.com/aimanmalib/sunclaim/blob/main/docs/TEST-RESULTS.md — sunclaim: 404, repo aimanmalib/sunclaim masih private
+TUNGGU  http       https://github.com/aimanmalib/sunclaim/blob/main/docs/SOURCES.md — sunclaim: 404, repo aimanmalib/sunclaim masih private
+TUNGGU  http       https://github.com/aimanmalib/sunclaim/blob/main/docs/bukti/s1-tugasan/rest.md — sunclaim: 404, repo aimanmalib/sunclaim masih private
+LULUS   http       https://sunclaim.sasateguh.com — sunclaim: 200
+TUNGGU  http       https://github.com/aimanmalib/sunclaim/blob/main/docs/JUDGES.md — sunclaim: 404, repo aimanmalib/sunclaim masih private
+LULUS   http       https://youtu.be/84P4x8PlpF0 — sunclaim: 200
+LULUS   http       https://developer.atlassian.com/console/install/c9c17051-63c0-47b9-90cf-adeeb4aa2273?si… — sunclaim: 200
+LULUS   http       https://linkproof.sasateguh.com/demo/good/ — hantar.url: 200
+LULUS   http       https://youtu.be/RM-FRywo0pQ — hantar.youtube: 200
+LULUS   video      v98fnBvDgAw — "isUnlisted":false
+LULUS   video      WpeEOvH7PKU — "isUnlisted":false
+LULUS   video      84P4x8PlpF0 — "isUnlisted":false
+LULUS   video      RM-FRywo0pQ — "isUnlisted":false
+LULUS   forge      cutoff one-atlas-asus.atlassian.net — production v3 Up-to-date
+LULUS   forge      cutoff sasateguh-dev.atlassian.net — production v3 Up-to-date
+LULUS   forge      linkproof one-atlas-asus.atlassian.net — production v2 Up-to-date
+LULUS   forge      linkproof sasateguh-dev.atlassian.net — production v2 Up-to-date
+LULUS   forge      sunclaim one-atlas-asus.atlassian.net — production v2 Up-to-date
+LULUS   forge      sunclaim sasateguh-dev.atlassian.net — production v2 Up-to-date
+rc 0: LULUS 30 · GAGAL 0 · TUNGGU 6 · LANGKAU 0
+exit 0

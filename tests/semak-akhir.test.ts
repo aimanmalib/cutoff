@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import {
   githubRepo,
   installStatus,
+  mapLimited,
   semak,
   urlsIn,
   videoProof,
@@ -88,6 +89,17 @@ describe('semak-akhir run', () => {
     expect(rows.map((r) => r.jenis)).toEqual(expect.arrayContaining(['pratonton', 'http', 'video', 'forge']));
     expect(calls.filter((c) => c.url.startsWith('https://demo.example')).every((c) => c.preview)).toBe(true);
     expect(rows.filter((r) => r.jenis === 'hantaran').map((r) => r.status)).toEqual(['LANGKAU', 'LANGKAU']);
+    // Links are read several at a time: never more than the limit, and the rows keep the order of the links.
+    let now = 0;
+    let most = 0;
+    const out = await mapLimited([4, 3, 2, 1, 0], 2, async (n) => {
+      most = Math.max(most, ++now);
+      for (let i = 0; i < n; i++) await Promise.resolve();
+      now--;
+      return n;
+    });
+    expect(out).toEqual([4, 3, 2, 1, 0]);
+    expect(most).toBe(2);
   });
   it('an Unlisted video → rc ≠ 0', async () => {
     const { rows, rc } = await semak(cfg, world({ files: { video: fixture('watch-unlisted.txt') } }).deps);
