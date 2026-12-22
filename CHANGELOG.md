@@ -5,6 +5,10 @@ Forge production versions judges install; the site versions are the images behin
 
 ## [Unreleased]
 
+## [1.1.1] 2026-12-22
+
+The production app (commit 9118ea2) is the same as in 1.1.0. Demo site v0.2.23, checks and texts:
+
 - The first screen of the demo site is now the checker itself. It arrives with the first sample file answered, and the
   other four are one tap away. On an iPhone 13 the answer is visible without scrolling. The forest map that used to be
   there has its own section further down and starts counting when the reader reaches it.

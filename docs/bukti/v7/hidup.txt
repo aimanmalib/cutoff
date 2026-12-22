@@ -1,0 +1,26 @@
+V7h, 22 Dis 2026: laman HIDUP https://cutoff.sasateguh.com v0.2.23 (deploy 15:02 UTC, dibaca 15:02–15:03 UTC).
+iphone13 + w320 = WebKit; desktop1440 = Chromium. Tangkapan: hidup-<peranti>-<bahasa>.png.
+
+iphone13 en http=200 lang=en cap="EVIDENCE COMPLETE" cap_y=430..495 viewport=664 tatal=0 limpahan=0 ralat=0 
+iphone13 en selepas tatal penuh limpahan=0
+iphone13 ms http=200 lang=ms cap="BUKTI LENGKAP" cap_y=433..492 viewport=664 tatal=0 limpahan=0 ralat=0 
+w320 en http=200 lang=en cap="EVIDENCE COMPLETE" cap_y=473..559 viewport=640 tatal=0 limpahan=0 ralat=0 
+w320 en selepas tatal penuh limpahan=0
+w320 ms http=200 lang=ms cap="BUKTI LENGKAP" cap_y=484..543 viewport=640 tatal=0 limpahan=0 ralat=0 
+desktop1440 en http=200 lang=en cap="EVIDENCE COMPLETE" cap_y=219..289 viewport=900 tatal=0 limpahan=0 ralat=0 
+desktop1440 en selepas tatal penuh limpahan=0
+desktop1440 ms http=200 lang=ms cap="BUKTI LENGKAP" cap_y=222..286 viewport=900 tatal=0 limpahan=0 ralat=0 
+
+Kod HTTP dan kiraan frasa /judges:
+/ 200
+/try 200
+/judges 200
+/judges/independent-check 200
+/deck 200
+judges «Compliance acts» 2
+judges «one of our two sites» 4
+judges «asks a named reviewer» 0
+judges «needs no wait» 0
+
+LULUS https://cutoff.sasateguh.com/  (og:image 67 KB)
+meta-awam rc 0
